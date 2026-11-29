@@ -48,5 +48,8 @@ M.append({'g':'','k':'','ad':'Diğer','ik':'menu','rows':[],'info':'Simülasyon,
 need={m['ik'] for m in M}
 page=open('tpl3.html').read().replace('%IC%',json.dumps({k:IC[k] for k in need})).replace('%M%',json.dumps(M,ensure_ascii=False))
 open('index.html','w').write(page)
+# Platform içi ekranın verisi (v61 build.py bunu bakanlik.js ile birlikte gömer)
+BKV=[{'k':m['k'] or 'Ö','ad':m['ad'],'rows':m['rows']} for m in M if m['rows']]
+open('../cekirdek/v61/bakanlik-veri.js','w').write('/* gen3.py üretir: iqostim/yan-yana/gen3.py. Elle değiştirmeyin. */\nconst BKV='+json.dumps(BKV,ensure_ascii=False)+';\n')
 R=[r for m in M if m['g']=='Kurulum' for r in m['rows']]
 print(len(R),sum('bos' in r['r'] for r in R),sum('bos' in r['l'] for r in R),sum(r['r'].get('bos',{}).get('sec')=='oner' for r in R))

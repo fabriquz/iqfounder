@@ -5,25 +5,23 @@
   "functions": {
     "api/platform.js": {
       "includeFiles": "iqostim/cekirdek/v61/index.html"
-    },
-    "api/yanyana.js": {
-      "includeFiles": "iqostim/yan-yana/index.html"
     }
   },
   "rewrites": [
     {
       "source": "/platform",
       "destination": "/api/platform"
-    },
-    {
-      "source": "/platform/yan-yana",
-      "destination": "/api/yanyana"
     }
   ],
   "redirects": [
     {
       "source": "/site",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/platform/yan-yana",
+      "destination": "/platform",
       "permanent": false
     }
   ]
