@@ -28,7 +28,7 @@ def trbox(i):
     return {'sec':'oner' if n else 'yok','ng':NG.get(i,'Devlet adımı yok.'),'tr':{'ad':t['ad'],'muh':t['muh'],'day':t['day'],'not':n[0] if n else 'Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.','oner':n[1] if n else '','tey':bool(n and n[2]),'law':bool(n)}}
 def prow(i):
     f=F[i]; o={'id':i,'ad':f['ad'],'alt':f['birim']+' · '+f['muhatap']+' · '+str(len(f['belgeler']))+' evrak','tey':f['teyit']}
-    if i=='C10': o={'bos':{'sec':'yok','ng':FN['C10'],'tr':None}}
+    if i=='C10': o={'id':'C10','bos':{'sec':'yok','ng':FN['C10'],'tr':None}}
     return o
 def row(i):
     d=DEV[i]

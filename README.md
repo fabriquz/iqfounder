@@ -2,8 +2,8 @@
 
 OSB / sanayi bölgesi kurulum platformu. Kaynak `iqostim/` altında:
 
-- `cekirdek/` platform sürümleri (güncel: `v61/`, `/platform` adresinde parola kapısının arkasında sunulur)
-- `yan-yana/` V101 "Bakanlık akışı" ekranının verisini üretir: `python3 iqostim/yan-yana/gen3.py` → `cekirdek/v61/bakanlik-veri.js` (ekran platformun içindedir: menüde Takip > Bakanlık akışı, kodu `cekirdek/v61/bakanlik.js`). `index.html` aynı ekranın tek başına önizlemesidir.
+- `cekirdek/` platform sürümleri (güncel: `v61/`, platform sürümü V101, `/platform` adresinde parola kapısının arkasında sunulur)
+- `yan-yana/` bakanlık karşılıklarının verisini üretir: `python3 iqostim/yan-yana/gen3.py` → `cekirdek/v61/bakanlik-veri.js`. Karşılıklar platformda A–G sayfalarında her adımın yanında görünür (kod `cekirdek/v61/bakanlik.js`). `index.html` aynı verinin tek başına önizlemesidir.
 - `site-v2/` tanıtım sitesi
 - `mimari/` mimari ve adım katalogları
 - `kaynaklar/` mevzuat (TR: `mevzuat/`, UZ: `mevzuat-uz/`) ve ülke profilleri

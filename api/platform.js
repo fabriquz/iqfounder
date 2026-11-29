@@ -69,6 +69,7 @@ a.geri{color:var(--muted);font-size:13.5px;text-underline-offset:3px}
 <script>
 (function(){var T={b:['Platforma giriş','Platformaga kirish','Вход на платформу','Platform login'],a:['Platform parola ile açılır.','Platforma parol bilan ochiladi.','Платформа открывается по паролю.','The platform opens with a password.'],p:['Parola','Parol','Пароль','Password'],h:['Parola yanlış. Yeniden deneyin.','Parol noto‘g‘ri. Qayta urinib ko‘ring.','Неверный пароль. Попробуйте ещё раз.','Wrong password. Try again.'],g:['Giriş yap','Kirish','Войти','Sign in'],s:['Tanıtım sitesine dön','Saytga qaytish','Вернуться на сайт','Back to the site']};
 var L=['tr','uz','ru','en'],d='tr';try{var x=localStorage.getItem('iqsite-dil');if(L.indexOf(x)>=0)d=x;}catch(e){}
+try{if(/^#[a-z0-9-]+$/.test(location.hash))document.querySelector('form').action='/platform'+location.hash;}catch(e){}
 var i=L.indexOf(d);document.documentElement.lang=d;[].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=T[el.dataset.t][i];});})();
 </script>
 </body>

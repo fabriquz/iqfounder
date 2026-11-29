@@ -1,10 +1,12 @@
-/* ---------- V101: özel sektör ve bakanlık akışı yan yana. Her adımın iki yanı: dolu ya da boş.
+/* ---------- V101: her adımın yanında bakanlık karşılığı (hat sayfalarında). Her adımın iki yanı: dolu ya da boş.
    Boş yanda "Gerek yok / Adım öner"; öneri = Türkiye'de nasıl yapıldığı (madde) + Özbekistan için uyarlanmış adım. Veri: bakanlik-veri.js ---------- */
-const BK={hat:'C',ac:{},sec:{}};
+const BK={ac:{},sec:{}};
 try{ BK.sec=JSON.parse(localStorage.getItem('iq61-bakanlik-sec')||'{}'); }catch(e){}
+const BKY={}, BKEK={};   // adım/kapı id -> bakanlık yanı; hat -> yalnız bakanlıkta olan satırlar
+BKV.forEach(m=>m.rows.forEach((r,j)=>{ if(r.l.id) BKY[r.l.id]=r.r; else if(m.k!=='Ö') (BKEK[m.k]=BKEK[m.k]||[]).push(Object.assign({key:m.k+'-ek'+j},r)); }));
 const bkSec=(key,b)=>BK.sec[key]||b.sec;
-function bkKart(s,v){
-  return `<div class="bkc ${v?'v':''}"><div class="bkn">${s.id?`<span class="bki">${s.id}</span>`:''}<b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
+function bkKart(s,l){
+  return `<div class="bkc ${l?'l':''}"><div class="bkn"><b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
     +(s.who&&s.who.length?`<div class="bkw">${s.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div>`:'')+`<div class="bka">${esc(s.alt)}</div></div>`;
 }
 function bkKutu(b,key){
@@ -19,23 +21,15 @@ function bkKutu(b,key){
   }
   return h+'</div>';
 }
-function bakanlikSayfa(){
-  const m=BKV.find(x=>x.k===BK.hat)||BKV[0], R=m.rows; let o=0,d=0,y=0,n=0;
-  R.forEach((r,j)=>{ if(!r.l.bos) o++; const b=r.r.bos; if(!b) d++; else if(bkSec(m.k+'r'+j,b)==='oner') n++; else y++; });
-  const chips=BKV.map(x=>`<button class="chip ${x.k===m.k?'on':''}" data-act="bkhat" data-id="${x.k}" data-noc>${x.k==='Ö'?'':`<b>${x.k}</b> `}${esc(x.ad)}</button>`).join('');
-  const rows=R.map((r,j)=>`<div class="bkrw">${r.l.bos?bkKutu(r.l.bos,m.k+'l'+j):bkKart(r.l)}${r.r.bos?bkKutu(r.r.bos,m.k+'r'+j):bkKart(r.r,1)}</div>`).join('');
-  return `<div class="page-h"><span class="ico">${ic('layout')}</span><div><h1>Bakanlık akışı <span class="tag">V101</span></h1><p>Her adımın iki yanı var: dolu ya da boş. Boş yanda “Gerek yok” ya da “Adım öner” seçilir.</p></div></div>
-    <div class="chips" style="display:flex;flex-wrap:wrap">${chips}</div>
-    <div class="bkhd"><h2>Özel sektör akışı <span class="num">${o} adım</span></h2><h2 class="v">Bakanlık akışı <span class="num">${d} dolu · ${y} gerek yok · ${n} öneri</span></h2></div>
-    <div class="bkal"><button class="btn sm" data-act="bkhep">Kutuları aç / kapat</button></div>
-    <div class="bkl">${rows}</div>
-    <p class="uynot">Kısaltmalar: 4562 = Türkiye OSB Kanunu, Uyg. Yön. = OSB Uygulama Yönetmeliği, Yer Seçimi Yön. = OSB Yer Seçimi Yönetmeliği, ZRU-604 = Özbekistan Özel Ekonomik Bölgeler Kanunu. Öneriler taslaktır.</p>`;
-}
+// Bir adımın ya da kapının bakanlık yanı
+function bkYan(id){ const r=BKY[id]; if(!r) return bkKutu({sec:'yok',ng:'Bakanlık karşılığı henüz bağlanmadı.',tr:null},'r'+id); return r.bos?bkKutu(r.bos,'r'+id):bkKart(r); }
+// Yalnız bakanlıkta olan adımlar: sol yan boş
+function bkEk(hat){ return (BKEK[hat]||[]).map(r=>`<div class="bkp"><div class="bkpl">${bkKutu(r.l.bos,'l'+r.key)}</div><div class="bkpr">${bkKart(r.r)}</div></div>`).join(''); }
+function bkAnahtar(hat){ const L=[]; hatAdim(hat).forEach(a=>{ L.push(a.id); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>L.push(k.id)); }); return L; }
+function bkSay(hat){ let d=0,y=0,n=0; bkAnahtar(hat).forEach(id=>{ const r=BKY[id]; if(r&&!r.bos) d++; else if(r&&bkSec('r'+id,r.bos)==='oner') n++; else y++; }); d+=(BKEK[hat]||[]).length; return {d,y,n}; }
 function bkTik(act,id,b){
-  if(act==='bkhat'){ BK.hat=id; BK.ac={}; }
-  else if(act==='bkac'){ BK.ac[id]=!BK.ac[id]; }
+  if(act==='bkac'){ BK.ac[id]=!BK.ac[id]; }
   else if(act==='bksec'){ BK.sec[id]=b.dataset.v; try{ localStorage.setItem('iq61-bakanlik-sec',JSON.stringify(BK.sec)); }catch(e){} }
-  else if(act==='bkhep'){ const any=Object.keys(BK.ac).some(k=>BK.ac[k]); BK.ac={};
-    if(!any){ const m=BKV.find(x=>x.k===BK.hat); m.rows.forEach((r,j)=>{ if(r.l.bos) BK.ac[m.k+'l'+j]=1; if(r.r.bos) BK.ac[m.k+'r'+j]=1; }); } }
+  else if(act==='bkhep'){ const K=bkAnahtar(id).filter(x=>BKY[x]&&BKY[x].bos).map(x=>'r'+x).concat((BKEK[id]||[]).map(r=>'l'+r.key)), any=K.some(k=>BK.ac[k]); K.forEach(k=>{ BK.ac[k]=!any; }); }
   ciz();
 }
