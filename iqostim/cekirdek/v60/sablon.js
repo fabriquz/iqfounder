@@ -1,4 +1,4 @@
-/* IQOstim v60 — süreç motoru. Çekirdek (adım zinciri) + ülke profili (ayar) = şablon.
+/* IQFounder v60 — süreç motoru. Çekirdek (adım zinciri) + ülke profili (ayar) = şablon.
    Her adım/kapı: ne ister (girdi), ne üretir (çıktı), dayanağı. Önkoşul elle yazılmaz; girdi/çıktıdan türetilir.
    Profil: hangi adım açık, hangi sırada, hangi makam onaylar. Sıra bozulursa dogrula() eksik girdiyi yakalar. */
 const MOTOR=(function(){

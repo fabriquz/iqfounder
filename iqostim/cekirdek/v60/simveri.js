@@ -1,4 +1,4 @@
-/* IQOstim v50 — Simülasyon verisi (kurgusal). Her adım: [baz süre (ay), maliyet ağırlığı, [seçenekler]].
+/* IQFounder v50 — Simülasyon verisi (kurgusal). Her adım: [baz süre (ay), maliyet ağırlığı, [seçenekler]].
    Seçenek: [ad, artı, eksi, süre çarpanı, maliyet çarpanı, risk puanı]. İlk seçenek = önerilen (örnek veriyle doldurmada seçilir). */
 const SIMV = {
   hedefAy: 45,

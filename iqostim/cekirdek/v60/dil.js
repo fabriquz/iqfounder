@@ -1,4 +1,4 @@
-/* IQOstim v53 — çeviri sözlüğü. Anahtar Türkçe metin; değer [Özbekçe, Rusça, İngilizce].
+/* IQFounder v53 — çeviri sözlüğü. Anahtar Türkçe metin; değer [Özbekçe, Rusça, İngilizce].
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
 const DIL = {
 // Menü ve genel
