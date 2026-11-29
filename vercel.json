@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/site", "destination": "/iqostim/site-v2/index.html" }
+  ]
+}
