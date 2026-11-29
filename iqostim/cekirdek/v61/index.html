@@ -603,6 +603,8 @@ body{background:#f3f6f4;background-image:none;font-size:14px;line-height:1.4}
 .nav.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent);color:var(--ink)}
 .nav.on .t{font-weight:600}
 .nav.more{color:var(--faint);margin-top:6px;font-size:13px}
+a.nav{text-decoration:none}
+.surum{margin:10px 9px 2px;font-size:11.5px;color:var(--faint)}
 .nav.more .chev{transition:transform .15s}
 .nav.more[aria-expanded=true] .chev{transform:rotate(90deg)}
 .side .sub{display:flex;flex-direction:column;gap:1px;margin-left:10px;padding-left:6px;border-left:1px solid var(--line)}
@@ -1122,7 +1124,7 @@ const DIL = {
 'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],
 'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Bosqichlar','Вехи','Gates'],'Kapı':['Bosqich','Веха','Gate'],
 'Parseller':['Uchastkalar','Участки','Parcels'],'Evrak':['Hujjatlar','Документы','Documents'],'Konsept proje 3B':['3D konsept loyiha','Концепт-проект 3D','3D concept design'],
-'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
+'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Bakanlık akışı':['Vazirlik oqimi','Поток министерства','Ministry flow'],'Sürüm V101':['Versiya V101','Версия V101','Version V101'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
 'Bütçe ve harcamalar':['Byudjet va xarajatlar','Бюджет и расходы','Budget and spending'],'Banka ve hareketler':['Bank va operatsiyalar','Банк и операции','Bank and transactions'],
 'İnsan kaynakları':['Kadrlar','Кадры','Human resources'],'Araçlar':['Transport','Транспорт','Vehicles'],'Yönetim':['Boshqaruv','Управление','Admin'],
 'Kullanıcılar ve roller':['Foydalanuvchilar va rollar','Пользователи и роли','Users and roles'],'Menü':['Menyu','Меню','Menu'],'Asistan':['Yordamchi','Ассистент','Assistant'],
@@ -1897,10 +1899,10 @@ function menuHtml(){
   const dg=['sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
   return nav('genel','home','Genel bakış',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
-    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')
+    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')+`<a class="nav" href="/platform/yan-yana">${ic('layout')}<span class="t">Bakanlık akışı</span><span class="tag">V101</span></a>`
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
     +(dAc?'<div class="sub">'+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
-    +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'');
+    +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
 }
 /* ---------- Simülasyon (eğitim): örnek kurulumu adım adım yaşatır; gerçek verilere dokunmaz ---------- */
 const SIRA=SABLON.sira.slice(); // sıra profilden okunur

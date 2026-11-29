@@ -5,7 +5,7 @@ const DIL = {
 'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],
 'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Bosqichlar','Вехи','Gates'],'Kapı':['Bosqich','Веха','Gate'],
 'Parseller':['Uchastkalar','Участки','Parcels'],'Evrak':['Hujjatlar','Документы','Documents'],'Konsept proje 3B':['3D konsept loyiha','Концепт-проект 3D','3D concept design'],
-'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
+'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Bakanlık akışı':['Vazirlik oqimi','Поток министерства','Ministry flow'],'Sürüm V101':['Versiya V101','Версия V101','Version V101'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
 'Bütçe ve harcamalar':['Byudjet va xarajatlar','Бюджет и расходы','Budget and spending'],'Banka ve hareketler':['Bank va operatsiyalar','Банк и операции','Bank and transactions'],
 'İnsan kaynakları':['Kadrlar','Кадры','Human resources'],'Araçlar':['Transport','Транспорт','Vehicles'],'Yönetim':['Boshqaruv','Управление','Admin'],
 'Kullanıcılar ve roller':['Foydalanuvchilar va rollar','Пользователи и роли','Users and roles'],'Menü':['Menyu','Меню','Menu'],'Asistan':['Yordamchi','Ассистент','Assistant'],

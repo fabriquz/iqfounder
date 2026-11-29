@@ -1,0 +1,91 @@
+<title>Özel Sektör ve Bakanlık Akışı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Üç sütun: menü | özel sektör | bakanlık. Her adım bir satır; iki yanı dolu ya da boş. Boş yanda "Gerek yok / Adım öner" kutusu */
+:root{--bg:#f6f7f4;--card:#fff;--ink:#14201c;--mut:#5d6b65;--line:#e1e5df;--acc:#e5711f;--acc2:#0f766e;--ph:#eef1ec;--sel:#fdeedf;--tey:#8a5a00;--tey-s:#fff1c9;--on:#0f766e;--on-s:#dff3f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211d;--ink:#e8eee9;--mut:#9aa89f;--line:#2a3630;--acc:#f08a3c;--acc2:#5fd0c4;--ph:#1d2823;--sel:#3a2614;--tey:#f3c76a;--tey-s:#3d3012;--on:#5fd0c4;--on-s:#123a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101613;--card:#18211d;--ink:#e8eee9;--mut:#9aa89f;--line:#2a3630;--acc:#f08a3c;--acc2:#5fd0c4;--ph:#1d2823;--sel:#3a2614;--tey:#f3c76a;--tey-s:#3d3012;--on:#5fd0c4;--on-s:#123a36;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.w{max-width:1360px;margin:0 auto}
+h1{font:700 24px/1.2 'Space Grotesk',sans-serif;margin:0}
+.ver{font:600 12px Inter;vertical-align:middle;background:var(--sel);color:var(--acc);border-radius:999px;padding:3px 9px;margin-left:6px}
+.sub{color:var(--mut);margin:4px 0 14px}
+.g{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.col>h2{font:700 16px 'Space Grotesk',sans-serif;margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.col>h2 span{font:400 12.5px Inter;color:var(--mut)}
+.mn{display:flex;flex-direction:column;gap:2px}
+.mn h5{margin:10px 8px 2px;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;cursor:pointer;border-radius:8px;padding:7px 8px;font-weight:500}
+.mb:hover{background:var(--ph)}.mb[aria-current="true"]{background:var(--sel);font-weight:600}
+.mb:focus-visible,.sg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.ic{flex:none;color:var(--mut)}.mb[aria-current="true"] .ic{color:var(--acc)}
+.kk{font:700 13px 'Space Grotesk',sans-serif;width:12px}
+.mb em{margin-left:auto;font:500 12px Inter;color:var(--mut);font-style:normal}
+.hd,.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hd{margin-bottom:8px}
+.hd h2{font:700 16px 'Space Grotesk',sans-serif;margin:0;padding-bottom:8px;border-bottom:3px solid var(--acc);display:flex;justify-content:space-between;align-items:baseline}
+.hd h2.r{border-color:var(--acc2)}
+.hd h2 span{font:400 12.5px Inter;color:var(--mut)}
+.rw{margin-bottom:6px;align-items:start}
+.sc{border:1px solid var(--line);border-radius:10px;padding:6px 10px;border-left:3px solid var(--acc)}
+.sc.v{border-left-color:var(--acc2)}
+.sc h4{margin:0;font:600 14px Inter;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sc h4 .c{font:600 12px 'Space Grotesk',sans-serif;color:var(--acc)}
+.row{font-size:12.5px;color:var(--mut);margin-top:3px}.row b{color:var(--ink);font-weight:600}
+.pl{font:600 11px Inter;border-radius:6px;padding:2px 7px;background:var(--on-s);color:var(--on);margin-right:4px}
+.tb{display:inline-block;background:var(--tey-s);color:var(--tey);font:600 10.5px Inter;border-radius:6px;padding:1px 6px}
+.bx{border:1px dashed var(--mut);border-radius:10px;padding:5px 8px;background:var(--ph)}
+.bx.on{background:var(--on-s);border-style:solid;border-color:var(--on)}
+.bx .top{display:flex;gap:8px;align-items:center;min-width:0}
+.sg{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+.sg button{all:unset;box-sizing:border-box;cursor:pointer;font:600 11.5px Inter;padding:3px 9px;color:var(--mut)}
+.sg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.bx.on .sg button[aria-pressed="true"]{background:var(--on);color:var(--card)}
+.oz{flex:1;min-width:0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx.on .oz{color:var(--ink)}
+.tg{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:var(--mut)}
+.tg:hover{background:var(--card)}.tg svg{transition:transform .15s}.tg[aria-expanded="true"] svg{transform:rotate(90deg)}
+.tg:focus-visible,.ab:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.bx p{margin:6px 2px 3px;font-size:13px}
+.bx .tr{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px}
+.bx .tr b{font-weight:600}
+.bx .tr .h{font:600 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.bx .tr + .tr{border-color:var(--on)}
+.tl{display:flex;justify-content:flex-end;margin:-2px 0 6px}
+.ab{font:500 12px Inter;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:3px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tg svg{transition:none}}
+.nok{border:1px dashed var(--line);border-radius:8px;padding:10px;color:var(--mut)}
+.note{margin-top:14px;color:var(--mut);font-size:13px}
+@media (max-width:900px){.g,.hd,.rw{grid-template-columns:1fr}}
+</style>
+<div class="w"><h1>Özel sektör ve bakanlık akışı <span class="ver">V101</span></h1>
+<p class="sub">Özbekistan · özel sanayi bölgesi açma. Her adımın iki yanı var: dolu ya da boş. Boş yanda “Gerek yok” ya da “Adım öner” seçilir.</p>
+<div class="g">
+<section class="col"><h2>Menü <span>platformdaki</span></h2><nav class="mn" id="mn"></nav></section>
+<section class="col"><div class="hd"><h2>Özel sektör akışı <span id="c1"></span></h2><h2 class="r">Bakanlık akışı <span id="c2"></span></h2></div><div class="tl"><button id="all" class="ab">Kutuları aç / kapat</button></div><div id="rows"></div></section>
+</div>
+<p class="note">Kısaltmalar: 4562 = Türkiye OSB Kanunu, Uyg. Yön. = OSB Uygulama Yönetmeliği, Yer Seçimi Yön. = OSB Yer Seçimi Yönetmeliği, ZRU-604 = Özbekistan Özel Ekonomik Bölgeler Kanunu. Öneriler taslaktır; seçiminiz bu tarayıcıda hatırlanır, kalıcı olması için bana söyleyin.</p></div>
+<script>var IC=%IC%;var M=%M%;
+(function(){var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var SEC={};try{SEC=JSON.parse(localStorage.getItem('iqf-yanyana-sec')||'{}')}catch(e){}
+var cur=3,OPEN={};
+function card(s,v){return '<div class="sc'+(v?' v':'')+'"><h4>'+(s.id?'<span class="c">'+s.id+'</span>':'')+E(s.ad)+(s.tey?'<span class="tb">teyit bekliyor</span>':'')+'</h4>'+(s.who&&s.who.length?'<div class="row">'+s.who.map(function(w){return '<span class="pl">'+E(w)+'</span>'}).join('')+'</div>':'')+'<div class="row">'+E(s.alt)+'</div></div>'}
+function box(b,key){var sec=SEC[key]||b.sec,op=!!OPEN[key],t=b.tr,oz=sec==='yok'?b.ng:(t&&t.oner?t.oner:'Öneri henüz yazılmadı.');
+var h='<div class="bx'+(sec==='oner'?' on':'')+'"><div class="top"><span class="sg"><button data-k="'+key+'" data-s="yok" aria-pressed="'+(sec==='yok')+'">Gerek yok</button><button data-k="'+key+'" data-s="oner" aria-pressed="'+(sec==='oner')+'">Adım öner</button></span><span class="oz">'+E(oz)+'</span><button class="tg" data-o="'+key+'" aria-expanded="'+op+'" aria-label="Kutuyu aç ya da kapat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>';
+if(op){if(sec==='yok')h+='<p>'+E(b.ng)+'</p>';
+else if(!t)h+='<p>Türkiye karşılığı henüz bağlanmadı.</p>';
+else h+='<div class="tr"><div class="h">Türkiye’de nasıl yapılıyor'+(t.tey?' <span class="tb">teyit bekliyor</span>':'')+'</div><b>'+E(t.ad)+'</b> · Muhatap: '+E(t.muh)+'<br>'+E(t.not)+(t.law?'<br><b>Dayanak:</b> '+E(t.day):'')+'</div><div class="tr"><div class="h">Özbekistan için önerilen adım</div>'+(t.oner?E(t.oner):'Türkiye’de mevzuat dayanağı olmadığı için öneri yazılmadı. İsterseniz birlikte yazarız.')+'</div>'}
+return h+'</div>'}
+function pick(i){cur=i;document.querySelectorAll('.mb').forEach(function(b,k){b.setAttribute('aria-current',k===i)});var m=M[i],R=m.rows,o=0,d=0,y=0,n=0;
+R.forEach(function(r,j){if(r.l.bos)return;o++});
+R.forEach(function(r,j){var b=r.r.bos;if(!b){d++;return}((SEC[i+'r'+j]||b.sec)==='oner')?n++:y++});
+document.getElementById('c1').textContent=R.length?o+' adım':'';
+document.getElementById('c2').textContent=R.length?d+' dolu · '+y+' gerek yok · '+n+' öneri':'';
+document.getElementById('rows').innerHTML=R.length?R.map(function(r,j){return '<div class="rw">'+(r.l.bos?box(r.l.bos,i+'l'+j):card(r.l))+(r.r.bos?box(r.r.bos,i+'r'+j):card(r.r,1))+'</div>'}).join(''):'<div class="nok"><b>Adım yok.</b> '+E(m.info||'')+'</div>'}
+document.getElementById('all').addEventListener('click',function(){var any=Object.keys(OPEN).some(function(k){return OPEN[k]});OPEN={};if(!any)M[cur].rows.forEach(function(r,j){if(r.l.bos)OPEN[cur+'l'+j]=1;if(r.r.bos)OPEN[cur+'r'+j]=1});pick(cur)});
+document.getElementById('rows').addEventListener('click',function(e){var g=e.target.closest('.tg');if(g){OPEN[g.dataset.o]=!OPEN[g.dataset.o];return pick(cur)}var b=e.target.closest('.sg button');if(!b)return;SEC[b.dataset.k]=b.dataset.s;try{localStorage.setItem('iqf-yanyana-sec',JSON.stringify(SEC))}catch(x){}pick(cur)});
+var n=document.getElementById('mn');M.forEach(function(m,i){if(m.g&&m.g!==(M[i-1]||{}).g){var h=document.createElement('h5');h.textContent=m.g;n.appendChild(h)}var b=document.createElement('button');b.className='mb';b.innerHTML='<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[m.ik]+'"/></svg>'+(m.k?'<span class="kk">'+m.k+'</span>':'')+'<span>'+E(m.ad)+'</span><em>'+(m.rows.length||'')+'</em>';b.onclick=function(){pick(i)};n.appendChild(b)});
+OPEN['4r0']=1;pick(4)})();</script>

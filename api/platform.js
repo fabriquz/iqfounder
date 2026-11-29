@@ -99,3 +99,6 @@ module.exports = async (req, res) => {
   if (c && esit(c, jeton())) { res.statusCode = 200; return res.end(platform()); }
   res.statusCode = 200; return res.end(girisSayfasi(false));
 };
+
+// Aynı kapıyı kullanan diğer sayfalar için (api/yanyana.js).
+module.exports.kapi = { BAS, cerezOku, esit, jeton };
