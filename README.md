@@ -2,7 +2,7 @@
 
 OSB / sanayi bölgesi kurulum platformu. Kaynak `iqostim/` altında:
 
-- `cekirdek/` platform sürümleri (güncel: `v61/`, kök `index.html` bunun derlenmiş hâlidir)
+- `cekirdek/` platform sürümleri (güncel: `v61/`, `/platform` adresinde parola kapısının arkasında sunulur)
 - `site-v2/` tanıtım sitesi
 - `mimari/` mimari ve adım katalogları
 - `kaynaklar/` mevzuat (TR: `mevzuat/`, UZ: `mevzuat-uz/`) ve ülke profilleri
@@ -10,4 +10,5 @@ OSB / sanayi bölgesi kurulum platformu. Kaynak `iqostim/` altında:
 
 
 Varsayılan ülke profili Özbekistan'dır; Türkiye yalnız yöneticide "Ülke uyarlaması" ekranında referans olarak durur.
-Derleme: `python3 iqostim/cekirdek/v61/build.py`, çıktıyı kök `index.html` olarak kopyalayın.
+Yayın (Vercel): açılış sayfası `public/` (tanıtım sitesi, `iqostim/site-v2/` kopyası). `/platform` isteğini `api/platform.js` karşılar: parola doğruysa `iqostim/cekirdek/v61/index.html` dosyasını verir. Parola Vercel ortam değişkeni `PLATFORM_PAROLA` ile değiştirilebilir.
+Derleme: `python3 iqostim/cekirdek/v61/build.py`.

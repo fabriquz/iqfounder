@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="IQFounder: sanayi bölgenizin dijital kurucusu.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IQFounder Tanıtım Sitesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Düzen: renkli zemin üstünde cam (yarı saydam) kutular; her bölümde kısa metin + platformun gerçek ekranı. Tek tema: açık (kullanıcı kararı). */
+:root{
+  --bg:#edf2f0; --ink:#14201c; --muted:#52615b; --faint:#84918c; --line:rgba(20,32,28,.1);
+  --accent:#e5711f; --accent-ink:#b4530f; --accent-soft:#fdefe3;
+  --ok:#1c8757; --run:#2467c9;
+  --glass:rgba(255,255,255,.62); --glass-hi:rgba(255,255,255,.86); --edge:rgba(255,255,255,.9);
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --logo:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(20,32,28,.05),0 10px 30px rgba(20,32,28,.07);
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.zemin{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);
+  background-image:radial-gradient(rgba(20,32,28,.08) 1px,transparent 1.3px),radial-gradient(70vw 46vh at 0% 0%,rgba(229,113,31,.24),transparent 62%),radial-gradient(60vw 50vh at 100% 6%,rgba(36,103,201,.17),transparent 62%),radial-gradient(80vw 55vh at 50% 108%,rgba(28,135,87,.2),transparent 62%);
+  background-size:16px 16px,auto,auto,auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#f6f1ec}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em;line-height:1.12}
+p{margin:0}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+
+/* Başlık */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(246,243,240,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;height:58px}
+.lw{display:inline-flex;align-items:flex-end;font-family:var(--logo);font-weight:800;font-stretch:85%;font-size:23px;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.lw .lq{color:var(--accent)}
+.lw .dots2{display:inline-flex;gap:.12em;margin-left:.2em;align-self:center}.lw .dots2 i{display:block;width:.17em;height:.17em;border-radius:.03em;background:var(--accent)}.lw .dots2 i.f1{opacity:.72}.lw .dots2 i.f2{opacity:.46}.lw .dots2 i.f3{opacity:.24}
+.lw .im{position:relative;display:inline-block}
+.lw .dots{position:absolute;left:.075em;right:.035em;bottom:.77em;display:flex;justify-content:space-between}
+.lw .dots i{display:block;width:.15em;height:.15em;border-radius:.025em;background:var(--accent)}
+.lw .dots i.f1{opacity:.72}.lw .dots i.f2{opacity:.46}.lw .dots i.f3{opacity:.24}
+.menu{display:flex;gap:2px;margin-left:10px;flex:1;min-width:0}
+.menu a{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.menu a:hover{background:var(--glass-hi);color:var(--ink)}
+.menu svg.i{width:16px;height:16px;color:var(--accent)}
+.sp{flex:1}
+.dil{display:flex;padding:3px;border-radius:11px;background:rgba(20,32,28,.07);gap:2px}
+.dil button{min-width:36px;height:30px;padding:0 7px;border-radius:8px;font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.dil button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,32,28,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:14.5px;border:1px solid var(--edge);background:var(--glass-hi);box-shadow:var(--shadow);white-space:nowrap}
+.btn:hover{background:#fff}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(229,113,31,.32)}
+.btn.pri:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn.sm{min-height:36px;padding:0 13px;font-size:13.5px;border-radius:10px}
+
+/* Açılış */
+.hero{padding-block:34px 18px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center}
+.hero-t{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--glass-hi);border:1px solid var(--edge);padding:5px 10px;border-radius:999px}
+.eyebrow svg.i{width:14px;height:14px}
+.hero h1{font-size:clamp(33px,5vw,54px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:16px;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.sayi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:440px;overflow:hidden}
+.sayi div{padding:10px 6px;text-align:center;border-left:1px solid var(--line)}
+.sayi div:first-child{border-left:0}
+.sayi b{display:block;font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.1}
+.sayi span{font-size:12px;color:var(--muted)}
+.sahne{position:relative;min-width:0}
+.pc{border-radius:14px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 20px 60px rgba(20,32,28,.18);background:#fff}
+.pc .bar{display:flex;gap:5px;padding:9px 12px;background:rgba(20,32,28,.06)}
+.pc .bar i{width:8px;height:8px;border-radius:50%;background:rgba(20,32,28,.2)}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover;object-position:top}
+.tel{border-radius:30px;padding:6px;background:var(--ink);box-shadow:0 22px 50px rgba(20,32,28,.28);width:min(270px,74vw);flex:none}
+.tel img{display:block;width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:24px;background:#eef2f0}
+.sahne .tel{position:absolute;right:-6px;bottom:-34px;width:31%}
+.sahne .tel img{border-radius:18px}.sahne .tel{border-radius:23px;padding:5px}
+
+/* Bölümler */
+section{padding-block:34px}
+.sh{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;max-width:60ch}
+.sh .k{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.sh h2{font-size:clamp(24px,3.4vw,34px);font-weight:700}
+.sh p{color:var(--muted)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kart{padding:16px;display:flex;flex-direction:column;gap:8px}
+.kart h3{font-size:17px;font-weight:600}
+.kart p{color:var(--muted);font-size:14px}
+.ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);border:1px solid rgba(229,113,31,.18)}
+.ico.g{background:#e3f4eb;color:var(--ok);border-color:rgba(28,135,87,.18)}
+.ico.b{background:#e6effc;color:var(--run);border-color:rgba(36,103,201,.18)}
+
+/* Nasıl çalışır */
+.iki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.akis{display:flex;flex-direction:column;gap:8px}
+.adim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px}
+.adim .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px}
+.adim h3{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.adim h3 svg.i{color:var(--accent);width:16px;height:16px}
+.adim p{color:var(--muted);font-size:13.5px}
+.adim.son{background:rgba(227,244,235,.8);border-color:rgba(28,135,87,.25)}
+.adim.son .n{background:var(--ok)}
+
+/* Hatlar ve kapılar */
+.hatlar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.hat{padding:12px 10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+.hat .h{display:flex;align-items:center;gap:8px;width:100%}
+.hat b{font-family:var(--mono);font-size:13px;width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.hat svg.i{color:var(--accent)}
+.hat span{font-size:13px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.ray{margin-top:12px;padding:14px 0 10px}
+.ray-h{display:flex;align-items:center;gap:8px;padding:0 14px 8px;font-weight:600;font-size:14.5px}
+.ray-h svg.i{color:var(--accent)}
+.ray-h small{margin-left:auto;font-family:var(--mono);font-weight:500;color:var(--faint);font-size:11.5px}
+.ray-s{display:flex;overflow-x:auto;padding:6px 14px 8px;scrollbar-width:thin}
+.kapi{flex:1 0 84px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;position:relative;padding:0 3px}
+.kapi::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:2px;background:rgba(20,32,28,.14)}
+.kapi:first-child::before{display:none}
+.kapi i{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;background:#fff;border:2px solid rgba(20,32,28,.18);color:var(--muted)}
+.kapi:last-child i{background:var(--accent);border-color:var(--accent);color:#fff}
+.kapi span{font-size:11.5px;line-height:1.25;color:var(--muted)}
+.not{margin-top:12px;display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.not svg.i{width:16px;height:16px;margin-top:2px;color:var(--faint)}
+
+/* Özellikler */
+.oz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+.sek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sek button{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent;min-width:0}
+.sek button:hover{background:var(--glass)}
+.sek button[aria-selected="true"]{background:var(--glass-hi);border-color:var(--edge);box-shadow:var(--shadow)}
+.sek button[aria-selected="true"] .ico{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sek .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sek b{font-family:var(--display);font-size:15px;font-weight:600}
+.sek small{font-size:13px;color:var(--muted);line-height:1.4}
+.oz-g{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
+.oz-a{display:none}
+
+/* Son çağrı ve alt */
+.son-c{padding:26px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,255,255,.8),rgba(253,239,227,.8))}
+.son-c div{flex:1 1 300px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.son-c h2{font-size:clamp(21px,3vw,28px)}
+.son-c p{color:var(--muted)}
+footer .w{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px 30px;color:var(--faint);font-size:12.5px}
+footer .lw{font-size:20px}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .top .btn{display:none}
+  .hero{padding-block:22px 6px}
+  .hero .w{grid-template-columns:minmax(0,1fr);gap:22px}
+  .hero p{font-size:15px}
+  .pc{display:none}
+  .sahne{display:flex;justify-content:center}
+  .sahne .tel{position:static;width:min(270px,74vw);border-radius:30px;padding:6px}
+  .sahne .tel img{border-radius:24px}
+  section{padding-block:26px}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .kart{flex-direction:row;align-items:flex-start;gap:12px;padding:13px}
+  .kart .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .iki,.oz{grid-template-columns:minmax(0,1fr)}
+  .iki .tel{justify-self:center}
+  .hatlar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hat{flex-direction:row;align-items:center}
+  .hat .h{width:auto}
+  .sek{display:flex;overflow-x:auto;gap:6px;padding:2px 2px 8px;margin-inline:-2px;scrollbar-width:none}
+  .sek::-webkit-scrollbar{display:none}
+  .sek button{flex:none;align-items:center;padding:6px 12px 6px 6px;gap:8px;border-radius:999px;background:var(--glass);border-color:var(--edge)}
+  .sek button .ico{width:30px;height:30px;border-radius:50%}
+  .sek button .ico svg.i{width:15px;height:15px}
+  .sek small{display:none}
+  .sek b{font-size:13.5px;white-space:nowrap}
+  .oz-g{position:static}
+  .oz-a{display:block;text-align:center;color:var(--muted);font-size:14px;max-width:34ch;min-height:3em}
+}
+@media (min-width:901px){ .kart .tx{display:contents} }
+@media (max-width:380px){ .lw{font-size:24px} .dil button{min-width:32px;padding:0 5px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M5 6h6M5 6a2 2 0 100-.01M19 18h-6M19 18a2 2 0 100-.01M11 6c4 0 4 12 2 12"/></symbol>
+<symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v.01M15 13v.01M9.500 16h5M2 13v2M22 13v2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 3v18M5 6h11l3 2.500-3 2.500H5zM19 13H9l-3 2 3 2h10z"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 017.500-1.900"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01M3 21h18"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2zM4 7V6a2 2 0 012-2h10v3M16 13.500h.01"/></symbol>
+<symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 17h18M5 17v-2a7 7 0 0114 0v2M10 8V5h4v3M3 17v2h18v-2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V9a8 8 0 0116 0v12M9 21v-7a3 3 0 016 0v7M2 21h20"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 21h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.01"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.500l9 5 9-5"/></symbol>
+</defs></svg>
+
+<div class="zemin"></div>
+<div id="ust"></div>
+<header class="top"><div class="w">
+  <a class="lw" href="#ust" aria-label="IQFounder"><span class="lq">IQ</span>Founder<span class="dots2"><i></i><i class="f1"></i><i class="f2"></i><i class="f3"></i></span></a>
+  <nav class="menu" aria-label="Menu">
+    <a href="#nedir"><svg class="i"><use href="#i-compass"/></svg><span data-t="m1"></span></a>
+    <a href="#nasil"><svg class="i"><use href="#i-flow"/></svg><span data-t="m2"></span></a>
+    <a href="#hatlar"><svg class="i"><use href="#i-rows"/></svg><span data-t="m3"></span></a>
+    <a href="#ozellikler"><svg class="i"><use href="#i-grid"/></svg><span data-t="m4"></span></a>
+    <a href="#kimler"><svg class="i"><use href="#i-users"/></svg><span data-t="m5"></span></a>
+  </nav>
+  <span class="sp"></span>
+  <div class="dil" role="group" aria-label="Dil / Til / Язык / Language">
+    <button id="dil-tr" data-dil="tr">TR</button><button id="dil-uz" data-dil="uz">UZ</button><button id="dil-ru" data-dil="ru">RU</button><button id="dil-en" data-dil="en">EN</button>
+  </div>
+  <a class="btn pri sm" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a>
+</div></header>
+
+<div class="hero"><div class="w">
+  <div class="hero-t">
+    <span class="eyebrow"><svg class="i"><use href="#i-bot"/></svg><span data-t="h0"></span></span>
+    <h1 data-t="h1" data-html></h1>
+    <p data-t="h2"></p>
+    <div class="cta">
+      <a class="btn pri" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#nasil"><svg class="i"><use href="#i-flow"/></svg><span data-t="m2"></span></a>
+    </div>
+    <div class="sayi glass">
+      <div><b>7</b><span data-t="s1"></span></div><div><b>12</b><span data-t="s2"></span></div><div><b>57</b><span data-t="s3"></span></div><div><b>4</b><span data-t="s4"></span></div>
+    </div>
+  </div>
+  <div class="sahne">
+    <div class="pc"><div class="bar"><i></i><i></i><i></i></div><img data-img="genel-d" alt="" width="1280" height="800"></div>
+    <div class="tel"><img data-img="genel" data-alt="g0" alt="" width="390" height="780"></div>
+  </div>
+</div></div>
+
+<section id="nedir"><div class="w">
+  <div class="sh"><span class="k"><svg class="i"><use href="#i-compass"/></svg><span data-t="m1"></span></span><h2 data-t="n0"></h2></div>
+  <div class="g3">
+    <div class="kart glass"><span class="ico"><svg class="i"><use href="#i-signpost"/></svg></span><div class="tx"><h3 data-t="n1"></h3><p data-t="n1a"></p></div></div>
+    <div class="kart glass"><span class="ico b"><svg class="i"><use href="#i-log"/></svg></span><div class="tx"><h3 data-t="n2"></h3><p data-t="n2a"></p></div></div>
+    <div class="kart glass"><span class="ico g"><svg class="i"><use href="#i-unlock"/></svg></span><div class="tx"><h3 data-t="n3"></h3><p data-t="n3a"></p></div></div>
+  </div>
+</div></section>
+
+<section id="nasil"><div class="w">
+  <div class="sh"><span class="k"><svg class="i"><use href="#i-flow"/></svg><span data-t="m2"></span></span><h2 data-t="a0"></h2></div>
+  <div class="iki">
+    <div class="akis">
+      <div class="adim glass"><span class="n">1</span><div><h3><svg class="i"><use href="#i-play"/></svg><span data-t="a1"></span></h3><p data-t="a1a"></p></div></div>
+      <div class="adim glass"><span class="n">2</span><div><h3><svg class="i"><use href="#i-upload"/></svg><span data-t="a2"></span></h3><p data-t="a2a"></p></div></div>
+      <div class="adim glass"><span class="n">3</span><div><h3><svg class="i"><use href="#i-send"/></svg><span data-t="a3"></span></h3><p data-t="a3a"></p></div></div>
+      <div class="adim glass"><span class="n">4</span><div><h3><svg class="i"><use href="#i-check"/></svg><span data-t="a4"></span></h3><p data-t="a4a"></p></div></div>
+      <div class="adim glass son"><span class="n"><svg class="i"><use href="#i-unlock"/></svg></span><div><h3 data-t="a5"></h3><p data-t="a5a"></p></div></div>
+    </div>
+    <div class="tel"><img data-img="adim" data-alt="g1" alt="" loading="lazy" width="390" height="780"></div>
+  </div>
+</div></section>
+
+<section id="hatlar"><div class="w">
+  <div class="sh"><span class="k"><svg class="i"><use href="#i-rows"/></svg><span data-t="m3"></span></span><h2 data-t="t0"></h2><p data-t="t0a"></p></div>
+  <div class="hatlar">
+    <div class="hat glass"><div class="h"><b>A</b><svg class="i"><use href="#i-building"/></svg></div><span data-t="tA"></span></div>
+    <div class="hat glass"><div class="h"><b>B</b><svg class="i"><use href="#i-map"/></svg></div><span data-t="tB"></span></div>
+    <div class="hat glass"><div class="h"><b>C</b><svg class="i"><use href="#i-shield"/></svg></div><span data-t="tC"></span></div>
+    <div class="hat glass"><div class="h"><b>D</b><svg class="i"><use href="#i-layout"/></svg></div><span data-t="tD"></span></div>
+    <div class="hat glass"><div class="h"><b>E</b><svg class="i"><use href="#i-wallet"/></svg></div><span data-t="tE"></span></div>
+    <div class="hat glass"><div class="h"><b>F</b><svg class="i"><use href="#i-helmet"/></svg></div><span data-t="tF"></span></div>
+    <div class="hat glass"><div class="h"><b>G</b><svg class="i"><use href="#i-key"/></svg></div><span data-t="tG"></span></div>
+  </div>
+  <div class="ray glass">
+    <div class="ray-h"><svg class="i"><use href="#i-gate"/></svg><span data-t="k0"></span><small>1 → 12</small></div>
+    <div class="ray-s" id="ray"></div>
+  </div>
+  <p class="not"><svg class="i"><use href="#i-info"/></svg><span data-t="t1"></span></p>
+</div></section>
+
+<section id="ozellikler"><div class="w">
+  <div class="sh"><span class="k"><svg class="i"><use href="#i-grid"/></svg><span data-t="m4"></span></span><h2 data-t="o0"></h2></div>
+  <div class="oz">
+    <div class="sek" role="tablist" id="sek"></div>
+    <div class="oz-g"><div class="tel"><img id="oz-img" alt="" width="390" height="780"></div><p class="oz-a" id="oz-a"></p></div>
+  </div>
+</div></section>
+
+<section id="kimler"><div class="w">
+  <div class="sh"><span class="k"><svg class="i"><use href="#i-users"/></svg><span data-t="m5"></span></span><h2 data-t="u0"></h2></div>
+  <div class="g3">
+    <div class="kart glass"><span class="ico"><svg class="i"><use href="#i-building"/></svg></span><div class="tx"><h3 data-t="u1"></h3><p data-t="u1a"></p></div></div>
+    <div class="kart glass"><span class="ico b"><svg class="i"><use href="#i-stack"/></svg></span><div class="tx"><h3 data-t="u2"></h3><p data-t="u2a"></p></div></div>
+    <div class="kart glass"><span class="ico g"><svg class="i"><use href="#i-users"/></svg></span><div class="tx"><h3 data-t="u3"></h3><p data-t="u3a"></p></div></div>
+  </div>
+  <p class="not"><svg class="i"><use href="#i-info"/></svg><span data-t="u4"></span></p>
+</div></section>
+
+<section><div class="w">
+  <div class="son-c glass">
+    <div><h2 data-t="c0"></h2><p data-t="c1"></p></div>
+    <a class="btn pri" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <span class="lw"><span class="lq">IQ</span>Founder<span class="dots2"><i></i><i class="f1"></i><i class="f2"></i><i class="f3"></i></span></span>
+  <span data-t="h1p"></span><span class="sp"></span><span>© 2026</span>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var L=['tr','uz','ru','en'];
+/* Her anahtar: [Türkçe, Özbekçe, Rusça, İngilizce] */
+var T={
+m1:['Platform nedir','Platforma nima','Что это','What it is'],
+m2:['Nasıl çalışır','Qanday ishlaydi','Как работает','How it works'],
+m3:['Hatlar ve kapılar','Yo‘nalishlar va bosqichlar','Линии и вехи','Tracks and gates'],
+m4:['Özellikler','Imkoniyatlar','Возможности','Features'],
+m5:['Kimler kullanır','Kimlar foydalanadi','Для кого','Who uses it'],
+ac:['Platforma giriş','Platformaga kirish','Вход на платформу','Platform login'],
+h0:['OSB kurulum robotu','Sanoat zonasini qurish roboti','Робот создания промзоны','Industrial zone setup robot'],
+h1:['Sanayi bölgenizin <em>dijital kurucusu</em>','Sanoat zonangizning <em>raqamli ta’sischisi</em>','<em>Цифровой учредитель</em> вашей промзоны','The <em>digital founder</em> of your industrial zone'],
+h1p:['Sanayi bölgenizin dijital kurucusu','Sanoat zonangizning raqamli ta’sischisi','Цифровой учредитель вашей промзоны','The digital founder of your industrial zone'],
+h2:['IQFounder, özel sektörün kurduğu organize sanayi bölgesinin kurulumunu şirket kuruluşundan parsel satışına kadar adım adım yönetir.',
+    'IQFounder xususiy sektor quradigan sanoat zonasining tashkil etilishini kompaniya ochishdan uchastka sotuvigacha qadam-baqadam boshqaradi.',
+    'IQFounder шаг за шагом ведёт создание частной промышленной зоны: от регистрации компании до продажи участков.',
+    'IQFounder manages the setup of a privately developed industrial zone step by step, from company formation to plot sales.'],
+s1:['hat','yo‘nalish','линий','tracks'],s2:['kapı','bosqich','вех','gates'],s3:['adım','qadam','шагов','steps'],s4:['dil','til','языка','languages'],
+g0:['Platformun genel bakış ekranı','Platformaning umumiy ko‘rinish ekrani','Экран обзора платформы','Platform overview screen'],
+g1:['Platformda bir adımın ekranı','Platformada qadam ekrani','Экран шага на платформе','A step screen in the platform'],
+n0:['Kurulumu listelemez, yönetir','Ro‘yxat tuzmaydi, boshqaradi','Не перечисляет шаги, а ведёт их','It runs the setup, not just lists it'],
+n1:['Yol gösterir','Yo‘l ko‘rsatadi','Показывает путь','Shows the way'],
+n1a:['Her adımda kim yapar, hangi kuruma gidilir, hangi belge alınır; hepsi ekranda.','Har qadamda kim bajaradi, qaysi idoraga boriladi, qaysi hujjat olinadi: barchasi ekranda.','На каждом шаге видно, кто исполняет, в какой орган идти и какой документ получить.','Each step shows who does it, which authority to visit and which document to get.'],
+n2:['Kayıt altına alır','Qayd etadi','Всё фиксирует','Keeps the record'],
+n2a:['Her işlem tarih ve kişiyle kayda geçer. Belge, ait olduğu adımın içinde durur.','Har bir amal sana va shaxs bilan qayd etiladi. Hujjat o‘z qadami ichida saqlanadi.','Каждое действие записывается с датой и исполнителем. Документ хранится в своём шаге.','Every action is logged with date and person. Each document stays inside its step.'],
+n3:['Sıradakini açar','Keyingisini ochadi','Открывает следующее','Unlocks what is next'],
+n3a:['Adım onaylanınca ona bağlı adımlar kendiliğinden açılır. Önkoşulu bitmeyen iş kilitli kalır.','Qadam tasdiqlangach, unga bog‘liq qadamlar o‘zi ochiladi. Sharti bajarilmagan ish qulfda qoladi.','После утверждения шага связанные шаги открываются сами. Работа без выполненного условия остаётся закрытой.','Once a step is approved, the steps that depend on it open on their own. Work with unmet prerequisites stays locked.'],
+a0:['Bir adım dört hamlede biter','Bir qadam to‘rt harakatda tugaydi','Шаг закрывается за четыре действия','A step closes in four moves'],
+a1:['Başlat','Boshlash','Начать','Start'],
+a1a:['Sorumlu birim adımı başlatır.','Mas’ul bo‘lim qadamni boshlaydi.','Ответственный отдел запускает шаг.','The responsible unit starts the step.'],
+a2:['Belge yükle','Hujjat yuklash','Загрузить документ','Upload the document'],
+a2a:['İstenen evrak adıma eklenir. Örneği yanında durur.','Kerakli hujjat qadamga qo‘shiladi. Namunasi yonida turadi.','Нужный документ прикрепляется к шагу. Образец рядом.','The required document is attached to the step. A sample sits next to it.'],
+a3:['Onaya gönder','Tasdiqqa yuborish','На утверждение','Send for approval'],
+a3a:['Birim işi kurucu yöneticisine gönderir.','Bo‘lim ishni ta’sischi rahbariga yuboradi.','Отдел отправляет работу руководителю учредителя.','The unit sends the work to the founder manager.'],
+a4:['Onayla','Tasdiqlash','Утвердить','Approve'],
+a4a:['Yalnız kurucu yöneticisi onaylar.','Faqat ta’sischi rahbari tasdiqlaydi.','Утверждает только руководитель учредителя.','Only the founder manager approves.'],
+a5:['Bağlı adımlar açılır','Bog‘liq qadamlar ochiladi','Связанные шаги открываются','Dependent steps unlock'],
+a5a:['Sıradaki işler ilgili birimlerin ekranına düşer.','Navbatdagi ishlar tegishli bo‘limlar ekraniga tushadi.','Следующие задачи появляются у нужных отделов.','The next tasks appear on the right units’ screens.'],
+t0:['7 hat birlikte yürür, 12 kapıdan geçer','7 yo‘nalish birga yuradi, 12 bosqichdan o‘tadi','7 линий идут параллельно и проходят 12 вех','7 tracks run together and pass 12 gates'],
+t0a:['Hat, aynı anda yürüyen iş koludur. Kapı, resmî makamın kararıyla geçilen eşiktir.','Yo‘nalish bir vaqtda yuradigan ish tarmog‘i. Bosqich rasmiy idora qarori bilan o‘tiladigan ostona.','Линия: направление работ, идущее параллельно. Веха: рубеж, который проходят по решению официального органа.','A track is a line of work that runs in parallel. A gate is a threshold passed by an official decision.'],
+tA:['Kurucu şirket ve tüzel kişilik','Ta’sischi kompaniya va yuridik shaxs','Компания-учредитель и юрлицо','Founder company and legal entity'],
+tB:['Arazi','Yer','Земля','Land'],
+tC:['Yer ve çevre izinleri','Joy va ekologiya ruxsatlari','Разрешения на площадку и экологию','Site and environmental permits'],
+tD:['Planlama ve projeler','Rejalashtirish va loyihalar','Планирование и проекты','Planning and design'],
+tE:['Finansman','Moliyalashtirish','Финансирование','Financing'],
+tF:['Yapım','Qurilish','Строительство','Construction'],
+tG:['Satış ve devir','Sotuv va topshirish','Продажа и передача','Sales and handover'],
+k0:['12 kapı','12 bosqich','12 вех','12 gates'],
+t1:['Süreç şablonu Türkiye mevzuatına göre kuruldu (4562 sayılı Kanun m.26). Başka ülkede kod değil, şablon değişir.','Jarayon shabloni Turkiya qonunchiligi asosida tuzilgan (4562-sonli Qonun, 26-modda). Boshqa davlatda kod emas, shablon o‘zgaradi.','Шаблон процесса построен по законодательству Турции (Закон № 4562, ст. 26). Для другой страны меняется шаблон, а не код.','The process template follows Turkish law (Law No. 4562, art. 26). For another country the template changes, not the code.'],
+o0:['Ekranda ne var','Ekranda nima bor','Что на экране','What is on screen'],
+u0:['Platformu kurucu kullanır','Platformadan ta’sischi foydalanadi','Платформой пользуется учредитель','The founder uses the platform'],
+u1:['Özel OSB kurucuları','Xususiy zona ta’sischilari','Учредители частных промзон','Private zone founders'],
+u1a:['Kendi arazisinde sanayi bölgesi kuran şirketler.','O‘z yerida sanoat zonasi quradigan kompaniyalar.','Компании, создающие промзону на своей земле.','Companies building an industrial zone on their own land.'],
+u2:['Birden çok bölge kuranlar','Bir nechta zona quruvchilar','Те, кто строит несколько зон','Multi-zone developers'],
+u2a:['Bir kurucu, her bölge ayrı dosya olarak onlarca kurulum yürütür.','Bitta ta’sischi har bir zonani alohida fayl sifatida o‘nlab loyihani yuritadi.','Один учредитель ведёт десятки проектов, каждая зона отдельным делом.','One founder runs dozens of setups, each zone as its own file.'],
+u3:['Kurucunun birimleri','Ta’sischi bo‘limlari','Отделы учредителя','The founder’s units'],
+u3a:['Hukuk, arazi, mali işler, planlama, fen işleri, satış. Herkes kendi adımını yürütür.','Yuristlar, yer, moliya, rejalashtirish, muhandislik, sotuv. Har kim o‘z qadamini yuritadi.','Юристы, земля, финансы, планирование, инженерный отдел, продажи. Каждый ведёт свои шаги.','Legal, land, finance, planning, engineering, sales. Everyone runs their own steps.'],
+u4:['Bakanlık, valilik, tapu ve noter kullanıcı değildir. Adımlarda muhatap makam olarak yer alır.','Vazirlik, hokimlik, kadastr va notarius foydalanuvchi emas. Ular qadamlarda murojaat qilinadigan idora sifatida ko‘rsatiladi.','Министерство, администрация области, кадастр и нотариус не являются пользователями. В шагах они указаны как орган, в который обращаются.','The ministry, governorate, land registry and notary are not users. They appear in steps as the authority to deal with.'],
+c0:['Örnek bir bölgede deneyin','Namuna zonada sinab ko‘ring','Попробуйте на примере зоны','Try it on a sample zone'],
+c1:['Prototip, 100 hektarlık Taşkent Özbek-Türk Sanayi Bölgesi örneğiyle dolu açılır. Veriler kurgusaldır.','Prototip 100 gektarlik Toshkent O‘zbek-Turk sanoat zonasi namunasi bilan ochiladi. Ma’lumotlar shartli.','Прототип открывается с примером Ташкентской узбекско-турецкой промзоны на 100 га. Данные условные.','The prototype opens filled with a 100-hectare Tashkent Uzbek-Turkish zone example. The data is fictional.']
+};
+var KAPI=[
+['Kurucu şirket hazır','Ta’sischi kompaniya tayyor','Компания-учредитель готова','Founder company ready'],
+['Arazi hakkı güvende','Yer huquqi kafolatlangan','Права на землю закреплены','Land rights secured'],
+['Talep iletildi','Ariza yuborildi','Заявка подана','Application submitted'],
+['Yer seçimi kesinleşti','Joy tanlovi tasdiqlandi','Выбор площадки утверждён','Site selection finalised'],
+['Tüzel kişilik','Yuridik shaxs','Юридическое лицо','Legal entity'],
+['Arazi OSB sınırında tescilli','Yer zona chegarasida ro‘yxatga olingan','Земля зарегистрирована в границах зоны','Land registered within zone boundary'],
+['İmar planı onaylı','Bosh reja tasdiqlangan','Градплан утверждён','Zoning plan approved'],
+['Parselasyon onaylı','Uchastkalarga bo‘lish tasdiqlangan','Межевание утверждено','Subdivision approved'],
+['Finansman kapandı','Moliyalashtirish yopildi','Финансирование закрыто','Financing closed'],
+['Projeler onaylı','Loyihalar tasdiqlangan','Проекты утверждены','Designs approved'],
+['Altyapı tamam','Infratuzilma tayyor','Инфраструктура готова','Infrastructure complete'],
+['Hazır, satışa açık','Tayyor, sotuvga ochiq','Готово, открыто к продаже','Ready, open for sale']];
+/* Özellik sekmeleri: [görsel, simge, ad, açıklama] */
+var OZ=[
+['kilit','lock',['Kilitler','Qulflar','Блокировки','Locks'],['Kilitli adım neyi beklediğini ve kilidi hangi işin açacağını gösterir.','Qulflangan qadam nimani kutayotganini va qulfni qaysi ish ochishini ko‘rsatadi.','Закрытый шаг показывает, чего он ждёт и какая работа снимет блокировку.','A locked step shows what it is waiting for and which task will unlock it.']],
+['islerim','brief',['İşlerim','Ishlarim','Мои задачи','My tasks'],['Giren kişi bugün yapacağı işleri tek ekranda görür.','Kirgan xodim bugungi ishlarini bitta ekranda ko‘radi.','Сотрудник видит свои задачи на сегодня на одном экране.','Whoever signs in sees today’s tasks on one screen.']],
+['evrak','doc',['Evrak örnekleri','Hujjat namunalari','Образцы документов','Document samples'],['Her belgenin örnek görüntüsü hazır: yazı, sözleşme, tutanak, karar, pafta.','Har bir hujjatning namunasi tayyor: xat, shartnoma, bayonnoma, qaror, chizma.','Для каждого документа есть образец: письмо, договор, протокол, решение, план.','Every document has a ready sample: letter, contract, minutes, resolution, plan sheet.']],
+['kullanicilar','users',['Roller ve kullanıcılar','Rollar va foydalanuvchilar','Роли и пользователи','Roles and users'],['Birimler adımı yürütür, yalnız kurucu yöneticisi onaylar. Menü role göre değişir.','Bo‘limlar qadamni yuritadi, faqat ta’sischi rahbari tasdiqlaydi. Menyu rolga qarab o‘zgaradi.','Отделы ведут шаги, утверждает только руководитель учредителя. Меню зависит от роли.','Units run the steps, only the founder manager approves. The menu follows the role.']],
+['arazi','map',['Parseller','Uchastkalar','Участки','Parcels'],['Arazi parsel parsel izlenir: pazarlık, satış vaadi, tapu.','Yer uchastkama-uchastka kuzatiladi: muzokara, dastlabki shartnoma, mulk hujjati.','Земля отслеживается по участкам: переговоры, предварительный договор, право собственности.','Land is tracked parcel by parcel: negotiation, preliminary contract, title deed.']],
+['konsept','cube',['3B konsept proje','3D konsept loyiha','Концепт-проект 3D','3D concept design'],['Yerleşim taslağı üç boyutlu döner. Alan oranları mevzuat sınırıyla karşılaştırılır.','Joylashuv eskizi uch o‘lchamda aylanadi. Maydon ulushlari me’yor bilan solishtiriladi.','Эскиз планировки вращается в 3D. Доли площадей сверяются с нормативом.','The layout sketch rotates in 3D. Area ratios are checked against the legal limits.']],
+['butce','wallet',['Bütçe ve harcamalar','Byudjet va xarajatlar','Бюджет и расходы','Budget and spending'],['Hat bazında bütçe, harcanan ve kalan tutar.','Yo‘nalishlar bo‘yicha byudjet, sarflangan va qolgan summa.','Бюджет по линиям: потрачено и остаток.','Budget per track, with spent and remaining amounts.']],
+['kasa','bank',['Banka ve hareketler','Bank va operatsiyalar','Банк и операции','Bank and transactions'],['Hesap bakiyeleri ve para giriş çıkışları, dekontuyla birlikte.','Hisob qoldiqlari va pul kirim-chiqimlari, to‘lov hujjati bilan.','Остатки по счетам и движение денег вместе с платёжными документами.','Account balances and money in and out, each with its receipt.']],
+['asistan','chat',['Asistan','Yordamchi','Ассистент','Assistant'],['Adımda ne yapılır, hangi belge gerekir, hangi kuruma gidilir: sorunca söyler.','Qadamda nima qilinadi, qaysi hujjat kerak, qaysi idoraga boriladi: so‘rasangiz aytadi.','Что делать на шаге, какой документ нужен, в какой орган идти: ответит по запросу.','Ask it what the step involves, which document is needed and which authority to visit.']]
+];
+var dil='tr', sec=0;
+try{ var d=localStorage.getItem('iqsite-dil'); if(L.indexOf(d)>=0) dil=d; }catch(e){}
+var $=function(s){return document.querySelector(s);}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var ic=function(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>';};
+function ozGoster(){
+  var o=OZ[sec], li=L.indexOf(dil), im=$('#oz-img');
+  im.src='img/'+o[0]+'-'+dil+'.jpg'; im.alt=o[2][li];
+  $('#oz-a').textContent=o[3][li];
+  $$('#sek button').forEach(function(b,i){ b.setAttribute('aria-selected',i===sec?'true':'false'); });
+}
+function ciz(){
+  var li=L.indexOf(dil);
+  document.documentElement.lang=dil;
+  $$('[data-t]').forEach(function(el){ var v=T[el.dataset.t][li]; if(el.hasAttribute('data-html')) el.innerHTML=v; else el.textContent=v; });
+  $$('[data-img]').forEach(function(el){ el.src='img/'+el.dataset.img+'-'+dil+'.jpg'; if(el.dataset.alt) el.alt=T[el.dataset.alt][li]; });
+  $$('.dil button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.dil===dil?'true':'false'); });
+  $('#ray').innerHTML=KAPI.map(function(k,i){return '<div class="kapi"><i>'+(i+1)+'</i><span>'+k[li]+'</span></div>';}).join('');
+  $('#sek').innerHTML=OZ.map(function(o,i){return '<button role="tab" id="sek-'+o[0]+'" data-i="'+i+'"><span class="ico">'+ic(o[1])+'</span><span class="tx"><b>'+o[2][li]+'</b><small>'+o[3][li]+'</small></span></button>';}).join('');
+  ozGoster();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-dil]');
+  if(b){ dil=b.dataset.dil; try{ localStorage.setItem('iqsite-dil',dil); }catch(x){} var sl=$('#sek').scrollLeft; ciz(); $('#sek').scrollLeft=sl; return; }
+  var s=e.target.closest('#sek button');
+  if(s){ sec=+s.dataset.i; ozGoster(); }
+});
+ciz();
+})();
+</script>

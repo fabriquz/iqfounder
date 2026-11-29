@@ -1,6 +1,14 @@
 {
+  "buildCommand": "",
+  "outputDirectory": "public",
   "cleanUrls": true,
+  "functions": {
+    "api/platform.js": { "includeFiles": "iqostim/cekirdek/v61/index.html" }
+  },
   "rewrites": [
-    { "source": "/site", "destination": "/iqostim/site-v2/index.html" }
+    { "source": "/platform", "destination": "/api/platform" }
+  ],
+  "redirects": [
+    { "source": "/site", "destination": "/", "permanent": false }
   ]
 }
