@@ -1,4 +1,4 @@
-/* IQOstim v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
+/* IQFounder v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
 const ORNEK = {
   kurucu: 'Turan Sanayi Parkları A.Ş.',
   kurulum: { ad:'Taşkent Özbek-Türk Sanayi Bölgesi', tur:'Karma', alan:100, baslangic:'2026-06-15', hedefAy:45 },
