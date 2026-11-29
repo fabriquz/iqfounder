@@ -1,0 +1,834 @@
+<title>Bölgekur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1;--panel:#ffffff;--panel2:#f0eee8;--ink:#1d1f1e;--muted:#5f6461;--line:#dedbd2;
+  --accent:#1f6f5c;--accent-ink:#ffffff;--accent-soft:#dcefe8;
+  --ok:#237a43;--ok-soft:#dff2e5;--warn:#9a6200;--warn-soft:#fbefd6;--bad:#b23a32;--bad-soft:#f8e0dd;--info:#2b5d9b;--info-soft:#e1ebf7;
+  --plan:#c9d8d2;--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141615;--panel:#1c1f1e;--panel2:#242827;--ink:#e9ebe9;--muted:#a1a8a4;--line:#323735;
+  --accent:#5fc3a5;--accent-ink:#0f1a16;--accent-soft:#1f3a32;
+  --ok:#6fcf8f;--ok-soft:#1d3426;--warn:#e7b65a;--warn-soft:#3a2f17;--bad:#ee8a80;--bad-soft:#3d2220;--info:#8db6ea;--info-soft:#1d2a3c;
+  --plan:#2f4640;--shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#141615;--panel:#1c1f1e;--panel2:#242827;--ink:#e9ebe9;--muted:#a1a8a4;--line:#323735;
+  --accent:#5fc3a5;--accent-ink:#0f1a16;--accent-soft:#1f3a32;
+  --ok:#6fcf8f;--ok-soft:#1d3426;--warn:#e7b65a;--warn-soft:#3a2f17;--bad:#ee8a80;--bad-soft:#3d2220;--info:#8db6ea;--info-soft:#1d2a3c;
+  --plan:#2f4640;--shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+header.top{background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+@media (min-width:701px){header.top{position:sticky;top:0;z-index:5}}
+.topin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.brand i{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--accent);box-shadow:inset -6px -6px 0 rgba(255,255,255,.25)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a.on{background:var(--accent-soft);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:26px 0 10px}
+h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi .v{font-size:26px;font-weight:700;line-height:1.15}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi.bad .v{color:var(--bad)} .kpi.warn .v{color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.muted{color:var(--muted)} .small{font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)} .b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)} .b-info{background:var(--info-soft);color:var(--info)} .b-acc{background:var(--accent-soft);color:var(--accent)}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;min-width:60px}
+.bar>span{display:block;height:100%;background:var(--accent)}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.danger{color:var(--bad)} button.link{border:0;background:none;padding:2px 6px;color:var(--muted)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;max-width:100%;min-width:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+textarea{width:100%;min-height:70px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500;min-width:0}
+label.f>*{color:var(--ink);font-weight:400}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr.clk{cursor:pointer} tr.clk:hover td{background:var(--panel2)}
+.tw{overflow-x:auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 14px}
+.tabs a{padding:8px 12px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--ink);border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font-weight:500;padding:5px 10px}
+.chips button.on{background:var(--accent-soft);border-color:var(--accent)}
+.stage{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.stage>.sh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 14px;background:var(--panel2)}
+.stage .no{width:30px;height:30px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;flex:none}
+.stage .no.par{background:var(--info)}
+.srow{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);text-decoration:none;color:inherit;flex-wrap:wrap}
+.srow:hover{background:var(--panel2)}
+.srow .sid{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;width:34px;flex:none}
+.srow .st{flex:1;min-width:180px}
+.srow .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line);flex:none}
+.d-onayda{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)} .d-devam{background:var(--info)} .d-tamam{background:var(--ok)} .d-beklemede{background:var(--warn)} .d-gerekmez{background:transparent;border:2px solid var(--line)}
+.gate{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px dashed var(--line);text-decoration:none;color:inherit}
+.gate .g{font-weight:700;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 7px;font-size:13px}
+.flag{font-size:13px;padding:9px 11px;border-radius:8px;background:var(--warn-soft);color:var(--warn)}
+.flag.bad{background:var(--bad-soft);color:var(--bad)} .flag.info{background:var(--info-soft);color:var(--info)}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk .t{flex:1;min-width:0}
+.chk.done .t{color:var(--muted);text-decoration:line-through} .chk.done .dosya,.chk.done .dosya a{text-decoration:none}
+.kv{display:grid;gap:10px}
+.kv div b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.gecis{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.yorum{padding:9px 0;border-top:1px solid var(--line)} .yorum:first-child{border-top:0}
+.yorum .who{font-size:13px;font-weight:600} .yorum .when{font-size:12px;color:var(--muted)}
+.gantt{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.gin{position:relative}
+.grow{display:flex;align-items:center;height:26px;border-top:1px solid var(--line)}
+.grow.stg{background:var(--panel2);font-weight:600;font-size:13px}
+.glab{position:sticky;left:0;z-index:2;background:inherit;width:230px;flex:none;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line);height:100%;display:flex;align-items:center}
+.grow:not(.stg) .glab{background:var(--panel)}
+.gtrack{position:relative;height:100%;flex:none}
+.gbar{position:absolute;height:8px;border-radius:4px}
+.gbar.pl{top:5px;background:var(--plan)} .gbar.ac{top:13px;background:var(--accent)} .gbar.late{background:var(--bad)}
+.gtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);opacity:.6;z-index:1}
+.gyear{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.ghead{height:26px;display:flex;font-size:12px;color:var(--muted)}
+.md p{margin:0 0 8px}.md ul{margin:0 0 8px;padding-left:20px}.md h4{margin:10px 0 6px;font-size:14px}.md table.mdt{font-size:13px;margin:6px 0 10px}.md table.mdt td,.md table.mdt th{padding:5px 7px;text-transform:none;letter-spacing:0}
+.md{overflow-wrap:anywhere}
+details.ar{border-top:1px solid var(--line)} details.ar>summary{padding:11px 0;cursor:pointer;font-weight:600}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.prof .pf{display:grid;grid-template-columns:200px 1fr 150px;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+@media (max-width:700px){.prof .pf{grid-template-columns:1fr}.glab{width:150px}}
+.hero{padding:24px 0 6px} .hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.15;max-width:820px}
+.hero p{font-size:17px;color:var(--muted);max-width:720px}
+.big{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.1;color:var(--accent)}
+.cols{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+details.rh{border-top:1px solid var(--line)} details.rh>summary{padding:10px 14px;cursor:pointer;display:flex;gap:10px}
+.srow.lock{opacity:.62}
+.akis{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.akis .ad{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel2);color:var(--muted);font-weight:600}
+.akis .ad.on{background:var(--accent);color:var(--accent-ink)} .akis .ad.ok{background:var(--ok-soft);color:var(--ok)}
+.akis .ok-ok{color:var(--muted)}
+.eylem{border:2px solid var(--accent);border-radius:10px;padding:14px;background:var(--panel)}
+.eylem .row{gap:8px}
+.uye{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}.uye:first-child{border-top:0}
+.av{width:30px;height:30px;border-radius:50%;flex:none;object-fit:cover;background:var(--panel2)}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.dosya{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:4px;flex-wrap:wrap}
+.olay{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.olay:first-child{border-top:0}
+.olay .when{font-size:12px;color:var(--muted);white-space:nowrap}
+#kim{font-size:13px;color:var(--muted)}
+details.stage>summary{list-style:none;cursor:pointer}details.stage>summary::-webkit-details-marker{display:none}
+details.stage.kilitli .sh{opacity:.7} details.stage.aktif{border:2px solid var(--accent)} details.stage.bitti .no{background:var(--ok)}
+.modl{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.devam{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--accent);border-radius:12px;padding:16px;background:var(--panel)}
+.adimlar10{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}.adimlar10 span{flex:1;min-width:22px;height:8px;border-radius:4px;background:var(--panel2)}
+.adimlar10 span.ok{background:var(--ok)}.adimlar10 span.on{background:var(--accent)}
+details.rh .kv{padding:0 14px 14px 58px} @media (max-width:700px){details.rh .kv{padding-left:14px}}
+</style>
+
+<header class="top"><div class="topin">
+  <a class="brand" href="#pano"><i></i>Bölgekur</a>
+  <nav id="nav"><a href="#pano">Kurulum</a><a href="#projeler">Projeler</a><a href="#ulkeler">Ülkeler</a><a href="#hakkinda">Hakkında</a></nav>
+  <span class="sp"></span><span id="kim"></span><span id="conn" class="badge">Bağlanıyor…</span>
+</div></header>
+<main id="app"><div class="empty">Yükleniyor…</div></main>
+
+<script>
+/*SABLON*/
+/* ---------- Sabitler ---------- */
+const DURUM=[["baslamadi","Başlamadı"],["devam","Devam ediyor"],["beklemede","Beklemede"],["onayda","Onay bekliyor"],["tamam","Tamamlandı"],["gerekmez","Bu projede yok"]];
+const ROLLER=[["yonetici","Proje yöneticisi"],["koordinator","Koordinatör"],["sorumlu","Adım sorumlusu"],["onayci","Onay kurulu"],["izleyici","İzleyici"]];
+const ROL_ACIK={yonetici:"Her şeyi yapar: ekip ve roller, proje bilgileri, sorumlu atama, adım ve kapı onayı.",koordinator:"Bütün adımları yürütür, sorumlu atar, belge yükler. Onay veremez.",sorumlu:"Yalnız kendisine atanan adımları yürütür, belge yükler, adımı onaya gönderir.",onayci:"Onaya gönderilen adımları onaylar veya geri gönderir, onay kapılarına karar verir.",izleyici:"Her şeyi görür ve yorum yazar, değişiklik yapamaz."};
+const YETKI_MX=[["Projeyi, adımları ve belgeleri görme",1,1,1,1,1],["Yorum yazma",1,1,1,1,1],["Kendisine atanan adımı yürütme, belge yükleme, onaya gönderme",1,1,1,0,0],["Bütün adımları yürütme, sorumlu atama",1,1,0,0,0],["Adımı onaylayıp kapatma (sonraki adım açılır)",1,0,0,1,0],["Onay kapısı kararı",1,0,0,1,0],["Ekip, roller ve proje bilgileri",1,0,0,0,0]];
+const OLAY_MET={devam:"adımı başlattı",beklemede:"adımı beklemeye aldı",onayda:"adımı onaya gönderdi",tamam:"adımı onaylayıp kapattı",gerekmez:"adımı “bu projede yok” olarak işaretledi",yeniden:"adımı yeniden açtı"};
+const DOSYA_TUR="application/pdf,image/*,text/plain,text/csv,text/markdown,application/json,.pdf,.csv,.txt,.md,.json,.png,.jpg,.jpeg";
+const KARAR=[["","Karar bekliyor"],["onay","Onaylandı"],["kosullu","Koşullu onay"],["red","Reddedildi"]];
+const PROJE_TIP=["Kurulum ve işletim","Atıl bölge canlandırma / işletme","Alt park (mevcut bölge içinde)","Danışmanlık","Program (çok bölgeli)","Yeni nesil bölge","Islah / dönüşüm","Ortak / sınır ötesi","İhtisas bölgesi","Serbest bölge","Lojistik merkezi"];
+const PDURUM=[["aktif","Aktif"],["beklemede","Beklemede"],["tamamlandi","Tamamlandı"],["durduruldu","Durduruldu"]];
+const ONCELIK=[["1a","Öncelik 1a"],["1b","Öncelik 1b"],["2","Öncelik 2"],["3","Öncelik 3"],["izle","İzleme"]];
+const ASAMA=[["temas","Temas"],["danismanlik","Danışmanlık"],["kurma","Kurma görevi"],["isletme","Yerel işletme şirketi"],["program","Program / ölçeklenme"]];
+const PROFIL_ALANLARI=[["hukuk","Hukuki çerçeve","Bölge kuruluşunu düzenleyen kanun veya kararname"],["arazi","Arazi ve mülkiyet","Mülkiyet, tahsis, kira hakkı, kamulaştırma"],["kamu","Kamu muhatapları","Onay veren bakanlık ve kurumlar"],["yonetim","Yönetim modeli","Tüzel kişilik, direksiyon, ortak şirket"],["tesvik","Teşvikler","Vergi, gümrük, arsa ve istihdam teşvikleri"],["finansman","Finansman","Kamu bütçesi, kalkınma bankası, kredi"],["sureler","Süreler ve eşikler","Yasal süreler, doluluk ve yatırım süreleri"],["standart","Standartlar","Çevre onayı, imar, altyapı standartları"],["dilpara","Dil ve para birimi","Resmî dil, belge dili, para birimi"],["yerel","Yerel koşullar","İklim, işgücü, enerji, ulaşım"]];
+const MODEL=[["","Seçilmedi"],["tr","A · Katılımcı tüzel kişiliği (Türkiye tipi)"],["gelistirici","B · KOBİ ortaklı geliştirici-işletmeci şirket"],["devlet_sozlesme","C · Devlet bölge idaresi + işletme sözleşmesi"],["alt_park","D · Mevcut bölge içinde KOBİ alt parkı"],["canlandirma","E · Atıl bölge canlandırma"]];
+const MODEL_NOT={tr:"Kurucu kurumlar katılma payıyla bölge tüzel kişiliğini kurar; yönetim zamanla katılımcılara (genel kurul) geçer.",gelistirici:"Kurucu KOBİ'lerin de ortak olduğu bir geliştirici-işletmeci şirket, devletten 30–50 yıllık kira veya intifa alır ve parselleri katılımcılara alt kiralar. Kuruluş adımları şirket kuruluşu ve kira/intifa sözleşmesi olarak yürür.",devlet_sozlesme:"Bölgeyi devlet idaresi (direksiyon) kurar ve yönetir; işletmeci kuruluş yönetim ve işletme sözleşmesiyle hizmet verir. Katılımcı tüzel kişiliği ve genel kurul adımları uygulanmaz.",alt_park:"Mevcut bir özel ekonomik bölge içinde ayrılan alanda KOBİ alt parkı kurulur; bölge kuruluşu, arazi ve dış altyapı adımlarının çoğu ev sahibi bölgede zaten tamamdır.",canlandirma:"Kurulmuş ama dolmamış bir bölgenin yönetimi devralınır; ağırlık yatırımcı kazanımı, hizmet ve işletim aşamalarındadır."};
+const ARAZI=[["","Seçilmedi"],["mulkiyet","Mülkiyet / tapu"],["kira","Uzun kira + bina mülkiyeti + kira hakkı rehni"]];
+const KAPI_SART={
+ K1:["Bölgesel doluluk testi yapıldı: çevredeki bölgeler boşsa yeni bölge yerine D (alt park) veya E (canlandırma) modeli değerlendirildi","Hedef alanın en az %40'ı için imzalı ön talep var (öneri eşiği)"],
+ K2:["Arazi tarım dışı ve altyapıya bağlanabilir; lojistik bağlantısı var","Tek pazar bağımlılık testi yapıldı","Hammadde-işleme eşleşmesi fırsatı değerlendirildi"],
+ K3:["Çerçeve anlaşmada altyapının bölge sınırına getirilme tarihi yazılı","Çerçeve anlaşmada istikrar maddesi, yabancı pay sınırı ve yerel istihdam kuralı var"],
+ K4:["Arazi kullanıcılarının muvafakati alındı veya kamulaştırma tamamlandı"],
+ K5:["Elektrik ve doğalgaz için dağıtım şirketinden yazılı bağlantı tarihi ve kapasite alındı","Bölge içi trafo, enerji üretimi veya dağıtım lisansı seçeneği değerlendirildi"]};
+const ARASTIRMA=[["ozet","Özet"],["uyarlama","Model için uyarlama notları"],["dersler","Başarı ve başarısızlık örnekleri"],["rejimler","Bölge rejimleri ve sayıları"],["bolgeler","Öne çıkan bölgeler"],["ortaklar","Türk ve yabancı ortak örnekleri"],["kaynaklar","Kaynaklar"]];
+/* küçük markdown çevirici: başlık, madde, tablo, kalın, bağlantı */
+function md(t){
+  if(!t)return "";
+  const satir=String(t).split("\n");let h="",tablo=[],liste=false;
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+  const tabloBit=()=>{if(!tablo.length)return;const rows=tablo.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|"));h+=`<div class="tw"><table class="mdt">${rows.map((c,i)=>`<tr>${c.map(x=>i?`<td>${inl(x.trim())}</td>`:`<th>${inl(x.trim())}</th>`).join("")}</tr>`).join("")}</table></div>`;tablo=[]};
+  const listeBit=()=>{if(liste){h+="</ul>";liste=false}};
+  for(const l of satir){
+    if(/^\s*\|/.test(l)){listeBit();tablo.push(l.trim());continue}else tabloBit();
+    const m=l.match(/^\s*[-*] (.*)/);if(m){if(!liste){h+="<ul>";liste=true}h+=`<li>${inl(m[1])}</li>`;continue}else listeBit();
+    const hd=l.match(/^#{2,6} (.*)/);if(hd){h+=`<h4>${inl(hd[1])}</h4>`;continue}
+    if(l.trim()==="---"||!l.trim())continue;
+    h+=`<p>${inl(l)}</p>`;
+  }
+  tabloBit();listeBit();return `<div class="md">${h}</div>`;
+}
+const PD=[["teyitli","Teyitli"],["teyit","Teyit edilecek"],["yok","Karşılığı yok"]];
+const ANA_SIRA=[1,2,3,5,6,7,9,10,4,8];
+const ADIMLAR=SABLON.flatMap(s=>s.adimlar.map(a=>({...a,stage:s.no})));
+const ADIM=Object.fromEntries(ADIMLAR.map(a=>[a.id,a]));
+const STAGE=Object.fromEntries(SABLON.map(s=>[s.no,s]));
+const ad=(l,k)=>(l.find(x=>x[0]===k)||[k,k||"—"])[1];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const BUGUN=()=>new Date().toISOString().slice(0,10);
+function ayEkle(d,m){if(!d)return "";const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+Math.round(m*30.44));return t.toISOString().slice(0,10)}
+function gunFark(a,b){return Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5)}
+function tarihTR(d){if(!d)return "—";const [y,m,g]=d.split("-");return `${g}.${m}.${y}`}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+
+/* ---------- Durum ---------- */
+const S={db:null,user:null,assets:null,admin:false,duz:true,olaylar:[],yazabilir:true,projeler:[],ulkeler:[],hazir:{p:false,u:false},yorumlar:[],yorumPid:null,yorumSub:null,isimler:{},benId:null,filtre:"hepsi"};
+const kuyruk={};
+function yaz(path,fn){
+  const p=(kuyruk[path]||Promise.resolve()).then(fn).catch(e=>{
+    console.error(e);
+    if(e&&e.code==="invalid_argument"&&S.yazabilir){S.yazabilir=false;toast("Bu sayfada değişiklik yapma yetkiniz yok; salt okunur görüntülüyorsunuz.");render()}
+    else if(e&&e.code==="quota_exceeded")toast("Veri kotası doldu: "+e.message);
+    else toast("Kaydedilemedi, tekrar deneyin.");
+  });
+  kuyruk[path]=p;return p;
+}
+const pGuncelle=(pid,patch)=>yaz("projeler/"+pid,()=>S.db.doc("projeler/"+pid).update({...patch,guncelleme:new Date().toISOString()}));
+const aGuncelle=(pid,sid,patch)=>pGuncelle(pid,{adimlar:{[sid]:patch}});
+
+/* ---------- Hesaplar ---------- */
+const ulke=k=>S.ulkeler.find(u=>u.id===k);
+const proje=id=>S.projeler.find(p=>p.id===id);
+const ad_=(p,sid)=>(p.adimlar||{})[sid]||{};
+const bitti=d=>d==="tamam"||d==="gerekmez";
+function plan(p,a){const s=ad_(p,a.id);return {bas:s.plBas||ayEkle(p.baslangic,a.pb),bit:s.plBit||ayEkle(p.baslangic,a.pb+a.pa)}}
+function gecikme(p,a){const s=ad_(p,a.id),d=s.durum||"baslamadi";if(bitti(d))return 0;const b=plan(p,a).bit;if(!b)return 0;const g=gunFark(b,BUGUN());return g>0?g:0}
+function kapiGecti(p,k){const r=(p.kapilar||{})[k]||{};return r.karar==="onay"||r.karar==="kosullu"}
+function kilit(p,st){return st.gerek&&!kapiGecti(p,st.gerek)?st.gerek:null}
+function kapiHazir(p,k){const eks=[];for(const no of KAPI_KAPSAM[k])for(const a of STAGE[no].adimlar)if(!bitti(ad_(p,a.id).durum))eks.push(a);return eks}
+function sartEksik(p,k){const sr=(((p.kapilar||{})[k]||{}).sartlar)||{};return (KAPI_SART[k]||[]).filter((_,i)=>!sr["s"+i])}
+function belgeListesi(p,a){const s=ad_(p,a.id);return [...a.belgeler.map((b,i)=>({k:"b"+i,tur:b[0],ad:b[1]})),...(s.ekBelgeler||[]).map((n,i)=>({k:"e"+i,tur:"E",ad:n}))]}
+function belgeSay(p,a){const s=ad_(p,a.id),L=belgeListesi(p,a),bl=s.belgeler||{};return [L.filter(b=>(bl[b.k]||{}).tamam).length,L.length]}
+/* ---------- Roller ve sıralı akış ---------- */
+function rolum(p){const u=p.uyeler||{};if(S.admin)return "yonetici";if(!Object.keys(u).length)return S.yazabilir?"yonetici":"izleyici";return (u[S.benId]||{}).rol||null}
+function yetki(p,e,sid){
+  if(!S.yazabilir)return false;const r=rolum(p);if(!r)return false;
+  if(e==="yorum")return true;
+  if(e==="yurut"){if(r==="yonetici"||r==="koordinator")return true;return r!=="izleyici"&&!!sid&&ad_(p,sid).sorumluId===S.benId&&!!S.benId}
+  if(e==="ata")return r==="yonetici"||r==="koordinator";
+  if(e==="onay"||e==="kapi")return r==="yonetici"||r==="onayci";
+  if(e==="yonet")return r==="yonetici";
+  return false;
+}
+function onkosul(p,a){
+  const st=STAGE[ADIM[a.id].stage],kl=kilit(p,st);
+  if(kl)return {kapi:kl,metin:`${kl} · ${KAPI_AD[kl]} onaylanmadan bu aşama açılmaz`};
+  const i=st.adimlar.findIndex(x=>x.id===a.id);
+  if(i>0){const o=st.adimlar[i-1];if(!bitti(ad_(p,o.id).durum))return {adim:o,metin:`Önce ${o.id} ${o.ad} tamamlanıp onaylanmalı`}}
+  return null;
+}
+function gorevler(p,a){const s=ad_(p,a.id),G=a.belgeler.filter(b=>b[0]==="G"),C=a.belgeler.filter(b=>b[0]==="Ç");
+  return [["g0","Paydaşlarla görüş, rolleri netleştir",a.paydas],...(G.length?[["g1","Girdi evraklarını topla ve yükle",G.map(b=>b[1]).join(", ")]]:[]),["g2","Ana işi yap",a.amac],...(C.length?[["g3","Çıktı evraklarını hazırla ve yükle",C.map(b=>b[1]).join(", ")]]:[]),
+    ...(s.altGorevler||[]).map((x,j)=>["a"+j,x.ad,x.sorumlu?"Sorumlu: "+x.sorumlu:""])]}
+function gorevTamam(p,a,k){const s=ad_(p,a.id);if(k[0]==="a")return !!((s.altGorevler||[])[+k.slice(1)]||{}).tamam;return !!(s.gorev||{})[k]}
+function eksikler(p,a){const s=ad_(p,a.id),bl=s.belgeler||{},e=[];
+  if(!s.sorumluId&&!s.sorumlu)e.push("Sorumlu atanmadı");
+  for(const g of gorevler(p,a))if(!gorevTamam(p,a,g[0]))e.push("Görev: "+g[1]);
+  for(const b of belgeListesi(p,a))if(b.tur!=="E"&&!(bl[b.k]||{}).tamam)e.push("Evrak: "+b.ad);
+  if(!s.gecisOk)e.push("Geçiş şartı işaretlenmedi");return e}
+function acikAdimlar(p){return ADIMLAR.filter(a=>{const d=ad_(p,a.id).durum||"baslamadi";return !bitti(d)&&!onkosul(p,a)})}
+const isim=id=>id?(S.isimler[id]||"Bir kullanıcı"):"";
+function sorumluAd(p,s){return s.sorumluId?isim(s.sorumluId):(s.sorumlu||"")}
+function olay(pid,sid,metin){if(!S.db)return;const ref=S.db.collection("projeler/"+pid+"/olaylar").doc();yaz(ref.path,()=>ref.set({sid:sid||"",metin,kim:S.benId||null,zaman:new Date().toISOString()}))}
+function zamanTR(z){try{return new Date(z).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"})}catch(e){return z}}
+function ozet(p){
+  let top=0,bit=0,gec=[],yak=[];const bugun=BUGUN();
+  for(const a of ADIMLAR){const d=ad_(p,a.id).durum||"baslamadi";if(d==="gerekmez")continue;top++;if(d==="tamam"){bit++;continue}
+    const g=gecikme(p,a);if(g)gec.push({p,a,g});else{const b=plan(p,a).bit;if(b){const k=gunFark(bugun,b);if(k>=0&&k<=30)yak.push({p,a,k,b})}}}
+  let simdi=null;for(const no of ANA_SIRA){if(STAGE[no].adimlar.some(a=>!bitti(ad_(p,a.id).durum))){simdi=STAGE[no];break}}
+  const bekleyen=Object.keys(KAPI_KAPSAM).filter(k=>!kapiGecti(p,k)&&!kapiHazir(p,k).length&&!sartEksik(p,k).length);
+  const onayda=ADIMLAR.filter(a=>ad_(p,a.id).durum==="onayda");
+  return {top,bit,yuzde:top?Math.round(bit/top*100):0,gec,yak,simdi,bekleyen,onayda};
+}
+function yorumSayisi(sid){return S.yorumlar.filter(y=>y.sid===sid).length}
+
+/* ---------- Ortak parçalar ---------- */
+function sel(name,list,val,attrs="",dis=[]){return `<select name="${name}" ${attrs} ${S.duz?"":"disabled"}>${list.map(([k,l])=>`<option value="${esc(k)}" ${k===(val??"")?"selected":""} ${dis.includes(k)?"disabled":""}>${esc(l)}</option>`).join("")}</select>`}
+const RO=()=>S.duz?"":"disabled";
+function durumBadge(d){return `<span class="badge ${d==="tamam"?"b-ok":d==="devam"?"b-info":d==="beklemede"?"b-warn":d==="onayda"?"b-acc":""}">${esc(ad(DURUM,d))}</span>`}
+function kpi(v,l,c=""){return `<div class="card kpi ${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`}
+function adimSatiri(p,a,detay=true){
+  const s=ad_(p,a.id),d=s.durum||"baslamadi",g=gecikme(p,a),[bv,bt]=belgeSay(p,a),ag=s.altGorevler||[],yc=yorumSayisi(a.id),kl=!bitti(d)&&d==="baslamadi"&&onkosul(p,a),sa=sorumluAd(p,s);
+  return `<a class="srow ${kl?"lock":""}" href="#proje/${esc(p.id)}/adim/${esc(a.id)}"><span class="dot d-${d}"></span><span class="sid">${esc(a.id)}</span>
+   <span class="st">${esc(a.ad)}${detay&&(sa||s.kurum)?`<div class="small muted">${esc(sa)}${s.kurum?(sa?" · ":"")+esc(s.kurum):""}</div>`:""}</span>
+   <span class="meta">${g?`<span class="badge b-bad">${g} gün gecikti</span>`:""}
+   ${detay?`<span class="badge" title="Belgeler">📄 ${bv}/${bt}</span>${ag.length?`<span class="badge" title="Alt görevler">☑ ${ag.filter(x=>x.tamam).length}/${ag.length}</span>`:""}${yc?`<span class="badge" title="Yorumlar">💬 ${yc}</span>`:""}`:""}
+   <span class="badge" title="Planlanan bitiş">${tarihTR(plan(p,a).bit)}</span>${kl?`<span class="badge" title="${esc(kl.metin)}">🔒 Kilitli</span>`:durumBadge(d)}</span></a>`;
+}
+
+function akisPanel(p,a){
+  const s=ad_(p,a.id),d=s.durum||"baslamadi",P=esc(p.id),A=esc(a.id),yur=yetki(p,"yurut",a.id),onayY=yetki(p,"onay"),yon=yetki(p,"yonet"),ek=eksikler(p,a);
+  const btn=(v,l,cls="",dis=false,tt="")=>`<button class="${cls}" data-act="durumYap" data-id="${P}" data-sid="${A}" data-v="${v}" ${dis?"disabled":""} title="${esc(tt)}">${l}</button>`;
+  const gl=gorevler(p,a).map(([k,l,dt])=>{const ok=gorevTamam(p,a,k);return `<label class="chk ${ok?"done":""}" style="cursor:pointer"><input type="checkbox" ${ok?"checked":""} ${k[0]==="a"?`data-act="alt" data-j="${k.slice(1)}"`:`data-act="gorev" data-g="${k}"`} data-id="${P}" data-sid="${A}" ${yur&&(d==="devam"||d==="beklemede")?"":"disabled"}><div class="t"><b>${esc(l)}</b>${dt?`<div class="small muted">${esc(dt)}</div>`:""}</div></label>`}).join("");
+  const gs=`<label class="chk ${s.gecisOk?"done":""}" style="cursor:pointer;border-top:2px solid var(--accent)"><input type="checkbox" ${s.gecisOk?"checked":""} data-act="adim" data-id="${P}" data-sid="${A}" data-k="gecisOk" ${yur&&(d==="devam"||d==="beklemede")?"":"disabled"}><div class="t"><b>Geçiş şartı sağlandı</b><div class="small muted">${esc(a.gecis||"—")}</div></div></label>`;
+  let alt="";
+  if(d==="baslamadi")alt=yur?btn("devam","▶ Adımı başlat","pri"):`<span class="small muted">Adımı sorumlu kişi, koordinatör ya da proje yöneticisi başlatır.</span>`;
+  else if(d==="devam"||d==="beklemede")alt=yur?`${btn("onayda","Onaya gönder ›","pri",ek.length>0,ek.join("\n"))}${d==="beklemede"?btn("devam","Devam et"):btn("beklemede","Beklemeye al")}`:`<span class="small muted">Bu adımı yalnız sorumlusu yürütür.</span>`;
+  else if(d==="onayda")alt=onayY?`${btn("tamam","✓ Onayla, sonraki adımı aç","pri")}<form data-form="geri" data-id="${P}" data-sid="${A}" class="row" style="flex:1;min-width:220px;flex-wrap:nowrap"><input name="not" placeholder="Geri gönderme nedeni" required style="flex:1"><button>Geri gönder</button></form>`:`<span class="small muted">Onay kurulu / proje yöneticisi onayı bekleniyor.</span>`;
+  return `<div><h3 style="margin:0 0 4px">Yapılacaklar</h3>${d==="baslamadi"?`<div class="small muted">Adım başlatılınca işaretlenebilir.</div>`:""}${gl}${gs}</div>
+   ${s.geriNot&&d!=="tamam"?`<div class="flag bad" style="margin-top:8px"><b>Geri gönderildi:</b> ${esc(s.geriNot)}</div>`:""}
+   ${(d==="devam"||d==="beklemede")&&ek.length?`<div class="flag" style="margin-top:8px"><b>Onaya göndermek için ${ek.length} eksik:</b> ${esc(ek.slice(0,4).join(" · "))}${ek.length>4?" …":""}</div>`:""}
+   ${alt?`<div class="row" style="margin-top:10px">${alt}</div>`:""}`;
+}
+
+/* ---------- Modül içinde açık adım kartı ---------- */
+function adimKart(p,a){
+  const s=ad_(p,a.id),d=s.durum||"baslamadi",P=esc(p.id),A=esc(a.id),bl=s.belgeler||{},L=belgeListesi(p,a),yur=yetki(p,"yurut",a.id),ata=yetki(p,"ata");
+  const uyeler=Object.entries(p.uyeler||{}).filter(([,v])=>v.rol!=="izleyici");
+  const onaycilar=Object.entries(p.uyeler||{}).filter(([,v])=>v.rol==="onayci"||v.rol==="yonetici").map(([id])=>isim(id));
+  const sonraki=d==="baslamadi"?"Sorumlu adımı başlatır":d==="onayda"?"Onaylayan inceleyip onaylar ya da geri gönderir":s.gecisOk?"Sorumlu adımı onaya gönderir":"Sorumlu belgeleri yükler, geçiş şartını işaretler ve onaya gönderir";
+  return `<div style="border-top:1px solid var(--line);padding:12px 14px;background:var(--accent-soft)">
+   <div class="row"><span class="dot d-${d}"></span><b>${A} ${esc(a.ad)}</b>${durumBadge(d)}<span class="sp"></span><a class="btn pri" href="#proje/${P}/adim/${A}">Adımı aç ›</a></div>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:10px">
+    <div class="card" style="padding:12px;grid-column:1/-1"><h3>Bu adımda ne yapılacak</h3><div>${esc(a.amac)}</div><div class="small muted" style="margin-top:6px"><b>Çıktı:</b> ${esc(a.cikti)} · <b>Tipik süre:</b> ${esc(a.sure)}${a.risk?` · <b>Dikkat:</b> ${esc(a.risk)}`:""}</div></div>
+    <div class="card" style="padding:12px;grid-column:1/-1;border:2px solid var(--accent)">${akisPanel(p,a)}</div>
+    <div class="card" style="padding:12px"><h3>Kim ne yapacak</h3>
+     <label class="f">Yürüten (sorumlu)<select data-act="adim" data-id="${P}" data-sid="${A}" data-k="sorumluId" ${ata?"":"disabled"}><option value="">Atanmadı</option>${uyeler.map(([id,v])=>`<option value="${esc(id)}" ${s.sorumluId===id?"selected":""}>${esc(isim(id))} · ${esc(ad(ROLLER,v.rol))}</option>`).join("")}</select></label>
+     ${!uyeler.length?`<div class="small" style="margin-top:4px"><a href="#proje/${P}/ekip">Önce ekibe kişi ekleyin ›</a></div>`:""}
+     <div class="small" style="margin-top:8px"><b>Onaylayan:</b> ${onaycilar.length?esc(onaycilar.join(", ")):"Onay kurulu / proje yöneticisi"}</div>
+     <div class="small" style="margin-top:4px"><b>Katılan kurumlar:</b> <span class="muted">${esc(a.paydas)}</span></div>
+     <div class="small" style="margin-top:4px"><b>Şimdi:</b> ${esc(sonraki)}</div></div>
+    <div class="card" style="padding:12px"><div class="row"><h3 style="margin:0">Evraklar</h3><span class="sp"></span><span class="badge">${L.filter(b=>(bl[b.k]||{}).tamam).length}/${L.length}</span></div>
+     ${L.map(b=>{const x=bl[b.k]||{},ds=x.dosyalar||[];return `<div class="chk ${x.tamam?"done":""}" style="padding:6px 0"><span>${x.tamam?"✅":"⬜"}</span><div class="t"><span class="badge ${b.tur==="Ç"?"b-acc":""}" style="margin-right:4px">${b.tur==="G"?"Girdi":b.tur==="Ç"?"Çıktı":"Ek"}</span>${esc(b.ad)}
+       ${ds.map(f=>`<div class="dosya">📎 <a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${esc(f.ad)}</a></div>`).join("")}</div>
+       ${yur&&S.assets&&d!=="tamam"?`<label class="small" style="cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap">⬆ Yükle<input type="file" accept="${DOSYA_TUR}" data-act="yukle" data-id="${P}" data-sid="${A}" data-b="${b.k}" style="display:none"></label>`:""}</div>`}).join("")}
+     ${!yur?`<div class="small muted" style="margin-top:6px">Evrakı adımın sorumlusu, koordinatör veya proje yöneticisi yükler.</div>`:""}</div>
+   </div></div>`;
+}
+
+/* ---------- Pano ---------- */
+function vPano(){
+  const aktif=S.projeler.filter(p=>(p.durum||"aktif")==="aktif");
+  const oz=S.projeler.map(p=>({p,o:ozet(p)}));
+  const gec=oz.flatMap(x=>x.o.gec).sort((a,b)=>b.g-a.g), yak=oz.flatMap(x=>x.o.yak).sort((a,b)=>a.k-b.k), bek=oz.flatMap(x=>x.o.bekleyen.map(k=>({p:x.p,k})));
+  const ort=oz.length?Math.round(oz.reduce((t,x)=>t+x.o.yuzde,0)/oz.length):0;
+  const bana=[],onayim=[];
+  for(const p of S.projeler){for(const a of acikAdimlar(p)){const s=ad_(p,a.id);if(S.benId&&s.sorumluId===S.benId&&s.durum!=="onayda")bana.push({p,a,s})}
+    if(yetki(p,"onay"))for(const a of ADIMLAR)if(ad_(p,a.id).durum==="onayda")onayim.push({p,a,s:ad_(p,a.id)})}
+  const isSat=x=>`<a class="srow" href="#proje/${esc(x.p.id)}/adim/${esc(x.a.id)}"><span class="dot d-${x.s.durum||"baslamadi"}"></span><span class="sid">${esc(x.a.id)}</span><span class="st">${esc(x.a.ad)}<div class="small muted">${esc(x.p.ad)}</div></span>${durumBadge(x.s.durum||"baslamadi")}</a>`;
+  const devamKart=p=>{const o=ozet(p),ac=acikAdimlar(p),ilk=ac.find(a=>ad_(p,a.id).durum==="onayda")||ac.find(a=>(ad_(p,a.id).durum||"baslamadi")!=="baslamadi")||ac[0];
+    const seg=SABLON.map(st=>{const tm=st.adimlar.every(a=>bitti(ad_(p,a.id).durum));return `<span class="${tm?"ok":o.simdi&&o.simdi.no===st.no?"on":""}" title="Modül ${st.no}: ${esc(st.ad)}"></span>`}).join("");
+    return `<div class="devam"><div style="flex:1;min-width:240px"><div class="small muted">${esc(p.ad)} · ${esc((ulke(p.ulke)||{}).ad||p.ulke)}</div>
+     <h2 style="margin:4px 0">${o.simdi?`Modül ${o.simdi.no}: ${esc(o.simdi.ad)}`:"Kurulum tamamlandı"}</h2>
+     <div>${ilk?`Sıradaki iş: <b>${esc(ilk.id)} ${esc(ilk.ad)}</b> · ${esc(ad(DURUM,ad_(p,ilk.id).durum||"baslamadi"))}`:o.bekleyen.length?`Sıradaki iş: <b>${o.bekleyen.join(", ")} onay kapısı kararı</b>`:""}</div>
+     <div class="adimlar10">${seg}</div><div class="small muted" style="margin-top:4px">%${o.yuzde} · ${o.bit}/${o.top} adım tamam</div></div>
+     <a class="btn pri" href="#proje/${esc(p.id)}${ilk?"/adim/"+esc(ilk.id):o.bekleyen.length?"/kapilar":""}">Kuruluma devam et ›</a></div>`};
+  const aktifP=S.projeler.filter(p=>(p.durum||"aktif")==="aktif");
+  let h=`<h1>Kurulum</h1><p class="sub">Platform kurulumu fikirden işletmeye kadar modül modül yürütür. Her adım kayda geçer, onaylanınca sıradaki adımın kilidi açılır.</p>
+  <div class="grid" style="margin-bottom:16px">${aktifP.length?aktifP.map(devamKart).join(""):`<div class="devam"><div style="flex:1"><h2 style="margin:0 0 4px">Henüz kurulum yok</h2><div class="muted">Yeni bir bölge kurulumu başlatın; 10 modül ve 44 adım otomatik oluşur.</div></div><a class="btn pri" href="#projeler">Yeni kurulum başlat ›</a></div>`}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:14px">
+   <div><h2 style="margin-top:0">Bana atanan adımlar</h2>${bana.length?`<div class="card" style="padding:0">${bana.slice(0,15).map(isSat).join("")}</div>`:`<div class="empty small">Size atanmış açık adım yok.</div>`}</div>
+   <div><h2 style="margin-top:0">Onayımı bekleyen adımlar</h2>${onayim.length?`<div class="card" style="padding:0">${onayim.slice(0,15).map(isSat).join("")}</div>`:`<div class="empty small">Onayınızı bekleyen adım yok.</div>`}</div></div>
+  <div class="grid kpis">${kpi(aktif.length,"Aktif proje")}${kpi("%"+ort,"Ortalama ilerleme")}${kpi(gec.length,"Geciken adım",gec.length?"bad":"")}${kpi(yak.length,"30 gün içinde bitmesi gereken",yak.length?"warn":"")}${kpi(bek.length,"Onay bekleyen kapı")}</div>
+  <h2>Projeler</h2>`;
+  if(!S.projeler.length)h+=`<div class="empty">Henüz proje yok. <a href="#projeler">İlk projeyi açın.</a></div>`;
+  else h+=`<div class="card tw"><table><thead><tr><th>Proje</th><th>Ülke</th><th>Şu anki modül</th><th style="min-width:140px">İlerleme</th><th>Geciken</th><th>Sıradaki son tarih</th></tr></thead><tbody>${oz.map(({p,o})=>{
+    const sn=[...o.gec.map(x=>({a:x.a,b:plan(p,x.a).bit})),...o.yak.map(x=>({a:x.a,b:x.b}))].sort((a,b)=>a.b<b.b?-1:1)[0];
+    return `<tr class="clk" data-href="#proje/${esc(p.id)}"><td><b>${esc(p.ad)}</b>${p.ornek?` <span class="badge b-info">Örnek</span>`:""}<div class="small muted">${esc(p.sehir||"")}</div></td><td>${esc((ulke(p.ulke)||{}).ad||p.ulke)}</td>
+    <td>${o.simdi?`${o.simdi.no}. ${esc(o.simdi.ad)}`:"Tamamlandı"}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar" style="flex:1"><span style="width:${o.yuzde}%"></span></div><span class="small">%${o.yuzde}</span></div></td>
+    <td>${o.gec.length?`<span class="badge b-bad">${o.gec.length}</span>`:"—"}</td><td class="small">${sn?`${esc(sn.a.id)} · ${tarihTR(sn.b)}`:"—"}</td></tr>`}).join("")}</tbody></table></div>`;
+  const liste=(arr,f,bos)=>arr.length?`<div class="card" style="padding:0">${arr.slice(0,12).map(f).join("")}</div>`:`<div class="empty small">${bos}</div>`;
+  h+=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:6px">
+   <div><h2>Geciken adımlar</h2>${liste(gec,x=>`<a class="srow" href="#proje/${esc(x.p.id)}/adim/${esc(x.a.id)}"><span class="sid">${esc(x.a.id)}</span><span class="st">${esc(x.a.ad)}<div class="small muted">${esc(x.p.ad)}${ad_(x.p,x.a.id).sorumlu?" · "+esc(ad_(x.p,x.a.id).sorumlu):""}</div></span><span class="badge b-bad">${x.g} gün</span></a>`,"Geciken adım yok.")}</div>
+   <div><h2>Yaklaşan son tarihler</h2>${liste(yak,x=>`<a class="srow" href="#proje/${esc(x.p.id)}/adim/${esc(x.a.id)}"><span class="sid">${esc(x.a.id)}</span><span class="st">${esc(x.a.ad)}<div class="small muted">${esc(x.p.ad)}</div></span><span class="badge b-warn">${tarihTR(x.b)}</span></a>`,"Önümüzdeki 30 günde biten adım yok.")}</div>
+   <div><h2>Onay bekleyen kapılar</h2>${liste(bek,x=>`<a class="srow" href="#proje/${esc(x.p.id)}/kapilar"><span class="sid">${esc(x.k)}</span><span class="st">${esc(KAPI_AD[x.k])}<div class="small muted">${esc(x.p.ad)}</div></span><span class="badge b-acc">Hazır</span></a>`,"Onaya hazır kapı yok.")}</div></div>`;
+  return h;
+}
+
+/* ---------- Projeler ---------- */
+function vProjeler(){
+  const opts=[...S.ulkeler].sort((a,b)=>ONCELIK.findIndex(x=>x[0]===a.oncelik)-ONCELIK.findIndex(x=>x[0]===b.oncelik)||String(a.ad).localeCompare(b.ad,"tr")).map(u=>`<option value="${esc(u.id)}">${esc(u.ad)}</option>`).join("");
+  return `<h1>Projeler</h1><p class="sub">Yeni bir bölge projesi açtığınızda 10 aşamalı, 44 adımlı yol haritası otomatik olarak görev listesine dönüşür ve başlangıç tarihine göre planlanır.</p>
+  ${S.yazabilir?`<div class="card"><h3>Yeni proje</h3>${S.ulkeler.length?`<form id="yeniProje" class="form">
+    <label class="f">Proje adı<input name="ad" required placeholder="Ör. Taşkent sanayi bölgesi"></label>
+    <label class="f">Ülke<select name="ulke" required>${opts}</select></label>
+    <label class="f">Şehir / bölge<input name="sehir"></label>
+    <label class="f">Proje tipi<select name="tip">${PROJE_TIP.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label>
+    <label class="f">Alan (ha)<input name="alanHa" type="number" min="0" step="any"></label>
+    <label class="f">Başlangıç tarihi<input name="baslangic" type="date" required value="${BUGUN()}"></label>
+    <div><button class="pri" type="submit">Projeyi aç</button></div></form>`:`<p class="muted">Önce <a href="#ulkeler">bir ülke ekleyin</a>.</p>`}</div>`:""}
+  <h2>Tüm projeler</h2>${S.projeler.length?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${S.projeler.map(p=>{const o=ozet(p);return `<a class="card" style="text-decoration:none;color:inherit" href="#proje/${esc(p.id)}">
+    <div class="row"><h3 style="margin:0">${esc(p.ad)}</h3><span class="sp"></span>${p.ornek?`<span class="badge b-info">Örnek</span>`:""}<span class="badge">${esc(ad(PDURUM,p.durum||"aktif"))}</span></div>
+    <div class="small muted" style="margin:4px 0 10px">${esc((ulke(p.ulke)||{}).ad||p.ulke)}${p.sehir?" · "+esc(p.sehir):""}${p.alanHa?" · "+esc(p.alanHa)+" ha":""}</div>
+    <div class="row small"><span>${o.simdi?`Aşama ${o.simdi.no}: ${esc(o.simdi.ad)}`:"Tamamlandı"}</span><span class="sp"></span><b>%${o.yuzde}</b></div>
+    <div class="bar" style="margin-top:6px"><span style="width:${o.yuzde}%"></span></div>
+    <div class="row small" style="margin-top:8px">${o.gec.length?`<span class="badge b-bad">${o.gec.length} geciken</span>`:`<span class="badge b-ok">Gecikme yok</span>`}${o.yak.length?`<span class="badge b-warn">${o.yak.length} yaklaşan</span>`:""}</div></a>`}).join("")}</div>`:`<div class="empty">Henüz proje yok.</div>`}`;
+}
+
+/* ---------- Proje ---------- */
+function projeBaslik(p,sekme){
+  const o=ozet(p),u=ulke(p.ulke);
+  return `<div class="row small"><a href="#projeler">← Projeler</a></div>
+  <div class="row" style="margin-top:6px"><h1>${esc(p.ad)}</h1>${p.ornek?`<span class="badge b-info">Örnek proje</span>`:""}</div>
+  <p class="sub">${u?`<a href="#ulke/${esc(u.id)}">${esc(u.ad)}</a>`:esc(p.ulke)}${p.sehir?" · "+esc(p.sehir):""}${p.alanHa?" · "+esc(p.alanHa)+" ha":""} · ${esc(p.tip||"")} · Başlangıç ${tarihTR(p.baslangic)}${p.yonetisim?` · <span class="badge b-acc">${esc(ad(MODEL,p.yonetisim))}</span>`:""}</p>
+  <div class="grid kpis">${kpi("%"+o.yuzde,`${o.bit} / ${o.top} adım tamam`)}${kpi(o.simdi?"Modül "+o.simdi.no:"—",o.simdi?esc(o.simdi.ad):"Tüm aşamalar tamam")}${kpi(o.gec.length,"Geciken adım",o.gec.length?"bad":"")}${kpi(o.yak.length,"30 gün içinde bitecek",o.yak.length?"warn":"")}</div>
+  <div class="small muted" style="margin-top:10px">Bu projedeki rolünüz: <b>${esc(ad(ROLLER,rolum(p))||"Üye değil (yalnız görüntüleme)")}</b></div>
+  <div class="tabs">${[["","Adımlar"],["belgeler","Belgeler"],["ekip","Ekip ve yetkiler"],["plan","Zaman çizelgesi"],["kapilar","Onay kapıları"],["gecmis","Hareketler"],["deger","Bölge değer raporu"],["ayarlar","Proje bilgileri"]].map(([k,l])=>`<a href="#proje/${esc(p.id)}${k?"/"+k:""}" class="${sekme===k?"on":""}">${l}</a>`).join("")}</div>`;
+}
+function vProje(id,sekme,sid){
+  const p=proje(id);
+  if(!p)return S.hazir.p?`<div class="empty">Proje bulunamadı. <a href="#projeler">Projelere dön</a></div>`:`<div class="empty">Yükleniyor…</div>`;
+  yorumAbone(p.id);
+  if(sekme==="adim")return vAdim(p,sid);
+  let h=projeBaslik(p,sekme||"");
+  if(sekme==="plan")return h+vGantt(p);
+  if(sekme==="kapilar"){S.duz=yetki(p,"kapi");return h+vKapilar(p)}
+  if(sekme==="ayarlar"){S.duz=yetki(p,"yonet");return h+vAyarlar(p)}
+  if(sekme==="deger"){S.duz=yetki(p,"ata");return h+vDeger(p)}
+  if(sekme==="ekip")return h+vEkip(p);
+  if(sekme==="belgeler")return h+vBelgeler(p);
+  if(sekme==="gecmis")return h+vGecmis(p);
+  const acik=acikAdimlar(p),o=ozet(p);
+  h+=`<div class="eylem" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">Şimdi yapılacaklar</h3><span class="sp"></span><span class="small muted">Bir adım onaylanıp kapanınca sıradaki adım kendiliğinden açılır.</span></div>
+   ${acik.length?`<div style="margin-top:6px">${acik.map(a=>adimSatiri(p,a)).join("")}</div>`:`<div class="small muted" style="margin-top:6px">${o.bekleyen.length?`Açık adım yok: <a href="#proje/${esc(p.id)}/kapilar">${o.bekleyen.join(", ")} kapısı onay bekliyor</a>.`:"Açık adım yok."}</div>`}
+   ${o.bekleyen.length&&acik.length?`<div class="flag info" style="margin-top:8px">Onay kapısı kararı bekleniyor: <a href="#proje/${esc(p.id)}/kapilar">${o.bekleyen.join(", ")}</a></div>`:""}</div>`;
+  const f=S.filtre;
+  h+=`<div class="chips">${[["hepsi","Tüm adımlar"],["acik","Açık"],["onayda","Onay bekleyen"],["benim","Bana atanan"],["geciken","Geciken"],["yakin","30 gün içinde"],["devam","Devam eden"]].map(([k,l])=>`<button data-act="filtre" data-v="${k}" class="${f===k?"on":""}">${l}</button>`).join("")}</div>`;
+  let bos=true;
+  for(const st of SABLON){
+    const ad2=st.adimlar.filter(a=>{const s=ad_(p,a.id),d=s.durum||"baslamadi";
+      if(f==="acik")return !bitti(d); if(f==="onayda")return d==="onayda"; if(f==="benim")return !!S.benId&&s.sorumluId===S.benId; if(f==="geciken")return gecikme(p,a)>0; if(f==="devam")return d==="devam";
+      if(f==="yakin"){const b=plan(p,a).bit,k=b?gunFark(BUGUN(),b):-1;return !bitti(d)&&k>=0&&k<=30} return true});
+    if(!ad2.length)continue; bos=false;
+    const tam=st.adimlar.filter(a=>bitti(ad_(p,a.id).durum)).length, yz=Math.round(tam/st.adimlar.length*100), kl=kilit(p,st);
+    const durumM=kl?"kilitli":(tam===st.adimlar.length&&(!st.kapi||kapiGecti(p,st.kapi)))?"bitti":"aktif";
+    const etiketM=durumM==="kilitli"?`<span class="modl b-warn">🔒 Kilitli · ${kl} onayıyla açılır</span>`:durumM==="bitti"?`<span class="modl b-ok">✓ Tamamlandı</span>`:`<span class="modl b-acc">▶ Açık modül</span>`;
+    h+=`<details class="stage ${durumM}" ${durumM==="aktif"||f!=="hepsi"?"open":""}><summary class="sh"><span class="no ${st.paralel?"par":""}">${durumM==="bitti"?"✓":st.no}</span><div style="flex:1;min-width:180px"><b>Modül ${st.no} · ${esc(st.ad)}</b><div class="small muted">${esc(st.etiket)} · tipik süre ${esc(st.sure)}${st.kapi?` · çıkış kapısı ${st.kapi}`:""}</div></div>
+      ${st.no===3&&p.yonetisim?`<span class="badge b-acc">${esc(ad(MODEL,p.yonetisim))}</span>`:""}${etiketM}<div class="bar" style="width:90px"><span style="width:${yz}%"></span></div><span class="small">${tam}/${st.adimlar.length}</span></summary>
+      ${ad2.map(a=>{const dd=ad_(p,a.id).durum||"baslamadi";return durumM==="aktif"&&!bitti(dd)&&!onkosul(p,a)?adimKart(p,a):adimSatiri(p,a)}).join("")}
+      ${st.kapi?kapiSatiri(p,st.kapi):""}</details>`;
+  }
+  if(bos)h+=`<div class="empty">Bu filtrede adım yok.</div>`;
+  return h;
+}
+function kapiSatiri(p,k){const r=(p.kapilar||{})[k]||{},eks=kapiHazir(p,k);
+  return `<a class="gate" href="#proje/${esc(p.id)}/kapilar"><span class="g">${k}</span><span style="flex:1">${esc(KAPI_AD[k])}</span>
+  ${r.karar?`<span class="badge ${r.karar==="red"?"b-bad":"b-ok"}">${esc(ad(KARAR,r.karar))}${r.tarih?" · "+tarihTR(r.tarih):""}</span>`:eks.length?`<span class="badge">${eks.length} adım eksik</span>`:sartEksik(p,k).length?`<span class="badge b-warn">Kapı şartı bekleniyor</span>`:`<span class="badge b-acc">Onaya hazır</span>`}</a>`}
+
+/* ---------- Adım sayfası ---------- */
+function vAdim(p,sid){
+  const a=ADIM[sid]; if(!a)return `<div class="empty">Adım bulunamadı.</div>`;
+  const st=STAGE[a.stage],s=ad_(p,sid),d=s.durum||"baslamadi",pl=plan(p,a),g=gecikme(p,a),ok=onkosul(p,a),u=ulke(p.ulke),P=esc(p.id),A=esc(sid);
+  const yur=yetki(p,"yurut",sid)&&!(ok&&!bitti(d)&&d==="baslamadi"),onayY=yetki(p,"onay"),yon=yetki(p,"yonet");
+  S.duz=yur;const ro=RO();
+  const i=ADIMLAR.findIndex(x=>x.id===sid),onceki=ADIMLAR[i-1],sonraki=ADIMLAR[i+1];
+  const att=k=>`data-act="adim" data-id="${P}" data-sid="${A}" data-k="${k}"`;
+  const belgeler=belgeListesi(p,a),bl=s.belgeler||{},ag=s.altGorevler||[];
+  const unote=u&&(u.adimNotlari||{})[sid];
+  const yorumlar=S.yorumlar.filter(y=>y.sid===sid).sort((x,y)=>x.zaman<y.zaman?-1:1);
+  const gecmis=S.olaylar.filter(o=>o.sid===sid).sort((x,y)=>x.zaman<y.zaman?1:-1);
+  const uyeler=Object.entries(p.uyeler||{}).filter(([,v])=>v.rol!=="izleyici");
+  const btn=(v,l,cls="")=>`<button class="${cls}" data-act="durumYap" data-id="${P}" data-sid="${A}" data-v="${v}">${l}</button>`;
+  const cikEks=belgeler.filter(b=>b.tur==="Ç"&&!(bl[b.k]||{}).tamam);
+  let ey="";
+  if(ok&&d==="baslamadi")ey=`<div class="flag">🔒 Bu adım kilitli. ${esc(ok.metin)}. ${ok.kapi?`<a href="#proje/${P}/kapilar">Kapıya git</a>`:`<a href="#proje/${P}/adim/${esc(ok.adim.id)}">${esc(ok.adim.id)} adımına git</a>`}</div>${yon?`<div class="row" style="margin-top:8px">${btn("gerekmez","Bu projede yok, atla")}</div>`:""}`;
+  else if(d!=="tamam"&&d!=="gerekmez")ey=akisPanel(p,a)+(yon&&d==="baslamadi"?`<div class="row" style="margin-top:8px">${btn("gerekmez","Bu projede yok, atla")}</div>`:"");
+  else if(d==="baslamadi")ey=`<div>Bu adım açık ve başlatılmayı bekliyor.</div><div class="row" style="margin-top:8px">${yur?btn("devam","Adımı başlat","pri"):`<span class="small muted">Adımı başlatma yetkisi sorumluda ve koordinatörde.</span>`}${yon?btn("gerekmez","Bu projede yok, atla"):""}</div>`;
+  else if(d==="devam"||d==="beklemede")ey=`<label class="row" style="align-items:flex-start;gap:10px;flex-wrap:nowrap"><input type="checkbox" ${s.gecisOk?"checked":""} ${att("gecisOk")} ${ro}><span><b>Geçiş şartı sağlandı</b><br>${esc(a.gecis||"—")}</span></label>
+     ${s.geriNot?`<div class="flag bad" style="margin-top:8px"><b>Geri gönderildi:</b> ${esc(s.geriNot)}</div>`:""}
+     ${cikEks.length?`<div class="flag" style="margin-top:8px">Eksik çıktı belgesi: ${cikEks.map(b=>esc(b.ad)).join(", ")}</div>`:""}
+     <div class="row" style="margin-top:10px">${yur?`${d==="beklemede"?btn("devam","Devam et"):btn("beklemede","Beklemeye al")}<button class="pri" data-act="durumYap" data-id="${P}" data-sid="${A}" data-v="onayda" ${s.gecisOk?"":"disabled"} title="${s.gecisOk?"":"Önce geçiş şartını işaretleyin"}">Onaya gönder</button>`:`<span class="small muted">Bu adımı yürütme yetkiniz yok.</span>`}</div>`;
+  else if(d==="onayda")ey=`<div><b>Onay bekliyor.</b> ${s.onayIstek?`${esc(isim(s.onayIstek.kim))} ${esc(zamanTR(s.onayIstek.zaman))} tarihinde gönderdi.`:""}</div><div class="small muted" style="margin-top:4px">Geçiş şartı: ${esc(a.gecis||"—")}</div>
+     ${onayY?`<div class="row" style="margin-top:10px">${btn("tamam","Onayla ve kapat","pri")}</div><form data-form="geri" data-id="${P}" data-sid="${A}" class="row" style="margin-top:8px;flex-wrap:nowrap"><input name="not" placeholder="Geri gönderme nedeni" required style="flex:1"><button>Geri gönder</button></form>`:`<div class="small muted" style="margin-top:8px">Onay kurulu üyesi ya da proje yöneticisi onaylayınca sıradaki adım açılır.</div>`}`;
+  else if(d==="tamam")ey=`<div class="flag info" style="background:var(--ok-soft);color:var(--ok)">✓ Tamamlandı${s.onay?`: ${esc(isim(s.onay.kim))} onayladı, ${esc(zamanTR(s.onay.zaman))}`:""}.</div>${sonraki?`<div class="row" style="margin-top:8px"><a class="btn" href="#proje/${P}/adim/${esc(sonraki.id)}">Sıradaki: ${esc(sonraki.id)} ${esc(sonraki.ad)} ›</a>${yon?btn("devam","Yeniden aç"):""}</div>`:""}`;
+  else if(d==="gerekmez")ey=`<div class="muted">Bu adım bu projede uygulanmıyor.</div>${yon?`<div class="row" style="margin-top:8px">${btn("baslamadi","Geri al")}</div>`:""}`;
+  const akis=[["baslamadi","Açık"],["devam","Yürütülüyor"],["onayda","Onayda"],["tamam","Tamam"]],ix=d==="beklemede"?1:akis.findIndex(x=>x[0]===d);
+  return `<div class="row small"><a href="#proje/${P}">← ${esc(p.ad)}</a><span class="sp"></span>
+   ${onceki?`<a class="btn" href="#proje/${P}/adim/${esc(onceki.id)}">‹ ${esc(onceki.id)}</a>`:""}${sonraki?`<a class="btn" href="#proje/${P}/adim/${esc(sonraki.id)}">${esc(sonraki.id)} ›</a>`:""}</div>
+  <div class="small muted" style="margin-top:10px">Aşama ${st.no} · ${esc(st.ad)}</div>
+  <div class="row"><h1>${esc(a.id)} ${esc(a.ad)}</h1></div>
+  <div class="row" style="margin-bottom:6px">${durumBadge(d)}${g?`<span class="badge b-bad">${g} gün gecikti</span>`:""}<span class="badge">Tipik süre: ${esc(a.sure)}</span>${s.sorumluId||s.sorumlu?`<span class="badge b-info">Sorumlu: ${esc(sorumluAd(p,s))}</span>`:`<span class="badge b-warn">Sorumlu atanmadı</span>`}</div>
+  ${d!=="gerekmez"?`<div class="akis">${akis.map(([k,l],j)=>`<span class="ad ${j<ix?"ok":j===ix?"on":""}">${j<ix?"✓ ":""}${l}</span>`).join('<span class="ok-ok">›</span>')}</div>`:""}
+  <div class="two"><div class="grid">
+   <div class="eylem"><h3>Bu adımda ne yapılacak</h3>${ey}</div>
+   <div class="card"><h3>Sorumlu ve tarihler</h3><div class="form">
+     <label class="f">Sorumlu (ekip üyesi)<select data-act="adim" data-id="${P}" data-sid="${A}" data-k="sorumluId" ${yetki(p,"ata")?"":"disabled"}><option value="">Seçilmedi</option>${uyeler.map(([id,v])=>`<option value="${esc(id)}" ${s.sorumluId===id?"selected":""}>${esc(isim(id))} · ${esc(ad(ROLLER,v.rol))}</option>`).join("")}</select></label>
+     <label class="f">Sorumlu kurum<input value="${esc(s.kurum)}" ${att("kurum")} ${yetki(p,"ata")?"":"disabled"} placeholder="Kurum / birim"></label></div>
+     ${!uyeler.length&&yetki(p,"ata")?`<div class="small muted" style="margin-top:6px">Sorumlu seçebilmek için önce <a href="#proje/${P}/ekip">ekibe kişi ekleyin</a>.</div>`:""}
+     <div class="form" style="margin-top:10px">
+     <label class="f">Plan başlangıç<input type="date" value="${esc(pl.bas)}" ${att("plBas")} ${ro}></label>
+     <label class="f">Plan bitiş (son tarih)<input type="date" value="${esc(pl.bit)}" ${att("plBit")} ${ro}></label>
+     <label class="f">Gerçek başlangıç<input type="date" value="${esc(s.gerBas)}" ${att("gerBas")} ${ro}></label>
+     <label class="f">Gerçek bitiş<input type="date" value="${esc(s.gerBit)}" ${att("gerBit")} ${ro}></label></div>
+     ${!s.plBit&&!s.plBas?`<div class="small muted" style="margin-top:8px">Plan tarihleri proje başlangıcından ve tipik süreden otomatik hesaplandı; değiştirebilirsiniz.</div>`:""}
+   </div>
+   <div class="card"><div class="row"><h3 style="margin:0">Belgeler</h3><span class="sp"></span><span class="badge">${belgeler.filter(b=>(bl[b.k]||{}).tamam).length}/${belgeler.length} hazır</span></div>
+     <div class="small muted" style="margin-top:4px">Belgeyi yükleyin (PDF, görsel, CSV, metin; en çok 20 MB) ya da bulut klasörü bağlantısı ekleyin. Yüklenen belge otomatik “hazır” işaretlenir.</div>
+     <div style="margin-top:8px">${belgeler.map(b=>{const x=bl[b.k]||{},ds=x.dosyalar||[];return `<div class="chk ${x.tamam?"done":""}"><input type="checkbox" ${x.tamam?"checked":""} data-act="belge" data-id="${P}" data-sid="${A}" data-b="${b.k}" ${ro}>
+       <div class="t"><span class="badge ${b.tur==="Ç"?"b-acc":""}" style="margin-right:6px">${b.tur==="G"?"Girdi":b.tur==="Ç"?"Çıktı":"Ek"}</span>${esc(b.ad)}
+       ${ds.map((f,j)=>`<div class="dosya">📎 <a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${esc(f.ad)}</a><span class="muted">${esc(isim(f.kim))} · ${esc(zamanTR(f.zaman))}</span>${S.duz&&(f.kim===S.benId||yetki(p,"yonet"))?`<button class="link" data-act="dosyaSil" data-id="${P}" data-sid="${A}" data-b="${b.k}" data-j="${j}" title="Kaldır">✕</button>`:""}</div>`).join("")}
+       ${S.duz&&S.assets?`<label class="small" style="display:inline-flex;gap:6px;align-items:center;margin-top:4px;cursor:pointer;color:var(--accent);font-weight:600">⬆ Dosya yükle<input type="file" accept="${DOSYA_TUR}" data-act="yukle" data-id="${P}" data-sid="${A}" data-b="${b.k}" style="display:none"></label>`:""}
+       ${x.link?`<div class="small"><a href="${esc(/^https?:\/\//.test(x.link)?x.link:"#")}" target="_blank" rel="noopener">Belgeyi aç</a></div>`:""}
+       ${S.duz?`<details class="small" style="margin-top:2px"><summary class="muted" style="cursor:pointer">${x.link?"Bağlantıyı değiştir":"Bağlantı ekle"}</summary><input style="margin-top:4px;width:100%" placeholder="https://… (Drive, SharePoint vb.)" value="${esc(x.link)}" data-act="belgeLink" data-id="${P}" data-sid="${A}" data-b="${b.k}"></details>`:""}</div></div>`}).join("")}</div>
+     ${S.duz?`<form class="row" data-form="ekBelge" data-id="${P}" data-sid="${A}" style="margin-top:10px;flex-wrap:nowrap"><input name="ad" placeholder="Belge ekle" style="flex:1"><button>Ekle</button></form>`:""}</div>
+   <div class="card"><div class="row"><h3 style="margin:0">Alt görevler</h3><span class="sp"></span>${ag.length?`<span class="badge">${ag.filter(x=>x.tamam).length}/${ag.length}</span>`:""}</div>
+     <div style="margin-top:8px">${ag.map((x,j)=>`<div class="chk ${x.tamam?"done":""}"><input type="checkbox" ${x.tamam?"checked":""} data-act="alt" data-id="${P}" data-sid="${A}" data-j="${j}" ${ro}><div class="t">${esc(x.ad)}${x.sorumlu?` <span class="small muted">· ${esc(x.sorumlu)}</span>`:""}</div>${S.duz?`<button class="link" data-act="altSil" data-id="${P}" data-sid="${A}" data-j="${j}" title="Sil">✕</button>`:""}</div>`).join("")||`<div class="small muted">Henüz alt görev yok.</div>`}</div>
+     ${S.duz?`<form class="row" data-form="alt" data-id="${P}" data-sid="${A}" style="margin-top:10px"><input name="ad" placeholder="Alt görev" style="flex:2;min-width:140px" required><input name="sorumlu" placeholder="Sorumlu" style="flex:1;min-width:100px"><button>Ekle</button></form>`:""}</div>
+   <div class="card"><h3>Notlar</h3><textarea ${att("not")} ${ro} placeholder="Bu adımla ilgili notlar">${esc(s.not)}</textarea></div>
+   <div class="card"><h3>Yorumlar</h3>${yorumlar.map(y=>`<div class="yorum"><div class="row"><span class="who">${esc(isim(y.yazar))}</span><span class="when">${esc(new Date(y.zaman).toLocaleString("tr-TR"))}</span></div><div>${esc(y.metin)}</div></div>`).join("")||`<div class="small muted">Henüz yorum yok.</div>`}
+     ${yetki(p,"yorum")?`<form data-form="yorum" data-id="${P}" data-sid="${A}" style="margin-top:10px"><textarea name="metin" required placeholder="Yorum yazın"></textarea><div class="row" style="margin-top:6px"><span class="sp"></span><button class="pri">Gönder</button></div></form>`:""}</div>
+  </div>
+  <div class="grid">
+   ${p.yonetisim&&a.stage===3?`<div class="flag info"><b>${esc(ad(MODEL,p.yonetisim))}:</b> ${esc(MODEL_NOT[p.yonetisim]||"")}</div>`:""}
+   ${u&&u.araziTip==="kira"&&a.stage===5?`<div class="flag info">Bu ülkede arazi tapu yerine uzun süreli kira ile edinilir: bina mülkiyeti yatırımcıda kalır, kira hakkı krediye rehin verilebilir.</div>`:""}
+   ${u&&u.kullanAy&&["8.4","9.3","9.4"].includes(a.id)?`<div class="flag">Kullan ya da kaybet: ${esc(u.ad)}'da yatırıma ${esc(u.kullanAy)} ay içinde başlanmazsa arsa hakkı geri alınabilir.</div>`:""}
+   <div class="card"><h3>${esc(u?u.ad:"Bu ülke")} için uyarlama</h3>
+     ${unote?`<div class="flag info">${esc(unote)}</div>`:`<div class="flag">Bu adımın ${esc(u?u.ad:"bu ülke")} karşılığı henüz yazılmadı. Aşağıya ekleyin; aynı ülkedeki bütün projeler görür.</div>`}
+     ${S.yazabilir&&rolum(p)&&rolum(p)!=="izleyici"&&u?`<details style="margin-top:10px" ${unote?"":"open"}><summary class="small muted" style="cursor:pointer">${unote?"Notu düzenle":"Not yaz"}</summary><label class="f" style="margin-top:6px">Bu ülkede nasıl işliyor?<textarea data-act="unot" data-id="${esc(u.id)}" data-sid="${A}">${esc(unote)}</textarea></label></details>`:""}</div>
+   <div class="card"><h3>Adım geçmişi</h3>${gecmis.length?gecmis.slice(0,12).map(o=>`<div class="olay"><span class="when">${esc(zamanTR(o.zaman))}</span><span><b>${esc(isim(o.kim))}</b> ${esc(o.metin)}</span></div>`).join(""):`<div class="small muted">Henüz hareket yok.</div>`}</div>
+   <div class="card kv"><h3 style="margin:0">Rehber</h3>
+     <div><b>Amaç</b>${esc(a.amac)}</div><div><b>Sorumlu ve paydaşlar</b>${esc(a.paydas)}</div>
+     <div><b>Girdi belgeler</b>${esc(a.girdi)}</div><div><b>Çıktı ve onay</b>${esc(a.cikti)}</div>
+     <div><b>Yasal dayanak (Türkiye)</b>${esc(a.dayanak)}</div><div><b>Tipik riskler</b>${esc(a.risk)}</div></div>
+  </div></div>`;
+}
+
+/* ---------- Ekip ve yetkiler ---------- */
+function vEkip(p){
+  const P=esc(p.id),yon=yetki(p,"yonet"),uy=Object.entries(p.uyeler||{});
+  const say=id=>ADIMLAR.filter(a=>ad_(p,a.id).sorumluId===id&&!bitti(ad_(p,a.id).durum)).length;
+  let h=`<p class="sub">Projeye kimlerin katıldığını ve her birinin ne yapabileceğini buradan yönetirsiniz. Adım sorumluları yalnız kendilerine atanan adımları yürütür; adımı onaylayıp kapatan onay kurulu ya da proje yöneticisidir.</p>
+  <div class="two"><div class="card"><div class="row"><h3 style="margin:0">Ekip</h3><span class="sp"></span><span class="badge">${uy.length} kişi</span></div>
+   <div style="margin-top:8px">${uy.length?uy.map(([id,v])=>`<div class="uye"><span style="flex:1;min-width:160px"><b>${esc(isim(id))}</b>${id===S.benId?` <span class="badge b-acc">Siz</span>`:""}<div class="small muted">${say(id)} açık adım</div></span>
+     ${yon?`<select data-act="rol" data-id="${P}" data-uid="${esc(id)}">${ROLLER.map(([k,l])=>`<option value="${k}" ${v.rol===k?"selected":""}>${esc(l)}</option>`).join("")}</select><button class="link" data-act="uyeSil" data-id="${P}" data-uid="${esc(id)}" title="Ekipten çıkar">✕</button>`:`<span class="badge">${esc(ad(ROLLER,v.rol))}</span>`}</div>`).join(""):`<div class="small muted">Henüz ekip üyesi yok. Üye eklenene kadar bu sayfayı düzenleyebilen herkes proje yöneticisi sayılır.</div>`}</div>
+   ${yon?`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><h3>Kişi ekle</h3>
+     <div class="form"><label class="f">Ad veya e-posta ile arayın<input id="uyeAra" data-id="${P}" placeholder="Ör. Ahmet" autocomplete="off"></label>
+     <label class="f">Rol<select id="uyeRol">${ROLLER.map(([k,l])=>`<option value="${k}" ${k==="sorumlu"?"selected":""}>${esc(l)}</option>`).join("")}</select></label></div>
+     <div id="araSonuc" style="margin-top:8px"></div>
+     <div class="small muted" style="margin-top:8px">Eklediğiniz kişinin platformu açabilmesi için sayfanın paylaşım menüsünden davet edilmiş olması gerekir. Değişiklik yapacak kişileri “Katkıda bulunan” veya üstü olarak paylaşın.</div></div>`:""}
+  </div>
+  <div class="card"><h3>Roller ne yapabilir?</h3>${ROLLER.map(([k,l])=>`<div style="margin-bottom:8px"><b>${esc(l)}</b><div class="small muted">${esc(ROL_ACIK[k])}</div></div>`).join("")}</div></div>
+  <h2>Yetki tablosu</h2><div class="card tw"><table class="mx"><thead><tr><th>Yetki</th>${ROLLER.map(([,l])=>`<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${YETKI_MX.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${v?'<span style="color:var(--ok);font-weight:700">✓</span>':'<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return h;
+}
+async function uyeAra(inp){
+  const q=inp.value.trim(),box=$("#araSonuc");if(!box)return;
+  if(!S.user||!S.user.search){box.innerHTML=`<div class="small muted">Kişi arama bu görünümde kullanılamıyor.</div>`;return}
+  const r=await S.user.search(q);const p=proje(inp.dataset.id);if(!p||!$("#araSonuc"))return;
+  const var_=p.uyeler||{};
+  box.innerHTML="";
+  if(!r.length){box.innerHTML=`<div class="small muted">${q?"Eşleşen kişi bulunamadı.":"Aramak için yazın."}</div>`;return}
+  for(const k of r){S.isimler[k.id]=k.name||"";const row=document.createElement("div");row.className="uye";
+    const img=document.createElement("img");img.className="av";img.src=k.avatarUrl||"";img.alt="";
+    const nm=document.createElement("span");nm.style.flex="1";nm.textContent=(k.name||"İsimsiz")+(k.isMe?" (siz)":"");
+    const bt=document.createElement("button");
+    if(var_[k.id]){bt.textContent="Ekipte";bt.disabled=true}else{bt.textContent="Ekle";bt.className="pri";bt.dataset.act="uyeEkle";bt.dataset.id=p.id;bt.dataset.uid=k.id}
+    row.append(img,nm,bt);box.appendChild(row)}
+}
+
+/* ---------- Belgeler ---------- */
+function vBelgeler(p){
+  const P=esc(p.id),f=S.bfiltre||"hepsi";let top=0,haz=0,dos=0,sat="";
+  for(const st of SABLON){let ic="";
+    for(const a of st.adimlar){const s=ad_(p,a.id);if(s.durum==="gerekmez")continue;const bl=s.belgeler||{};
+      for(const b of belgeListesi(p,a)){const x=bl[b.k]||{},ds=x.dosyalar||[];top++;if(x.tamam)haz++;dos+=ds.length;
+        if(f==="eksik"&&x.tamam)continue;if(f==="dosya"&&!ds.length&&!x.link)continue;
+        ic+=`<tr><td class="small"><a href="#proje/${P}/adim/${esc(a.id)}">${esc(a.id)}</a></td><td>${esc(b.ad)}<div class="small muted">${b.tur==="G"?"Girdi":b.tur==="Ç"?"Çıktı":"Ek"}</div></td>
+        <td>${x.tamam?`<span class="badge b-ok">Hazır</span>`:`<span class="badge">Eksik</span>`}</td>
+        <td class="small">${ds.map(d=>`<div>📎 <a href="/_blob/${esc(d.id)}" target="_blank" rel="noopener">${esc(d.ad)}</a> <span class="muted">${esc(isim(d.kim))}, ${esc(zamanTR(d.zaman))}</span></div>`).join("")}${x.link&&/^https?:\/\//.test(x.link)?`<div>🔗 <a href="${esc(x.link)}" target="_blank" rel="noopener">Bağlantı</a></div>`:""}${!ds.length&&!x.link?'<span class="muted">—</span>':""}</td></tr>`}}
+    if(ic)sat+=`<tr><td colspan="4" style="background:var(--panel2);font-weight:600">${st.no}. ${esc(st.ad)}</td></tr>`+ic}
+  return `<p class="sub">Projenin bütün belgeleri, adım adım. Belgeyi ilgili adımın sayfasından yüklersiniz; burada hepsi tek listede görünür.</p>
+  <div class="grid kpis">${kpi(top,"Gerekli belge")}${kpi(haz,"Hazır")}${kpi(top-haz,"Eksik",top-haz?"warn":"")}${kpi(dos,"Yüklenen dosya")}</div>
+  <div class="chips" style="margin-top:14px">${[["hepsi","Hepsi"],["eksik","Eksik olanlar"],["dosya","Dosyası olanlar"]].map(([k,l])=>`<button data-act="bfiltre" data-v="${k}" class="${f===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="card tw" style="padding:0"><table><thead><tr><th>Adım</th><th>Belge</th><th>Durum</th><th>Dosya / bağlantı</th></tr></thead><tbody>${sat||`<tr><td colspan="4" class="muted">Bu filtrede belge yok.</td></tr>`}</tbody></table></div>`;
+}
+
+/* ---------- Hareketler ---------- */
+function vGecmis(p){
+  const L=[...S.olaylar].sort((x,y)=>x.zaman<y.zaman?1:-1);
+  return `<p class="sub">Projede kim neyi ne zaman yaptı: adım başlatma, onaya gönderme, onay, geri gönderme, belge yükleme, ekip değişiklikleri.</p>
+  <div class="card">${L.length?L.slice(0,200).map(o=>`<div class="olay"><span class="when">${esc(zamanTR(o.zaman))}</span><span><b>${esc(isim(o.kim))}</b> ${o.sid?`<a href="#proje/${esc(p.id)}/adim/${esc(o.sid)}">${esc(o.sid)}</a> `:""}${esc(o.metin)}</span></div>`).join(""):`<div class="small muted">Henüz hareket yok.</div>`}</div>`;
+}
+
+/* ---------- Zaman çizelgesi ---------- */
+function vGantt(p){
+  if(!p.baslangic)return `<div class="empty">Zaman çizelgesi için proje başlangıç tarihini girin.</div>`;
+  const PX=12, bas=p.baslangic; let son=bas;
+  const satir=[];for(const st of [...SABLON].sort((a,b)=>a.bas-b.bas||a.no-b.no)){satir.push({st});for(const a of st.adimlar){const pl=plan(p,a);if(pl.bit>son)son=pl.bit;const s=ad_(p,a.id);if(s.gerBit&&s.gerBit>son)son=s.gerBit;satir.push({a,pl,s})}}
+  if(BUGUN()>son)son=BUGUN();
+  const gun=gunFark(bas,son)+60, W=Math.max(600,Math.round(gun/30.44*PX)), x=dt=>Math.max(0,gunFark(bas,dt)/30.44*PX);
+  const y0=new Date(bas+"T00:00:00Z").getUTCFullYear(),y1=new Date(son+"T00:00:00Z").getUTCFullYear();
+  let yil="";for(let y=y0;y<=y1+1;y++){const xx=x(`${y}-01-01`);if(xx>0&&xx<W)yil+=`<span class="gyear" style="left:${xx}px"><span style="position:absolute;top:4px;left:4px">${y}</span></span>`}
+  const tx=x(BUGUN());
+  return `<div class="row small muted" style="margin-bottom:8px"><span><span class="badge" style="background:var(--plan)">&nbsp;</span> Plan</span><span><span class="badge" style="background:var(--accent)">&nbsp;</span> Gerçekleşen</span><span><span class="badge" style="background:var(--bad)">&nbsp;</span> Gecikmede</span><span>Kırmızı çizgi: bugün</span></div>
+  <div class="gantt"><div class="gin" style="width:${W+230}px">
+   <div class="grow ghead"><div class="glab" style="background:var(--panel)">Adım</div><div class="gtrack" style="width:${W}px">${yil}</div></div>
+   ${satir.map(r=>r.st?`<div class="grow stg"><div class="glab">${r.st.no}. ${esc(r.st.ad)}</div><div class="gtrack" style="width:${W}px">${yil.replace(/<span style="position.*?<\/span>/g,"")}</div></div>`:
+     (()=>{const {a,pl,s}=r,g=gecikme(p,a),acB=s.gerBas,acE=s.gerBit||(s.durum==="devam"&&acB?BUGUN():"");
+      return `<a class="grow" href="#proje/${esc(p.id)}/adim/${esc(a.id)}" style="text-decoration:none;color:inherit"><div class="glab" title="${esc(a.ad)}"><span class="dot d-${s.durum||"baslamadi"}" style="margin-right:6px"></span>${esc(a.id)} ${esc(a.ad)}</div><div class="gtrack" style="width:${W}px">
+       <span class="gtoday" style="left:${tx}px"></span>
+       <span class="gbar pl ${g?"late":""}" style="left:${x(pl.bas)}px;width:${Math.max(4,x(pl.bit)-x(pl.bas))}px;${g?"opacity:.55":""}"></span>
+       ${acB&&acE?`<span class="gbar ac" style="left:${x(acB)}px;width:${Math.max(4,x(acE)-x(acB))}px"></span>`:""}</div></a>`})()).join("")}
+  </div></div>
+  <p class="small muted">Plan çubukları, her adımın tipik süresinden ve proje başlangıcından otomatik hesaplanır; bir adımın plan tarihlerini adım sayfasından değiştirebilirsiniz. Gerçekleşen çubuk, adım “Devam ediyor” yapıldığında başlar.</p>`;
+}
+
+/* ---------- Kapılar ---------- */
+function vKapilar(p){
+  return `<p class="sub">Her kapı, kapsadığı aşamaların bütün adımları tamamlanınca (veya “bu projede yok” işaretlenince) onaylanabilir. Kapı onaylanmadan sonraki aşamalar kilitli görünür.</p>`+Object.keys(KAPI_KAPSAM).map(k=>{
+    const r=(p.kapilar||{})[k]||{},eks=kapiHazir(p,k),P=esc(p.id),att=f=>`data-act="kapi" data-id="${P}" data-kid="${k}" data-k="${f}"`;
+    return `<div class="card" style="margin-top:12px"><div class="row"><span class="badge" style="background:var(--ink);color:var(--bg)">${k}</span><h3 style="margin:0;flex:1">${esc(KAPI_AD[k])}</h3>
+     ${r.karar?`<span class="badge ${r.karar==="red"?"b-bad":"b-ok"}">${esc(ad(KARAR,r.karar))}</span>`:eks.length?`<span class="badge">${eks.length} adım eksik</span>`:`<span class="badge b-acc">Onaya hazır</span>`}</div>
+     <div class="small muted" style="margin:6px 0 10px">Kapsadığı aşamalar: ${KAPI_KAPSAM[k].map(n=>`${n}. ${esc(STAGE[n].ad)}`).join(", ")}</div>
+     ${(KAPI_SART[k]||[]).map((t,i)=>`<label class="row" style="flex-wrap:nowrap;align-items:flex-start;margin-bottom:10px"><input type="checkbox" ${((r.sartlar||{})["s"+i])?"checked":""} data-act="kapiSart" data-id="${P}" data-kid="${k}" data-i="${i}" ${RO()}><span><b>Kapı şartı:</b> ${esc(t)}</span></label>`).join("")}
+     ${eks.length?`<div class="flag" style="margin-bottom:10px">Eksik adımlar: ${eks.map(a=>`<a href="#proje/${P}/adim/${esc(a.id)}">${esc(a.id)}</a>`).join(", ")}</div>`:""}
+     <div class="form"><label class="f">Karar${sel("karar",KARAR,r.karar||"",att("karar"),eks.length||sartEksik(p,k).length?["onay","kosullu"]:[])}</label>
+      <label class="f">Onaylayan<input value="${esc(r.onaylayan)}" ${att("onaylayan")} ${RO()} placeholder="Kişi / kurul"></label>
+      <label class="f">Karar tarihi<input type="date" value="${esc(r.tarih)}" ${att("tarih")} ${RO()}></label></div>
+     <label class="f" style="margin-top:10px">Karar notu / koşullar<textarea ${att("not")} ${RO()}>${esc(r.not)}</textarea></label></div>`}).join("");
+}
+
+/* ---------- Bölge değer raporu ---------- */
+function vDeger(p){
+  const dv=p.deger||{},P=esc(p.id);
+  return `<p class="sub">Bölgenin ülkeye kattığı değer; başlangıçta, 3. ve 5. yılda ölçülür ve her yıl “Bölge Değer Raporu” olarak yayımlanır.</p>
+  <div class="card tw"><table><thead><tr><th>Boyut</th><th>Gösterge</th><th>Başlangıç</th><th>3. yıl</th><th>5. yıl</th></tr></thead><tbody>${GOSTERGE.map((g,i)=>{const x=dv["g"+i]||{};return `<tr><td><b>${esc(g.boyut)}</b><div class="small muted">Türkiye: ${esc(g.tr)}</div></td><td class="small">${esc(g.gosterge)}<div class="muted">Kaynak: ${esc(g.kaynak)}</div></td>
+   ${["t0","y3","y5"].map(k=>`<td><input style="width:110px" value="${esc(x[k])}" data-act="deger" data-id="${P}" data-g="g${i}" data-k="${k}" ${RO()}></td>`).join("")}</tr>`}).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Ayarlar ---------- */
+function vAyarlar(p){
+  const P=esc(p.id),att=k=>`data-act="proje" data-id="${P}" data-k="${k}"`;
+  return `<div class="card"><div class="form">
+   <label class="f">Proje adı<input value="${esc(p.ad)}" ${att("ad")} ${RO()}></label>
+   <label class="f">Şehir / bölge<input value="${esc(p.sehir)}" ${att("sehir")} ${RO()}></label>
+   <label class="f">Proje tipi${sel("tip",PROJE_TIP.map(t=>[t,t]),p.tip,att("tip"))}</label>
+   <label class="f">Alan (ha)<input type="number" value="${esc(p.alanHa)}" ${att("alanHa")} ${RO()}></label>
+   <label class="f">Başlangıç tarihi<input type="date" value="${esc(p.baslangic)}" ${att("baslangic")} ${RO()}></label>
+   <label class="f">Proje durumu${sel("durum",PDURUM,p.durum||"aktif",att("durum"))}</label>
+   <label class="f">Yönetişim modeli${sel("yonetisim",MODEL,p.yonetisim||"",att("yonetisim"))}</label></div>
+   <label class="f" style="margin-top:10px">Proje notu<textarea ${att("not")} ${RO()}>${esc(p.not)}</textarea></label></div>
+  ${S.duz?`<div class="row" style="margin-top:12px"><span class="sp"></span>${S.silOnay===p.id?`<span class="small">Proje ve bütün adım kayıtları silinecek.</span><button class="danger" data-act="psil" data-id="${P}">Evet, sil</button><button data-act="vazgec">Vazgeç</button>`:`<button class="danger" data-act="silSor" data-id="${P}">Projeyi sil</button>`}</div>`:""}`;
+}
+
+/* ---------- Ülkeler ---------- */
+function vUlkeler(){
+  return `<h1>Ülkeler</h1><p class="sub">Her ülkenin profili ve adım adım uyarlama notları. Bir ülkede yazılan not, o ülkedeki bütün projelerin ilgili adımında görünür.</p>
+  ${S.yazabilir?`<div class="card"><h3>Ülke ekle</h3><form id="yeniUlke" class="form">
+   <label class="f">Ülke adı<input name="ad" required></label><label class="f">Kısa kod<input name="kod" required placeholder="ör. KG" pattern="[A-Za-z0-9-]{2,12}"></label>
+   <label class="f">Öncelik${sel("oncelik",ONCELIK,"2")}</label><label class="f">Aşama${sel("asama",ASAMA,"temas")}</label><div><button class="pri">Ekle</button></div></form></div>`:""}
+  <h2>Tüm ülkeler</h2>${S.ulkeler.length?`<div class="card tw"><table><thead><tr><th>Ülke</th><th>Öncelik</th><th>Aşama</th><th>Önerilen model</th><th>Risk</th><th>Profil</th><th>Adım notları</th><th>Proje</th></tr></thead><tbody>${
+   [...S.ulkeler].sort((a,b)=>ONCELIK.findIndex(x=>x[0]===a.oncelik)-ONCELIK.findIndex(x=>x[0]===b.oncelik)||String(a.ad).localeCompare(b.ad,"tr")).map(u=>{
+    const pr=u.profil||{},dolu=PROFIL_ALANLARI.filter(([k])=>pr[k]&&pr[k].deger).length,an=Object.values(u.adimNotlari||{}).filter(Boolean).length;
+    return `<tr class="clk" data-href="#ulke/${esc(u.id)}"><td><b>${esc(u.ad)}</b></td><td>${esc(ad(ONCELIK,u.oncelik))}</td><td>${esc(ad(ASAMA,u.asama||"temas"))}</td><td class="small">${u.giris?esc(u.giris.model):u.model?esc(ad(MODEL,u.model)):"—"}</td><td class="small">${u.giris?esc(u.giris.risk):"—"}</td><td class="small">${dolu}/10${u.arastirma?` <span class="badge b-info">Araştırma</span>`:""}</td><td class="small">${an}/${ADIMLAR.length}</td><td>${S.projeler.filter(p=>p.ulke===u.id).length||"—"}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">Henüz ülke yok.</div>`}`;
+}
+function vUlke(id){
+  const u=ulke(id); if(!u)return S.hazir.u?`<div class="empty">Ülke bulunamadı.</div>`:`<div class="empty">Yükleniyor…</div>`;
+  const pr=u.profil||{},ro=RO(),an=u.adimNotlari||{},ar=u.arastirma||{},U=esc(u.id),att=k=>`data-act="ulke" data-id="${U}" data-k="${k}"`;
+  return `<div class="row small"><a href="#ulkeler">← Ülkeler</a></div><h1 style="margin-top:6px">${esc(u.ad)}</h1><p class="sub">Ülke profili, araştırma bulguları ve adım uyarlamaları. Bu ülkede açılan her proje bu bilgileri kullanır.</p>
+  <div class="card"><div class="form"><label class="f">Öncelik${sel("o",ONCELIK,u.oncelik,att("oncelik"))}</label>
+   <label class="f">Model aktarım aşaması${sel("a",ASAMA,u.asama||"temas",att("asama"))}</label>
+   <label class="f">Önerilen yönetişim modeli${sel("m",MODEL,u.model||"",att("model"))}</label>
+   <label class="f">Arazi edinimi${sel("t",ARAZI,u.araziTip||"",att("araziTip"))}</label>
+   <label class="f">Kullan ya da kaybet süresi (ay)<input type="number" min="0" value="${esc(u.kullanAy)}" ${att("kullanAy")} ${ro}></label></div>
+   ${u.model?`<div class="flag info" style="margin-top:10px">${esc(MODEL_NOT[u.model]||"")}</div>`:""}
+   <label class="f" style="margin-top:10px">Not<textarea ${att("not")} ${ro}>${esc(u.not)}</textarea></label></div>
+  ${u.giris?`<div class="card" style="margin-top:12px;border-color:var(--accent)"><h3>Önerilen giriş stratejisi</h3><div class="kv"><div><b>Önerilen model</b>${esc(u.giris.model)}</div><div><b>Somut ilk adım</b>${esc(u.giris.ilkAdim)}</div><div><b>Risk</b>${esc(u.giris.risk)}</div></div></div>`:""}
+  ${Object.keys(ar).length?`<h2>Araştırma bulguları</h2><div class="card" style="padding:4px 16px">${ARASTIRMA.filter(([k])=>ar[k]).map(([k,l],i)=>`<details class="ar" ${i<2?"open":""}><summary>${esc(l)}</summary>${md(ar[k])}</details>`).join("")}
+   ${u.kaynakDosya?`<div class="small muted" style="padding:8px 0">Kaynak: ülke araştırması, ${esc(u.kaynakDosya)} (27.10.2026). “Teyit gerekli” işaretli bilgiler resmi metinden doğrulanmalı.</div>`:""}</div>`:""}
+  <h2>Profil</h2><div class="card prof">${PROFIL_ALANLARI.map(([k,l,ac])=>{const f=pr[k]||{};return `<div class="pf" style="grid-template-columns:200px 1fr"><div><b>${esc(l)}</b><div class="small muted">${esc(ac)}</div><div style="margin-top:6px">${sel("pd",PD,f.durum||(f.deger?"teyit":"yok"),`data-act="profil" data-id="${U}" data-k="${k}" data-f="durum"`)}</div></div>
+   <div>${f.deger?md(f.deger):`<div class="small muted">Henüz bilgi yok.</div>`}${S.yazabilir?`<details class="small"><summary class="muted" style="cursor:pointer">${f.deger?"Düzenle":"Bilgi ekle"}</summary><textarea style="margin-top:6px;min-height:140px" data-act="profil" data-id="${U}" data-k="${k}" data-f="deger">${esc(f.deger)}</textarea></details>`:""}</div></div>`}).join("")}</div>
+  <h2>Adım uyarlamaları</h2><div class="card" style="padding:0">${SABLON.map(st=>`<div class="srow" style="background:var(--panel2)"><b>${st.no}. ${esc(st.ad)}</b></div>${st.adimlar.map(a=>`<details class="rh"><summary><span class="sid" style="width:34px;color:var(--muted)">${esc(a.id)}</span><span style="flex:1">${esc(a.ad)}</span>${an[a.id]?`<span class="badge b-ok">Yazıldı</span>`:`<span class="badge b-warn">Eksik</span>`}</summary>
+   <div class="kv"><textarea data-act="unot" data-id="${U}" data-sid="${esc(a.id)}" ${ro} placeholder="Bu adım ${esc(u.ad)}'da nasıl işliyor?">${esc(an[a.id])}</textarea></div></details>`).join("")}`).join("")}</div>
+  ${S.yazabilir&&!S.projeler.some(p=>p.ulke===u.id)?`<div class="row" style="margin-top:12px"><span class="sp"></span>${S.silOnay===u.id?`<button class="danger" data-act="usil" data-id="${U}">Evet, sil</button><button data-act="vazgec">Vazgeç</button>`:`<button class="danger" data-act="silSor" data-id="${U}">Ülkeyi sil</button>`}</div>`:""}`;
+}
+
+/* ---------- Rehber ve Hakkında ---------- */
+function vRehber(){
+  return `<div class="flag info" style="margin-bottom:12px">Bu sayfa yalnız okuma içindir. Adımları yürütmek için <a href="#pano">Kurulum</a> ekranından projeye girin.</div><h1>Süreç rehberi</h1><p class="sub">Bir sanayi bölgesinin fikirden işletmeye kadar 10 aşaması ve 44 adımı. Her projede bu adımlar görev listesine dönüşür. Yasal dayanaklar Türkiye örneğidir; ülke farkları ülke sayfalarında tutulur.</p>
+  ${SABLON.map(st=>`<section class="stage"><div class="sh"><span class="no ${st.paralel?"par":""}">${st.no}</span><div style="flex:1"><b>${esc(st.ad)}</b><div class="small muted">${esc(st.etiket)} · ${esc(st.sure)}</div></div></div>
+   ${st.adimlar.map(a=>`<details class="rh"><summary><span class="sid" style="width:34px;color:var(--muted)">${esc(a.id)}</span><span style="flex:1">${esc(a.ad)}</span><span class="badge">${esc(a.sure)}</span></summary>
+    <div class="kv"><div><b>Amaç</b>${esc(a.amac)}</div><div><b>Sorumlu ve paydaşlar</b>${esc(a.paydas)}</div><div><b>Girdi belgeler</b>${esc(a.girdi)}</div><div><b>Çıktı ve onay</b>${esc(a.cikti)}</div><div><b>Yasal dayanak (Türkiye)</b>${esc(a.dayanak)}</div><div><b>Tipik riskler</b>${esc(a.risk)}</div><div><b>Geçiş şartı</b>${esc(a.gecis)}</div></div></details>`).join("")}
+   ${st.kapi?`<div class="gate"><span class="g">${st.kapi}</span><span>${esc(KAPI_AD[st.kapi])}</span></div>`:""}</section>`).join("")}`;
+}
+function vHakkinda(){
+  const st=(v,l)=>`<div class="card"><div class="big">${v}</div><div class="muted small">${l}</div></div>`;
+  return `<section class="hero"><span class="badge b-acc">Sanayi bölgesi ile kalkınma</span><h1>Bir ülkenin sanayisi, doğru kurulmuş bir bölgeden büyür.</h1>
+  <p>Organize sanayi bölgeleri altyapıyı, izinleri, eğitimi ve finansmanı tek yerde toplayarak küçük üreticiyi büyük üretim gücüne dönüştürür. Bölgekur, bir bölgenin fikirden işletmeye kadar her adımını takip eder ve her ülkenin koşullarına göre uyarlar.</p><p class="small"><a href="#rehber">10 modül ve 44 adımın açıklamalı listesi (okuma rehberi)</a></p></section>
+  <div class="grid kpis">${st("191 → 416","Türkiye'de OSB sayısı, 2002'den bugüne")}${st("2,7 milyon","OSB'lerde çalışan kişi")}${st("600 / 1.000","en büyük sanayi kuruluşundan OSB'de üretenler")}</div>
+  <h2>Rakamlarla hikâyeler</h2><div class="grid cols">${HIKAYE.map((h,i)=>`<div class="card"><span class="badge b-acc">${i+1}</span><h3 style="margin-top:8px">${esc(h.b)}</h3><div class="muted small">${esc(h.t)}</div>
+   <div class="src">${h.u.map((u,j)=>`<a href="${esc(u)}" target="_blank" rel="noopener">Kaynak ${h.u.length>1?j+1:""}</a>`).join(" · ")}${h.n?" "+esc(h.n):""}</div></div>`).join("")}</div>
+  <h2>Bir bölgenin ülkeye kattığı değer nasıl ölçülür?</h2><p class="muted">Her projede başlangıçta, 3. ve 5. yılda ölçülen gösterge seti. Projelerin “Bölge değer raporu” sekmesinde doldurulur.</p>
+  <div class="card tw"><table><thead><tr><th>Boyut</th><th>Gösterge</th><th>Türkiye referansı</th></tr></thead><tbody>${GOSTERGE.map(g=>`<tr><td><b>${esc(g.boyut)}</b></td><td class="small">${esc(g.gosterge)}</td><td class="small">${esc(g.tr)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Yönlendirme ---------- */
+function rota(){const h=(location.hash||"#pano").slice(1).split("/").map(decodeURIComponent);return {ad:h[0]||"pano",a:h[1],b:h[2],c:h[3]}}
+function render(){
+  const r=rota(),app=$("#app"),odak=document.activeElement;
+  document.querySelectorAll("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1);a.classList.toggle("on",k===r.ad||(k==="projeler"&&r.ad==="proje")||(k==="ulkeler"&&r.ad==="ulke"))});
+  if(odak&&odak.dataset&&(odak.tagName==="TEXTAREA"||(odak.tagName==="INPUT"&&!["date","checkbox"].includes(odak.type)))&&(odak.dataset.act||odak.closest("form"))&&app.contains(odak)){S.bekleyen=true;return}
+  S.bekleyen=false;S.duz=S.yazabilir;
+  if(r.ad!=="proje")yorumAbone(null);
+  if(!S.db&&!["rehber","hakkinda"].includes(r.ad)){app.innerHTML=`<div class="empty">${esc(S.hata||"Veri bağlantısı kuruluyor…")} <a href="#rehber">Süreç rehberini</a> yine de görüntüleyebilirsiniz.</div>`;return}
+  const y=window.scrollY;
+  app.innerHTML=r.ad==="projeler"?vProjeler():r.ad==="proje"?vProje(r.a,r.b,r.c):r.ad==="ulkeler"?vUlkeler():r.ad==="ulke"?vUlke(r.a):r.ad==="rehber"?vRehber():r.ad==="hakkinda"?vHakkinda():vPano();
+  window.scrollTo(0,y);
+}
+let sonHash=location.hash;
+window.addEventListener("hashchange",()=>{S.silOnay=null;const eski=sonHash.split("/").slice(0,2).join("/"),yeni=location.hash.split("/").slice(0,2).join("/");sonHash=location.hash;if(eski!==yeni||location.hash.includes("/adim/"))window.scrollTo(0,0);render()});
+
+/* ---------- Yorumlar ---------- */
+function yorumAbone(pid){
+  if(S.yorumPid===pid||!S.db)return;
+  if(S.yorumSub){S.yorumSub();S.yorumSub=null}
+  if(S.olaySub){S.olaySub();S.olaySub=null}
+  S.yorumPid=pid;S.yorumlar=[];S.olaylar=[];
+  if(!pid)return;
+  S.yorumSub=S.db.collection("projeler/"+pid+"/yorumlar").onSnapshot(s=>{S.yorumlar=s.docs.map(d=>({id:d.id,...d.data()}));isimCoz();render()},e=>console.error(e));
+  S.olaySub=S.db.collection("projeler/"+pid+"/olaylar").onSnapshot(s=>{S.olaylar=s.docs.map(d=>({id:d.id,...d.data()}));isimCoz();render()},e=>console.error(e));
+}
+async function isimCoz(){
+  if(!S.user||!S.user.profiles)return;
+  const ham=[...S.yorumlar.map(y=>y.yazar),...S.olaylar.map(o=>o.kim)];
+  for(const p of S.projeler){ham.push(...Object.keys(p.uyeler||{}));for(const s of Object.values(p.adimlar||{})){ham.push(s.sorumluId,(s.onay||{}).kim,(s.onayIstek||{}).kim);for(const b of Object.values(s.belgeler||{}))for(const f of (b.dosyalar||[]))ham.push(f.kim)}}
+  const ids=[...new Set(ham.filter(Boolean))].filter(i=>!(i in S.isimler));
+  if(!ids.length)return;
+  try{const r=await S.user.profiles(ids);const arr=Array.isArray(r)?r:Object.values(r||{});for(const p of arr)if(p&&p.id)S.isimler[p.id]=p.name||"";render()}catch(e){}
+}
+
+/* ---------- Durum geçişleri ---------- */
+function durumYap(p,sid,v){
+  const s=ad_(p,sid),a=ADIM[sid],now=new Date().toISOString(),patch={durum:v};let met=OLAY_MET[v];
+  if(v==="devam"){if(!s.gerBas)patch.gerBas=BUGUN();if(s.durum==="tamam"){patch.gecisOk=false;patch.gerBit="";met=OLAY_MET.yeniden}}
+  if(v==="onayda"){const ek=eksikler(p,a);if(ek.length){toast("Onaya göndermek için eksikler var: "+ek[0]+(ek.length>1?` (+${ek.length-1})`:""));return}patch.onayIstek={kim:S.benId||null,zaman:now};patch.geriNot=""}
+  if(v==="tamam"){if(!s.gerBas)patch.gerBas=BUGUN();patch.gerBit=s.gerBit||BUGUN();patch.onay={kim:S.benId||null,zaman:now};patch.gecisOk=true}
+  if(v==="baslamadi")met="adımı yeniden açık duruma getirdi";
+  aGuncelle(p.id,sid,patch).then(()=>{olay(p.id,sid,met);
+    if(v==="tamam"||v==="gerekmez")setTimeout(()=>{const q=proje(p.id);if(!q)return;const st=STAGE[a.stage],i=st.adimlar.findIndex(x=>x.id===sid),nx=st.adimlar[i+1];
+      if(nx&&!onkosul(q,nx))toast(`Sıradaki adım açıldı: ${nx.id} ${nx.ad}`);
+      else if(!nx&&st.kapi&&!kapiHazir(q,st.kapi).length)toast(`Aşama tamamlandı. ${st.kapi} onay kapısı karar bekliyor.`);},400)});
+}
+async function dosyaYukle(inp){
+  const f=inp.files&&inp.files[0],id=inp.dataset.id,sid=inp.dataset.sid,bk=inp.dataset.b;if(!f||!S.assets)return;
+  const lab=inp.closest("label");if(lab)lab.firstChild.textContent="Yükleniyor… ";
+  try{
+    let tip=f.type;if(!tip){const e=(f.name.split(".").pop()||"").toLowerCase();tip={pdf:"application/pdf",csv:"text/csv",txt:"text/plain",md:"text/markdown",json:"application/json",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg"}[e]||""}
+    const r=await S.assets.upload(f,tip?{type:tip}:undefined);
+    const p=proje(id),x=((ad_(p,sid).belgeler||{})[bk])||{};
+    await aGuncelle(id,sid,{belgeler:{[bk]:{tamam:true,dosyalar:[...(x.dosyalar||[]),{id:r.id,ad:f.name,boyut:r.sizeBytes,tur:r.contentType,kim:S.benId||null,zaman:new Date().toISOString()}]}}});
+    olay(id,sid,`“${f.name}” dosyasını yükledi`);toast("Belge yüklendi.");
+  }catch(e){console.error(e);toast(e&&e.code==="unsupported_type"?"Bu dosya türü desteklenmiyor. PDF, görsel, CSV veya metin yükleyin; Word/Excel için PDF'e çevirin ya da bağlantı ekleyin.":e&&e.code==="too_large"?"Dosya 20 MB'tan büyük.":"Yükleme başarısız: "+((e&&e.message)||""));if(lab)lab.firstChild.textContent="⬆ Dosya yükle"}
+}
+
+/* ---------- Olaylar ---------- */
+document.addEventListener("click",e=>{
+  const tr=e.target.closest("tr[data-href]");if(tr){location.hash=tr.dataset.href;return}
+  const b=e.target.closest("button[data-act]");if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id,p=proje(id);
+  if(act==="filtre"){S.filtre=b.dataset.v;render()}
+  else if(act==="bfiltre"){S.bfiltre=b.dataset.v;render()}
+  else if(act==="durumYap"&&p)durumYap(p,b.dataset.sid,b.dataset.v);
+  else if(act==="uyeEkle"&&p){const uid=b.dataset.uid,rol=($("#uyeRol")||{}).value||"sorumlu";b.disabled=true;b.textContent="Eklendi";
+    pGuncelle(id,{uyeler:{[uid]:{rol,zaman:new Date().toISOString()}}}).then(()=>olay(id,"",`${isim(uid)} kişisini ${ad(ROLLER,rol)} olarak ekibe ekledi`))}
+  else if(act==="uyeSil"&&p){const uid=b.dataset.uid;const u={...(p.uyeler||{})};delete u[uid];
+    yaz("projeler/"+id,()=>S.db.doc("projeler/"+id).update({uyeler:null})).then(()=>pGuncelle(id,{uyeler:u})).then(()=>olay(id,"",`${isim(uid)} kişisini ekipten çıkardı`))}
+  else if(act==="dosyaSil"&&p){const sid=b.dataset.sid,bk=b.dataset.b,x=((ad_(p,sid).belgeler||{})[bk])||{},ds=[...(x.dosyalar||[])],f=ds.splice(+b.dataset.j,1)[0];
+    aGuncelle(id,sid,{belgeler:{[bk]:{dosyalar:ds,tamam:ds.length?x.tamam:false}}}).then(()=>{olay(id,sid,`“${f.ad}” dosyasını kaldırdı`);if(S.assets&&f.kim===S.benId)S.assets.delete(f.id).catch(()=>{})})}
+  else if(act==="silSor"){S.silOnay=id;render()}
+  else if(act==="vazgec"){S.silOnay=null;render()}
+  else if(act==="psil"){yaz("projeler/"+id,()=>S.db.doc("projeler/"+id).delete()).then(()=>location.hash="#projeler")}
+  else if(act==="usil"){yaz("ulkeler/"+id,()=>S.db.doc("ulkeler/"+id).delete()).then(()=>location.hash="#ulkeler")}
+  else if(act==="altSil"&&p){const sid=b.dataset.sid,ag=[...(ad_(p,sid).altGorevler||[])];ag.splice(+b.dataset.j,1);aGuncelle(id,sid,{altGorevler:ag})}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,act=t.dataset&&t.dataset.act;if(!act||!S.db)return;
+  const id=t.dataset.id,v=t.type==="checkbox"?t.checked:t.value,p=proje(id),sid=t.dataset.sid;
+  if(act==="yukle"){dosyaYukle(t);return}
+  if(act==="gorev"&&p){aGuncelle(id,sid,{gorev:{[t.dataset.g]:v}});if(v)olay(id,sid,"görevi tamamladı: "+(gorevler(p,ADIM[sid]).find(g=>g[0]===t.dataset.g)||[,""])[1]);return}
+  if(act==="rol"&&p){const uid=t.dataset.uid;pGuncelle(id,{uyeler:{[uid]:{rol:v}}}).then(()=>olay(id,"",`${isim(uid)} kişisinin rolünü ${ad(ROLLER,v)} yaptı`));return}
+  if(act==="adim"&&p){
+    const k=t.dataset.k,s=ad_(p,sid),patch={[k]:v},st=STAGE[ADIM[sid].stage];
+    if(k==="durum"){
+      if(v==="devam"&&!s.gerBas)patch.gerBas=BUGUN();
+      if(v==="tamam"){if(!s.gerBas)patch.gerBas=BUGUN();if(!s.gerBit)patch.gerBit=BUGUN()}
+      if(v==="devam"&&kilit(p,st))toast(`Uyarı: ${kilit(p,st)} kapısı henüz onaylanmadı.`);
+    }
+    if(k==="gecisOk"&&!v&&s.durum==="tamam")patch.durum="devam";
+    aGuncelle(id,sid,patch);
+    if(k==="sorumluId")olay(id,sid,v?`${isim(v)} kişisini sorumlu atadı`:"sorumluyu kaldırdı");
+  }
+  else if(act==="belge"&&p)aGuncelle(id,sid,{belgeler:{[t.dataset.b]:{tamam:v}}});
+  else if(act==="belgeLink"&&p)aGuncelle(id,sid,{belgeler:{[t.dataset.b]:{link:v.trim()}}});
+  else if(act==="alt"&&p){const ag=(ad_(p,sid).altGorevler||[]).map((x,j)=>j===+t.dataset.j?{...x,tamam:v}:x);aGuncelle(id,sid,{altGorevler:ag})}
+  else if(act==="deger"&&p){pGuncelle(id,{deger:{[t.dataset.g]:{[t.dataset.k]:v}}})}
+  else if(act==="kapiSart"&&p){pGuncelle(id,{kapilar:{[t.dataset.kid]:{sartlar:{["s"+t.dataset.i]:v}}}})}
+  else if(act==="kapi"&&p){const k=t.dataset.k,patch={[k]:v};if(k==="karar"&&v&&!((p.kapilar||{})[t.dataset.kid]||{}).tarih)patch.tarih=BUGUN();if(k==="karar")patch.karariVeren=S.benId||null;
+    pGuncelle(id,{kapilar:{[t.dataset.kid]:patch}}).then(()=>{if(k==="karar")olay(id,"",`${t.dataset.kid} kapısı için karar verdi: ${ad(KARAR,v)}`)})}
+  else if(act==="proje"&&p){const k=t.dataset.k;pGuncelle(id,{[k]:k==="alanHa"?(v===""?null:Number(v)):v})}
+  else if(act==="ulke")yaz("ulkeler/"+id,()=>S.db.doc("ulkeler/"+id).update({[t.dataset.k]:t.dataset.k==="kullanAy"?(v===""?null:Number(v)):v}));
+  else if(act==="profil")yaz("ulkeler/"+id,()=>S.db.doc("ulkeler/"+id).update({profil:{[t.dataset.k]:{[t.dataset.f]:v}}}));
+  else if(act==="unot")yaz("ulkeler/"+id,()=>S.db.doc("ulkeler/"+id).update({adimNotlari:{[sid]:v}}));
+});
+document.addEventListener("input",e=>{if(e.target.id==="uyeAra")uyeAra(e.target)});
+document.addEventListener("focusin",e=>{if(e.target.id==="uyeAra")uyeAra(e.target)});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(S.bekleyen)render()},60));
+document.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));if(!S.db)return;
+  if(f.id==="yeniProje"){const ref=S.db.collection("projeler").doc();
+    await yaz(ref.path,()=>ref.set({ad:d.ad.trim(),ulke:d.ulke,sehir:d.sehir.trim(),tip:d.tip,alanHa:d.alanHa?Number(d.alanHa):null,baslangic:d.baslangic,yonetisim:(ulke(d.ulke)||{}).model||"",durum:"aktif",ornek:false,adimlar:{},kapilar:{},uyeler:S.benId?{[S.benId]:{rol:"yonetici",zaman:new Date().toISOString()}}:{},olusturma:new Date().toISOString()}));
+    location.hash="#proje/"+ref.id;return}
+  if(f.id==="yeniUlke"){const kod=d.kod.trim().toUpperCase();if(ulke(kod)){toast("Bu kodla bir ülke zaten var.");return}
+    await yaz("ulkeler/"+kod,()=>S.db.doc("ulkeler/"+kod).set({ad:d.ad.trim(),oncelik:d.oncelik,asama:d.asama,not:"",profil:{},adimNotlari:{},olusturma:new Date().toISOString()}));
+    location.hash="#ulke/"+kod;return}
+  const tur=f.dataset.form,id=f.dataset.id,sid=f.dataset.sid,p=proje(id);if(!p)return;
+  if(tur==="geri"&&d.not.trim()){const m=d.not.trim();f.reset();document.activeElement.blur();aGuncelle(id,sid,{durum:"devam",geriNot:m,gecisOk:false}).then(()=>olay(id,sid,"adımı geri gönderdi: "+m));return}
+  if(tur==="alt"&&d.ad.trim()){const ag=[...(ad_(p,sid).altGorevler||[]),{ad:d.ad.trim(),sorumlu:(d.sorumlu||"").trim(),tamam:false}];f.reset();document.activeElement.blur();aGuncelle(id,sid,{altGorevler:ag})}
+  if(tur==="ekBelge"&&d.ad.trim()){const eb=[...(ad_(p,sid).ekBelgeler||[]),d.ad.trim()];f.reset();document.activeElement.blur();aGuncelle(id,sid,{ekBelgeler:eb})}
+  if(tur==="yorum"&&d.metin.trim()){const ref=S.db.collection("projeler/"+id+"/yorumlar").doc();const m=d.metin.trim();f.reset();document.activeElement.blur();
+    await yaz(ref.path,()=>ref.set({sid,metin:m,yazar:S.benId||null,zaman:new Date().toISOString()}))}
+});
+
+/* ---------- Başlat ---------- */
+render();
+(async()=>{
+  const c=$("#conn");
+  try{S.db=await claude.use("db")}catch(e){S.db=null}
+  try{S.user=await claude.use("user")}catch(e){S.user=null}
+  if(!S.db){c.textContent="Çevrimdışı";c.className="badge b-warn";S.hata="Veri bağlantısı kurulamadı (oturum açık olmayabilir).";render();return}
+  try{if(S.user){S.benId=await S.user.id();const w=await S.user.can("data.write");if(w===false)S.yazabilir=false;S.admin=!!(await S.user.canEdit());
+    const me=await S.user.me();if(me&&me.id)S.isimler[me.id]=me.name||"";$("#kim").textContent=(me&&me.name?me.name:"")+(S.admin?" · Platform yöneticisi":"")}}catch(e){}
+  try{S.assets=await claude.use("assets")}catch(e){S.assets=null}
+  c.textContent=S.yazabilir?"Canlı":"Salt okunur";c.className="badge "+(S.yazabilir?"b-ok":"");
+  const hata=e=>{console.error(e);if(e&&e.code==="revoked"){c.textContent="Bağlantı kesildi";c.className="badge b-bad"}};
+  S.db.collection("projeler").orderBy("olusturma","asc").onSnapshot(s=>{S.projeler=s.docs.map(d=>({id:d.id,...d.data()}));S.hazir.p=true;isimCoz();render()},hata);
+  S.db.collection("ulkeler").onSnapshot(s=>{S.ulkeler=s.docs.map(d=>({id:d.id,...d.data()}));S.hazir.u=true;render()},hata);
+})();
+</script>

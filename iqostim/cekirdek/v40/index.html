@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IQOstim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* v40: sade yapı. 8 menü; her adım = Karar → Sevk → Evrak → Adıma özel iş → Onay. */
+:root{color-scheme:light;
+ --bg:#f5f6f3;--card:#fff;--sunk:#eef0ec;--ink:#14201c;--mut:#5f6b66;--line:#e1e4de;--line2:#cfd4cc;
+ --brand:#e5711f;--brand-soft:#fdeee2;
+ --ok:#24804a;--ok-soft:#e3f3e8;--run:#a86400;--run-soft:#fbf0dc;--wait:#2c5aa0;--wait-soft:#e4ecf8;
+ --lock:#7a837f;--lock-soft:#eef0ed;--bad:#b23a2e;--bad-soft:#fbe6e2;
+ --r:12px;--sh:0 1px 2px rgba(20,32,28,.05),0 1px 1px rgba(20,32,28,.03)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:700}h2{font-size:16px;font-weight:650}h3{font-size:14px;font-weight:650}
+p{margin:0}a{color:inherit}
+.mut{color:var(--mut)}.sm{font-size:12.5px}.xs{font-size:11.5px}.num{font-variant-numeric:tabular-nums}
+.ic{width:18px;height:18px;flex:none}
+button,.btn{font:inherit;font-weight:600;font-size:13px;border-radius:9px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.2;white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--mut)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.b1{background:var(--ink);border-color:var(--ink);color:#fff}.b1:hover{background:#26342f}
+.bok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bq{border-color:transparent;background:transparent;padding:6px 8px}.bq:hover{background:var(--sunk)}
+.bs{padding:5px 9px;font-size:12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;width:100%;min-width:0}
+textarea{min-height:70px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-tam{background:var(--ok-soft);color:var(--ok)}.p-yur{background:var(--run-soft);color:var(--run)}
+.p-ony{background:var(--wait-soft);color:var(--wait)}.p-haz{background:var(--brand-soft);color:#b5530f}
+.p-kil{background:var(--lock-soft);color:var(--lock)}.p-bad{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.bar{height:6px;border-radius:9px;background:var(--sunk);overflow:hidden}.bar>i{display:block;height:100%;border-radius:9px;background:var(--ok)}
+.mic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--mr) 13%,#fff);color:var(--mr)}
+.mic .ic{width:17px;height:17px}
+
+/* Üst çubuk */
+.top{position:sticky;top:0;z-index:30;height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:0;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;flex:none}
+.logo .i{position:relative}.logo .dots{display:inline-flex;gap:2px;margin-left:3px;align-self:flex-start;margin-top:4px}
+.logo .dots i{width:4px;height:4px;background:var(--brand);border-radius:1px}
+.secici{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:5px 8px 5px 10px;background:var(--bg)}
+.secici .k{font-size:11px;color:var(--mut);line-height:1.1}
+.secici select{border:0;background:transparent;padding:0;font-weight:650;font-size:13px;width:auto;max-width:260px}
+.top .sag{margin-left:auto;display:flex;align-items:center;gap:6px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.kim{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:3px 8px 3px 3px;background:var(--card)}
+.kim select{border:0;padding:0;width:auto;font-weight:600;font-size:12.5px;background:transparent;max-width:170px}
+
+/* Yerleşim */
+.wrap{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:calc(100vh - 58px)}
+.nav{border-right:1px solid var(--line);background:var(--card);padding:12px 10px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+.nav .g{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:12px 10px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;font-weight:550;color:#33403b}
+.nav a:hover{background:var(--sunk)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a .say{margin-left:auto;font-size:11px;font-weight:700;background:var(--brand);color:#fff;border-radius:999px;padding:1px 7px}
+.nav a.on .say{background:#fff;color:var(--ink)}
+main{padding:22px 26px 60px;max-width:1120px;width:100%}
+.bas{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bas p{margin-top:3px}
+.alt{display:none}
+
+/* Listeler */
+.liste{display:flex;flex-direction:column}
+.sat{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line);text-decoration:none;cursor:pointer}
+.sat:first-child{border-top:0}
+.sat:hover{background:#fafbf9}
+.sat .ad{font-weight:600;min-width:0}
+.sat .ad small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:1px}
+.sat .sg{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.no{font-size:12px;font-weight:700;color:var(--mut);min-width:28px;font-variant-numeric:tabular-nums}
+.bolum{margin-top:18px}.bolum>h2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bolum>h2 .c{font-size:12px;color:var(--mut);font-weight:600}
+.bos{padding:16px;color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{padding:12px 14px}.kpi .k{font-size:11.5px;color:var(--mut);font-weight:600}.kpi .v{font-size:22px;font-weight:700;margin-top:2px;letter-spacing:-.02em}.kpi .a{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border-radius:999px;padding:5px 11px;font-size:12.5px}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;font-weight:700;padding:9px 12px;border-bottom:1px solid var(--line)}
+.t td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.t tr:first-child td{border-top:0}
+.t .r{text-align:right}
+.tk{overflow-x:auto}
+
+/* Kurulum: aşamalar */
+.asama{border-top:1px solid var(--line)}.asama:first-child{border-top:0}
+.asama>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.asama>summary::-webkit-details-marker{display:none}
+.asama>summary .bar{width:110px;flex:none}
+.asama>summary .ok{margin-left:auto;display:flex;align-items:center;gap:10px}
+.asama[open]>summary{background:#fafbf9}
+.asama .liste .sat{padding-left:56px}
+.chev{transition:transform .15s;color:var(--mut)}.asama[open] .chev{transform:rotate(90deg)}
+
+/* Adım */
+.yol{display:flex;gap:6px;font-size:12.5px;color:var(--mut);margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.yol a{text-decoration:none}.yol a:hover{text-decoration:underline}
+.ahead{padding:16px 18px;display:grid;gap:12px}
+.ahead .ust{display:flex;gap:12px;align-items:flex-start}
+.ahead h1{font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600}
+.akis{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.akis a{display:flex;flex-direction:column;gap:5px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--mut)}
+.akis a i{height:4px;border-radius:4px;background:var(--line)}
+.akis a.ok i{background:var(--ok)}.akis a.ok{color:var(--ok)}
+.akis a.su i{background:var(--brand)}.akis a.su{color:var(--ink)}
+.blok{scroll-margin-top:70px;margin-top:10px;padding:14px 16px}
+.blok>.bh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.blok>.bh .sira{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sunk);color:var(--mut);flex:none}
+.blok.ok>.bh .sira{background:var(--ok);color:#fff}
+.blok.su{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:0 0 0 3px var(--brand-soft)}
+.blok.su>.bh .sira{background:var(--brand);color:#fff}
+.blok.pas{opacity:.62}
+.blok>.bh .sg{margin-left:auto}
+.kutu{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev .yon{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 6px;text-align:center;min-width:52px}
+.y-gid{background:var(--wait-soft);color:var(--wait)}.y-gel{background:var(--ok-soft);color:var(--ok)}.y-ic{background:var(--sunk);color:var(--mut)}
+.ev .ad b{font-weight:600}.ev .ad small{display:block;color:var(--mut);font-size:12px}
+.ev .is{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.gr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.gr:first-child{border-top:0}
+.gr input{width:17px;height:17px;margin:1px 0 0;flex:none;accent-color:var(--ok)}
+.gr.ok span{color:var(--mut);text-decoration:line-through}
+.form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.form .tam{grid-column:1/-1}
+.eylem{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.eksik{font-size:12.5px;color:var(--run);display:flex;gap:6px;align-items:center}
+.bag{display:flex;gap:6px;flex-wrap:wrap}
+.bag a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-decoration:none;background:var(--card)}
+.bag a .pill{padding:0 6px}
+details.ayr{margin-top:10px}
+details.ayr>summary{cursor:pointer;font-weight:600;padding:12px 16px;list-style:none;display:flex;align-items:center;gap:8px}
+details.ayr>summary::-webkit-details-marker{display:none}
+details.ayr .ic-in{padding:0 16px 14px;display:grid;gap:14px}
+.ayr h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:6px}
+.har{font-size:12.5px;display:grid;gap:6px}.har div{display:flex;gap:10px}.har span{color:var(--mut);flex:none;width:118px}
+
+/* İşlerim */
+.siradaki{padding:16px 18px;display:flex;gap:14px;align-items:center;border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.siradaki .ad{min-width:0}.siradaki .ad b{font-size:16px;display:block}
+.siradaki .sg{margin-left:auto}
+
+/* Harita */
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.harita svg{width:100%;height:auto;display:block;border-radius:10px;background:#f1f3ee}
+.harita path.p{cursor:pointer;stroke:#fff;stroke-width:1.4}.harita path.p:hover{stroke:var(--ink);stroke-width:2}
+.harita path.sel{stroke:var(--ink);stroke-width:2.6}
+.lej{display:grid;gap:7px;font-size:13px}.lej div{display:flex;align-items:center;gap:8px}.lej i{width:12px;height:12px;border-radius:3px;flex:none}
+.lej b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* Gantt */
+.gantt{position:relative;height:14px;background:var(--sunk);border-radius:5px}
+.gantt i{position:absolute;top:0;bottom:0;border-radius:5px}
+
+/* Modal, asistan, toast */
+.ort{position:fixed;inset:0;background:rgba(20,32,28,.35);z-index:60;display:grid;place-items:center;padding:16px}
+.mod{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px}
+.mod h2{margin-bottom:12px}
+.yan{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);z-index:55;background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.yan .h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.yan .icx{padding:14px 16px;overflow:auto;display:grid;gap:10px;align-content:start}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap}
+.msg.ben{background:var(--ink);color:#fff;border-color:var(--ink);justify-self:end;max-width:85%}
+.oneri{display:flex;flex-wrap:wrap;gap:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bn{display:none}
+
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr}
+ .nav{display:none}
+ main{padding:14px 14px 96px}
+ .top{gap:8px;padding:0 12px;height:54px}
+ .logo{font-size:17px}
+ .secici .k{display:none}.secici{padding:4px 6px}.secici select{max-width:150px;font-size:12.5px}
+ .kim select,.top .yaz{display:none}.kim{padding:2px;border:0}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hgrid{grid-template-columns:1fr}
+ .bn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;text-decoration:none;color:var(--mut);padding:4px 0;position:relative}
+ .bn a.on{color:var(--ink)}.bn a.on .ic{color:var(--brand)}
+ .bn a .say{position:absolute;top:0;right:calc(50% - 20px);font-size:9.5px;background:var(--brand);color:#fff;border-radius:9px;padding:0 5px}
+ .akis a span{font-size:10.5px}
+ .ev{grid-template-columns:minmax(0,1fr);gap:6px}.ev .yon{justify-self:start}.ev .is{justify-content:flex-start}
+ .form{grid-template-columns:1fr}
+ .asama>summary .bar{display:none}
+ .sat .ad{flex:1}.sat .sg{flex-direction:column;align-items:flex-end;gap:4px}
+ .ahead .ust{flex-wrap:wrap}.ahead .ust>.mic{display:none}.ahead .ust>button{order:3}
+ .meta{gap:4px 12px}
+ .asama .liste .sat{padding-left:14px}
+ .har span{width:96px}
+ .siradaki{flex-wrap:wrap}.siradaki .sg{margin-left:0;width:100%}.siradaki .sg button{flex:1;justify-content:center}
+ .t.mob thead{display:none}.t.mob tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-top:1px solid var(--line)}.t.mob tr:first-child{border-top:0}
+ .t.mob td{border:0;padding:2px 12px}.t.mob td.gz{display:none}
+ h1{font-size:19px}
+}
+@media print{.top,.nav,.bn,.eylem,button{display:none!important}.wrap{display:block}main{padding:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#/isler" aria-label="IQOstim"><span>IQ</span><span>Ostim</span><span class="dots"><i></i><i style="opacity:.7"></i><i style="opacity:.45"></i><i style="opacity:.25"></i></span></a>
+ <div class="secici" title="Kurucu ve OSB kurulumu">
+  <div><div class="k" id="kurucuAd"></div><select id="osbSec" aria-label="OSB kurulumu"></select></div>
+ </div>
+ <div class="sag">
+  <button class="bq" data-a="asistan" title="Asistan"><span id="icSpark"></span><span class="yaz">Asistan</span></button>
+  <div class="kim"><div class="av" id="av"></div><select id="benSec" aria-label="Görüntüleyen kişi"></select></div>
+ </div>
+</header>
+<div class="wrap">
+ <nav class="nav" id="nav" aria-label="Ana menü"></nav>
+ <main id="main"></main>
+</div>
+<nav class="bn" id="bn" aria-label="Alt menü"></nav>
+<div id="katman"></div>
+<script>
+// Kurulum şablonu: 9 modül, 48 adım. Örnek bölge ve kişiler kurgusaldır.
+const BOLGE={ad:"Yeşilova Makine İhtisas OSB",il:"Yeşilova",alan:"312 ha",baslangic:"2022-04-15"};
+
+// OSB Kurulum Ofisi kullanıcıları (örnek; tamamı kurucunun kendi personeli)
+const EKIP={
+  mh:{ad:"Mehmet Koç",unvan:"Müteşebbis heyet başkanı",rol:"Üst yönetim",birim:"ust"},
+  ay:{ad:"Ahmet Yılmaz",unvan:"Kurulum ofisi müdürü",rol:"Ofis yöneticisi",birim:"koord"},
+  ek:{ad:"Elif Kaya",unvan:"Proje koordinatörü",rol:"Proje koordinatörü",birim:"koord"},
+  du:{ad:"Deniz Uçar",unvan:"Şehir plancısı",rol:"Birim sorumlusu",birim:"fiz"},
+  za:{ad:"Zeynep Arslan",unvan:"Hukuk müşaviri",rol:"Birim sorumlusu",birim:"kur"},
+  co:{ad:"Can Öztürk",unvan:"Mali işler sorumlusu",rol:"Birim sorumlusu",birim:"fin"},
+  md:{ad:"Murat Demir",unvan:"Harita mühendisi",rol:"Birim sorumlusu",birim:"arz"},
+  ra:{ad:"Recep Ay",unvan:"Kamulaştırma uzmanı",rol:"Uzman",birim:"arz"},
+  ge:{ad:"Gökhan Er",unvan:"İmar ve ruhsat uzmanı",rol:"Birim sorumlusu",birim:"imr"},
+  sa:{ad:"Selin Aydın",unvan:"İnşaat mühendisi",rol:"Birim sorumlusu",birim:"ins"},
+  bs:{ad:"Burak Şahin",unvan:"Hazırlık ve devir sorumlusu",rol:"Birim sorumlusu",birim:"yat"}
+};
+
+// Dış sistemler (örnek bağlantı)
+const SIS={
+  sicil:{ad:"Sanayi sicil bilgi sistemi",ne:"İldeki sanayi işletmeleri ve sektörleri"},
+  kep:{ad:"KEP / resmi yazışma",ne:"Kurumlara giden ve gelen resmi yazılar"},
+  osbbs:{ad:"Bakanlık OSB bilgi sistemi",ne:"Başvuru ve onay durumları"},
+  megsis:{ad:"TKGM MEGSİS",ne:"Kadastro paftaları ve parsel sınırları",url:"https://megsis.tkgm.gov.tr"},
+  parsel:{ad:"TKGM Parsel Sorgu",ne:"Ada/parsel, yüzölçümü, nitelik",url:"https://parselsorgu.tkgm.gov.tr"},
+  takbis:{ad:"TAKBİS tapu kayıtları",ne:"Malik, hisse, şerh ve ipotek bilgisi"},
+  mta:{ad:"MTA yerbilimleri portalı",ne:"Fay hattı, heyelan, maden ruhsatı",url:"https://yerbilimleri.mta.gov.tr"},
+  ced:{ad:"ÇED başvuru sistemi",ne:"ÇED dosyası ve karar durumu"},
+  eplan:{ad:"e-Plan",ne:"Plan onay ve askı süreci"},
+  banka:{ad:"Banka hesap hareketleri",ne:"Katkı ve kredi tahsilatları"},
+  ekap:{ad:"EKAP",ne:"İhale ilanı, teklifler, sözleşme",url:"https://ekap.kik.gov.tr"},
+  dagitim:{ad:"Elektrik dağıtım şirketi",ne:"Bağlantı başvurusu ve görüşü"},
+  edevlet:{ad:"e-Devlet",ne:"Kurum hizmetleri ve belge doğrulama",url:"https://www.turkiye.gov.tr"},
+  invmins:{ad:"InvestMins",ne:"Ülkedeki sanayi bölgeleri ve boş alanlar (DigiTwins)",dt:1},
+  invhokim:{ad:"InvestHokim",ne:"Vilayet arazileri ve yatırımlar (DigiTwins)",dt:1},
+  invmagnet:{ad:"InvestMagnet",ne:"Yatırımcı başvuruları ve parsel doldurma (DigiTwins)",dt:1},
+  iqpark:{ad:"IQPark",ne:"Bölge işletmesi: firmalar, altyapı, talepler (DigiTwins)",dt:1}
+};
+
+// Adım: [ad, sorumlu, evrak[[ad,kurum,zorunlu]], entegrasyon[[sistem, örnek sonuç]], görevler[], kurum muhatapları[[ad,unvan,kurum]]]
+const MODULLER=[
+{ad:"Başlatma ve ihtiyaç tespiti",ay:4,adim:[
+ ["Kurucular kurulunun oluşturulması ve yetkililerin belirlenmesi","ek",
+  [["Kuruluş niyet yazıları","Kurucu kurumlar (il özel idaresi, belediye, oda)",1],["Kurucular kurulu kuruluş tutanağı","Kurucular kurulu",1],["Yetki kararı ve imza sirküleri","Kurucular kurulu",1]],
+  [["kep","3 kurumdan kuruluş niyet yazısı alındı (İl özel idaresi, belediye, sanayi odası)"]],
+  ["Kurucu olacak kurumları belirle","Kurulu toplantıyla kur ve tutanakla belgele","Kurul adına işlem yapacak yetkilileri seç","Yetki ve imza belgelerini düzenle"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"],["Ayşe Tan","İmar müdürü","Belediye"],["Kemal Ak","Genel sekreter","Sanayi odası"]]],
+ ["Sanayi talebinin tespiti","ek",
+  [["Sanayici talep beyanları","Sanayiciler",1],["Talep özet tablosu","Kurucular kurulu",1]],
+  [["sicil","İlde 214 makine imalatçısı; 61'i yer genişletme ihtiyacı bildirdi"]],
+  ["Sanayicilere talep formu gönder","Beyanları topla","Talep özet tablosunu çıkar"],
+  [["Kemal Ak","Genel sekreter","Sanayi odası"]]],
+ ["Bölgenin türü ve büyüklüğünün belirlenmesi","ek",
+  [["Bölge türü ve büyüklük raporu","Kurucular kurulu",1]],
+  [["sicil","Makine ve yan sanayi ağırlıklı; ihtisas OSB önerisi"]],
+  ["Sektör dağılımını çıkar","İhtiyaç duyulan alanı hesapla","Raporu kurucular kuruluna sun"],
+  []],
+ ["Kurucu kurumların ön mutabakatı","ay",
+  [["Niyet mektupları","Kurucu adayı kurumlar",1],["Ön mutabakat tutanağı","Kurucular kurulu",1]],
+  [["kep","4 niyet mektubu kayıtlı"]],
+  ["Niyet mektubu taslağını gönder","İmzalı mektupları topla","Ön mutabakat toplantısı"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"],["Ayşe Tan","İmar müdürü","Belediye"]]]
+]},
+{ad:"Ön fizibilite ve yer seçimi",ay:14,adim:[
+ ["Aday alanların belirlenmesi","du",
+  [["Aday alan paftaları","Kadastro müdürlüğü",1],["Aday alan karşılaştırma tablosu","Kurulum Ofisi",1]],
+  [["invhokim","Vilayette OSB'ye uygun 4 aday arazi"],["invmins","İldeki mevcut OSB'lerin doluluğu %91"],["megsis","3 aday alan: Kuzey 318 ha, Doğu 290 ha, Ova 410 ha"]],
+  ["Aday alanları haritada işaretle","Arazi gezisi yap","Karşılaştırma tablosunu hazırla"],
+  [["Orhan Yurt","Kadastro müdürü","Kadastro müdürlüğü"]]],
+ ["Ön fizibilite raporunun hazırlanması","du",
+  [["Ön fizibilite raporu","Danışman firma",1]],
+  [],
+  ["Danışman seç","Taslak raporu incele","Raporu kesinleştir"],
+  [["Deniz Uçar","Proje müdürü","Danışman firma"]]],
+ ["Yer seçimi başvurusu","du",
+  [["Yer seçimi başvuru dilekçesi","Kurulum Ofisi",1],["Valilik uygunluk yazısı","Valilik",1],["Ön fizibilite raporu","Danışman firma",1]],
+  [["osbbs","Başvuru no 2023/118, durum: incelemede"],["kep","Valilik yazısı 12.06.2023 tarihinde alındı"]],
+  ["Başvuru dosyasını hazırla","Valiliğe sun","Bakanlığa iletildiğini teyit et"],
+  [["Nur Aksoy","Vali yardımcısı","Valilik"]]],
+ ["Yer seçimi heyetinin incelemesi ve kurum görüşleri","du",
+  [["Heyet inceleme tutanağı","Yer seçimi heyeti",1],["DSİ görüşü","DSİ bölge müdürlüğü",1],["Tarım ve orman görüşü","İl tarım ve orman müdürlüğü",1],["Çevre görüşü","Çevre, şehircilik il müdürlüğü",1],["Kültür varlıkları görüşü","Koruma bölge kurulu",1],["AFAD görüşü","İl AFAD müdürlüğü",1],["Karayolları görüşü","Karayolları bölge müdürlüğü",0]],
+  [["kep","7 kurumdan 7 görüş geldi, 1'i şartlı (DSİ: dere yatağı korunacak)"]],
+  ["Heyet ziyaret tarihini belirle","Kurum görüşlerini iste","Şartlı görüşleri dosyaya işle"],
+  [["Ali Gür","Şube müdürü","DSİ bölge müdürlüğü"],["Sevgi Bal","Mühendis","İl tarım ve orman müdürlüğü"]]],
+ ["Jeolojik ve jeoteknik etüt","du",
+  [["Jeolojik-jeoteknik etüt raporu","Etüt firması",1],["Etüt onay yazısı","Çevre, şehircilik il müdürlüğü",1]],
+  [["mta","Alanda aktif fay yok; heyelan riski düşük"]],
+  ["Etüt firmasıyla sözleşme","Sondajları yaptır","Raporu onaya sun"],
+  [["Tolga Yıldız","Jeoloji mühendisi","Etüt firması"]]],
+ ["Yer seçiminin onaylanması","ay",
+  [["Bakanlık yer seçimi onayı","Bakanlık",1]],
+  [["osbbs","Başvuru 2023/118 onaylandı, 312 ha"]],
+  ["Onay yazısını al","Kurucu kurumlara bildir"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]]
+]},
+{ad:"Fizibilite ve konsept proje",ay:10,adim:[
+ ["Halihazır harita ve kadastro durumunun çıkarılması","du",
+  [["Halihazır harita","Harita firması",1],["Kadastro paftaları","Kadastro müdürlüğü",1]],
+  [["megsis","Alanda 146 parsel; 12 pafta"]],
+  ["Harita ihalesini yap","Halihazır haritayı kontrol et","Kadastro paftalarıyla çakıştır"],
+  [["Orhan Yurt","Kadastro müdürü","Kadastro müdürlüğü"]]],
+ ["Altyapı ihtiyaç analizi","du",
+  [["Altyapı ihtiyaç raporu","Danışman firma",1],["Elektrik dağıtım ön görüşü","Elektrik dağıtım şirketi",1],["Su kaynağı ön görüşü","DSİ bölge müdürlüğü",1]],
+  [["dagitim","En yakın trafo merkezi 6 km; 40 MW kapasite ayrılabilir"]],
+  ["Yol, su, atıksu, enerji ihtiyacını hesapla","Kurumlardan ön görüş al","Raporu kesinleştir"],
+  [["Fatih Oral","Planlama müdürü","Elektrik dağıtım şirketi"]]],
+ ["Konsept proje (kaba yerleşim taslağı)","du",
+  [["Konsept yerleşim taslağı (kaba çizim)","Plancı firma",1],["Konsept açıklama notu","Plancı firma",1]],
+  [],
+  ["Parsel büyüklük dağılımını belirle","Yol akslarını ve ortak alanları kabaca çiz","Alternatifleri karşılaştır, birini seç","Konsepti kurucular kuruluna sun"],
+  [["Pınar Ece","Şehir plancısı","Plancı firma"]]],
+ ["Fizibilite raporu ve kabulü","du",
+  [["Fizibilite raporu","Danışman firma",1]],
+  [],
+  ["Maliyet tahminini çıkar","Gelir ve finansman modelini kur","Raporu kesinleştir","Kurucular kurulu kabulünü al"],
+  [["Deniz Uçar","Proje müdürü","Danışman firma"]]],
+ ["ÇED başvurusu ve kararı","du",
+  [["ÇED başvuru dosyası","Çevre danışmanı",1],["ÇED kararı","Çevre, şehircilik il müdürlüğü",1]],
+  [["ced","Dosya no 2024-0412; karar: ÇED olumlu"]],
+  ["ÇED dosyasını hazırlat","Halkın katılımı toplantısı","Kararı al"],
+  [["Hakan Çelik","Şube müdürü","Çevre, şehircilik il müdürlüğü"]]]
+]},
+{ad:"Kuruluş ve yönetim yapısı",ay:5,adim:[
+ ["Kuruluş protokolünün hazırlanması","za",
+  [["Kuruluş protokolü taslağı","Kurulum Ofisi",1]],
+  [],
+  ["Kurucuları ve katılım paylarını yaz","Taslağı kurumlara gönder","Görüşleri işle"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"]]],
+ ["Kurucu kurumların karar ve onayları","za",
+  [["İl genel meclisi kararı","İl özel idaresi",1],["Belediye meclisi kararı","Belediye",1],["Oda meclisi kararı","Sanayi odası",1],["İmzalı kuruluş protokolü","Kurucu kurumlar",1]],
+  [["kep","3 meclis kararı alındı"]],
+  ["Meclis kararlarını iste","Protokolü imzalat"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"],["Kemal Ak","Genel sekreter","Sanayi odası"]]],
+ ["Protokolün onaylanması ve tüzel kişilik","za",
+  [["Bakanlık protokol onayı","Bakanlık",1],["Sicil kaydı","Bakanlık",1]],
+  [["osbbs","Sicil no 412; tüzel kişilik kazanıldı"]],
+  ["Protokolü bakanlığa gönder","Onay ve sicil kaydını al"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Organların oluşturulması","za",
+  [["Müteşebbis heyet kuruluş tutanağı","Kurulum Ofisi",1],["Yönetim kurulu seçim kararı","Müteşebbis heyet",1],["Denetim kurulu seçim kararı","Müteşebbis heyet",1]],
+  [],
+  ["Üyeleri kurumlardan iste","İlk müteşebbis heyet toplantısı","Kurulları seç"],
+  []],
+ ["Bölge müdürlüğünün kurulması","za",
+  [["Bölge müdürü atama kararı","Yönetim kurulu",1],["Vergi kaydı","Vergi dairesi",1],["Banka hesap açılış yazısı","Banka",1]],
+  [["banka","Hesap açıldı: TR.. 0001"]],
+  ["Bölge müdürünü ata","Vergi kaydını yaptır","Banka hesabını aç","İlk personeli işe al"],
+  [["Leyla Sarı","Müdür yardımcısı","Vergi dairesi"]]]
+]},
+{ad:"Finansmanın sağlanması",ay:12,adim:[
+ ["Yatırım maliyeti ve finansman planı","co",
+  [["Yatırım maliyet tablosu","Kurulum Ofisi",1],["Finansman planı","Kurulum Ofisi",1]],
+  [],
+  ["Arazi, altyapı, proje maliyetlerini topla","Yıllara göre kaynak planını çıkar"],
+  []],
+ ["Kurucu kurum katkılarının tahsili","co",
+  [["Katkı payı borçlandırma yazıları","Kurulum Ofisi",1],["Tahsilat dekontları","Banka",1]],
+  [["banka","Planlanan 48,0 mn TL; tahsil edilen 41,5 mn TL"]],
+  ["Katkı paylarını yazıyla bildir","Tahsilatları izle"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"]]],
+ ["Bakanlık kredi başvurusu","co",
+  [["Kredi başvuru dosyası","Kurulum Ofisi",1],["Yatırım programına alınma yazısı","Bakanlık",1]],
+  [["osbbs","Kredi başvurusu 2024/57; yatırım programına alındı"]],
+  ["Başvuru dosyasını hazırla","Bakanlığa sun","Program yazısını al"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Kredi sözleşmesi ve teminatlar","co",
+  [["Kredi sözleşmesi","Bakanlık",1],["Teminat belgeleri","Kurulum Ofisi",1]],
+  [],
+  ["Sözleşme taslağını incele","Teminatları hazırla","Sözleşmeyi imzala"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Diğer kaynaklar","co",
+  [["Kalkınma ajansı destek başvurusu","Kalkınma ajansı",0]],
+  [],
+  ["Destek programlarını tara","Uygun olana başvur"],
+  [["Seda Kurt","Uzman","Kalkınma ajansı"]]]
+]},
+{ad:"Arazi edinimi",ay:20,adim:[
+ ["Mülkiyet tespiti","md",
+  [["Parsel mülkiyet listesi","Tapu müdürlüğü",1],["Tapu kayıt örnekleri","Tapu müdürlüğü",1]],
+  [["takbis","146 parsel: 18 hazine, 9 mera, 119 özel (212 malik)"]],
+  ["Parsel listesini çıkar","Tapu kayıtlarını iste","Mülkiyet tablosunu hazırla"],
+  [["Recep Ay","Tapu müdürü","Tapu müdürlüğü"]]],
+ ["Kamu arazilerinin devri","ra",
+  [["Hazine arazisi tahsis yazısı","Milli emlak müdürlüğü",1],["Mera vasıf değişikliği kararı","İl mera komisyonu",1]],
+  [["kep","Hazine tahsisi tamam; mera kararı alındı"]],
+  ["Hazine arazileri için başvur","Mera vasıf değişikliği iste"],
+  [["Ömer Ateş","Milli emlak müdürü","Defterdarlık"]]],
+ ["Kamulaştırma kararı","ra",
+  [["Yönetim kurulu kamulaştırma kararı","Kurulum Ofisi",1],["Kamu yararı kararı onayı","Bakanlık",1],["Kamulaştırma planı ve parsel listesi","Harita firması",1],["Güncel tapu kayıtları","Tapu müdürlüğü",1]],
+  [["takbis","119 özel parsel; 7 parselde ipotek, 2 parselde haciz şerhi"],["osbbs","Kamu yararı onayı: bakanlıkta incelemede"]],
+  ["Kamulaştırma planını hazırla","Yönetim kurulu kararını al","Bakanlığa onaya gönder","Kesinleşen kararı tapuya bildir"],
+  [["Recep Ay","Tapu müdürü","Tapu müdürlüğü"],["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Kıymet takdiri ve uzlaşma","ra",
+  [["Kıymet takdir raporu","Kıymet takdir komisyonu",1],["Uzlaşma tutanakları","Uzlaşma komisyonu",1]],
+  [],
+  ["Komisyonları kur","Maliklere davet gönder","Uzlaşma görüşmeleri"],
+  []],
+ ["Uzlaşılamayan parseller için dava","ra",
+  [["Bedel tespiti ve tescil dava dilekçesi","Kurulum Ofisi",1],["Mahkeme kararı","Asliye hukuk mahkemesi",1]],
+  [],
+  ["Davaları aç","Bedelleri bloke et","Kararları takip et"],
+  []],
+ ["Arazinin bölge adına tescili","md",
+  [["Tescil belgeleri","Tapu müdürlüğü",1]],
+  [["takbis","Tescil edilen parsel / toplam"]],
+  ["Tescil başvurusu","Tescili kontrol et"],
+  [["Recep Ay","Tapu müdürü","Tapu müdürlüğü"]]]
+]},
+{ad:"İmar, proje ve izinler",ay:16,adim:[
+ ["İmar planının hazırlanması","ge",
+  [["Nazım imar planı","Plancı firma",1],["Uygulama imar planı","Plancı firma",1],["Plan açıklama raporu","Plancı firma",1]],
+  [["eplan","Plan taslağı yüklendi"]],
+  ["Plancı firmayı seç","Plan taslağını incele","Revizyonları işle"],
+  [["Pınar Ece","Şehir plancısı","Plancı firma"]]],
+ ["Kurum görüşleri ve imar planının onayı","ge",
+  [["Kurum görüş yazıları","İlgili kurumlar",1],["Plan onay yazısı","Bakanlık",1],["Askı ilanı tutanağı","Valilik",1]],
+  [["eplan","Onay ve askı durumu"]],
+  ["Kurum görüşlerini iste","Planı onaya sun","Askı sürecini takip et"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Parselasyon planı ve onayı","ge",
+  [["Parselasyon planı","Harita firması",1],["Parselasyon onayı","Bakanlık",1]],
+  [["megsis","Yeni parsel sayısı"]],
+  ["Parselasyon planını hazırlat","Onaya sun","Tapuya tescil ettir"],
+  []],
+ ["Altyapı uygulama projeleri","ge",
+  [["Yol projesi","Proje firması",1],["İçme suyu projesi","Proje firması",1],["Kanalizasyon ve arıtma projesi","Proje firması",1],["Yağmur suyu projesi","Proje firması",1],["Elektrik projesi","Proje firması",1],["Doğalgaz projesi","Doğalgaz dağıtım şirketi",0],["Haberleşme projesi","Proje firması",0]],
+  [],
+  ["Proje ihalesini yap","Projeleri kontrol et","Revizyonları işle"],
+  []],
+ ["Projelerin onayı","ge",
+  [["Bakanlık proje onayları","Bakanlık",1],["Elektrik projesi onayı","Elektrik dağıtım şirketi",1]],
+  [["osbbs","Proje onay durumu"]],
+  ["Projeleri onaya sun","Eksikleri tamamla"],
+  []],
+ ["Enerji ve su bağlantı izinleri","ge",
+  [["Elektrik bağlantı anlaşması","Elektrik dağıtım şirketi",1],["Su tahsis belgesi","DSİ bölge müdürlüğü",1]],
+  [["dagitim","Bağlantı başvurusu"]],
+  ["Bağlantı başvurularını yap","Anlaşmaları imzala"],
+  [["Fatih Oral","Planlama müdürü","Elektrik dağıtım şirketi"],["Ali Gür","Şube müdürü","DSİ bölge müdürlüğü"]]]
+]},
+{ad:"Altyapı ve üstyapı inşaatı",ay:30,adim:[
+ ["İhale dokümanı ve ihale","sa",
+  [["İhale dokümanı","Kurulum Ofisi",1],["İhale komisyonu kararı","Kurulum Ofisi",1]],
+  [["ekap","İhale ilanı ve teklifler"]],
+  ["Yaklaşık maliyeti hesapla","İhale dokümanını hazırla","İhaleyi yap"],
+  []],
+ ["Sözleşme ve yer teslimi","sa",
+  [["Yapım sözleşmesi","Kurulum Ofisi",1],["Yer teslim tutanağı","Kurulum Ofisi",1]],
+  [["ekap","Sözleşme bilgisi"]],
+  ["Sözleşmeyi imzala","Yer teslimini yap"],
+  []],
+ ["Yapım, hakedişler ve kontrollük","sa",
+  [["İş programı","Yüklenici",1],["Hakediş raporları","Kontrol teşkilatı",1]],
+  [["banka","Hakediş ödemeleri"]],
+  ["Kontrol teşkilatını kur","Aylık hakedişleri onayla"],
+  []],
+ ["Bölge müdürlüğü binası ve ortak tesisler","sa",
+  [["Yapı ruhsatı","Kurulum Ofisi",1],["Yapı kullanma izni","Kurulum Ofisi",1]],
+  [],
+  ["Projeleri hazırlat","İhaleyi yap","Yapımı takip et"],
+  []],
+ ["Geçici kabul","sa",
+  [["Geçici kabul tutanağı","Kabul komisyonu",1]],
+  [],
+  ["Kabul komisyonunu kur","Eksik iş listesini çıkar","Tutanağı imzala"],
+  []],
+ ["Enerji, su ve doğalgaz bağlantılarının devreye alınması","sa",
+  [["Enerji bağlantı tutanağı","Elektrik dağıtım şirketi",1],["Su ve doğalgaz bağlantı tutanakları","İlgili kurumlar",1]],
+  [["dagitim","Enerjilendirme tarihi"]],
+  ["Bağlantı tarihlerini netleştir","Devreye almayı yap"],
+  []]
+]},
+{ad:"Hazırlık ve devir",ay:8,adim:[
+ ["Parsel envanterinin çıkarılması","bs",
+  [["Parsel envanter listesi","Kurulum Ofisi",1],["Parsel tescil kayıtları","Tapu müdürlüğü",1]],
+  [["parsel","Ada/parsel, yüzölçümü, nitelik"],["takbis","Bölge adına tescilli parseller"]],
+  ["Parselasyon planına göre parsel listesini çıkar","Tapu kayıtlarıyla karşılaştır","Parsel bazında imar durumunu işle"],
+  [["Recep Tan","Tapu müdürü","Tapu müdürlüğü"]]],
+ ["Parsel bazında altyapı hazırlığının doğrulanması","bs",
+  [["Parsel altyapı kontrol tutanağı","Kontrol teşkilatı",1],["Bağlantı noktaları listesi","Kurulum Ofisi",1]],
+  [["dagitim","Parsellere enerji bağlantı kapasitesi"]],
+  ["Yol, su, kanalizasyon, elektrik, doğalgaz ve haberleşme bağlantılarını parsel parsel kontrol et","Eksik bağlantıları listele","Eksikleri yükleniciye bildir"],
+  []],
+ ["Kesin kabul","bs",
+  [["Kesin kabul tutanağı","Kabul komisyonu",1],["Eksik iş kapanış listesi","Kontrol teşkilatı",1]],
+  [["ekap","Sözleşme ve teminat durumu"]],
+  ["Kabul komisyonunu kur","Eksik işlerin kapandığını doğrula","Kesin kabul tutanağını imzala","Teminatı iade et"],
+  []],
+ ["Bölge hazır kararı ve devir","bs",
+  [["Bölge hazır kararı","Yönetim kurulu",1],["Parsel envanteri aktarım kaydı","Kurulum Ofisi",1],["Altyapı ve tesis envanteri aktarım kaydı","Kurulum Ofisi",1]],
+  [["invmagnet","Hazır parseller yatırımcı sürecine açıldı"],["iqpark","Altyapı ve tesis envanteri işletmeye aktarıldı"]],
+  ["Hazırlık listesini yönetim kuruluna sun","Bölge hazır kararını al","Parsel envanterini InvestMagnet'e aktar","Altyapı envanterini IQPark'a aktar"],
+  []]
+]}
+];
+
+// Kurulum şablonları: KAMU OSB (4562 m.4, 7, 8, 9, 10, 13) ve ÖZEL OSB (4562 m.26).
+// Adım: [ad, sorumlu, evrak[[ad,kurum,zorunlu]], entegrasyon[[sistem,sonuç]], görevler[], muhataplar[[ad,unvan,kurum]]]
+SIS.mersis={ad:"MERSİS",ne:"Şirket kuruluşu ve ticaret sicili işlemleri",url:"https://mersis.ticaret.gov.tr"};
+SIS.gib={ad:"GİB İnteraktif Vergi Dairesi",ne:"Vergi kaydı ve vergi levhası",url:"https://ivd.gib.gov.tr"};
+const KOPYA=o=>JSON.parse(JSON.stringify(o));
+const M0=KOPYA(MODULLER);
+const KISI_KURUM=[["Hasan Er","Genel sekreter","İl özel idaresi"],["Ayşe Tan","İmar müdürü","Belediye"],["Kemal Ak","Genel sekreter","Sanayi odası"]];
+
+// ---------------- KAMU OSB ----------------
+const KAMU=KOPYA(M0);
+KAMU[0].ad="Girişim ve kurucu yapı";
+KAMU[0].adim[0]=["Girişimin başlatılması: kurucu adayı kurumların bir araya gelmesi","ek",
+ [["Valilik koordinasyon yazısı","Valilik",1],["Kurum niyet yazıları","Kurucu adayı kurumlar",1],["Girişim toplantısı tutanağı","Kurucular kurulu",1]],
+ [["kep","3 kurumdan niyet yazısı: il özel idaresi, belediye, sanayi odası"]],
+ ["Valilikten koordinasyon talep et","Kurucu adayı kurumları (il özel idaresi, belediye, sanayi odası) toplantıya çağır","Girişim toplantısını yap ve tutanağa bağla","Kurumlardan niyet yazılarını al"],KISI_KURUM];
+KAMU[0].adim[3]=["Ön mutabakat ve girişim yetkililerinin belirlenmesi","ay",
+ [["Ön mutabakat tutanağı","Kurucular kurulu",1],["Girişim adına yazışma ve imza yetkisi kararı","Kurucular kurulu",1]],
+ [["kep","Ön mutabakat kurumlara bildirildi"]],
+ ["Ön mutabakat toplantısını yap","Girişim adına yazışacak ve imza atacak yetkilileri seç","Yetki kararını kurumlara bildir"],KISI_KURUM.slice(0,2)];
+KAMU[3]={ad:"Müteşebbis heyet ve tüzel kişilik",ay:9,adim:[
+ ["Katılımcı kurumların ve katılım oranlarının belirlenmesi","za",
+  [["Katılım oranları ve heyet üye dağılımı tablosu","Kurulum Ofisi",1],["Katılımcılar için Bakanlık uygun görüşü","Bakanlık",1]],
+  [["osbbs","Katılımcılar için uygun görüş talebi kayıtlı"]],
+  ["Katılacak kurumları listele (sanayi odasının katılımı zorunlu)","Her kurumun katılım oranını ve kuruluş masrafı payını hesapla","15 asıl ve 15 yedek üyenin kurumlara dağılımını katılım oranına göre öner","Bakanlıktan uygun görüş iste"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"],...KISI_KURUM]],
+ ["Kurumların karar organı kararları","za",
+  [["İl genel meclisi kararı","İl özel idaresi",1],["Belediye meclisi kararı","Belediye",1],["Oda meclisi kararı","Sanayi odası",1]],
+  [["kep","3 kuruma karar talep yazısı gönderildi"]],
+  ["Her kuruma karar taslağı gönder","Kararda katılım, katılım payı ve kuruluş masraflarına katılma taahhüdü yer alsın","Kararları topla ve kontrol et"],KISI_KURUM],
+ ["Müteşebbis heyet üyelerinin belirlenmesi","za",
+  [["Asıl ve yedek üye bildirim yazıları","Kurucu kurumlar",1],["Üyelik engeli bulunmadığına dair beyanlar","Kurucu kurumlar",1],["Müteşebbis heyet üye listesi (15 asıl, 15 yedek)","Kurulum Ofisi",1]],
+  [],
+  ["Her kurumdan karar organınca seçilen asıl ve yedek üyeleri iste","Sayıların katılım oranına göre dağılıma uyduğunu kontrol et","Üyelik engellerini kontrol et","Üye listesini kesinleştir"],KISI_KURUM],
+ ["Katılma paylarının yatırılması","co",
+  [["İl özel idaresi adına açılan hesap yazısı","Banka",1],["Kurumların katılma payı dekontları","Banka",1]],
+  [["banka","Kuruluş hesabı hareketleri izleniyor"]],
+  ["İl özel idaresi adına kuruluş hesabı açtır","Her heyet temsilcisi için asgari tutarın yatırılmasını takip et","Dekontları topla","Tüzel kişilik sonrası hesabın OSB'ye devrini planla"],
+  [["Hasan Er","Genel sekreter","İl özel idaresi"]]],
+ M0[3].adim[0],
+ ["Kuruluş protokolünün imzalanması","za",
+  [["Kurum temsilcileri ve vali imzalı kuruluş protokolü","Kurucu kurumlar ve valilik",1],["Valilik imza yazısı","Valilik",1]],
+  [["kep","İmza günü kurumlara bildirildi"]],
+  ["İmza tarihini kurumlarla belirle","Kurum temsilcilerine ve valiye imzalat","İmzalı nüshaları çoğalt ve dağıt"],KISI_KURUM],
+ ["Bakanlık onayı ve sicile kayıt (tüzel kişilik)","za",
+  [["Bakanlık protokol onayı","Bakanlık",1],["OSB sicil kayıt belgesi","Bakanlık",1]],
+  [["osbbs","Sicil no 412; tüzel kişilik kazanıldı"]],
+  ["İmzalı protokolü Bakanlığa gönder","Onayı ve sicil kaydını al","Tüzel kişilik tarihini kayda geçir (kamulaştırma ve dava süreleri bu tarihten işler)"],
+  [["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["Müteşebbis heyetin ilk toplantısı","ek",
+  [["İlk toplantı çağrısı","Kurulum Ofisi",1],["İlk toplantı tutanağı","Müteşebbis heyet",1],["Toplantı ve müzakere defteri açılış onayı","Noter",1]],
+  [],
+  ["Gündemi hazırla ve üyeleri çağır","Başkanvekilini seç (vali başkan değilse başkan ve başkanvekili)","Toplantı ve müzakere defterini noterde açtır","Toplantı takvimini belirle (en az 3 ayda bir)"],[]],
+ ["Yönetim ve denetim kurulunun seçimi","za",
+  [["Yönetim kurulu seçim kararı","Müteşebbis heyet",1],["Denetim kurulu seçim kararı","Müteşebbis heyet",1],["Organ bildirimi","Bakanlık",1]],
+  [["osbbs","Organ bilgileri bildirildi"]],
+  ["Yönetim kurulunu seç: 5 asıl, 5 yedek (en az 4'ü heyet üyesi)","Denetim kurulunu seç: 2 asıl, 2 yedek","Yönetim kurulu başkanı ve başkanvekilini belirle","Organları 15 gün içinde Bakanlığa bildir"],[]],
+ M0[3].adim[4]]};
+const ONCUL_KAMU={"1.2":["1.1"],"1.3":["1.2"],"1.4":["1.3"],
+ "2.1":["1.4"],"2.2":["2.1"],"2.3":["2.2"],"2.4":["2.3"],"2.5":["2.1"],"2.6":["2.4","2.5"],
+ "3.1":["2.6"],"3.2":["2.6"],"3.3":["3.1","3.2"],"3.4":["3.3"],"3.5":["3.3"],
+ "4.1":["1.4"],"4.2":["4.1"],"4.3":["4.2"],"4.4":["4.3"],"4.5":["2.6","4.3"],"4.6":["4.5","4.4"],"4.7":["4.6"],"4.8":["4.7"],"4.9":["4.8"],"4.10":["4.9"],
+ "5.1":["3.4","4.7"],"5.2":["4.7"],"5.3":["5.1"],"5.4":["5.3"],"5.5":["5.1"],
+ "6.1":["3.1","4.7"],"6.2":["6.1"],"6.3":["6.1","4.9"],"6.4":["6.3"],"6.5":["6.4"],"6.6":["6.2","6.4"],
+ "7.1":["3.3","3.5"],"7.2":["7.1"],"7.3":["7.2","6.1"],"7.4":["7.2"],"7.5":["7.4"],"7.6":["3.2"],
+ "8.1":["7.5","5.4"],"8.2":["8.1","6.6"],"8.3":["8.2"],"8.4":["8.2"],"8.5":["8.3"],"8.6":["7.6","8.3"],
+ "9.1":["7.3","6.6"],"9.2":["9.1","8.6"],"9.3":["8.5"],"9.4":["9.2","9.3"]};
+// Karar: [organ, metin, tutar]. Listede olmayan adımlar ofis müdürünün görevlendirmesiyle başlar.
+const KARAR_KAMU={
+ "1.1":["Kurucular kurulu","Girişimin başlatılması ve kurucu adayı kurumların çağrılması",0],
+ "1.3":["Kurucular kurulu","Sanayi talep anketi ve bölge büyüklüğü çalışmasının yaptırılması",180e3],
+ "1.4":["Kurucular kurulu","Ön mutabakat metninin kabulü ve girişim yetkililerinin belirlenmesi",0],
+ "2.2":["Kurucular kurulu","Ön fizibilite için danışman firma seçimi",1.45e6],
+ "2.3":["Kurucular kurulu","Yer seçimi başvurusunun valilik aracılığıyla Bakanlığa yapılması",0],
+ "2.5":["Kurucular kurulu","Jeolojik ve jeoteknik etüt sözleşmesi",1.9e6],
+ "2.6":["Kurucular kurulu","Onaylanan yer seçiminin kurucu kurumlara bildirilmesi",0],
+ "3.1":["Kurucular kurulu","Halihazır harita ihalesi",2.3e6],
+ "3.3":["Kurucular kurulu","Konsept projenin hazırlatılması",1.1e6],
+ "3.4":["Kurucular kurulu","Fizibilite raporunun hazırlatılması ve kabulü",3.4e6],
+ "3.5":["Kurucular kurulu","ÇED danışmanlık hizmeti alınması",650e3],
+ "4.1":["Kurucular kurulu","Katılımcı kurumlar, katılım oranları ve heyet üye dağılımı önerisinin kabulü",0],
+ "4.2":["Kurucular kurulu","Kurumlardan karar organı kararlarının istenmesi",0],
+ "4.3":["Kurucular kurulu","Müteşebbis heyet üyelerinin kurumlardan istenmesi",0],
+ "4.5":["Kurucular kurulu","Kuruluş protokolü taslağının hazırlanması",0],
+ "4.6":["Kurucular kurulu","Kuruluş protokolünün imzaya açılması",0],
+ "4.8":["Müteşebbis heyet","İlk toplantı: başkanvekili seçimi ve çalışma takvimi",0],
+ "4.9":["Müteşebbis heyet","Yönetim ve denetim kurulunun seçimi",0],
+ "4.10":["Yönetim kurulu","Bölge müdürünün atanması ve kuruluş giderleri",1.05e6],
+ "5.1":["Müteşebbis heyet","Yatırım bütçesi ve finansman planının kabulü",0],
+ "5.3":["Yönetim kurulu","Bakanlık kredi başvurusu yapılması",0],
+ "5.4":["Yönetim kurulu","Kredi sözleşmesi ve teminat giderleri",1.2e6],
+ "6.1":["Yönetim kurulu","Mülkiyet tespiti ve tapu kayıt giderleri",310e3],
+ "6.2":["Yönetim kurulu","Hazine arazisi devir bedelinin ödenmesi",36.5e6],
+ "6.3":["Yönetim kurulu","Kamulaştırma planının hazırlatılması",820e3],
+ "6.4":["Yönetim kurulu","Kıymet takdiri ve uzlaşma görüşmelerinin başlatılması",0],
+ "6.5":["Yönetim kurulu","Uzlaşılamayan parseller için dava açılması",0],
+ "7.1":["Yönetim kurulu","İmar planının hazırlatılması",1.5e6],
+ "7.3":["Yönetim kurulu","Parselasyon planının hazırlatılması",0],
+ "7.4":["Yönetim kurulu","Altyapı uygulama projeleri ihalesi",7.8e6],
+ "8.1":["Yönetim kurulu","Altyapı yapım işi ihalesinin yapılması",0],
+ "8.2":["Yönetim kurulu","Yapım sözleşmesinin imzalanması",0],
+ "8.4":["Yönetim kurulu","Bölge müdürlüğü binası ve ortak tesisler",24e6],
+ "8.5":["Yönetim kurulu","Geçici kabul komisyonunun kurulması",0],
+ "9.3":["Yönetim kurulu","Kesin kabul komisyonunun kurulması",0],
+ "9.4":["Müteşebbis heyet","Bölge hazır kararı ve devir",0]};
+// Onay makamı kurul olan adımlar (diğerleri ofis müdürü onaylar). Değer: onaylayan organ.
+const ONAY_KAMU={"1.1":"Kurucular kurulu","1.4":"Kurucular kurulu","2.6":"Kurucular kurulu","3.4":"Kurucular kurulu","4.1":"Kurucular kurulu","4.3":"Kurucular kurulu","4.6":"Kurucular kurulu","4.9":"Müteşebbis heyet",
+ "5.1":"Müteşebbis heyet","5.4":"Yönetim kurulu","6.3":"Yönetim kurulu","6.6":"Yönetim kurulu","7.2":"Yönetim kurulu","8.1":"Yönetim kurulu","8.5":"Yönetim kurulu","9.3":"Yönetim kurulu","9.4":"Müteşebbis heyet"};
+const HAZIR_KAMU=[["6.6","Arazi bölge adına tescilli"],["7.3","İmar ve parselasyon planı onaylı"],["7.5","Altyapı projeleri onaylı"],["8.5","Altyapı inşaatı bitti (geçici kabul)"],["8.6","Enerji, su ve doğalgaz bağlı"],["9.2","Her parselin altyapısı doğrulandı"],["4.10","Bölge müdürlüğü çalışır durumda"],["9.4","Bölge hazır kararı alındı"]];
+
+// ---------------- ÖZEL OSB ----------------
+const OZEL=KOPYA(M0);
+OZEL[0]={ad:"Kurucu şirket ve girişim",ay:5,adim:[
+ ["Kurucu şirketin kurulması","za",
+  [["Şirket ana sözleşmesi","Kurucu ortaklar",1],["Ticaret sicili tescil belgesi","Ticaret sicili müdürlüğü",1],["Ticaret Sicili Gazetesi ilanı","Ticaret sicili müdürlüğü",1]],
+  [["mersis","Kuruluş başvurusu MERSİS'te kayıtlı"]],
+  ["Şirket türünü (A.Ş.) ve ortaklık yapısını belirle","Ana sözleşmeyi hazırla (amaç: OSB kurmak ve işletmek)","MERSİS'te kuruluş başvurusunu yap","Ticaret siciline tescil ettir"],
+  [["Nur Kaya","Müdür","Ticaret sicili müdürlüğü"]]],
+ ["Vergi kaydı, banka hesabı ve sermaye","co",
+  [["Vergi levhası","Vergi dairesi",1],["Şirket banka hesabı","Banka",1],["Sermaye ödeme dekontları","Banka",1]],
+  [["gib","Vergi kaydı açıldı"],["banka","Sermaye hesabı hareketleri izleniyor"]],
+  ["Vergi kaydını yaptır","Şirket hesabını aç","Ortakların sermaye ödemelerini takip et"],
+  [["Leyla Sarı","Müdür yardımcısı","Vergi dairesi"]]],
+ ["Şirket yetkililerinin belirlenmesi","za",
+  [["Şirket yönetim kurulu yetki kararı","Şirket yönetim kurulu",1],["İmza sirküleri","Noter",1],["Vekaletnameler","Noter",0]],
+  [],
+  ["Şirket adına imza ve yazışma yetkililerini seç","İmza sirkülerini noterde düzenlet","Kurum başvurularında kullanılacak vekaletnameleri hazırla"],[]],
+ M0[0].adim[1],M0[0].adim[2]]};
+OZEL[1].adim[2]=["Yer seçimi talebinin valilik görüşüyle Bakanlığa iletilmesi","za",
+ [["Kuruluş talep dilekçesi","Kurulum Ofisi",1],["Valilik uygun görüşü","Valilik",1],["Bakanlık başvuru kaydı","Bakanlık",1]],
+ [["osbbs","Özel OSB talebi kayıtlı"]],
+ ["Talep dilekçesini hazırla","Valilikten uygun görüş al","Talebi Bakanlığa ilet"],[["Gökhan Er","OSB daire başkanı","Bakanlık"]]];
+OZEL[3]={ad:"Kuruluş ve tüzel kişilik",ay:6,adim:[
+ M0[3].adim[0],
+ ["Kuruluş protokolünün imzalanması","za",[["İmzalı kuruluş protokolü","Kurucu şirket ve valilik",1]],[],["İmza tarihini belirle","Şirket yetkilileri ve vali imzalasın","Nüshaları dağıt"],[]],
+ ["Bakanlık onayı ve sicile kayıt (tüzel kişilik)","za",[["Bakanlık protokol onayı","Bakanlık",1],["OSB sicil kayıt belgesi","Bakanlık",1]],[["osbbs","Sicil kaydı yapıldı"]],["İmzalı protokolü Bakanlığa gönder","Onay ve sicil kaydını al"],[["Gökhan Er","OSB daire başkanı","Bakanlık"]]],
+ ["OSB organlarının oluşturulması","za",[["Kurucu şirketin heyet üyesi belirleme kararı","Şirket yönetim kurulu",1],["Yönetim kurulu seçim kararı","Müteşebbis heyet",1],["Denetim kurulu seçim kararı","Müteşebbis heyet",1],["Organ bildirimi","Bakanlık",1]],[],["Kurucu şirketin heyet üyelerini belirle","İlk heyet toplantısını yap","Yönetim ve denetim kurulunu seç","Organları 15 gün içinde Bakanlığa bildir"],[]],
+ M0[3].adim[4]]};
+OZEL[4].adim[1]=["Ortak sermaye katkılarının tahsili","co",[["Sermaye artırım kararı","Şirket yönetim kurulu",0],["Tahsilat dekontları","Banka",1]],[["banka","Katkı tahsilatları izleniyor"]],["Ortaklara katkı çağrısı yap","Tahsilatları takip et"],[]];
+OZEL[4].adim[2]=["Banka kredisi başvurusu","co",[["Kredi başvuru dosyası","Kurulum Ofisi",1],["Bankanın kredi teklifi","Banka",1]],[],["Fizibiliteyle kredi dosyasını hazırla","Bankalardan teklif al"],[]];
+OZEL[4].adim[3]=["Kredi sözleşmesi ve teminatlar","co",[["Kredi sözleşmesi","Banka",1],["Teminat belgeleri","Kurulum Ofisi",1]],[],["Sözleşmeyi imzala","Teminatları ver"],[]];
+OZEL[5]={ad:"Arazi edinimi (satın alma)",ay:16,adim:[
+ M0[5].adim[0],
+ ["Kamu arazilerinin satın alınması veya devri","ra",[["Hazine arazisi satış veya tahsis yazısı","Milli emlak müdürlüğü",1],["Mera vasıf değişikliği kararı","İl mera komisyonu",0]],[],["Kamu parsellerini belirle","Satış veya tahsis başvurusu yap","Bedeli öde"],[]],
+ ["Özel mülklerin satın alınması","ra",[["Ekspertiz raporları","Değerleme firması",1],["Satış vaadi sözleşmeleri","Noter",1],["Tapu devir belgeleri","Tapu müdürlüğü",1]],[["takbis","Malik ve şerh bilgileri sorgulandı"]],["Her parsel için ekspertiz yaptır","Maliklerle pazarlık et ve sözleşme imzala","Tapu devirlerini yap (özel OSB kamulaştırma yapamaz)"],[["Recep Ay","Tapu müdürü","Tapu müdürlüğü"]]],
+ ["Arazinin OSB adına tescili","md",[["Tescil belgeleri","Tapu müdürlüğü",1]],[],["Tevhit ve tescil başvurusu yap","Tapuları al"],[]]]};
+const ONCUL_OZEL={"1.2":["1.1"],"1.3":["1.1"],"1.4":["1.3"],"1.5":["1.4"],
+ "2.1":["1.5","1.2"],"2.2":["2.1"],"2.3":["2.2"],"2.4":["2.3"],"2.5":["2.1"],"2.6":["2.4","2.5"],
+ "3.1":["2.6"],"3.2":["2.6"],"3.3":["3.1","3.2"],"3.4":["3.3"],"3.5":["3.3"],
+ "4.1":["2.6"],"4.2":["4.1"],"4.3":["4.2"],"4.4":["4.3"],"4.5":["4.4"],
+ "5.1":["3.4","1.2"],"5.2":["5.1"],"5.3":["5.1"],"5.4":["5.3"],"5.5":["5.1"],
+ "6.1":["3.1"],"6.2":["6.1"],"6.3":["6.1","5.2"],"6.4":["6.2","6.3","4.3"],
+ "7.1":["3.3","3.5"],"7.2":["7.1"],"7.3":["7.2","6.1"],"7.4":["7.2"],"7.5":["7.4"],"7.6":["3.2"],
+ "8.1":["7.5","5.4"],"8.2":["8.1","6.4"],"8.3":["8.2"],"8.4":["8.2"],"8.5":["8.3"],"8.6":["7.6","8.3"],
+ "9.1":["7.3","6.4"],"9.2":["9.1","8.6"],"9.3":["8.5"],"9.4":["9.2","9.3"]};
+const KARAR_OZEL={
+ "1.1":["Kurucu ortaklar","OSB kurmak amacıyla anonim şirket kurulması",0],
+ "1.3":["Şirket yönetim kurulu","Şirket adına imza ve yazışma yetkililerinin belirlenmesi",0],
+ "1.5":["Şirket yönetim kurulu","Bölge türü ve büyüklüğünün kabulü",0],
+ "2.2":["Şirket yönetim kurulu","Ön fizibilite için danışman seçimi",0],
+ "2.3":["Şirket yönetim kurulu","Özel OSB kuruluş talebinin valiliğe sunulması",0],
+ "3.4":["Şirket yönetim kurulu","Fizibilite raporunun kabulü",0],
+ "4.1":["Şirket yönetim kurulu","Kuruluş protokolünün hazırlanması",0],
+ "4.4":["Şirket yönetim kurulu","Müteşebbis heyet üyelerinin belirlenmesi",0],
+ "4.5":["Yönetim kurulu","Bölge müdürünün atanması",0],
+ "5.1":["Şirket yönetim kurulu","Yatırım bütçesi ve finansman planının kabulü",0],
+ "5.4":["Şirket yönetim kurulu","Kredi sözleşmesinin imzalanması",0],
+ "6.3":["Şirket yönetim kurulu","Özel mülklerin satın alınması ve bedel sınırları",0],
+ "7.1":["Yönetim kurulu","İmar planının hazırlatılması",0],
+ "8.1":["Yönetim kurulu","Altyapı yapım işi ihalesi",0],
+ "8.5":["Yönetim kurulu","Geçici kabul komisyonunun kurulması",0],
+ "9.4":["Müteşebbis heyet","Bölge hazır kararı",0]};
+const ONAY_OZEL={"1.1":"Kurucu ortaklar","1.5":"Şirket yönetim kurulu","2.6":"Şirket yönetim kurulu","3.4":"Şirket yönetim kurulu","4.2":"Şirket yönetim kurulu","4.4":"Şirket yönetim kurulu","5.1":"Şirket yönetim kurulu","5.4":"Şirket yönetim kurulu","6.3":"Şirket yönetim kurulu","8.1":"Yönetim kurulu","8.5":"Yönetim kurulu","9.4":"Müteşebbis heyet"};
+const HAZIR_OZEL=[["6.4","Arazi OSB adına tescilli"],["7.3","İmar ve parselasyon planı onaylı"],["7.5","Altyapı projeleri onaylı"],["8.5","Altyapı inşaatı bitti (geçici kabul)"],["8.6","Enerji, su ve doğalgaz bağlı"],["9.2","Her parselin altyapısı doğrulandı"],["4.5","Bölge müdürlüğü çalışır durumda"],["9.4","Bölge hazır kararı alındı"]];
+
+const SABLON={kamu:{ad:"Kamu OSB",mod:KAMU,oncul:ONCUL_KAMU,karar:KARAR_KAMU,onay:ONAY_KAMU,hazir:HAZIR_KAMU,tuzel:"4.7",kurulOrgan:"Kurucular kurulu"},
+ ozel:{ad:"Özel OSB",mod:OZEL,oncul:ONCUL_OZEL,karar:KARAR_OZEL,onay:ONAY_OZEL,hazir:HAZIR_OZEL,tuzel:"4.3",kurulOrgan:"Şirket yönetim kurulu"}};
+// Kurucular ve altlarındaki OSB kurulumları
+const KURULUMLAR=[
+ {id:"yeni-kamu",kurucu:"Yeşilova Kurucular Kurulu",ad:"Yeşilova Gıda İhtisas OSB",tip:"kamu",baslangic:null,ornek:false,not:"Sıfırdan"},
+ {id:"yesilova",kurucu:"Yeşilova Kurucular Kurulu",ad:"Yeşilova Makine İhtisas OSB",tip:"kamu",baslangic:"2022-04-15",ornek:true,not:"Örnek, aşama 6"},
+ {id:"yeni-ozel",kurucu:"Anadolu Sanayi Parkları A.Ş.",ad:"Anadolu Özel OSB",tip:"ozel",baslangic:null,ornek:false,not:"Sıfırdan"}];
+// Kurum muhataplarının adları kurulum ofisi çalışanlarıyla karışmasın
+[KAMU,OZEL].forEach(T=>T.forEach(m=>m.adim.forEach(a=>a[5].forEach(p=>{if(p[0]==="Gökhan Er")p[0]="Serkan Yıldız";if(p[0]==="Recep Ay")p[0]="Ali Kurt"}))));
+EKIP.mh.unvan="Kurul başkanı";
+
+</script>
+<script>
+"use strict";
+// ================= Yardımcılar =================
+const $=s=>document.querySelector(s);
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={
+ isler:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+ kurulum:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ karar:'<path d="M14 3 21 10M11.5 5.5l7 7M9 8l7 7-3 3-7-7zM3 21l6-6"/>',
+ evrak:'<path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
+ butce:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4M18 10v4"/>',
+ arazi:'<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"/>',
+ insaat:'<path d="M5 21V4l7-1v18"/><path d="M5 8h15l-3-3"/><path d="M17 8v5"/><path d="M15 13h4v3h-4z"/><path d="M2 21h13"/>',
+ durum:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
+ doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+ diger:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ check:'<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>',send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3.5h16V16"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>',print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/>'};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const IKON=['<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>','<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>','<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2s1 1.7 2.8 2 2.8.9 2.8 2-1.1 2-2.8 2c-1.2 0-2.2-.4-2.8-1.2M12 6.5v11"/>','<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"/>','<path d="M4 4h16v16H4zM4 9h16M9 9v11M14 14h6"/>','<path d="M3 21h18M6 21V8h3v13M6 8l12-4v4H9M18 8v5M16 13h4"/>','<path d="M12 3l2.4 1.8 3-.2.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .2z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/>'];
+const MRENK=["#2f6fd6","#0f8a8a","#7b4fd0","#c2410c","#b7791f","#4d7c0f","#be185d","#475569","#0e7490"];
+const mic=i=>`<span class="mic" style="--mr:${MRENK[i]}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[i]}</svg></span>`;
+const BUGUN=new Date().toISOString().slice(0,10);
+const trT=d=>{if(!d)return"–";const[y,m,g]=d.split("-");return`${g}.${m}.${y}`};
+const ekleAy=(d,ay)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+Math.round(ay*30.4));return x.toISOString().slice(0,10)};
+const gunFark=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const TL=n=>new Intl.NumberFormat("tr-TR").format(Math.round(n))+" ₺";
+const TLk=n=>n>=1e6?(n/1e6).toLocaleString("tr-TR",{maximumFractionDigits:1})+" mn ₺":n>=1e3?Math.round(n/1e3).toLocaleString("tr-TR")+" bin ₺":TL(n);
+const bas2=s=>s.split(" ").map(w=>w[0]).slice(0,2).join("");
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+// ================= Kurulum yapısı =================
+const BIRIM={ust:"Üst yönetim",koord:"Kurulum ofisi (koordinasyon)",fiz:"Fizibilite ve planlama birimi",kur:"Hukuk ve kurumsal yapı birimi",fin:"Mali işler birimi",arz:"Arazi birimi",imr:"İmar ve izinler birimi",ins:"Fen işleri (inşaat) birimi",yat:"Hazırlık ve devir birimi"};
+const ICKURUM=new Set(["Kurulum Ofisi","Yönetim kurulu","Müteşebbis heyet","Kurucular kurulu","Kabul komisyonu","Kontrol teşkilatı","Kurulum Ofisi ve firma","Şirket yönetim kurulu","Kurucu ortaklar"]);
+// Etkin kurulum ve şablonu
+let AKT,SAB,MOD,ONCUL,KURUL_KARAR,ONAY,HAZIR,ADIMLAR,ADIM,PLAN_BITIS;
+function kurulumKur(id){AKT=KURULUMLAR.find(x=>x.id===id)||KURULUMLAR[0];SAB=SABLON[AKT.tip];MOD=SAB.mod;ONCUL=SAB.oncul;KURUL_KARAR=SAB.karar;ONAY=SAB.onay;HAZIR=SAB.hazir;
+ ADIMLAR=[];let t=AKT.baslangic||BUGUN;
+ MOD.forEach((m,mi)=>{const pay=m.ay/m.adim.length;
+  m.adim.forEach((a,ai)=>{const k=`${mi+1}.${ai+1}`;const plBas=t;t=ekleAy(t,pay);
+   ADIMLAR.push({k,mi,ai,ad:a[0],sor:a[1],evrak:a[2],enteg:a[3],gorev:a[4],kisi:a[5],plBas,plBit:t});});});
+ ADIM=Object.fromEntries(ADIMLAR.map(a=>[a.k,a]));PLAN_BITIS=ADIMLAR[ADIMLAR.length-1].plBit;}
+const MODULLER_=()=>MOD;
+const oncul=k=>ONCUL[k]||[];
+const ardil=k=>Object.keys(ONCUL).filter(x=>ONCUL[x].includes(k));
+const onayKim=k=>ONAY[k]?"mh":"ay";
+const onayAd=k=>ONAY[k]||"Ofis müdürü";
+const ic_mi=e=>ICKURUM.has(e[1]);
+
+// ================= Örnek durum =================
+// Aşama 1–5 tamam, 6.1 ve 6.2 tamam, 6.3 yürütülüyor; diğerleri öncüllere göre açık veya kilitli
+let KNO=0;
+const kisalt=o=>({"Kurucular kurulu":"KK","Müteşebbis heyet":"MH","Yönetim kurulu":"YK","Şirket yönetim kurulu":"ŞYK","Kurucu ortaklar":"KO"})[o]||"OFİS";
+function ornek(a){
+ const onc=AKT.ornek&&(a.mi<5||(a.mi===5&&a.ai<2)),akt=AKT.ornek&&a.k==="6.3";
+ const s={d:onc?"tam":akt?"yur":"bas",karar:null,sevk:null,ev:{},gr:{},notlar:[],har:[],ozel:{}};
+ if(onc||akt){
+  const kk=KURUL_KARAR[a.k];const y=a.plBas.slice(0,4);KNO++;
+  s.karar=kk?{tur:"kurul",organ:kk[0],no:`${kisalt(kk[0])}-${y}/${KNO}`,tarih:a.plBas,metin:kk[1],tutar:kk[2]}
+            :{tur:"talimat",organ:"Ofis müdürü",no:`OFİS-${y}/${KNO}`,tarih:a.plBas,metin:`${a.ad} işinin yürütülmesi`,tutar:0};
+  s.sevk={birim:EKIP[a.sor].birim,kisi:a.sor,tarih:ekleAy(a.plBas,.1)};
+  s.har.push({t:a.plBas,kim:s.karar.organ,ne:`Karar/talimat: ${s.karar.no}`},{t:s.sevk.tarih,kim:"Ofis müdürü",ne:`${BIRIM[s.sevk.birim]} birimine sevk edildi`});
+ }
+ const yil=a.plBit.slice(0,4);
+ a.evrak.forEach((e,i)=>{
+  if(onc) s.ev[i]={d:2,gSayi:ic_mi(e)?"":`OFİS-${yil}/${(a.mi+1)*37+a.ai*11+i*3}`,gTarih:ekleAy(a.plBit,-1),sayi:`${yil}/${(a.mi+1)*53+a.ai*7+i}`,tarih:ekleAy(a.plBit,-.5)};
+  else if(akt) s.ev[i]=[{d:0},{d:1,gSayi:"OFİS-2026/4127",gTarih:"2026-10-14"},{d:2,sayi:"HRT-26/88",tarih:"2026-09-30"},{d:2,gSayi:"OFİS-2026/3980",gTarih:"2026-09-22",sayi:"TPU-26/1934",tarih:"2026-10-02"}][i]||{d:0};
+  else s.ev[i]={d:0};
+ });
+ a.gorev.forEach((g,i)=>{if(onc||(akt&&i<1))s.gr[i]=true});
+ if(onc){s.har.push({t:ekleAy(a.plBit,-.2),kim:EKIP[a.sor].ad,ne:"Onaya sevk etti"},{t:a.plBit,kim:onayAd(a.k),ne:"Onayladı, adım tamamlandı"});}
+ if(akt){s.notlar.push({t:"2026-10-20",kim:EKIP.ra.ad,metin:"7 parseldeki ipotek ve 2 parseldeki haciz şerhi için alacaklılara bildirim yapılacak."});
+  s.har.push({t:"2026-09-30",kim:EKIP.md.ad,ne:"Gelen evrak kaydedildi: Kamulaştırma planı ve parsel listesi"},{t:"2026-10-02",kim:EKIP.md.ad,ne:"Gelen evrak kaydedildi: Güncel tapu kayıtları"},{t:"2026-10-14",kim:EKIP.ra.ad,ne:"Giden yazı: Kamu yararı kararı onayı (Bakanlık)"});}
+ return s;
+}
+const SURUM="iq40-2";
+let ST={},HEPSI={};
+function sifirla(){KNO=0;ST={};ADIMLAR.forEach(a=>ST[a.k]=ornek(a));HEPSI[AKT.id]=ST}
+let BEN="ay",KID="yeni-kamu";
+try{const k=JSON.parse(localStorage.getItem(SURUM)||"null");if(k){HEPSI=k.HEPSI||{};BEN=EKIP[k.BEN]?k.BEN:"ay";KID=KURULUMLAR.some(x=>x.id===k.KID)?k.KID:KID}}catch(e){}
+function kurulumSec(id){KID=id;kurulumKur(id);if(HEPSI[id]&&Object.keys(HEPSI[id]).length===ADIMLAR.length)ST=HEPSI[id];else sifirla()}
+kurulumSec(KID);
+const kaydet=()=>{HEPSI[AKT.id]=ST;try{localStorage.setItem(SURUM,JSON.stringify({HEPSI,BEN,KID}))}catch(e){}};
+
+// Durum hesapları
+const eksikOncul=k=>oncul(k).filter(x=>ST[x].d!=="tam");
+const dur=k=>{const d=ST[k].d;return d!=="bas"?d:eksikOncul(k).length?"kil":"haz"};
+const DURAD={tam:"Tamamlandı",yur:"Yürütülüyor",ony:"Onayda",haz:"Başlatılabilir",kil:"Kilitli"};
+const pill=k=>`<span class="pill p-${dur(k)}">${DURAD[dur(k)]}</span>`;
+const zorunluEksik=k=>ADIM[k].evrak.map((e,i)=>[e,i]).filter(([e,i])=>e[2]&&ST[k].ev[i]?.d!==2);
+const gorevEksik=k=>ADIM[k].gorev.filter((g,i)=>!ST[k].gr[i]);
+// Akışın 5 basamağı ve hangisinde olunduğu
+const BASAMAK=["Karar","Sevk","Evrak","Adıma özel iş","Onay"];
+function basamak(k){const s=ST[k];if(s.d==="tam")return 5;if(!s.karar)return 0;if(!s.sevk)return 1;if(zorunluEksik(k).length)return 2;if(gorevEksik(k).length)return 3;return 4}
+const gecikme=k=>{const s=ST[k],a=ADIM[k];if(s.d==="tam"||dur(k)==="kil")return 0;const g=gunFark(a.plBit,BUGUN);return g>0?g:0};
+// "Sıradaki iş" metni
+function siradakiIs(k){const s=ST[k],a=ADIM[k],b=basamak(k);
+ if(s.d==="tam")return"Tamamlandı";
+ if(dur(k)==="kil")return`Önce ${eksikOncul(k).join(", ")} tamamlanmalı`;
+ if(s.d==="ony")return`${onayAd(k)} onayı bekleniyor`;
+ if(b===0)return KURUL_KARAR[k]?`${KURUL_KARAR[k][0]} kararı alınacak`:"Görevlendirme talimatı verilecek";
+ if(b===1)return`${BIRIM[EKIP[a.sor].birim]} birimine sevk edilecek`;
+ if(b===2){const[e,i]=zorunluEksik(k)[0];const d=s.ev[i]?.d||0;return ic_mi(e)?`${e[0]} hazırlanıp yüklenecek`:d===1?`${e[1]} cevabı bekleniyor: ${e[0]}`:`${e[1]} kurumuna yazı gönderilecek: ${e[0]}`}
+ if(b===3)return`Yapılacak: ${gorevEksik(k)[0]}`;
+ return"Onaya sevk edilebilir";}
+// Kim ne yapmalı?
+function isSahibi(k){const s=ST[k];if(s.d==="ony")return onayKim(k);const b=basamak(k);if(b<=1&&s.d!=="tam")return b===0&&KURUL_KARAR[k]?"mh":"ay";return s.sevk?.kisi||ADIM[k].sor}
+// Yetki: kararı kurul başkanı veya ofis müdürü (kurul sekreteryası) kaydeder; sevki ofis müdürü veya koordinatör yapar;
+// evrak ve işleri sevk edilen kişi, onun birimindekiler, ofis müdürü ve koordinatör yürütür; onayı onay makamı verir.
+function yetkiler(k,tur){if(tur==="karar")return["mh","ay"];if(tur==="sevk")return["ay","ek"];
+ const p=ST[k].sevk?.kisi||ADIM[k].sor;return[...new Set([p,...Object.keys(EKIP).filter(x=>EKIP[x].birim===EKIP[p].birim),"ay","ek"])]}
+const yt=(k,tur)=>yetkiler(k,tur).includes(BEN);
+function hareket(k,ne){ST[k].har.push({t:BUGUN,kim:EKIP[BEN].ad,ne})}
+function degis(){kaydet();ciz()}
+
+// ================= Kararlar, evrak, bütçe (adımlardan türetilir) =================
+function tumKararlar(){const l=[];ADIMLAR.forEach(a=>{const s=ST[a.k];if(s.karar)l.push({...s.karar,k:a.k,birim:s.sevk?BIRIM[s.sevk.birim]:"Sevk edilmedi",uyg:s.d==="tam"?"Uygulandı":"Uygulanıyor"});
+  if(ONAY[a.k]&&s.d==="ony")l.push({tur:"kurul",organ:onayAd(a.k),no:"Gündemde",tarih:"",metin:`${a.ad}: onay`,k:a.k,birim:"–",uyg:"Gündemde",tutar:0})});
+ return l.sort((x,y)=>(y.tarih||"9").localeCompare(x.tarih||"9"))}
+function tumEvrak(){const l=[];ADIMLAR.forEach(a=>{const s=ST[a.k];a.evrak.forEach((e,i)=>{const v=s.ev[i]||{d:0};
+  if(ic_mi(e)){if(v.d===2)l.push({yon:"İç",kurum:e[1],ad:e[0],sayi:v.sayi,tarih:v.tarih,k:a.k,dur:"Yüklendi"});return}
+  if(v.d>=1&&v.gSayi)l.push({yon:"Giden",kurum:e[1],ad:e[0]+" talebi",sayi:v.gSayi,tarih:v.gTarih,k:a.k,dur:v.d===2?"Cevaplandı":"Cevap bekleniyor"});
+  if(v.d===2)l.push({yon:"Gelen",kurum:e[1],ad:e[0],sayi:v.sayi,tarih:v.tarih,k:a.k,dur:"Alındı"});})});
+ return l.sort((x,y)=>(y.tarih||"").localeCompare(x.tarih||""))}
+const BUTCE=[400e3,3.5e6,7.2e6,1.2e6,1.5e6,180e6,9e6,620e6,1.5e6];
+const harcama=()=>tumKararlar().filter(x=>x.tutar>0&&x.no!=="Gündemde");
+
+// ================= Menü ve yönlendirme =================
+const MENU=[["isler","İşlerim","isler"],["kurulum","Kurulum","kurulum"],["kararlar","Kararlar","karar"],["evrak","Evrak","evrak"],["butce","Bütçe","butce"],["arazi","Arazi","arazi"],["insaat","İnşaat","insaat"],["durum","Genel durum","durum"]];
+// ===== Birime göre menü =====
+// Her birim yalnız kendi işinin menülerini görür. [rota, ad, ikon, tanım]
+// Tanım: s = adım süzgeci (adım nesnesi alır), w = ek görünüm, alt = alt başlık
+const BIRIM_ADIM=b=>a=>EKIP[a.sor].birim===b;
+const AD=re=>a=>re.test(a.ad);
+const BMENU={
+ ust:[["gundem","Gündem","karar",{alt:"Kurulun karar vereceği ve onaylayacağı işler",w:"gundem"}],["kararlar","Kararlar","karar"],["butce","Bütçe","butce"],["durum","Genel durum","durum"],["kurulum","Kurulum","kurulum"]],
+ koord:[["kurulum","Kurulum","kurulum"],["sevk","Sevk masası","send",{alt:"Kararı alınmış, birime sevk bekleyen adımlar",w:"sevk"}],["kararlar","Kararlar","karar"],["evrak","Evrak","evrak"],["ekip","Birimler ve iş yükü","user",{alt:"Hangi birimde kaç açık iş var",w:"ekip"}],["butce","Bütçe","butce"],["arazi","Arazi","arazi"],["insaat","İnşaat","insaat"],["durum","Genel durum","durum"]],
+ fiz:[["b-talep","Talep ve ihtiyaç","isler",{s:a=>a.mi===0&&/talep|tür/i.test(a.ad),alt:"Sanayici talepleri, bölge türü ve büyüklüğü"}],["b-yer","Yer seçimi","arazi",{s:a=>a.mi===1,alt:"Aday alanlar, başvuru, heyet incelemesi, etüt"}],["b-fiz","Fizibilite ve konsept","durum",{s:a=>a.mi===2,alt:"Halihazır harita, altyapı ihtiyacı, konsept proje, fizibilite, ÇED"}]],
+ kur:[["b-kurulus","Kuruluş ve heyet","user",{s:a=>a.mi===3||(AKT.tip==="ozel"&&a.mi===0&&!/talep|tür/i.test(a.ad)),w:"heyet",alt:"Kurucu yapı, protokol, tüzel kişilik ve organlar"}],["b-sozlesme","Protokol ve sözleşmeler","doc",{s:AD(/protokol|sözleşme|ana sözleşme/i),alt:"İmzalanacak ve imzalanmış metinler"}],["b-dava","Davalar","karar",{s:AD(/dava/i),alt:"Bedel tespiti ve tescil davaları",bos:"Bu kurulumda dava adımı yok (özel OSB kamulaştırma yapamaz)."}]],
+ fin:[["butce","Bütçe","butce"],["b-odeme","Ödemeler","butce",{w:"odeme",s:a=>false,alt:"Kurul kararlarıyla onaylanan harcamalar"}],["b-finans","Finansman ve krediler","durum",{s:a=>a.mi===4||/katılma pay|sermaye|vergi/i.test(a.ad),alt:"Katkı payları, sermaye, krediler, diğer kaynaklar"}]],
+ arz:[["arazi","Parsel haritası","arazi"],["b-edinim",AKT_EDINIM(),"arazi",{s:a=>a.mi===5,alt:"Mülkiyet tespitinden tescile arazi edinimi"}],["b-tapu","Tapu işlemleri","doc",{s:a=>a.mi===5,e:/Tapu|Milli emlak|mera/i,alt:"Tapu müdürlüğü ve milli emlak yazışmaları"}]],
+ imr:[["b-plan","İmar ve parselasyon planları","arazi",{s:a=>/imar planı|parselasyon|plan/i.test(a.ad)&&a.mi===6,alt:"Plan hazırlığı, askı, onay"}],["b-izin","İzinler ve kurum görüşleri","check",{s:a=>/görüş|ÇED|izin|bağlantı/i.test(a.ad),alt:"ÇED, kurum görüşleri, enerji ve su izinleri"}],["b-proje","Uygulama projeleri","kurulum",{s:a=>/proje/i.test(a.ad)&&a.mi===6,alt:"Altyapı uygulama projeleri ve onayları"}]],
+ ins:[["insaat","İnşaat","insaat"],["b-ihale","İhaleler","karar",{s:AD(/ihale/i),alt:"İhale dokümanı, ilan, teklifler, sözleşme"}],["b-yuk","Yükleniciler","user",{w:"firma",s:a=>/sözleşme ve yer teslimi/i.test(a.ad),alt:"Sözleşmeli firmalar"}],["b-hak","Hakediş ve saha","butce",{s:AD(/hakediş|kabul|bina/i),w:"hakedis",alt:"Yapım, hakedişler, kontrollük, geçici kabul"}]],
+ yat:[["b-env","Parsel envanteri","arazi",{s:AD(/envanter|doğrulan/i),alt:"Sanayi parsellerinin tescili ve altyapı doğrulaması"}],["b-hazir","Bölge hazır mı","check",{w:"hazir",s:a=>false,alt:"Bölge hazır kararının koşulları"}],["b-devir","Kabul ve devir","arrow",{s:AD(/kesin kabul|devir/i),alt:"Kesin kabul ve bölgenin devri"}]]};
+function AKT_EDINIM(){return"Edinim dosyaları"}
+const ORTAK_BAS=[["isler","İşlerim","isler"]],ORTAK_SON=[["evrak","Evrak","evrak"],["kurulum","Kurulum","kurulum"]];
+function menuListe(){const b=EKIP[BEN].birim,m=BMENU[b]||[];
+ if(b==="ust"||b==="koord")return[...ORTAK_BAS,...m];
+ return[...ORTAK_BAS,...m,...ORTAK_SON]}
+const menuBul=id=>menuListe().find(x=>x[0]===id)||Object.values(BMENU).flat().find(x=>x[0]===id);
+const birimEvrak=()=>EKIP[BEN].birim==="koord"||EKIP[BEN].birim==="ust"?null:EKIP[BEN].birim;
+let R={s:"adim",k:"1.1"};
+function rotaOku(){const h=location.hash.replace(/^#\/?/,"").split("/");if(!h[0]){R={s:"adim",k:ADIMLAR.find(a=>["yur","ony","haz"].includes(dur(a.k)))?.k||"1.1"};return}
+ if(h[0]==="adim"&&ADIM[h[1]])R={s:"adim",k:h[1]};else if(MENU.some(m=>m[0]===h[0])||menuBul(h[0])||h[0]==="diger")R={s:h[0],f:h[1]};else R={s:"isler"}}
+const git=h=>{location.hash=h};
+const benimIsler=()=>ADIMLAR.filter(a=>["yur","ony","haz"].includes(dur(a.k))&&isSahibi(a.k)===BEN);
+function menuCiz(){const aktif=R.s==="adim"?"kurulum":R.s,say=benimIsler().length,l=menuListe();
+ const it=(m,cls="")=>`<a href="#/${m[0]}" class="${aktif===m[0]?"on":""}">${ic(m[2])}<span>${m[1]}</span>${m[0]==="isler"&&say?`<span class="say">${say}</span>`:""}</a>`;
+ $("#nav").innerHTML=`<div class="g">${E(BIRIM[EKIP[BEN].birim])}</div>`+l.map(m=>it(m)).join("");
+ const ilk=l.slice(0,4),dg=!ilk.some(m=>m[0]===aktif);
+ $("#bn").innerHTML=ilk.map(m=>it(m)).join("")+(l.length>4?`<a href="#/diger" class="${dg?"on":""}">${ic("diger")}<span>Diğer</span></a>`:"");
+ $("#bn").style.gridTemplateColumns=`repeat(${Math.min(5,l.length)},1fr)`;}
+function ustCiz(){$("#kurucuAd").textContent=`${AKT.kurucu} · ${SAB.ad}`;
+ const g=[...new Set(KURULUMLAR.map(x=>x.kurucu))];$("#osbSec").innerHTML=g.map(kr=>`<optgroup label="${E(kr)}">${KURULUMLAR.filter(x=>x.kurucu===kr).map(x=>`<option value="${x.id}" ${x.id===AKT.id?"selected":""}>${E(x.ad)} (${x.not})</option>`).join("")}</optgroup>`).join("")+`<option value="yeni">+ Yeni OSB kurulumu başlat</option>`;
+ $("#benSec").innerHTML=Object.entries(EKIP).map(([k,p])=>`<option value="${k}" ${k===BEN?"selected":""}>${E(p.ad)} · ${E(p.unvan)}</option>`).join("");
+ $("#av").textContent=bas2(EKIP[BEN].ad);$("#icSpark").innerHTML=ic("spark")}
+
+function ciz(){rotaOku();menuCiz();ustCiz();
+ const f={gundem:sB,sevk:sB,ekip:sB,isler:sIsler,kurulum:sKurulum,adim:sAdim,kararlar:sKararlar,evrak:sEvrak,butce:sButce,arazi:sArazi,insaat:sInsaat,durum:sDurum,diger:sDiger}[R.s]||(R.s.startsWith("b-")?sB:sIsler);
+ $("#main").innerHTML=f();if(R.s==="arazi")araziBagla();}
+
+// ================= Ekranlar =================
+const adimSat=(k,alt)=>{const a=ADIM[k];return`<a class="sat" href="#/adim/${k}"><span class="no">${k}</span><span class="ad">${E(a.ad)}<small>${E(alt??siradakiIs(k))}</small></span><span class="sg">${gecikme(k)?`<span class="pill p-bad">${gecikme(k)} gün gecikti</span>`:""}${pill(k)}</span></a>`};
+
+function sIsler(){const ben=EKIP[BEN],l=benimIsler();
+ const onay=l.filter(a=>ST[a.k].d==="ony"),yap=l.filter(a=>ST[a.k].d!=="ony");
+ const bek=tumEvrak().filter(x=>x.dur==="Cevap bekleniyor"&&(ST[x.k].sevk?.kisi===BEN||BEN==="ay"));
+ const ilk=yap.sort((x,y)=>gecikme(y.k)-gecikme(x.k))[0]||onay[0];
+ return`<div class="bas"><div><h1>İşlerim</h1><p class="mut">${E(ben.ad)} · ${E(ben.unvan)} · ${E(BIRIM[ben.birim])}</p></div></div>
+ ${ilk?`<div class="card siradaki">${mic(ilk.mi)}<div class="ad"><span class="xs mut">Sıradaki işiniz · ${ilk.k}</span><b>${E(ilk.ad)}</b><span class="sm mut">${E(siradakiIs(ilk.k))}</span></div><div class="sg"><button class="b1" data-git="#/adim/${ilk.k}">İşe git ${ic("arrow")}</button></div></div>`
+   :`<div class="card bos">Şu an size düşen bir iş yok. Kurulum ilerledikçe adımlar buraya gelir.</div>`}
+ <div class="bolum"><h2>Yapacağım adımlar <span class="c">${yap.length}</span></h2><div class="card liste">${yap.length?yap.map(a=>adimSat(a.k)).join(""):`<div class="bos">Yok</div>`}</div></div>
+ ${onay.length?`<div class="bolum"><h2>Onayımı bekleyenler <span class="c">${onay.length}</span></h2><div class="card liste">${onay.map(a=>adimSat(a.k)).join("")}</div></div>`:""}
+ ${bek.length?`<div class="bolum"><h2>Cevap beklediğim yazılar <span class="c">${bek.length}</span></h2><div class="card liste">${bek.map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="no">${x.k}</span><span class="ad">${E(x.ad)}<small>${E(x.kurum)} · ${E(x.sayi)} · ${trT(x.tarih)}</small></span><span class="sg"><span class="pill p-ony">${gunFark(x.tarih,BUGUN)} gündür bekleniyor</span></span></a>`).join("")}</div></div>`:""}`}
+
+function sKurulum(){const acik=R.f!=null?+R.f:ADIMLAR.find(a=>["yur","ony","haz"].includes(dur(a.k)))?.mi??0;
+ const tam=ADIMLAR.filter(a=>ST[a.k].d==="tam").length;
+ return`<div class="bas"><div><h1>Kurulum</h1><p class="mut">9 aşama · ${ADIMLAR.length} adım · ${tam} adım tamamlandı</p></div></div>
+ <div class="card">${MOD.map((m,mi)=>{const l=ADIMLAR.filter(a=>a.mi===mi),t=l.filter(a=>ST[a.k].d==="tam").length,ak=l.filter(a=>["yur","ony","haz"].includes(dur(a.k))).length;
+  const d=t===l.length?"tam":ak?"yur":"kil";
+  return`<details class="asama" ${mi===acik?"open":""}><summary>${ic("chev","chev")}${mic(mi)}<span class="ad"><b>${mi+1}. ${E(m.ad)}</b><br><span class="xs mut">${t}/${l.length} adım${ak?` · ${ak} açık adım`:""}</span></span>
+   <span class="ok"><span class="bar"><i style="width:${t/l.length*100}%"></i></span><span class="pill p-${d}">${d==="tam"?"Tamamlandı":d==="yur"?"Devam ediyor":"Kilitli"}</span></span></summary>
+   <div class="liste">${l.map(a=>adimSat(a.k,dur(a.k)==="tam"?`${BIRIM[EKIP[a.sor].birim]} · ${trT(ST[a.k].har.at(-1)?.t)}`:undefined)).join("")}</div></details>`}).join("")}</div>`}
+
+// ---------- Adım ekranı ----------
+function sAdim(){const k=R.k,a=ADIM[k],s=ST[k],d=dur(k),b=basamak(k),m=MOD[a.mi];
+ const kil=d==="kil",bitti=d==="tam",yaz=!kil&&!bitti&&s.d!=="ony";
+ const st=i=>bitti||b>i?"ok":kil?"pas":b===i?"su":(s.sevk&&i<4)||s.d==="ony"?"":"pas";
+ const pr=a.k.split(".")[1]>1?ADIMLAR[ADIMLAR.indexOf(a)-1]:null,sn=ADIMLAR[ADIMLAR.indexOf(a)+1];
+ return`<div class="yol"><a href="#/kurulum/${a.mi}">${a.mi+1}. ${E(m.ad)}</a>${ic("chev")}<span>${k}</span></div>
+ <div class="card ahead">
+  <div class="ust">${mic(a.mi)}<div style="min-width:0;flex:1"><h1>${k} · ${E(a.ad)}</h1>
+   <div class="meta" style="margin-top:6px">${pill(k)}${gecikme(k)?`<span class="pill p-bad">${gecikme(k)} gün gecikti</span>`:""}<span>Sorumlu: <b>${E(BIRIM[EKIP[a.sor].birim])}</b></span><span>Onay: <b>${E(onayAd(k))}</b></span><span>Plan: <b>${trT(a.plBas)} – ${trT(a.plBit)}</b></span></div></div>
+   <button class="bs" data-a="asistan">${ic("spark")}Asistana sor</button></div>
+  <div class="akis" aria-label="Adım akışı">${BASAMAK.map((t,i)=>`<a href="javascript:void 0" data-a="kaydir" data-i="${i}" class="${st(i)==="pas"?"":st(i)}"><i></i><span>${i+1}. ${t}</span></a>`).join("")}</div>
+  ${kil?`<div class="kutu sm">${ic("lock")} Bu adım kilitli. Açılması için önce şu adımlar onaylanmalı:<div class="bag" style="margin-top:8px">${eksikOncul(k).map(x=>`<a href="#/adim/${x}">${x} ${E(ADIM[x].ad)} ${pill(x)}</a>`).join("")}</div></div>`
+   :`<div class="sm"><b>Sıradaki:</b> ${E(siradakiIs(k))}</div>${yetkiNot(k,yaz)}`}
+ </div>
+ ${blokKarar(k,st(0),yaz&&yt(k,"karar"))}${blokSevk(k,st(1),yaz&&yt(k,"sevk"))}${blokEvrak(k,st(2),yaz&&yt(k,"is"))}${blokOzel(k,st(3),yaz&&yt(k,"is"))}${blokOnay(k,st(4))}
+ <details class="card ayr"><summary>${ic("chev","chev")}Bağlantılar, kayıtlar ve notlar</summary><div class="ic-in">
+  <div><h4>Adımlar arası bağ</h4><div class="sm mut" style="margin-bottom:6px">Bu adım şunlar bitince açılır:</div><div class="bag">${oncul(k).length?oncul(k).map(x=>`<a href="#/adim/${x}">${x} ${E(ADIM[x].ad)} ${pill(x)}</a>`).join(""):`<span class="sm mut">Kurulumun ilk adımı</span>`}</div>
+   <div class="sm mut" style="margin:10px 0 6px">Bu adım onaylanınca şunları açar:</div><div class="bag">${ardil(k).length?ardil(k).map(x=>`<a href="#/adim/${x}">${x} ${E(ADIM[x].ad)} ${pill(x)}</a>`).join(""):`<span class="sm mut">Kurulumun son adımı</span>`}</div></div>
+  ${a.kisi.length?`<div><h4>Muhatap kurum yetkilileri</h4><div class="har">${a.kisi.map(p=>`<div><span>${E(p[2])}</span>${E(p[0])} · ${E(p[1])}</div>`).join("")}</div></div>`:""}
+  ${a.enteg.length?`<div><h4>Sistem sorguları</h4><div class="har">${a.enteg.map(([sk,son])=>`<div><span>${E(SIS[sk]?.ad||sk)}</span>${s.d!=="bas"?E(son):"Adım başlayınca sorgulanır"}</div>`).join("")}</div></div>`:""}
+  <div><h4>Notlar</h4><div class="har">${s.notlar.map(n=>`<div><span>${trT(n.t)} · ${E(n.kim.split(" ")[0])}</span>${E(n.metin)}</div>`).join("")||`<span class="sm mut">Not yok</span>`}</div>
+   ${!kil?`<div class="eylem"><input id="notYeni" placeholder="Not yazın" style="flex:1;min-width:160px"><button class="bs" data-a="not">${ic("plus")}Ekle</button></div>`:""}</div>
+  <div><h4>Hareket kaydı</h4><div class="har">${s.har.length?[...s.har].reverse().map(h=>`<div><span>${trT(h.t)}</span>${E(h.kim)}: ${E(h.ne)}</div>`).join(""):`<span class="sm mut">Henüz hareket yok</span>`}</div></div>
+ </div></details>
+ <div class="eylem" style="justify-content:space-between">${pr?`<button class="bq" data-git="#/adim/${pr.k}">← ${pr.k}</button>`:"<span></span>"}${sn?`<button class="bq" data-git="#/adim/${sn.k}">${sn.k} →</button>`:""}</div>`}
+
+function yetkiNot(k,yaz){if(!yaz)return"";const b=basamak(k),tur=b===0?"karar":b===1?"sevk":"is";if(yt(k,tur))return"";
+ const kim=yetkiler(k,tur).filter(x=>x!=="ek"),p=kim[0];
+ return`<div class="kutu sm" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${ic("lock")}<span style="flex:1;min-width:180px">Bu basamak ${kim.map(x=>`<b>${E(EKIP[x].ad)}</b> (${E(EKIP[x].unvan)})`).join(" veya ")} tarafından yapılır. ${E(EKIP[BEN].ad)} olarak yalnız görüntülüyorsunuz.</span><button class="bs" data-a="benOl" data-p="${p}">${ic("user")}${E(EKIP[p].ad)} olarak geç</button></div>`}
+const bh=(i,t,st,sg="")=>`<div class="bh"><span class="sira">${st==="ok"?"✓":i+1}</span><h2>${t}</h2><span class="sg">${sg}</span></div>`;
+function blokKarar(k,st,yaz){const s=ST[k],kk=KURUL_KARAR[k];
+ if(s.karar)return`<section class="card blok ${st}" id="b0">${bh(0,"Karar",st)}<div class="kutu"><div class="meta"><b>${E(s.karar.organ)}</b><span>Karar no: <b>${E(s.karar.no)}</b></span><span>${trT(s.karar.tarih)}</span>${s.karar.tutar?`<span>Harcama onayı: <b>${TL(s.karar.tutar)}</b></span>`:""}</div><p style="margin-top:6px">${E(s.karar.metin)}</p></div></section>`;
+ if(!yaz)return`<section class="card blok pas" id="b0">${bh(0,"Karar",st)}<p class="sm mut">${kk?`${E(kk[0])} kararıyla başlar: ${E(kk[1])}`:"Ofis müdürünün görevlendirme talimatıyla başlar."}</p></section>`;
+ return`<section class="card blok ${st}" id="b0">${bh(0,"Karar",st)}
+  <div class="form"><label class="f">Karar veren<select id="kOrgan">${(AKT.tip==="ozel"?["Kurucu ortaklar","Şirket yönetim kurulu","Müteşebbis heyet","Yönetim kurulu","Ofis müdürü"]:["Kurucular kurulu","Müteşebbis heyet","Yönetim kurulu","Ofis müdürü"]).map(o=>`<option ${o===(kk?.[0]||"Ofis müdürü")?"selected":""}>${o}</option>`).join("")}</select></label>
+  <label class="f">Harcama onayı (₺, varsa)<input id="kTutar" inputmode="numeric" value="${kk?.[2]||""}"></label>
+  <label class="f tam">Karar metni<textarea id="kMetin">${E(kk?.[1]||`${ADIM[k].ad} işinin yürütülmesi`)}</textarea></label></div>
+  <div class="eylem"><button class="b1" data-a="karar">${ic("check")}Kararı kaydet</button></div></section>`}
+function blokSevk(k,st,yaz){const s=ST[k],a=ADIM[k];
+ if(s.sevk)return`<section class="card blok ${st}" id="b1">${bh(1,"Sevk",st)}<div class="meta"><span>Birim: <b>${E(BIRIM[s.sevk.birim])}</b></span><span>Sorumlu: <b>${E(EKIP[s.sevk.kisi].ad)}</b></span><span>${trT(s.sevk.tarih)}</span></div></section>`;
+ if(!yaz||!s.karar)return`<section class="card blok pas" id="b1">${bh(1,"Sevk",st)}<p class="sm mut">Karar alınınca ${E(BIRIM[EKIP[a.sor].birim])} birimine sevk edilir.</p></section>`;
+ return`<section class="card blok ${st}" id="b1">${bh(1,"Sevk",st)}<div class="form"><label class="f">Birim<select id="sBirim">${Object.entries(BIRIM).map(([b,n])=>`<option value="${b}" ${b===EKIP[a.sor].birim?"selected":""}>${n}</option>`).join("")}</select></label>
+  <label class="f">Sorumlu kişi<select id="sKisi">${Object.entries(EKIP).map(([p,x])=>`<option value="${p}" ${p===a.sor?"selected":""}>${E(x.ad)} · ${E(x.unvan)}</option>`).join("")}</select></label></div>
+  <div class="eylem"><button class="b1" data-a="sevk">${ic("send")}Sevk et</button></div></section>`}
+function blokEvrak(k,st,yaz){const s=ST[k],a=ADIM[k],ac=yaz&&s.sevk;
+ const say=a.evrak.filter((e,i)=>s.ev[i]?.d===2).length;
+ return`<section class="card blok ${st}" id="b2">${bh(2,"Evrak",st,`<span class="sm mut">${say}/${a.evrak.length} tamam</span>`)}
+ ${a.evrak.map((e,i)=>{const v=s.ev[i]||{d:0},ic2=ic_mi(e);
+  const yon=ic2?`<span class="yon y-ic">İç belge</span>`:v.d===2?`<span class="yon y-gel">Gelen</span>`:`<span class="yon y-gid">Giden</span>`;
+  const bilgi=ic2?(v.d===2?`Yüklendi · ${E(v.sayi)} · ${trT(v.tarih)}`:`Hazırlayan: ${E(e[1])}`)
+   :v.d===2?`${E(e[1])} · Gelen ${E(v.sayi)} · ${trT(v.tarih)}${v.gSayi?` · Giden ${E(v.gSayi)}`:""}`
+   :v.d===1?`${E(e[1])} · Yazı gönderildi ${E(v.gSayi)} · ${trT(v.gTarih)} · cevap bekleniyor`:`Nereden: ${E(e[1])}`;
+  const is=!ac||v.d===2?(v.d===2?`<span class="pill p-tam">${ic2?"Yüklendi":"Alındı"}</span>`:`<span class="pill p-kil">${e[2]?"Zorunlu":"İsteğe bağlı"}</span>`)
+   :ic2?`<button class="bs b1" data-a="yukle" data-i="${i}">${ic("up")}Yükle</button>`
+   :v.d===1?`<span class="pill p-ony">Cevap bekleniyor</span><button class="bs b1" data-a="gelen" data-i="${i}">${ic("check")}Gelen yazıyı kaydet</button>`
+   :`<button class="bs" data-a="taslak" data-i="${i}">${ic("spark")}Yazı taslağı</button><button class="bs b1" data-a="giden" data-i="${i}">${ic("send")}Yazı gönder</button>`;
+  return`<div class="ev">${yon}<div class="ad"><b>${E(e[0])}</b>${e[2]?"":` <span class="xs mut">(isteğe bağlı)</span>`}<small>${bilgi}</small></div><div class="is">${is}</div></div>`}).join("")}
+ ${!ac&&!s.sevk&&yaz?`<p class="sm mut" style="margin-top:6px">Sevkten sonra yazışmalar başlar.</p>`:""}</section>`}
+
+// Adıma özel iş: görevler + bazı adımlarda özel tablo
+const KATILIM=[["İl özel idaresi",35,5],["Belediye",25,4],["Sanayi odası",40,6]];
+const SURE=[["Kamulaştırmaya başlama","Tüzel kişilikten itibaren 6 ay","Aşılırsa tüzel kişilik terkin edilebilir (4562 m.4)"],["Tespit ve tescil davası","Tüzel kişilikten itibaren 2 yıl","Aşılırsa tüzel kişilik terkin edilebilir (4562 m.4)"],["Organ değişikliği bildirimi","15 gün","Bakanlığa bildirilir"],["Müteşebbis heyet toplantısı","En az 3 ayda bir","4562 m.7"],["Yönetim kurulu toplantısı","En az ayda 2 kez","4562 m.8"]];
+function ozelTablo(k){const kamu=AKT.tip==="kamu";
+ if(kamu&&k==="1.1")return`<table class="t"><thead><tr><th>Kurucu adayı kurum</th><th>Temsilci</th></tr></thead><tbody>${ADIM["1.1"].kisi.map(p=>`<tr><td>${E(p[2])}</td><td>${E(p[0])}<div class="xs mut">${E(p[1])}</div></td></tr>`).join("")}</tbody></table><p class="xs mut" style="margin-top:6px">Kuruluşa il özel idaresi, belediyeler, sanayi odası (yoksa ticaret ve sanayi odası) ve ilgili meslek kuruluşları katılabilir; oda katılımı zorunludur (4562 m.4).</p>`;
+ if(kamu&&["4.1","4.3"].includes(k))return`<table class="t"><thead><tr><th>Kurum</th><th class="r">Katılım oranı</th><th class="r">Asıl üye</th><th class="r">Yedek üye</th></tr></thead><tbody>${KATILIM.map(x=>`<tr><td>${x[0]}</td><td class="r num">%${x[1]}</td><td class="r num">${x[2]}</td><td class="r num">${x[2]}</td></tr>`).join("")}<tr><td><b>Müteşebbis heyet</b></td><td class="r num"><b>%100</b></td><td class="r num"><b>15</b></td><td class="r num"><b>15</b></td></tr></tbody></table><p class="xs mut" style="margin-top:6px">Örnek dağılım. Üyeler her kurumun karar organınca, kendi organlarında görevli olanlar veya mensupları arasından seçilir; dağılım katılım oranına göre protokolde yazılır (4562 m.7).</p>`;
+ if(kamu&&k==="4.4")return`<table class="t"><thead><tr><th>Kurum</th><th class="r">Temsilci</th><th class="r">Asgari tutar</th></tr></thead><tbody>${KATILIM.map(x=>`<tr><td>${x[0]}</td><td class="r num">${x[2]}</td><td class="r num">${TL(x[2]*1e5)}</td></tr>`).join("")}<tr><td><b>Toplam</b></td><td class="r num"><b>15</b></td><td class="r num"><b>${TL(15e5)}</b></td></tr></tbody></table><p class="xs mut" style="margin-top:6px">Her heyet temsilcisi için en az 100.000 ₺ (yeniden değerleme oranında artar) il özel idaresi adına açılan hesaba yatırılır; tüzel kişilikten sonra OSB'ye devredilir (4562 m.13).</p>`;
+ if(k===SAB.tuzel)return`<table class="t mob"><thead><tr><th>Bu adımdan sonra işleyen süre</th><th>Süre</th></tr></thead><tbody>${SURE.filter((x,i)=>kamu||i>1).map(x=>`<tr><td>${x[0]}<div class="xs mut">${x[2]}</div></td><td>${x[1]}</td></tr>`).join("")}</tbody></table>${kamu?"":`<p class="xs mut" style="margin-top:6px">Özel OSB kamulaştırma yapamaz; arazi satın alınarak edinilir (4562 m.26).</p>`}`;
+ if(k==="5.1"||k==="5.2")return`<table class="t mob"><thead><tr><th>Aşama</th><th class="r">Bütçe</th></tr></thead><tbody>${MOD.map((m,i)=>`<tr><td>${i+1}. ${E(m.ad)}</td><td class="r num">${TLk(BUTCE[i])}</td></tr>`).join("")}<tr><td><b>Toplam yatırım</b></td><td class="r num"><b>${TLk(BUTCE.reduce((x,y)=>x+y))}</b></td></tr></tbody></table>`;
+ if(AKT.ornek&&/^6\.[1-6]$/.test(k)){const oz=PARSEL.filter(p=>p.tip==="ozel"),hz=PARSEL.filter(p=>p.tip!=="ozel"),sr=PARSEL.filter(p=>p.serh);
+  return`<div class="kpis"><div class="kutu kpi"><div class="k">Toplam parsel</div><div class="v num">${PARSEL.length}</div></div><div class="kutu kpi"><div class="k">Kamu (devredildi)</div><div class="v num">${hz.length}</div></div><div class="kutu kpi"><div class="k">Özel mülk</div><div class="v num">${oz.length}</div><div class="a">kamulaştırılacak</div></div><div class="kutu kpi"><div class="k">Şerhli parsel</div><div class="v num">${sr.length}</div><div class="a">${sr.filter(p=>p.serh==="İpotek").length} ipotek, ${sr.filter(p=>p.serh==="Haciz").length} haciz</div></div></div>
+  <div class="eylem"><button class="bs" data-git="#/arazi">${ic("arazi")}Parselleri haritada gör</button></div>`}
+ if(/^8\.[1-6]$/.test(k))return`<table class="t mob"><thead><tr><th>İş kalemi</th><th class="r">Yaklaşık maliyet</th></tr></thead><tbody>${INSAAT.map(x=>`<tr><td>${E(x.ad)}<div class="xs mut">${E(x.mik)}</div></td><td class="r num">${TLk(x.bedel)}</td></tr>`).join("")}</tbody></table><div class="eylem"><button class="bs" data-git="#/insaat">${ic("insaat")}İnşaat takibine git</button></div>`;
+ if(/^9\.[124]$/.test(k))return hazirListe();
+ return"";}
+function blokOzel(k,st,yaz){const s=ST[k],a=ADIM[k],ac=yaz&&s.sevk;const say=a.gorev.filter((g,i)=>s.gr[i]).length,tb=ozelTablo(k);
+ return`<section class="card blok ${st}" id="b3">${bh(3,"Adıma özel iş",st,`<span class="sm mut">${say}/${a.gorev.length}</span>`)}
+ <div>${a.gorev.map((g,i)=>`<label class="gr ${s.gr[i]?"ok":""}"><input type="checkbox" data-a="gorev" data-i="${i}" ${s.gr[i]?"checked":""} ${ac?"":"disabled"}><span>${E(g)}</span></label>`).join("")}</div>
+ ${tb?`<div style="margin-top:10px">${tb}</div>`:""}</section>`}
+function blokOnay(k,st){const s=ST[k],d=dur(k),ze=zorunluEksik(k),ge=gorevEksik(k),onayci=onayKim(k);
+ const ac=ardil(k);
+ let ic2="";
+ if(d==="tam")ic2=`<p class="sm">${E(s.har.filter(h=>/Onayladı/.test(h.ne)).at(-1)?.kim||onayAd(k))} onayladı · ${trT(s.har.filter(h=>/Onayladı/.test(h.ne)).at(-1)?.t)}</p>`;
+ else if(d==="ony")ic2=`<p class="sm">${E(onayAd(k))} onayında. ${BEN===onayci||BEN==="mh"?"":`<span class="mut">Onay yetkisi: ${E(EKIP[onayci].ad)}</span>`}</p>
+  <div class="eylem">${BEN===onayci||BEN==="mh"?`<button class="bok" data-a="onayla">${ic("check")}Onayla</button><button data-a="geri">${ic("undo")}Geri gönder</button>`:`<button class="bs" data-a="benOl" data-p="${onayci}">${ic("user")}${E(EKIP[onayci].ad)} olarak görüntüle</button>`}</div>`;
+ else if(d==="kil")ic2=`<p class="sm mut">Adım açılınca burada onaya sevk edilir.</p>`;
+ else{const hazir=s.karar&&s.sevk&&!ze.length&&!ge.length;
+  ic2=`<p class="sm">Onay makamı: <b>${E(onayAd(k))}</b>${ac.length?` · Onaylanınca açılacak: ${ac.join(", ")}`:""}</p>
+  ${hazir?"":`<div class="eksik" style="margin-top:6px">${ic("info")}Eksik: ${[!s.karar&&"karar",!s.sevk&&"sevk",ze.length&&`${ze.length} zorunlu evrak`,ge.length&&`${ge.length} iş`].filter(Boolean).join(", ")}</div>`}
+  <div class="eylem"><button class="b1" data-a="onaya" ${hazir?"":"disabled"}>${ic("send")}Onaya sevk et</button></div>`}
+ return`<section class="card blok ${st}" id="b4">${bh(4,"Onay",st)}${ic2}</section>`}
+
+// ---------- Kararlar ----------
+function sKararlar(){const f=R.f||"hepsi",l=tumKararlar().filter(x=>f==="hepsi"||(f==="kurul"?x.tur==="kurul":f==="gundem"?x.no==="Gündemde":x.uyg==="Uygulanıyor"));
+ const say=t=>tumKararlar().filter(x=>t==="kurul"?x.tur==="kurul":t==="gundem"?x.no==="Gündemde":x.uyg==="Uygulanıyor").length;
+ return`<div class="bas"><div><h1>Kararlar</h1><p class="mut">Kurulların aldığı kararlar, sevk edildiği birim ve uygulama durumu</p></div></div>
+ <div class="chips">${[["hepsi","Tümü"],["kurul","Kurul kararları"],["uyg","Uygulanıyor"],["gundem","Gündemde"]].map(([v,t])=>`<button class="chip ${f===v?"on":""}" data-git="#/kararlar/${v}">${t}${v!=="hepsi"?` · ${say(v)}`:""}</button>`).join("")}</div>
+ <div class="card liste">${l.map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="no">${x.k}</span><span class="ad">${E(x.metin)}<small>${E(x.no)} · ${E(x.organ)}${x.tarih?` · ${trT(x.tarih)}`:""} · ${E(x.birim)}${x.tutar?` · ${TLk(x.tutar)}`:""}</small></span><span class="sg"><span class="pill ${x.uyg==="Uygulandı"?"p-tam":x.uyg==="Gündemde"?"p-ony":"p-yur"}">${x.uyg}</span></span></a>`).join("")||`<div class="bos">Kayıt yok</div>`}</div>`}
+
+// ---------- Evrak ----------
+function sEvrak(){const f=R.f||"hepsi",bb=birimEvrak(),tum=tumEvrak().filter(x=>!bb||EKIP[(ST[x.k].sevk?.kisi)||ADIM[x.k].sor].birim===bb),l=tum.filter(x=>f==="hepsi"||(f==="bek"?x.dur==="Cevap bekleniyor":x.yon===({gelen:"Gelen",giden:"Giden",ic:"İç"}[f])));
+ const say=v=>tum.filter(x=>v==="bek"?x.dur==="Cevap bekleniyor":x.yon===({gelen:"Gelen",giden:"Giden",ic:"İç"}[v])).length;
+ return`<div class="bas"><div><h1>Evrak</h1><p class="mut">Gelen ve giden bütün yazılar; her biri bir adıma bağlı</p></div></div>
+ <div class="chips">${[["hepsi","Tümü"],["bek","Cevap bekleyen"],["gelen","Gelen"],["giden","Giden"],["ic","İç belge"]].map(([v,t])=>`<button class="chip ${f===v?"on":""}" data-git="#/evrak/${v}">${t}${v!=="hepsi"?` · ${say(v)}`:""}</button>`).join("")}</div>
+ <div class="card liste">${l.slice(0,120).map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="yon ${x.yon==="Gelen"?"y-gel":x.yon==="Giden"?"y-gid":"y-ic"}" style="font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 6px;min-width:52px;text-align:center">${x.yon==="İç"?"İç":x.yon}</span><span class="ad">${E(x.ad)}<small>${E(x.kurum)} · ${E(x.sayi||"")} · ${trT(x.tarih)} · Adım ${x.k}</small></span><span class="sg">${x.dur==="Cevap bekleniyor"?`<span class="pill p-ony">Cevap bekleniyor</span>`:""}</span></a>`).join("")||`<div class="bos">Kayıt yok</div>`}</div>`}
+
+// ---------- Bütçe ----------
+function sButce(){const top=BUTCE.reduce((x,y)=>x+y),h=harcama(),har=h.reduce((x,y)=>x+y.tutar,0);
+ if(ST["5.1"].d!=="tam")return`<div class="bas"><div><h1>Bütçe</h1><p class="mut">${E(AKT.ad)}</p></div></div><div class="card bos">Yatırım bütçesi 5.1 adımında kabul edilince burada aşamalara göre izlenir. ${pill("5.1")}</div>${h.length?`<div class="bolum"><h2>Harcama kararları <span class="c">${h.length}</span></h2><div class="card liste">${h.map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="no">${x.k}</span><span class="ad">${E(x.metin)}<small>${E(x.no)} · ${E(x.organ)}</small></span><span class="sg num"><b>${TLk(x.tutar)}</b></span></a>`).join("")}</div></div>`:""}`;
+ const mh=MOD.map((m,i)=>h.filter(x=>ADIM[x.k].mi===i).reduce((s,x)=>s+x.tutar,0));
+ return`<div class="bas"><div><h1>Bütçe</h1><p class="mut">Yatırım bütçesi (5.1 ile kabul edildi) ve kurul kararlarıyla onaylanan harcamalar</p></div></div>
+ <div class="kpis"><div class="card kpi"><div class="k">Toplam bütçe</div><div class="v num">${TLk(top)}</div></div><div class="card kpi"><div class="k">Onaylanan harcama</div><div class="v num">${TLk(har)}</div><div class="a">%${(har/top*100).toLocaleString("tr-TR",{maximumFractionDigits:1})}</div></div><div class="card kpi"><div class="k">Kalan</div><div class="v num">${TLk(top-har)}</div></div><div class="card kpi"><div class="k">En büyük kalem</div><div class="v num">${TLk(BUTCE[7])}</div><div class="a">Altyapı inşaatı (aşama 8)</div></div></div>
+ <div class="bolum"><h2>Aşamalara göre</h2><div class="card tk"><table class="t mob"><thead><tr><th>Aşama</th><th class="r">Harcanan / bütçe</th><th class="gz" style="width:28%">Kullanım</th></tr></thead><tbody>
+ ${MOD.map((m,i)=>`<tr><td>${i+1}. ${E(m.ad)}</td><td class="r num">${mh[i]?TLk(mh[i]):"–"} / ${TLk(BUTCE[i])}</td><td class="gz"><div class="bar"><i style="width:${Math.min(100,mh[i]/BUTCE[i]*100)}%;background:${mh[i]>BUTCE[i]?"var(--bad)":"var(--ok)"}"></i></div></td></tr>`).join("")}</tbody></table></div></div>
+ <div class="bolum"><h2>Harcama kararları <span class="c">${h.length}</span></h2><div class="card liste">${h.map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="no">${x.k}</span><span class="ad">${E(x.metin)}<small>${E(x.no)} · ${E(x.organ)} · ${trT(x.tarih)}</small></span><span class="sg num"><b>${TLk(x.tutar)}</b></span></a>`).join("")}</div></div>`}
+
+// ---------- Arazi ----------
+const PARSEL=(()=>{let t=20250311;const rnd=()=>{t|=0;t=t+0x6D2B79F5|0;let r=Math.imul(t^t>>>15,1|t);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296};
+  const X0=60,X1=940,Y0=50,Y1=590,cols=13,l=[];let xs=[X0];for(let i=1;i<cols;i++)xs.push(X0+(X1-X0)*i/cols+(rnd()-.5)*22);xs.push(X1);
+  const say=[9,11,12,11,12,13,12,11,12,11,12,10,10];
+  for(let c=0;c<cols;c++){let ys=[Y0];for(let i=1;i<say[c];i++)ys.push(Y0+(Y1-Y0)*i/say[c]+(rnd()-.5)*14);ys.push(Y1);
+   for(let r=0;r<say[c];r++){const j=()=>(rnd()-.5)*6;
+    l.push({c,r,ada:101+c,no:r+1,pts:[[xs[c]+j(),ys[r]+j()],[xs[c+1]+j(),ys[r]+j()],[xs[c+1]+j(),ys[r+1]+j()],[xs[c]+j(),ys[r+1]+j()]]})}}
+  const ham=l.reduce((t,p)=>t+(p.pts[1][0]-p.pts[0][0])*(p.pts[3][1]-p.pts[0][1]),0),k=3120000/ham;
+  l.forEach((p,i)=>{p.id=`${p.ada}/${p.no}`;p.alan=Math.round((p.pts[1][0]-p.pts[0][0])*(p.pts[3][1]-p.pts[0][1])*k/10)*10;
+   p.tip=(p.c<=1&&p.r<9)?"hazine":((p.c===12&&p.r<5)||(p.c===11&&p.r<4))?"mera":"ozel";p.nit=p.tip==="mera"?"Mera":p.tip==="hazine"?"Ham toprak":["Tarla","Tarla","Tarla","Bağ","Bahçe"][Math.floor(rnd()*5)];
+   p.malik=p.tip==="ozel"?1+Math.floor(rnd()*3):0});
+  const oz=l.filter(p=>p.tip==="ozel");const sec=n=>{const a=[];while(a.length<n){const p=oz[Math.floor(rnd()*oz.length)];if(!p.serh&&!a.includes(p)){a.push(p)}}return a};
+  sec(7).forEach(p=>p.serh="İpotek");sec(2).forEach(p=>p.serh="Haciz");
+  const h=l.filter(p=>p.tip==="hazine");h.splice(18).forEach(p=>{p.tip="ozel";p.nit="Tarla";p.malik=1});
+  return l})();
+
+const pDurum=p=>p.tip!=="ozel"?"gecti":ST["6.6"].d==="tam"?"gecti":ST["6.3"].d==="tam"?"karar":"bek";
+const PRENK={gecti:"#2b7a3a",karar:"#e8a33d",bek:"#cfd5d0"},PAD={gecti:"Bölge adına geçti",karar:"Kamulaştırma kararı alındı",bek:"Kamulaştırma bekleniyor"};
+let PSEC=null;
+function sArazi(){const say=d=>PARSEL.filter(p=>pDurum(p)===d).length;
+ if(!AKT.ornek)return`<div class="bas"><div><h1>Arazi</h1><p class="mut">${E(AKT.ad)}</p></div></div><div class="card bos">Parseller 6.1 Mülkiyet tespiti adımında tapu kayıtlarından gelir ve burada haritada görünür. ${pill("6.1")}<div class="eylem"><button class="bs" data-git="#/adim/6.1">${ic("arrow")}6.1 adımına git</button></div></div>`;
+ return`<div class="bas"><div><h1>Arazi</h1><p class="mut">${BOLGE.alan} · ${PARSEL.length} kadastro parseli · edinim durumu (aşama 6)</p></div><button class="bs" data-git="#/adim/6.3">${ic("arrow")}Açık adım: 6.3</button></div>
+ <div class="hgrid"><div class="card harita" style="padding:10px"><svg viewBox="40 30 920 600" id="hsvg" role="img" aria-label="Parsel haritası">
+ <path d="M520 30C500 150 560 250 525 340S505 520 530 630" stroke="#8bb8e8" stroke-width="10" fill="none"/>
+ ${PARSEL.map((p,i)=>`<path class="p ${PSEC===i?"sel":""}" data-p="${i}" d="M${p.pts.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L")}Z" fill="${PRENK[pDurum(p)]}"><title>${p.id}</title></path>`).join("")}
+ <rect x="58" y="48" width="884" height="544" fill="none" stroke="#14201c" stroke-dasharray="8 5" stroke-width="2"/></svg></div>
+ <div style="display:grid;gap:12px;align-content:start"><div class="card" style="padding:14px"><div class="lej">${Object.keys(PAD).map(d=>`<div><i style="background:${PRENK[d]}"></i>${PAD[d]}<b>${say(d)}</b></div>`).join("")}<div><i style="background:#8bb8e8"></i>Dere (korunacak)</div></div></div>
+ <div class="card" style="padding:14px" id="pDet">${pDetay()}</div></div></div>
+ <div class="bolum"><h2>Şerhli parseller <span class="c">${PARSEL.filter(p=>p.serh).length}</span></h2><div class="card tk"><table class="t"><thead><tr><th>Ada/parsel</th><th>Şerh</th><th class="r">Alan</th><th>Durum</th></tr></thead><tbody>${PARSEL.filter(p=>p.serh).map(p=>`<tr><td><b>${p.id}</b></td><td>${p.serh}</td><td class="r num">${p.alan.toLocaleString("tr-TR")} m²</td><td>${PAD[pDurum(p)]}</td></tr>`).join("")}</tbody></table></div></div>`}
+function pDetay(){if(PSEC==null)return`<p class="sm mut">Ayrıntı için haritada bir parsele dokunun.</p>`;const p=PARSEL[PSEC];
+ return`<h3>Ada ${p.ada} · Parsel ${p.no}</h3><div class="har" style="margin-top:8px"><div><span>Alan</span>${p.alan.toLocaleString("tr-TR")} m²</div><div><span>Nitelik</span>${p.nit}</div><div><span>Mülkiyet</span>${p.tip==="ozel"?`Özel (${p.malik} malik)`:p.tip==="hazine"?"Hazine":"Mera"}</div><div><span>Şerh</span>${p.serh||"Yok"}</div><div><span>Edinim</span>${PAD[pDurum(p)]}</div><div><span>İlgili adım</span>${p.tip==="ozel"?"6.3 → 6.4 → 6.6":"6.2"}</div></div>`}
+function araziBagla(){$("#hsvg")?.addEventListener("click",e=>{const t=e.target.closest("path.p");if(!t)return;PSEC=+t.dataset.p;document.querySelectorAll("#hsvg path.sel").forEach(x=>x.classList.remove("sel"));t.classList.add("sel");$("#pDet").innerHTML=pDetay()})}
+
+// ---------- İnşaat ----------
+const INSAAT=[
+ {ad:"Yol ve kavşaklar",mik:"14,2 km yol · 3 kavşak",r:"#475569",bedel:148e6,a:0,b:.85},
+ {ad:"İçme ve kullanma suyu",mik:"18,6 km şebeke · 5.000 m³ depo",r:"#2f6fd6",bedel:76e6,a:.1,b:.8},
+ {ad:"Atıksu ve yağmursuyu",mik:"21,4 km kanal",r:"#7b4fd0",bedel:92e6,a:.1,b:.9},
+ {ad:"Atıksu arıtma tesisi",mik:"6.000 m³/gün kapasite",r:"#0e7490",bedel:84e6,a:.3,b:1},
+ {ad:"Enerji: trafo merkezi ve dağıtım",mik:"154/34,5 kV · 2×50 MVA",r:"#c2410c",bedel:96e6,a:.2,b:.95},
+ {ad:"Doğalgaz",mik:"RMS-A istasyonu · 9,8 km hat",r:"#b7791f",bedel:28e6,a:.45,b:.9},
+ {ad:"Haberleşme (fiber)",mik:"16 km hat",r:"#be185d",bedel:12e6,a:.55,b:.95},
+ {ad:"Bölge müdürlüğü ve ortak tesisler",mik:"4.200 m² kapalı alan",r:"#4d7c0f",bedel:24e6,a:0,b:1,adim:"8.4"}];
+const FIRMA=[["Anadolu Planlama Danışmanlık","Danışman",["2.2","3.2","3.4"],4.85e6],["Zemin Etüt Mühendislik","Etüt",["2.5"],1.9e6],["Ölçü Harita ve Kadastro","Harita",["3.1","6.3","7.3"],3.6e6],["Kent Plan Şehircilik","Plancı",["3.3","7.1"],2.6e6],["Yeşil Çevre Danışmanlık","Çevre danışmanı",["3.5"],650e3]];
+function sInsaat(){const A=ADIM["8.3"],top=gunFark(A.plBas,A.plBit),bas=ST["8.2"].d==="tam";
+ const sat=["8.1","8.2","8.3","8.4","8.5","8.6"];
+ return`<div class="bas"><div><h1>İnşaat</h1><p class="mut">Altyapı yapım işi: ihale (8.1) → sözleşme ve yer teslimi (8.2) → yapım ve hakedişler (8.3) → geçici kabul (8.5). Fen işleri birimi yönetir.</p></div></div>
+ <div class="kpis"><div class="card kpi"><div class="k">Yaklaşık maliyet</div><div class="v num">${TLk(INSAAT.reduce((s,x)=>s+x.bedel,0))}</div></div><div class="card kpi"><div class="k">Yüklenici</div><div class="v" style="font-size:16px">${bas?"Seçildi":"İhale edilmedi"}</div><div class="a">8.1 ile seçilir</div></div><div class="card kpi"><div class="k">Planlanan başlangıç</div><div class="v num" style="font-size:18px">${trT(A.plBas)}</div></div><div class="card kpi"><div class="k">Planlanan bitiş</div><div class="v num" style="font-size:18px">${trT(A.plBit)}</div></div></div>
+ <div class="bolum"><h2>İnşaat adımları</h2><div class="card liste">${sat.map(k=>adimSat(k)).join("")}</div></div>
+ <div class="bolum"><h2>İş kalemleri ve takvim</h2><div class="card tk"><table class="t mob"><thead><tr><th>Kalem</th><th class="r">Maliyet</th><th class="gz" style="width:34%">Takvim (${trT(A.plBas).slice(3)} – ${trT(A.plBit).slice(3)})</th><th>Durum</th></tr></thead><tbody>
+ ${INSAAT.map(x=>`<tr><td><b>${E(x.ad)}</b><div class="xs mut">${E(x.mik)}</div></td><td class="r num">${TLk(x.bedel)}</td><td class="gz"><div class="gantt"><i style="left:${x.a*100}%;width:${(x.b-x.a)*100}%;background:${x.r};opacity:.75"></i></div><div class="xs mut" style="margin-top:3px">${trT(ekleAy(A.plBas,x.a*top/30.4))} – ${trT(ekleAy(A.plBas,x.b*top/30.4))}</div></td><td><span class="pill ${bas?"p-yur":"p-kil"}">${bas?"Yapımda":"Başlamadı"}</span></td></tr>`).join("")}</tbody></table></div></div>
+ ${AKT.ornek?`<div class="bolum"><h2>Sözleşmeli firmalar <span class="c">${FIRMA.length}</span></h2><div class="card liste">${FIRMA.map(f=>`<div class="sat"><span class="ad">${E(f[0])}<small>${E(f[1])} · Adım ${f[2].join(", ")}</small></span><span class="sg num"><b>${TLk(f[3])}</b></span></div>`).join("")}</div></div>`:""}`}
+
+// ---------- Genel durum ----------
+const hazirListe=()=>`<div class="liste">${HAZIR.map(([k,t])=>`<a class="sat" href="#/adim/${k}" style="padding:8px 0"><span>${ST[k].d==="tam"?ic("check"):ic("lock")}</span><span class="ad">${t}<small>Adım ${k}</small></span><span class="sg">${pill(k)}</span></a>`).join("")}</div>`;
+function sDurum(){const tam=ADIMLAR.filter(a=>ST[a.k].d==="tam").length,ac=ADIMLAR.filter(a=>["yur","ony","haz"].includes(dur(a.k)));
+ const gec=ac.filter(a=>gecikme(a.k)),mg=Math.max(0,...ac.map(a=>gecikme(a.k)));const top=BUTCE.reduce((x,y)=>x+y),har=harcama().reduce((s,x)=>s+x.tutar,0);
+ return`<div class="bas"><div><h1>Genel durum</h1><p class="mut">${E(AKT.ad)} · ${trT(BUGUN)} itibarıyla</p></div><button data-a="yazdir">${ic("print")}Rapor al</button></div>
+ <div class="kpis"><div class="card kpi"><div class="k">Kurulum ilerlemesi</div><div class="v num">%${Math.round(tam/ADIMLAR.length*100)}</div><div class="a">${tam}/${ADIMLAR.length} adım</div></div>
+ <div class="card kpi"><div class="k">Harcanan / bütçe</div><div class="v num">${TLk(har)}</div><div class="a">${TLk(top)} bütçenin %${(har/top*100).toLocaleString("tr-TR",{maximumFractionDigits:1})}'i</div></div>
+ <div class="card kpi"><div class="k">Tahmini bitiş</div><div class="v num" style="font-size:18px">${trT(ekleAy(PLAN_BITIS,mg/30.4))}</div><div class="a">Plan ${trT(PLAN_BITIS)}${mg?` · ${mg} gün geride`:""}</div></div>
+ <div class="card kpi"><div class="k">Açık adım</div><div class="v num">${ac.length}</div><div class="a">${gec.length} gecikmede</div></div></div>
+ ${gec.length?`<div class="bolum"><h2>Gecikenler <span class="c">${gec.length}</span></h2><div class="card liste">${gec.map(a=>adimSat(a.k)).join("")}</div></div>`:""}
+ <div class="bolum"><h2>Aşamalar</h2><div class="card liste">${MOD.map((m,i)=>{const l=ADIMLAR.filter(a=>a.mi===i),t=l.filter(a=>ST[a.k].d==="tam").length;return`<a class="sat" href="#/kurulum/${i}">${mic(i)}<span class="ad">${i+1}. ${E(m.ad)}<small>${t}/${l.length} adım · plan ${trT(l[0].plBas)} – ${trT(l.at(-1).plBit)}</small></span><span class="sg"><span class="bar" style="width:90px"><i style="width:${t/l.length*100}%"></i></span></span></a>`}).join("")}</div></div>
+ <div class="bolum"><h2>Bölge hazır mı? <span class="c">${HAZIR.filter(([k])=>ST[k].d==="tam").length}/${HAZIR.length} koşul</span></h2><div class="card" style="padding:4px 14px">${hazirListe()}</div></div>`}
+
+function sDiger(){return`<div class="bas"><div><h1>Diğer</h1><p class="mut">${E(BIRIM[EKIP[BEN].birim])}</p></div></div><div class="card liste">${menuListe().slice(4).map(m=>`<a class="sat" href="#/${m[0]}">${ic(m[2])}<span class="ad">${m[1]}</span><span class="sg">${ic("chev")}</span></a>`).join("")}</div>
+ <div class="bolum"><div class="card liste"><div class="sat"><span class="ad">Görüntüleyen kişi<small>Kullanıcıyı değiştirip o kişinin işlerini görün</small></span></div><div style="padding:0 14px 14px"><select id="benSec2">${Object.entries(EKIP).map(([k,p])=>`<option value="${k}" ${k===BEN?"selected":""}>${E(p.ad)} · ${E(p.unvan)}</option>`).join("")}</select></div>
+ <button class="sat bq" data-a="sifirla" style="border-radius:0;width:100%;justify-content:flex-start">${ic("undo")}Örnek verilere dön</button></div></div>`}
+
+// ---------- Birim ekranı ----------
+function sB(){const m=menuBul(R.s);if(!m)return sIsler();const d=m[3]||{};
+ const l=d.s?ADIMLAR.filter(d.s):[];const ac=l.filter(a=>["yur","ony","haz"].includes(dur(a.k))),tm=l.filter(a=>ST[a.k].d==="tam");
+ const ev=tumEvrak().filter(x=>l.some(a=>a.k===x.k)&&(!d.e||d.e.test(x.kurum)));
+ let w="";
+ if(d.w==="gundem"){const g=ADIMLAR.filter(a=>(ST[a.k].d==="ony"&&ONAY[a.k])||(dur(a.k)==="haz"&&KURUL_KARAR[a.k]&&!ST[a.k].karar));
+  w=`<div class="bolum"><h2>Gündemdeki işler <span class="c">${g.length}</span></h2><div class="card liste">${g.map(a=>adimSat(a.k,ST[a.k].d==="ony"?`Onay bekliyor · ${onayAd(a.k)}`:`Karar alınacak · ${KURUL_KARAR[a.k][0]}: ${KURUL_KARAR[a.k][1]}`)).join("")||`<div class="bos">Gündemde iş yok</div>`}</div></div>`}
+ if(d.w==="sevk"){const g=ADIMLAR.filter(a=>ST[a.k].karar&&!ST[a.k].sevk&&ST[a.k].d!=="tam");
+  w=`<div class="bolum"><h2>Sevk bekleyen <span class="c">${g.length}</span></h2><div class="card liste">${g.map(a=>adimSat(a.k,`${ST[a.k].karar.no} · ${BIRIM[EKIP[a.sor].birim]} birimine sevk edilecek`)).join("")||`<div class="bos">Sevk bekleyen adım yok. Karar alınan adımlar buraya düşer.</div>`}</div></div>`}
+ if(d.w==="ekip")w=`<div class="card tk"><table class="t"><thead><tr><th>Birim</th><th class="r">Açık</th><th class="r">Tamam</th><th class="r">Toplam</th></tr></thead><tbody>${Object.keys(BIRIM).filter(b=>ADIMLAR.some(a=>EKIP[a.sor].birim===b)).map(b=>{const x=ADIMLAR.filter(BIRIM_ADIM(b));return`<tr><td>${E(BIRIM[b])}<div class="xs mut">${Object.values(EKIP).filter(p=>p.birim===b).map(p=>E(p.ad)).join(", ")}</div></td><td class="r num">${x.filter(a=>["yur","ony","haz"].includes(dur(a.k))).length}</td><td class="r num">${x.filter(a=>ST[a.k].d==="tam").length}</td><td class="r num">${x.length}</td></tr>`}).join("")}</tbody></table></div>`;
+ if(d.w==="heyet"&&AKT.tip==="kamu")w=`<div class="bolum"><h2>Müteşebbis heyet dağılımı</h2><div class="card" style="padding:12px 14px">${ozelTablo("4.3")}</div></div>`;
+ if(d.w==="odeme"){const h=harcama();w=`<div class="bolum"><h2>Onaylanan harcamalar <span class="c">${h.length}</span></h2><div class="card liste">${h.map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="no">${x.k}</span><span class="ad">${E(x.metin)}<small>${E(x.no)} · ${E(x.organ)} · ${trT(x.tarih)}</small></span><span class="sg num"><b>${TLk(x.tutar)}</b></span></a>`).join("")||`<div class="bos">Henüz harcama kararı yok. Kurul harcama onayı verdikçe burada listelenir.</div>`}</div></div>`}
+ if(d.w==="firma")w=`<div class="bolum"><h2>Sözleşmeli firmalar</h2><div class="card liste">${AKT.ornek?FIRMA.map(f=>`<div class="sat"><span class="ad">${E(f[0])}<small>${E(f[1])} · Adım ${f[2].join(", ")}</small></span><span class="sg num"><b>${TLk(f[3])}</b></span></div>`).join(""):`<div class="bos">Yapım yüklenicisi 8.1 ihalesiyle seçilir; danışman ve proje firmaları ilgili adımların kararlarıyla eklenir.</div>`}</div></div>`;
+ if(d.w==="hakedis")w=`<div class="bolum"><h2>İş kalemleri</h2><div class="card tk"><table class="t mob"><thead><tr><th>Kalem</th><th class="r">Sözleşme</th><th class="r">Hakediş</th></tr></thead><tbody>${INSAAT.map(x=>`<tr><td>${E(x.ad)}<div class="xs mut">${E(x.mik)}</div></td><td class="r num">${TLk(x.bedel)}</td><td class="r num">${ST["8.3"]?.d==="yur"?"–":"Başlamadı"}</td></tr>`).join("")}</tbody></table></div></div>`;
+ if(d.w==="hazir")w=`<div class="card" style="padding:4px 14px">${hazirListe()}</div>`;
+ return`<div class="bas"><div><h1>${E(m[1])}</h1><p class="mut">${E(d.alt||"")}</p></div></div>
+ ${l.length?`<div class="kpis"><div class="card kpi"><div class="k">Adım</div><div class="v num">${l.length}</div></div><div class="card kpi"><div class="k">Açık</div><div class="v num">${ac.length}</div></div><div class="card kpi"><div class="k">Tamamlandı</div><div class="v num">${tm.length}</div></div><div class="card kpi"><div class="k">Cevap bekleyen yazı</div><div class="v num">${ev.filter(x=>x.dur==="Cevap bekleniyor").length}</div></div></div>`:""}
+ ${w}
+ ${l.length?`<div class="bolum"><h2>Adımlar <span class="c">${l.length}</span></h2><div class="card liste">${l.map(a=>adimSat(a.k)).join("")}</div></div>`:d.s&&d.bos?`<div class="card bos">${E(d.bos)}</div>`:""}
+ ${ev.length?`<div class="bolum"><h2>Yazışmalar <span class="c">${ev.length}</span></h2><div class="card liste">${ev.slice(0,40).map(x=>`<a class="sat" href="#/adim/${x.k}"><span class="pill ${x.yon==="Gelen"?"p-tam":x.yon==="Giden"?"p-ony":"p-kil"}">${x.yon}</span><span class="ad">${E(x.ad)}<small>${E(x.kurum)} · ${E(x.sayi||"")} · ${trT(x.tarih)} · Adım ${x.k}</small></span></a>`).join("")}</div></div>`:""}`}
+
+// ================= Modal ve asistan =================
+function modal(h){$("#katman").innerHTML=`<div class="ort" data-a="kapat"><div class="card mod" role="dialog" aria-modal="true">${h}</div></div>`}
+const kapat=()=>{$("#katman").innerHTML=""};
+function taslakMetin(k,i){const a=ADIM[k],e=a.evrak[i];
+ return`Sayı: OFİS-${BUGUN.slice(0,4)}/…\nKonu: ${e[0]}\n\n${e[1].toLocaleUpperCase("tr-TR")}'NE\n\n${AKT.ad} kurulum çalışmaları kapsamında "${a.ad}" adımı yürütülmektedir. ${KURUL_KARAR[k]&&ST[k].karar?`${ST[k].karar.organ}'nun ${ST[k].karar.no} sayılı kararı gereğince `:""}bu işlem için "${e[0]}" belgesine ihtiyaç duyulmaktadır.\n\nBelgenin tarafımıza iletilmesi hususunda gereğini arz ederim.\n\n${EKIP.ay.ad}\n${EKIP.ay.unvan}`}
+function asistan(){const k=R.s==="adim"?R.k:null;
+ const yanit=q=>{if(!k)return"Bir adımı açtığınızda o adıma göre yol gösteririm.";const a=ADIM[k];
+  if(q===0)return`${k} ${a.ad}\nSıradaki: ${siradakiIs(k)}`;
+  if(q===1)return a.evrak.map(e=>`• ${e[0]}: ${ic_mi(e)?"içeride hazırlanır":e[1]+" kurumundan alınır"}${e[2]?"":" (isteğe bağlı)"}`).join("\n");
+  if(q===2)return`Bu adım ${oncul(k).length?oncul(k).join(", ")+" bitince açıldı":"kurulumun ilk adımıdır"}.\nOnaylanınca ${ardil(k).join(", ")||"kurulum tamamlanır"}.`;
+  return a.kisi.map(p=>`• ${p[0]}, ${p[1]} (${p[2]})`).join("\n")||"Bu adımda dış muhatap yok.";};
+ const S=["Şimdi ne yapmalıyım?","Hangi belge nereden alınır?","Bu adım neye bağlı?","Kime gideceğim?"];
+ $("#katman").innerHTML=`<aside class="yan" role="dialog" aria-label="Asistan"><div class="h">${ic("spark")}<b>Asistan</b><span class="sm mut">${k?`Adım ${k}`:""}</span><button class="bq" style="margin-left:auto" data-a="kapat2" aria-label="Kapat">${ic("x")}</button></div>
+ <div class="icx" id="sohbet"><div class="msg">${k?`${E(k)} adımındasınız. Ne sormak istersiniz?`:"Bir adım açın, o adıma göre yol göstereyim."}</div></div>
+ <div style="padding:12px 16px;border-top:1px solid var(--line)"><div class="oneri">${S.map((t,i)=>`<button class="bs" data-a="sor" data-i="${i}">${t}</button>`).join("")}</div></div></aside>`;
+ window._yanit=yanit;window._S=S;}
+
+// ================= Olaylar =================
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-git]");if(g){git(g.dataset.git);return}
+ const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
+ if(a==="kapat"&&e.target!==t)return;
+ const k=R.k,s=ST[k];
+ switch(a){
+  case "kapat":case "kapat2":kapat();break;
+  case "asistan":asistan();break;
+  case "kaydir":document.getElementById("b"+t.dataset.i)?.scrollIntoView({behavior:"smooth",block:"start"});break;
+  case "sor":{const i=+t.dataset.i,c=$("#sohbet");c.insertAdjacentHTML("beforeend",`<div class="msg ben">${E(window._S[i])}</div><div class="msg">${E(window._yanit(i))}</div>`);c.scrollTop=1e6;break}
+  case "karar":{const organ=$("#kOrgan").value,metin=$("#kMetin").value.trim(),tutar=+String($("#kTutar").value).replace(/\D/g,"")||0;if(!metin){toast("Karar metnini yazın");return}
+   const kis=kisalt(organ);
+   s.karar={tur:organ==="Ofis müdürü"?"talimat":"kurul",organ,no:`${kis}-${BUGUN.slice(0,4)}/${100+Object.values(ST).filter(x=>x.karar).length}`,tarih:BUGUN,metin,tutar};s.d="yur";hareket(k,`Karar kaydedildi: ${s.karar.no}`);toast("Karar kaydedildi");degis();break}
+  case "sevk":{const b=$("#sBirim").value,p=$("#sKisi").value;s.sevk={birim:b,kisi:p,tarih:BUGUN};hareket(k,`${BIRIM[b]} birimine sevk edildi (${EKIP[p].ad})`);toast("Sevk edildi");degis();break}
+  case "taslak":{const i=+t.dataset.i;modal(`<h2>Yazı taslağı</h2><textarea style="min-height:260px" id="tMetin">${E(taslakMetin(k,i))}</textarea><div class="eylem"><button class="b1" data-a="giden" data-i="${i}">${ic("send")}Bu yazıyı gönder</button><button data-a="kapat2">Vazgeç</button></div>`);break}
+  case "giden":{const i=+t.dataset.i,e2=ADIM[k].evrak[i];s.ev[i]={d:1,gSayi:`OFİS-${BUGUN.slice(0,4)}/${4200+Math.floor(Math.random()*700)}`,gTarih:BUGUN};hareket(k,`Giden yazı: ${e2[0]} (${e2[1]})`);kapat();toast("Yazı gönderildi, cevap bekleniyor");degis();break}
+  case "gelen":{const i=+t.dataset.i;modal(`<h2>Gelen yazıyı kaydet</h2><div class="form"><label class="f">Gelen evrak sayısı<input id="gSayi" placeholder="Örn. E-2026/5521"></label><label class="f">Tarih<input type="date" id="gTarih" value="${BUGUN}"></label><label class="f tam">Dosya (PDF)<input type="file" id="gDosya" accept=".pdf,image/*"></label></div><div class="eylem"><button class="b1" data-a="gelenOk" data-i="${i}">${ic("check")}Kaydet</button><button data-a="kapat2">Vazgeç</button></div>`);break}
+  case "gelenOk":{const i=+t.dataset.i,e2=ADIM[k].evrak[i];const sy=$("#gSayi").value.trim()||`G-${BUGUN.slice(0,4)}/${Math.floor(Math.random()*9000+1000)}`;s.ev[i]={...s.ev[i],d:2,sayi:sy,tarih:$("#gTarih").value||BUGUN};hareket(k,`Gelen evrak kaydedildi: ${e2[0]}`);kapat();toast("Gelen evrak kaydedildi");degis();break}
+  case "yukle":{const i=+t.dataset.i,e2=ADIM[k].evrak[i];s.ev[i]={d:2,sayi:`İÇ-${BUGUN.slice(0,4)}/${Math.floor(Math.random()*900+100)}`,tarih:BUGUN};hareket(k,`Belge yüklendi: ${e2[0]}`);toast("Belge yüklendi");degis();break}
+  case "gorev":{const i=+t.dataset.i;s.gr[i]=t.checked;hareket(k,`${t.checked?"Tamamlandı":"Geri alındı"}: ${ADIM[k].gorev[i]}`);degis();break}
+  case "onaya":s.d="ony";hareket(k,`Onaya sevk etti (${onayAd(k)})`);toast(`${onayAd(k)} onayına gönderildi`);degis();break;
+  case "onayla":{s.d="tam";hareket(k,"Onayladı, adım tamamlandı");const acilan=ardil(k).filter(x=>dur(x)==="haz");toast(acilan.length?`Onaylandı. Açılan adımlar: ${acilan.join(", ")}`:"Onaylandı");degis();break}
+  case "geri":modal(`<h2>Geri gönder</h2><label class="f">Gerekçe<textarea id="gNeden"></textarea></label><div class="eylem"><button class="b1" data-a="geriOk">${ic("undo")}Geri gönder</button><button data-a="kapat2">Vazgeç</button></div>`);break;
+  case "geriOk":{const n=$("#gNeden").value.trim();if(!n){toast("Gerekçe yazın");return}s.d="yur";s.notlar.push({t:BUGUN,kim:EKIP[BEN].ad,metin:"Geri gönderildi: "+n});hareket(k,"Geri gönderdi");kapat();degis();break}
+  case "not":{const n=$("#notYeni").value.trim();if(!n)return;s.notlar.push({t:BUGUN,kim:EKIP[BEN].ad,metin:n});degis();break}
+  case "benOl":BEN=t.dataset.p;kaydet();ciz();toast(`${EKIP[BEN].ad} olarak görüntüleniyor`);break;
+  case "yazdir":window.print();break;
+  case "sifirla":sifirla();kaydet();toast("Örnek verilere dönüldü");ciz();break;
+ }});
+document.addEventListener("change",e=>{
+ if(e.target.id==="benSec"||e.target.id==="benSec2"){BEN=e.target.value;kaydet();if(location.hash==="#/isler")ciz();else location.hash="#/isler";toast(`${EKIP[BEN].ad} olarak görüntüleniyor`)}
+ if(e.target.id==="osbSec"&&e.target.value!=="yeni"){kurulumSec(e.target.value);kaydet();PSEC=null;location.hash="#/kurulum";ciz();return}
+ if(e.target.id==="osbSec"&&e.target.value==="yeni"){ustCiz();modal(`<h2>Yeni OSB kurulumu</h2><p class="sm mut" style="margin-bottom:12px">${E(AKT.kurucu)} altında yeni bir kurulum dosyası açılır. 9 aşama ve bütün adımlar boş olarak gelir; ilk adım 1.1'dir.</p><div class="form"><label class="f tam">OSB adı<input placeholder="Örn. Yeşilova Gıda İhtisas OSB"></label><label class="f">İl<input></label><label class="f">Tahmini alan (ha)<input inputmode="numeric"></label></div><div class="eylem"><button class="b1" data-a="kapat2">Kurulumu başlat</button><button data-a="kapat2">Vazgeç</button></div>`)}
+});
+addEventListener("hashchange",()=>{ciz();scrollTo(0,0)});
+ciz();
+</script>
+</body>
+</html>

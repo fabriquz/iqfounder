@@ -1,0 +1,701 @@
+<title>OSB Kurulum Yol Haritası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Düzen: imar planı paftası gibi, solda aşama şeridi, sağda adım kartları; renkler imar lejantından (sanayi = mor, yeşil alan = yeşil) */
+:root{
+  --bg:#F5F5F2; --paper:#FFFFFF; --ink:#1D2330; --muted:#5B6270; --line:#DCDDD6;
+  --sanayi:#5E4596; --sanayi-soft:#ECE7F5; --yesil:#2F7350; --yesil-soft:#E3F0E8;
+  --dikkat:#9A5B0B; --dikkat-soft:#FBEFD9; --ulke:#1F5F8B; --ulke-soft:#E2EEF6;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171D; --paper:#1C2029; --ink:#E6E7EA; --muted:#A1A7B3; --line:#2F3440;
+  --sanayi:#B9A5EA; --sanayi-soft:#2B2540; --yesil:#7BC79C; --yesil-soft:#1E3127;
+  --dikkat:#E9B25E; --dikkat-soft:#3A2D18; --ulke:#7FB8E2; --ulke-soft:#1B2C3B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171D; --paper:#1C2029; --ink:#E6E7EA; --muted:#A1A7B3; --line:#2F3440;
+  --sanayi:#B9A5EA; --sanayi-soft:#2B2540; --yesil:#7BC79C; --yesil-soft:#1E3127;
+  --dikkat:#E9B25E; --dikkat-soft:#3A2D18; --ulke:#7FB8E2; --ulke-soft:#1B2C3B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--sanayi)} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sanayi);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+header.top{padding-block:40px 24px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.lede{max-width:68ch;font-size:18px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.tag{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.tag-d{background:var(--dikkat-soft);color:var(--dikkat)}
+.tag-g{background:var(--line);color:var(--muted)}
+section{padding-block:36px 8px}
+h2{font-size:24px;font-weight:700;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.kpi b{display:block;font-family:var(--f-display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--muted)}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prose{max-width:70ch}
+.prose p{margin:0 0 12px}
+/* Gantt */
+.gantt-box{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px}
+.gantt{min-width:640px;display:grid;grid-template-columns:150px 1fr;row-gap:7px;font-size:14px}
+.gantt .lbl{color:var(--ink);padding-right:10px;align-self:center}
+.gantt .lbl a{color:inherit;text-decoration:none} .gantt .lbl a:hover{text-decoration:underline}
+.track{position:relative;height:22px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%)}
+.bar{position:absolute;top:3px;height:16px;border-radius:3px;background:var(--sanayi)}
+.bar.par{background:repeating-linear-gradient(135deg,var(--sanayi) 0 6px,var(--sanayi-soft) 6px 9px)}
+.bar.op{background:var(--yesil)}
+.axis{position:relative;height:18px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--muted);margin-top:10px;max-width:75ch}
+/* Aşamalar */
+nav.phases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+nav.phases a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--paper);padding:4px 10px;border-radius:999px}
+nav.phases a:hover{border-color:var(--sanayi)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ulke-soft);border-color:var(--ulke);color:var(--ulke)}
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-block:28px;border-top:1px solid var(--line)}
+.phase-h{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);align-self:start}
+.phase-no{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--sanayi)}
+.phase-h h3{font-size:18px;margin-top:6px}
+.phase-h .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:6px;display:grid;gap:2px}
+@media (max-width:720px){.phase{grid-template-columns:minmax(0,1fr);gap:10px}.phase-h{position:static;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.phase-no{font-size:32px}}
+.steps{display:grid;gap:10px;min-width:0}
+details.step{background:var(--paper);border:1px solid var(--line);border-radius:6px;min-width:0}
+details.step[open]{border-color:var(--sanayi)}
+summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+.sid{font-family:var(--f-mono);font-size:13px;color:var(--sanayi);font-weight:500}
+.stitle{font-weight:700;font-size:17px}
+.ssure{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+@media (max-width:560px){summary{grid-template-columns:auto minmax(0,1fr)}.ssure{grid-column:2;text-align:left;white-space:normal}}
+.body{padding:2px 16px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+@media (max-width:720px){.body{grid-template-columns:minmax(0,1fr)}}
+.f h4{margin:0 0 2px;font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.f p{margin:0;font-size:15px}
+.f.law p{font-size:14.5px}
+.f.gate{grid-column:1/-1;background:var(--yesil-soft);border-radius:4px;padding:8px 12px}
+.f.gate h4{color:var(--yesil)}
+.f.ulke{grid-column:1/-1;background:var(--ulke-soft);border-radius:4px;padding:8px 12px}
+.f.ulke h4{color:var(--ulke)}
+body.only-ulke .f:not(.ulke){display:none}
+/* Tablo */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+td:first-child{font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+ul.list{margin:0;padding-left:20px;display:grid;gap:8px;max-width:78ch}
+ol.src{margin:0;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:4px 0 12px}
+.chain span{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:3px 8px}
+.chain i{color:var(--muted);font-style:normal}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){details.step[open] .body{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">İqostim · Süreç araştırması · 27 Ekim 2026</div>
+  <h1>OSB kurulum yol haritası</h1>
+  <p class="lede">Bir organize sanayi bölgesinin ilk fikirden, firmaların yerleşip üretime geçmesine kadar geçtiği adımlar. Türkiye mevzuatı esas alındı; her adımda Özbekistan'da neyin değiştiği ayrıca yazıldı.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--sanayi)"></i>Türkiye kuralı</span>
+    <span><i class="sw" style="background:var(--ulke-soft);border-color:var(--ulke)"></i>Ülkeye göre değişen kısım</span>
+    <span><i class="sw" style="background:var(--yesil-soft);border-color:var(--yesil)"></i>Sonraki adıma geçiş şartı</span>
+    <span><span class="tag tag-d">doğrulanmalı</span> birincil metinden kontrol edilmeli</span>
+    <span><span class="tag tag-g">genel bilgi</span> kaynak gösterilmedi</span>
+  </div>
+</header>
+
+<section id="ozet">
+<h2>Kısaca</h2>
+<div class="kpis">
+ <div class="kpi"><b>10</b><span>aşama</span></div>
+ <div class="kpi"><b>44</b><span>adım</span></div>
+ <div class="kpi"><b>5–10 yıl</b><span>fikirden tam doluluğa</span></div>
+ <div class="kpi"><b>2–4 yıl</b><span>bir firmanın tahsisten üretime</span></div>
+</div>
+<div class="prose" style="margin-top:18px">
+<p>Kritik yol yer seçimi, kuruluş, kamulaştırma, imar planı ve altyapıdan geçiyor. En uzun ve en belirsiz kalem kamulaştırma: uzlaşma olmazsa yargı 3–5 yıl sürebiliyor. Altyapının bitiş tarihi bütün parsellerin süre sayaçlarını belirliyor, çünkü katılımcının inşaata başlama süresi altyapı duyurusuyla başlıyor.</p>
+<p>Türkiye'de süreç kanun, yönetmelik ve Bakanlık onaylarıyla tanımlı ve sırası katı: yer kesinleşmeden protokol imzalanamaz, tüzel kişilikten sonra 6 ay içinde kamulaştırma başlamazsa OSB terkin edilebilir. Özbekistan'da aynı işler bir devlet kararı, zon direksiyonu ve elektronik arsa ihalesiyle yürüyor; adımların çoğu var ama karar mercii, belge adı ve süreleri farklı.</p>
+</div>
+</section>
+
+<section id="takvim"><h2>Temsili takvim</h2><div class="gantt-box"><div class="gantt">
+<div class="lbl"><a href="#a1">Fikir ve ihtiyaç</a></div><div class="track"><div class="bar" style="left:0.00%;width:5.00%"></div></div>
+<div class="lbl"><a href="#a2">Yer seçimi</a></div><div class="track"><div class="bar" style="left:4.17%;width:10.83%"></div></div>
+<div class="lbl"><a href="#a3">Kuruluş</a></div><div class="track"><div class="bar" style="left:13.33%;width:6.67%"></div></div>
+<div class="lbl"><a href="#a4">Finansman</a></div><div class="track"><div class="bar par" style="left:15.00%;width:11.67%"></div></div>
+<div class="lbl"><a href="#a5">Arazi edinimi</a></div><div class="track"><div class="bar" style="left:18.33%;width:20.00%"></div></div>
+<div class="lbl"><a href="#a6">Planlama ve ÇED</a></div><div class="track"><div class="bar" style="left:18.33%;width:20.00%"></div></div>
+<div class="lbl"><a href="#a7">Altyapı ve üstyapı</a></div><div class="track"><div class="bar" style="left:33.33%;width:36.67%"></div></div>
+<div class="lbl"><a href="#a8">Ön tahsis ve tahsis</a></div><div class="track"><div class="bar par" style="left:20.00%;width:60.00%"></div></div>
+<div class="lbl"><a href="#a9">Firma yerleşimi</a></div><div class="track"><div class="bar" style="left:41.67%;width:58.33%"></div></div>
+<div class="lbl"><a href="#a10">İşletim</a></div><div class="track"><div class="bar op" style="left:60.00%;width:40.00%"></div></div>
+<div></div><div class="axis">
+<span style="left:0;transform:none">0</span>
+<span style="left:10%">1. yıl</span>
+<span style="left:20%">2. yıl</span>
+<span style="left:30%">3. yıl</span>
+<span style="left:40%">4. yıl</span>
+<span style="left:50%">5. yıl</span>
+<span style="left:60%">6. yıl</span>
+<span style="left:70%">7. yıl</span>
+<span style="left:80%">8. yıl</span>
+<span style="left:90%">9. yıl</span>
+<span style="left:100%">10. yıl</span>
+</div></div></div><p class="note">Süreler mevzuattan değil uygulama tahminlerinden (Engin Yıldız, Süreç Haritası #02 ve yukarıdaki kaynaklar); çizgili çubuklar diğer aşamalarla paralel yürüyen akışlar. Gerçek projede platform bu çubukları planlanan ve gerçekleşen olarak ikiye ayırır.</p></section>
+<section id="adimlar"><h2>Adım adım</h2><nav class="phases" aria-label="Aşamalar">
+<a href="#a1">1. Fikir ve ihtiyacın tespiti</a>
+<a href="#a2">2. Yer seçimi</a>
+<a href="#a3">3. Kuruluş ve yönetişim</a>
+<a href="#a4">4. Finansman ve yatırım programı</a>
+<a href="#a5">5. Arazi edinimi</a>
+<a href="#a6">6. Planlama, etüt ve çevre</a>
+<a href="#a7">7. Altyapı ve üstyapı</a>
+<a href="#a8">8. Yatırımcı kazanımı ve tahsis</a>
+<a href="#a9">9. Firma yerleşimi ve üretime geçiş</a>
+<a href="#a10">10. İşletim ve yönetimin devri</a>
+</nav><div class="tools"><button type="button" id="openAll">Tümünü aç</button><button type="button" id="closeAll">Tümünü kapat</button><button type="button" id="onlyUlke" aria-pressed="false">Yalnızca ülke farklarını göster</button></div>
+<div class="phase" id="a1"><div class="phase-h"><div class="phase-no">1</div><div><h3>Fikir ve ihtiyacın tespiti</h3><div class="meta"><span>Faz 1 · K1</span><span>1–6 ay</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">1.1</span><span class="stitle">Talebin doğuşu ve ev sahibi kurumla ön görüşme</span><span class="ssure">1–3 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSB fikrini netleştirmek, talebi kimin sahiplendiğini ve kimin finanse edeceğini belirlemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Sanayi veya ticaret odası, valilik, belediye, il özel idaresi ya da YİKOB, kalkınma ajansı, yerel sanayiciler; OSTİM GLOBAL.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Talep yazısı, ildeki sanayi verileri, mevcut OSB&#x27;lerin doluluk durumu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Ön değerlendirme notu, gizlilik sözleşmesi, gerekirse niyet mektubu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yasal bir adım değil; gönüllü ön çalışma.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Gerçek sanayici talebi olmadan siyasi motivasyonla başlayan proje; ev sahibinin finansman gücünün olmaması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Ev sahibi kurumun yazılı niyeti ve ön bütçe taahhüdü.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Türkiye&#x27;de talebi çoğunlukla oda veya valilik başlatır. Özbekistan&#x27;da karar yukarıdan gelir: bölge Cumhurbaşkanı kararı veya Bakanlar Kurulu kararıyla kurulur; muhatap hokimlik ve ilgili bakanlıktır. OSTİM&#x27;e Özbek-Türk Sanayi Bölgesi görevi de Cumhurbaşkanlığı kararıyla verildi.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">1.2</span><span class="stitle">Ön şart kontrolü: ildeki OSB&#x27;lerin %75 doluluğu</span><span class="ssure">2–4 hafta</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yeni OSB başvurusunun yasal ön şartını baştan test etmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Sanayi ve Teknoloji Bakanlığı (SBGM), ildeki mevcut OSB&#x27;ler.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>İldeki OSB&#x27;lerin sanayi parsellerinin üretim ve inşaat durumu (OSBÜK verisi, OSB kayıtları).</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Eşik raporu: sağlanıyor, sağlanmıyor veya istisna kapsamında.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>OSB Yer Seçimi Yönetmeliği m.4/3–5 (RG 02.02.2019/30674).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Eşik sağlanmazsa başvuru başlamaz. İlave alan talebinde eşik mevcut OSB&#x27;nin %90&#x27;ı (ilde başka OSB yoksa %75) <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>. İhtisas OSB&#x27;ler aynı sektör grubunda ayrıca sayılır.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Eşik sağlanır ya da istisna geçerlidir: özel OSB veya Bakanlığın yatırımcı potansiyeli açısından uygun gördüğü talep.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da böyle bir sayısal eşik yok; doluluk siyasi ve bölgesel kalkınma önceliğiyle değerlendirilir. Platformda bu kontrol ülke bazlı ön şart kuralı olmalı.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">1.3</span><span class="stitle">Sanayici talep anketi ve yatırımcı ön talep formları</span><span class="ssure">2–4 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Talebi m², sektör, istihdam, enerji ve su ihtiyacıyla belgelemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Oda, sanayiciler, kalkınma ajansı.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Talep anketi, yatırımcı ön talep formu şablonu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>İmzalı yatırımcı ön talep formları (başvuru paketine girer), taşınma niyeti analizi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.4/1 (başvuru paketinin parçası).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kağıt üzerinde kalan talep: Isparta ve Edirne çalışmalarında firmaların bir kısmı bilgi eksikliği yüzünden taşınmadı. Enerji fiyatı taşınma kararında ilk etken.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Hedef sanayi alanını karşılayan ön talep; öneri olarak kaporalı niyet beyanı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da talebin büyük kısmı yabancı ve Türk yatırımcıdan gelir; ön talep yerine MoU ve yatırım niyet anlaşması toplanır. Kaynak ağı OSTİM kümeleri ve Türk yatırımcı heyetleri.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">1.4</span><span class="stitle">Ön fizibilite ve OSB bilgilendirme raporu</span><span class="ssure">3–6 ay (fizibilite tümüyle 6–12 ay)</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Ekonomik, teknik, mali ve sosyal gerekçeyi kurmak; karma mı ihtisas mı olacağını seçmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Kurucu adayları, danışman (OSTİM), kalkınma ajansı.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Talep verisi, bölge planı, enerji, su ve ulaşım kapasitesi, rakip bölgeler.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>OSB bilgilendirme raporu (Bakanlık formatında), doluluk projeksiyonlu fizibilite, hedef sektörler.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.4/1; 4562 m.4.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>İyimser doluluk varsayımı, yanlış sektör seçimi, enerji ve su kapasitesinin sonradan yetmemesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>K1 kararı: projeye devam. Rapor valilik uygun görüşü alabilecek olgunlukta.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da fizibilite (TEO) ve iş planı hazırlanır. 2022&#x27;de UP-153 kararnamesiyle proje ekspertiz merkezinden görüş alma şartı kaldırıldı; zon direksiyonları yatırım projesinin yerleşimine 10 iş gününde karar verir.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a2"><div class="phase-h"><div class="phase-no">2</div><div><h3>Yer seçimi</h3><div class="meta"><span>Faz 2 · K2</span><span>6–18 ay</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">2.1</span><span class="stitle">Başvuru paketi ve valilik uygun görüşü</span><span class="ssure">1–3 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bakanlığa resmi başvuruyu yapmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Valilik, il özel idaresi ve varsa belediye (görüş), Sanayi ve Teknoloji Bakanlığı.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>OSB bilgilendirme raporu, ön talep formları, valilik uygun görüşü, öneri alan (öncelik Hazine arazisi).</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Bakanlık ön değerlendirmesi; öneri alanın sayısal koordinatı ve havadan görüntüsü.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.4/1–2.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Öneri alanın plan kararlarıyla çelişmesi; belediye ve il özel idaresi görüşünün gecikmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Bakanlığın ön değerlendirmeyi olumlu bulup etüdü başlatması (m.5/1).</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da muhatap hokimlik ve Yatırım, Sanayi ve Ticaret Bakanlığı; başvuru Cumhurbaşkanlığı veya hükümet kararı taslağına dönüşür <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">2.2</span><span class="stitle">Etüt raporu</span><span class="ssure">2–4 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bölgede OSB&#x27;ye uygun alanı teknik olarak belirlemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Valilik koordinasyonunda katılımcı kurumlar; etüt masrafı onlara, özel OSB&#x27;de talep edene aittir.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>1/100.000 ve/veya 1/25.000 haritalar, kadastro paftası, uydu görüntüsü, tapu kayıtları, bölge veya çevre düzeni planı.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Beş bölümlü etüt raporu: giriş, eşik analizi, alan belirleme, alan özellikleri (Ek-3 başlıkları), sonuç ve öneriler; ekler ve kaynaklar.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.5–6.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Uygun alan çıkmazsa komisyon toplanmaz ve talep edene yazıyla bildirilir (m.7). Tarım arazisi, su havzası, fay hattı ve sağlık koruma bandı en sık eleme nedenleri.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>En az bir uygun alan ve sınır önerisi.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da teknik etüt OSTİM&#x27;in master plan danışmanlığının parçası (Ohangaron örneği); kadastro ajansı ve hokimlik arazi kategorisini belirler <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">2.3</span><span class="stitle">Yer Seçimi Komisyonu</span><span class="ssure">1–3 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>İlgili kurumların ortak kararıyla alanı seçmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Bakanlık başkanlığında Ek-1 kurumları: çevre ve şehircilik, sağlık, ulaştırma (Karayolları), tarım ve orman (DSİ), enerji, kültür ve turizm, il özel idaresi, belediye. Güncel Ek-1 listesi <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Toplantı tarihi, yer ve haritalar kurumlara en az 15 gün önce gönderilir.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Komisyon kararı. Oybirliği olmazsa Bakanlık mülkiyet dokusu, plan kararları ve gerekçelere bakarak karar verir.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.8. Toplantıya katılmayan kurum 30 gün içinde görüş bildirmezse görüşü olumlu sayılır (m.8/11).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Tek kurumun itirazı (çoğunlukla tarım, su veya kültür varlığı) alanı küçültür. Kısayol: yürürlükteki imar planında sanayi alanı olan yerde, plan idaresinin görüşü ve jeolojik-jeoteknik etütle komisyon toplanmadan sınır kesinleşebilir (4562 m.4, 7451 ile; Yön. m.8/5).</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Seçilen alan ve sınırlar.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da komisyon yok; alanın sınırı ve hektarı kararname ekinde verilir (ör. PP-283, 2024: Sirderya&#x27;da 50 ha, 30 yıl). Platformda bu adım ülke varyantında &quot;devlet kararı&quot; adımına dönüşür.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">2.4</span><span class="stitle">Yerin kesinleşmesi</span><span class="ssure">3–12 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Seçilen alanı Bakanlık kararıyla OSB yeri olarak kesinleştirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Bakanlık; valilik; Hazine (Milli Emlak); Tarım ve Orman (tarım arazisi ve mera izni).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Gözlemsel jeolojik etüt raporu; ihtisas OSB ise ÇED olumlu belgesi; mera varsa vasıf değişikliği ve Hazine adına tescil; tescil harici yerlerin Hazine adına tescili; tarım arazisi ise 5403 sayılı Kanun izni.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Bakanlığın kesinleşme yazısı; şartlarıyla valiliğe ve kurumlara bildirim.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yer Seçimi Yönetmeliği m.9. Kesinleştirme yazısında istenen belgeler 1 yıl içinde gönderilmezse çalışma sonlandırılır (m.9/3). OSB dışındaki çevre en geç 1 yıl içinde planlanır (4562 m.4).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>1 yıllık belge süresinin kaçması; mera ve tarım izinlerinin uzaması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>K2: Git kararı. Türkiye&#x27;de yer kesinleşmeden kuruluş protokolü imzalanamaz.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da tüm arazi devlet mülkü; tarım arazisinin &quot;sanayi, ulaşım, iletişim, savunma&quot; kategorisine aktarılması kararnameyle yapılır (PP-283 örneği: sulanan tarım arazisi). Tarım arazisi kaybı orada da siyasi hassasiyet.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a3"><div class="phase-h"><div class="phase-no">3</div><div><h3>Kuruluş ve yönetişim</h3><div class="meta"><span>Faz 3 · K3</span><span>3–6 ay</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">3.1</span><span class="stitle">Kurucu yapı ve katılma payı</span><span class="ssure">1–3 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSB&#x27;yi kuracak kurumları ve sermaye katkılarını belirlemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Sanayi odası (kuruluşta zorunlu), il özel idaresi veya YİKOB, belediye, büyükşehirde büyükşehir belediyesi, ticaret odası ve borsa; Vali.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Her kurumun katılma payı ve heyet üyelerini gösteren kurum kararı; banka dekontu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Katılma payı hesabı (il özel idaresi veya YİKOB adına açılır, tüzel kişilikle OSB&#x27;ye devredilir).</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4; Uygulama Yönetmeliği m.5. Heyetteki temsilci başına en az 100.000 TL, her yıl yeniden değerleme oranıyla güncellenir; katılma payı oranı en az %6.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kurumların pay ödeyememesi; uyuşmazlıklar asliye hukuk mahkemesine gider.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Tüm kurucuların kararları ve dekontları tamam.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da kurucu kurum modeli yok; sermaye devlet bütçesi, bölge fonu veya ortak girişimden gelir.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">3.2</span><span class="stitle">Kuruluş protokolü ve tüzel kişilik</span><span class="ssure">2–4 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSB&#x27;yi tüzel kişi olarak kurmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Kurucu kurum temsilcileri, Vali (imza), Bakanlık (onay ve sicil).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Protokol: unvan, adres, katılma payları, müteşebbis heyet üye dağılımı, sektör grupları; kurum kararları, heyet kararları, dekont.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Bakanlıkça onaylı protokol, OSB sicil numarası, tüzel kişilik.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4; Yön. m.5.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Terkin: tüzel kişilikten sonra 6 ay içinde kamulaştırmaya başlanmazsa veya 2 yıl içinde uzlaşılamayan parseller için dava açılıp bedel ödenmezse Bakanlık OSB&#x27;yi re&#x27;sen terkin edebilir (Yön. m.5).</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>K3: tüzel kişilik ve sicil kaydı. Terkin sayacı bu tarihte başlar.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da OSB tüzel kişiliği karşılığı yok. Zon bir devlet &quot;direksiyonu&quot; tarafından yönetilir; 2023&#x27;te bölge idari konseyleri kaldırıldı, yetkiler zon direksiyonlarına geçti. OSTİM&#x27;in yeri işletim sözleşmesi, Türk Klasteri Direksiyası veya ortak şirkettir.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">3.3</span><span class="stitle">Organların kurulması</span><span class="ssure">1 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Karar ve denetim yapısını çalışır hale getirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Müteşebbis heyet, yönetim kurulu, denetim kurulu, bölge müdürlüğü; heyet başkanı Vali.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Kurum temsilci listeleri; adli sicil ve engel suç beyanları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>MH 15 asıl ve 15 yedek; YK 5 asıl ve 5 yedek; DK 2 asıl ve 2 yedek; bölge müdürü. Defterlerin açılış onayı (yıl sonuna kadar).</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.7–10; Yön. m.7, m.25, m.28. MH en az 3 ayda bir, YK ayda en az 2 kez toplanır; görev süresi 4 yıl; organ değişikliği 15 gün içinde Bakanlığa bildirilir.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Toplantı yeter sayısı sorunları, devamsızlık nedeniyle üyelik düşmesi, defter cezaları.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Organlar seçilmiş, ilk kararlar defterde.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da direksiyon müdürü atanır; katılımcı temsili yoktur. Platformda &quot;yönetişim modeli&quot; ülke ve proje bazında seçilir: OSB tüzel kişiliği, devlet direksiyonu, ortak girişim veya özel işletmeci.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">3.4</span><span class="stitle">OSTİM hizmet ve işletim sözleşmesi</span><span class="ssure">2–6 ay (diğer adımlarla paralel)</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSTİM&#x27;in rolünü ve gelir modelini yazılı hale getirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSTİM GLOBAL, ev sahibi kurum veya direksiyon.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Kapsam: master plan, imar, altyapı danışmanlığı, yatırımcı kazanımı, işletim, ekosistem kurulumu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>İmzalı hizmet, işletim veya ortaklık sözleşmesi; KPI ve ödeme takvimi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Özel hukuk sözleşmesi; yurt dışında ikili anlaşma veya hükümet kararı.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Rol belirsizliği; ödemenin kamu bütçesine bağlı kalması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Sözleşme imzalı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da 2025 kararıyla direksiyon, arsa kira hakkını sermaye olarak koyarak ortak şirkete %49&#x27;a kadar ortak olabiliyor (asgari 100 bin $ değer). OSTİM için ortak girişim modeli buradan kurulabilir.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a4"><div class="phase-h"><div class="phase-no">4</div><div><h3>Finansman ve yatırım programı</h3><div class="meta"><span>Faz 3–4 paralel</span><span>6–18 ay</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">4.1</span><span class="stitle">Finansman modeli</span><span class="ssure">3–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Kamulaştırma, plan ve altyapının parasını bulmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Kurucular, Sanayi ve Teknoloji Bakanlığı, kalkınma ajansı, uluslararası bankalar, ön tahsis yatırımcıları.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Fizibilite maliyetleri, etaplama, nakit akışı.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Finansman planı: katılma payları, Bakanlık kredisi, ön tahsis geliri, arsa satışları, hibe ve uluslararası kredi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.14 (Bakanlık kredisi; Yeşil OSB projelerine öncelik, faiz desteği); 7451 ile ön tahsis gelirinin kamulaştırma ve altyapıda kullanımı.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kamulaştırma bedellerinin enflasyonla şişmesi; arsa satışları gelmeden borçlanma.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Finansman kaynakları yazılı taahhütle bağlanmış.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da altyapı çoğunlukla devlet bütçesi ve bölge fonlarıyla yapılır; Türk Eximbank, ADB ve İslam Kalkınma Bankası gibi kaynaklar eklenebilir <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">4.2</span><span class="stitle">Bakanlık yatırım programına alınma ve kredi sözleşmesi</span><span class="ssure">3–12 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bakanlık kredisini kullanılabilir hale getirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB yönetim kurulu, Bakanlık (SBGM), aracı banka.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Proje keşif özeti, kredi talebi, teminat, kurum kararları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yatırım programı kararı, kredi sözleşmesi; kredi kullanan OSB Bakanlık ihale esaslarına tabi olur.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.14; Uygulama Yönetmeliği kredi bölümü. Kredi iştirak payı ve öz kaynak oranları <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Program kapasitesinin dolu olması; kredi kullanan OSB&#x27;de bedelsiz tahsis ve tapu ipoteği kuralları farklılaşır.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Kredi sözleşmesi veya kredisiz finansman kararı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da yatırım programı yerine kararnamedeki bütçe ve devlet yatırım programı. Zon katılımcılarına yatırım büyüklüğüne göre vergi muafiyeti: mülk, arazi ve su vergisinde 0,3–3 M$ için 3 yıl, 3–5 M$ için 5, 5–10 M$ için 7, 10 M$ üstü için 10 yıl; kurumlar vergisinde 3–5 M$ için 3, 5–15 M$ için 5, 15 M$ üstü için 10 yıl (serbest ekonomik bölge rejimi, EY özeti).</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a5"><div class="phase-h"><div class="phase-no">5</div><div><h3>Arazi edinimi</h3><div class="meta"><span>Faz 4 · K4</span><span>12–24 ay, yargıyla 3–5 yıl</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">5.1</span><span class="stitle">Mülkiyet analizi ve parsel listesi</span><span class="ssure">1–2 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Alandaki her parselin sahibini, vasfını ve edinim yolunu belirlemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, Kadastro Müdürlüğü, Tapu, Milli Emlak.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Kadastro onaylı harita, tapu kayıtları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Parsel listesi: Hazine, mera, orman, özel mülk; her biri için edinim yolu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>2942 sayılı Kamulaştırma Kanunu; 4562 m.5; Yön. m.6.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Hisseli ve mirasçılı tapular; kadastro hataları.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Bakanlığa kamu yararı başvurusu yapılabilecek liste.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da parsel listesi yerine mevcut kullanıcılar (çiftçi, dehkan, işletme) ve kira hakları çıkarılır <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">5.2</span><span class="stitle">Hazine ve kamu arazisinin devri</span><span class="ssure">3–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Kamu arazisini OSB&#x27;ye geçirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Milli Emlak, Bakanlık.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Talep yazısı, parsel listesi.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Devir veya satış işlemi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4; Yön. m.6. Belirli illerde bedelsiz devir; diğerlerinde 492 sayılı Harçlar Kanunu m.63 değeri üzerinden peşin veya taksitle satış.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Başka kurumun tahsis talebiyle çakışma.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Kamu arazisi OSB adına.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da arazi zaten devlette; direksiyona kullanım veya kira hakkı olarak verilir.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">5.3</span><span class="stitle">Kamu yararı kararı ve kamulaştırma</span><span class="ssure">12–24 ay; yargıya giderse 3–5 yıl</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Özel mülkü rızaen satın almak veya kamulaştırmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Bakanlık (kamu yararı kararı); valilik, il özel idaresi, belediye veya YİKOB (yürütücü); kıymet takdir ve uzlaşma komisyonları (en az 1 üye OSB&#x27;den); asliye hukuk mahkemesi.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>YK&#x27;nın kadastro onaylı haritaya dayalı parsel listesiyle başvurusu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Kamu yararı kararı (tüm alan veya etaplar), uzlaşma tutanakları, tescil davaları, gerekirse acele el koyma.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.5; 2942 (acele kamulaştırma m.27). Masraf ve arsa bedeli OSB&#x27;ye aittir.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kritik yolun en uzun ve en riskli adımı. Terkin sayacı burada işler: 6 ay içinde başlama, 2 yıl içinde dava ve bedel.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Tüm parseller OSB adına tescil edilmiş veya acele el koyma kararı alınmış.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da kamulaştırma yerine arazi kategorisi değişikliği, mevcut kullanıcılara tazminat ve yeniden yerleşim; süre siyasi karara bağlıdır <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">5.4</span><span class="stitle">Malik taahhüdüyle kamulaştırmasız yer verme</span><span class="ssure">Kamulaştırmayla paralel</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yatırım yapmak isteyen arazi sahibini kamulaştırmadan bölgede tutmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Parsel maliki, OSB, Bakanlık (izin).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Ek-3 noter onaylı taahhütname.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Malike OSB alanında yer verilmesi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>7451 ile 4562 m.5; Yön. m.6/6–7 (05.09.2024). Yatırım süresi asgari altyapı bitince başlar; taahhüdünü yerine getirmeyenin taşınmazı kamulaştırılır.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Taahhüdün takip edilmemesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Taahhütname ve Bakanlık izni.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da karşılığı yok.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a6"><div class="phase-h"><div class="phase-no">6</div><div><h3>Planlama, etüt ve çevre</h3><div class="meta"><span>Faz 4 · K4</span><span>12–24 ay</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">6.1</span><span class="stitle">Halihazır harita ve imar planına esas jeolojik-jeoteknik etüt</span><span class="ssure">3–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Planın zemin, afet ve deprem verisine dayanmasını sağlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, harita ve jeoloji müşavirleri, onay kurumu <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Halihazır harita, sondajlar, laboratuvar sonuçları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Onaylı etüt raporu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4 (7451 ile imar planına esas etüt şartı); ilgili teknik şartname <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Sıvılaşma ve heyelan alanlarının sanayi alanını küçültmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Onaylı etüt.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da İnşaat Bakanlığı normlarına göre mühendislik etüdü <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">6.2</span><span class="stitle">Çevresel etki değerlendirmesi (ÇED)</span><span class="ssure">6–12 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bölge projesinin ve arıtma tesisinin çevre onayını almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Çevre, Şehircilik ve İklim Değişikliği Bakanlığı veya il müdürlüğü, ÇED danışmanı, halk.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Başvuru dosyası, proje tanıtım dosyası veya ÇED raporu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>ÇED olumlu veya ÇED gerekli değildir kararı.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>ÇED Yönetmeliği (RG 29.07.2022): format incelemesi 5 iş günü, halkın katılımı ilanı toplantıdan en az 10 gün önce, özel format 7 iş günü, rapor 12 ay içinde (+6 ay), inceleme 7 iş günü (m.8–11). Olumlu karar 5 yıl içinde yatırıma başlanmazsa geçersiz (m.14/5). İhtisas OSB&#x27;de ÇED yer seçimi kesinleşmesinden önce alınır (Yer Seçimi Yön. m.9). OSB&#x27;nin hangi ek listede ve hangi hektar eşiğinde olduğu <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Halk itirazı ve dava; 5 yıllık geçerlilik süresinin altyapı gecikmesiyle dolması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Kesinleşmiş ÇED kararı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da karşılığı Ekoloji Bakanlığının devlet ekolojik ekspertizi <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>. Platformda izin adı, kurum ve süre ülke parametresi.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">6.3</span><span class="stitle">İmar planı ve parselasyon</span><span class="ssure">12–24 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Sanayi parsellerini, yolları, ortak alanları ve sosyal donatıyı planlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB (hazırlar), Bakanlık (onaylar), kurum görüşleri (DSİ, Karayolları, TEİAŞ, BOTAŞ, kültür varlıkları vb.) <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Etüt raporu, halihazır harita, kurum görüşleri, tapu (parselasyon için OSB adına tescil şart).</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Onaylı nazım ve uygulama imar planı, parselasyon planı.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4; Yön. m.36: ortak kullanım alanı en az %5, hizmet-destek alanı en fazla %15, sanayi alanının %15&#x27;ine kadarı stratejik yatırım rezervi, bina derinliği en az 30 m. Sağlık koruma bandı alan içinde bırakılır. İlan süresi kaynaklara göre 1 hafta veya 1 ay <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>; itiraz reddinden 60 gün içinde iptal davası.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kurum görüşlerinin gecikmesi; dava; parselasyonun tapu tescilini beklemesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>K4: arazi, ÇED ve onaylı plan tamam. İmar planı kesinleşince altyapı, tahsis ve ruhsat başlayabilir.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da master plan ve şehircilik normları İnşaat Bakanlığı onayından geçer <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>; OSTİM Ohangaron&#x27;da master plan ve imar danışmanlığını üstlendi. 2024 değişikliğiyle Türkiye&#x27;de OSB&#x27;de lojman alanı planlanabiliyor; Özbekistan&#x27;da işçi konutu genellikle zon dışında.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a7"><div class="phase-h"><div class="phase-no">7</div><div><h3>Altyapı ve üstyapı</h3><div class="meta"><span>Faz 5 · K5</span><span>18–36 ay (etaplı)</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">7.1</span><span class="stitle">Altyapı uygulama projeleri</span><span class="ssure">6–12 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yol, su, kanalizasyon, yağmur suyu, arıtma, elektrik, doğalgaz, telekom ve yangın sistemlerini projelendirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, proje müşavirleri, dağıtım şirketleri, DSİ, belediye.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Onaylı imar ve parselasyon planı, kapasite talepleri.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Onaylı uygulama projeleri ve keşif bedelleri.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 (altyapı yetkisi OSB&#x27;de); Bakanlık teknik esasları <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Enerji kapasitesinin (TEİAŞ trafo merkezi) yetersiz kalması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Onaylı projeler.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da enerji, gaz ve su bağlantısını genellikle devlet şirketleri ve hokimlik yapar <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">7.2</span><span class="stitle">İhale</span><span class="ssure">2–4 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yapım işlerini yükleniciye vermek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB yönetimi; Bakanlık (kredili OSB&#x27;de usul ve onay).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>İhale dosyası, keşif, teminat şartları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yüklenici sözleşmesi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Bakanlık kredisi kullanan OSB&#x27;ler Bakanlığın ihale esaslarına, kullanmayanlar müteşebbis heyet veya genel kurulun belirlediği esaslara tabi. OSB&#x27;ler 4734 sayılı Kamu İhale Kanunu&#x27;na tabi değil <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Aşırı düşük teklif, hakediş gecikmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>İmzalı sözleşme ve yer teslimi.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da devlet alımı kuralları veya ortak girişimde özel ihale.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">7.3</span><span class="stitle">İnşaat, hakediş ve kabul</span><span class="ssure">18–36 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Altyapıyı etap etap tamamlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Yüklenici, OSB kontrol mühendisleri, kabul komisyonu.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Proje, sözleşme, iş programı.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Geçici ve kesin kabul tutanakları; altyapı tamamlandı duyurusu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Sözleşme ve Bakanlık esasları.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>En uzun fiziksel adım. Katılımcıların inşaata başlama süresi altyapı duyurusuna bağlı, bu yüzden gecikme bütün parsel sayaçlarını kaydırır.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>K5: asgari altyapı kabulü.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Aynı mantık; Özbekistan&#x27;da OSTİM işletim sözleşmesinde kabul kriteri yazılmalı.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">7.4</span><span class="stitle">Elektrik ve doğalgaz dağıtım yetkisi</span><span class="ssure">3–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSB&#x27;nin enerjiyi kendisi dağıtıp dağıtmayacağına karar vermek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>EPDK, bölge dağıtım şirketi, TEİAŞ, BOTAŞ veya gaz dağıtım şirketi.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Lisans başvurusu, şebeke projesi.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>OSB dağıtım lisansı veya dağıtım şirketiyle protokol.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>OSB ve Endüstri Bölgelerinin Elektrik Piyasası Faaliyetlerine İlişkin Yönetmelik (RG 25.07.2024/32612): OSB şirket kurmadan lisans alabilir, lisans süresi 10–49 yıl (m.5). Lisans yoksa dağıtımı bölge şirketi yapar ve OSB dağıtım bedeli alamaz. Dağıtım bedeli önerisi her yıl Ekim sonuna kadar EPDK&#x27;ya sunulur. Doğalgaz lisans süreci <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Lisanssız OSB&#x27;de enerji gelirinin kaybı; serbest tüketici haklarının ihlali.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Enerji verilebilir.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da OSB lisansı yok; bölgesel elektrik ve gaz şirketleri dağıtır <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">7.5</span><span class="stitle">Atık su ve arıtma</span><span class="ssure">12–24 ay (altyapıyla paralel)</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Katılımcıların atık suyunu yasal olarak bertaraf etmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, belediye, çevre il müdürlüğü.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Arıtma projesi veya belediyeyle bağlantı protokolü.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Arıtma tesisi veya protokol; deşarj izni.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 (katılımcıların ön arıtma zorunluluğu); tahsis sözleşmesinde katılımcı arıtma yatırım ve işletme maliyetine katılır.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Arıtmasız işletme: Türkiye&#x27;de OSB&#x27;lerin bir kısmı hâlâ belediye protokolü veya yalnızca ön arıtmayla çalışıyor.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Deşarj çözümü hazır.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da su kaynakları kıt; su tahsisi ve deşarj ayrı izin <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">7.6</span><span class="stitle">Üstyapı ve sosyal donatı</span><span class="ssure">12–24 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bölgeyi yaşayan bir sanayi alanı yapmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, kamu kurumları, OSTİM.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>İmar planındaki hizmet-destek alanları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yönetim binası, itfaiye, sağlık, eğitim (teknik kolej), güvenlik, kantin; isteğe bağlı lojman, üstyapılı fabrika binaları.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>7451 ile OSB parselde tesis yapıp kiralayabilir veya satabilir; Yön. m.23 (ee, ff), 05.09.2024.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Gelir getirmeyen yatırımların finansmanı.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Asgari hizmet binaları açık.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>OSTİM modelinin farkı burada başlar: Özbekistan&#x27;da hazır fabrika binası (UzTMK 55,3 M$ projesi gibi) yatırımcı çekmenin ana aracı.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a8"><div class="phase-h"><div class="phase-no">8</div><div><h3>Yatırımcı kazanımı ve tahsis</h3><div class="meta"><span>Paralel akış</span><span>Yer seçiminden doluluğa kadar</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">8.1</span><span class="stitle">Pazarlama ve tek durak ofis</span><span class="ssure">Sürekli</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Altyapı bitmeden parselleri dolduracak yatırımcıyı bulmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, OSTİM kümeleri, yatırım ajansları, odalar.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Parsel kataloğu, teşvik bilgisi, enerji ve su hazır olma tarihleri.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yatırımcı listesi, başvurular.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yok (işletme faaliyeti).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Ön talebin gerçek başvuruya dönmemesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Başvuru akışı başladı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da yatırımcı yabancı ağırlıklı; dil, vize, döviz ve vergi rehberliği tek durak ofisin işi.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">8.2</span><span class="stitle">Ön tahsis</span><span class="ssure">Yer seçiminden sonra</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Kamulaştırma ve altyapı sürerken yatırımcıdan gelir ve taahhüt almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, Bakanlık (izin), yatırımcı.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Bakanlık izni, ilan, ön tahsis bedeli.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Ön tahsis kararı; sonra kesin tahsise dönüşüm ve bedel mahsubu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>7451 ile 4562&#x27;ye yasal dayanak; Yön. m.23/ş ve ön tahsis maddeleri (05.09.2024). Sayısal süreler <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Altyapı gecikirse ön tahsis yatırımcısının çekilmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Ön tahsis sözleşmesi.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da karşılığı yatırım anlaşması ve arsa rezervasyonu <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">8.3</span><span class="stitle">Tahsis: ilan, başvuru, sıralama</span><span class="ssure">1–2 ay her tur</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Parselleri şeffaf usulle dağıtmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB yönetim kurulu, Bakanlık çevrimiçi sistemi, noter, Bakanlık temsilcisi.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Tahsis edilebilir parsel listesi, değerlendirme formu ve ağırlıkları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Tahsis kararı; kısa ve yedek liste.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yön. m.55 (05.09.2024): her ayın ilk pazartesi en az 2 hafta ilan; talep parsel sayısını aşarsa 5 katına kadar kısa liste, noter huzurunda kura veya ihale; tek gerçek veya tüzel kişiye tahsis; stratejik yatırıma doğrudan tahsis; yabancılar 4875 ve 2644&#x27;e tabi.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Spekülatif başvuru; şirket pay devriyle tahsis el değiştirmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Karar 10 iş günü içinde bildirilir.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da arsa kira hakkı elektronik açık artırmayla (E-auksion) verilir; tek teklifle de geçerli, başlangıç fiyatı üzerinden 12 ay taksit, kira hakkı krediye rehin verilebilir (UP-153, 2022).</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">8.4</span><span class="stitle">Tahsis sözleşmesi ve ödeme planı</span><span class="ssure">15 gün</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Hak ve yükümlülükleri bağlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Yatırımcı, OSB, banka, noter.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Tahsis kararı, peşinat dekontu, noter onaylı taahhütname.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>İmzalı tahsis sözleşmesi; Bakanlığa bildirim (takip eden ayın ilk haftası, 4562 m.18).</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yön. m.55; sözleşme örneği: 15 gün içinde imzalanmazsa tahsis düşer; peşinat yatmadan sözleşme yürürlüğe girmez; taksit gecikmesinde 2 ay içinde başvuruya en fazla 6 ay erteleme, 3 ayı aşan gecikmede geri alma.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Ödeme gecikmesi; %49&#x27;u aşan pay değişikliğinde tahsis iptali (Yön. m.61, 2024).</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Sözleşme yürürlükte; parsel sayaçları başlar.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da kira veya satış sözleşmesi ve yatırım taahhüdü; zon katılımcısı statüsü ayrıca alınır, şirket çalışanlarının en az %90&#x27;ı Özbek vatandaşı olmalı (SEZ Kanunu, 2020).</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a9"><div class="phase-h"><div class="phase-no">9</div><div><h3>Firma yerleşimi ve üretime geçiş</h3><div class="meta"><span>Katılımcı yolu</span><span>Tahsisten 2–4 yıl</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">9.1</span><span class="stitle">Zemin etüdü ve projeler</span><span class="ssure">2–4 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Fabrikayı OSB kurallarına uygun projelendirmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Firma, mimar ve mühendisler, OSB imar birimi.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Parsel krokisi, imar durumu, zemin etüdü.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Mimari, statik, mekanik ve elektrik projeleri.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yön. m.43/1: taban alanı en az parselin 1/4&#x27;ü, idari ünite üretim alanının en fazla %25&#x27;i, içyol en az 5 m, çevre yeşilinde ve çevre yolunda yapı yasağı.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kurala aykırı projenin dönmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Proje OSB&#x27;ye sunuldu.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da şehircilik normları ve zon düzenlemesi <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.2</span><span class="stitle">Firmanın ÇED kararı</span><span class="ssure">1–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Faaliyetin çevre etkisini onaylatmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Çevre il müdürlüğü.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Proje tanıtım dosyası.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>ÇED gerekli değildir veya ÇED olumlu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>ÇED Yönetmeliği; tahsis sözleşmesi örneğinde ruhsattan önce şart.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Taşra teşkilatında bekleme (Dünya, 2026).</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Karar alındı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da ekolojik ekspertiz <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.3</span><span class="stitle">Yapı ruhsatı</span><span class="ssure">Tahsisten 1 yıl içinde</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>İnşaata yasal izin almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB bölge müdürlüğü (ruhsatı OSB verir), yapı denetim kuruluşu.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Onaylı projeler, ÇED kararı, yapı denetim sözleşmesi.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yapı ruhsatı. İnşaat harcı alınmaz; yapı denetim bedelinde en fazla %35 indirim.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4; sözleşme örneği: tahsisten itibaren 1 yıl içinde.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Süre dolarsa tahsis iptali.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Ruhsat; üretim sayacı (2 yıl) başlar.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da inşaat izni yerel yetkili kurumdan <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.4</span><span class="stitle">İnşaat ve bağlantılar</span><span class="ssure">12–18 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Fabrikayı yapmak, enerji, gaz, su ve atık su bağlantılarını almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Yüklenici, yapı denetim, OSB mühendisleri, dağıtım şirketi veya OSB.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Ruhsat, bağlantı başvuruları.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Bağlantı anlaşmaları, bağlantı izin belgesi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Sözleşme örneği: ruhsattan sonra 1 yıl içinde inşaata başlama. Elektrik bağlantı bedeli yalnızca bağlantı hattını karşılar; hattı yatırımcı yaparsa bedel alınmaz (RG 25.07.2024).</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Subasman seviyesini geçmiş yarım inşaat: tahsis iptalinde 3 ay içinde yeni alıcıya devir.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>İnşaat bitti.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Aynı fiziksel adım; bağlantıyı devlet şirketleri verir.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.5</span><span class="stitle">Yapı kullanma izni</span><span class="ssure">1–2 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Binanın projeye uygun bittiğini belgelemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, yapı denetim.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>İş bitirme belgeleri, itfaiye uygunluğu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Yapı kullanma izin belgesi. Harç alınmaz.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Ruhsata aykırılık: fazla kısım ifraz edilip geri alınabilir; 3194 m.32 ve m.42 işlemleri.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>İzin alındı; geri alım şerhli tapu yolu açılır.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da işletmeye kabul komisyonu <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.6</span><span class="stitle">Çevre izni, itfaiye ve iş sağlığı</span><span class="ssure">1–6 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Üretime başlamadan zorunlu izinleri tamamlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Çevre il müdürlüğü veya Bakanlık, itfaiye, OSGB.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Emisyon ve deşarj bilgileri.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Geçici faaliyet belgesi, sonra çevre izni veya lisansı.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Çevre İzin ve Lisans Yönetmeliği: GFB başvurusu 30 günde değerlendirilir, 1 yıl geçerli; izin veya lisans başvurusu GFB&#x27;den itibaren 180 gün içinde tamamlanır ve 80 günde incelenir; belge 5 yıl geçerli. Ek-1 tesislerde Bakanlık, Ek-2&#x27;de il müdürlüğü.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>İzinsiz faaliyette idari para cezası ve faaliyet durdurma.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>GFB alındı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da çevre izni ve yangın güvenliği ayrı kurumlardan <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.7</span><span class="stitle">İşyeri açma ve çalışma ruhsatı</span><span class="ssure">1 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Üretim faaliyetini başlatmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB bölge müdürlüğü.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Yapı kullanma izni, GFB veya çevre izni, itfaiye raporu.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>İşyeri açma ve çalışma ruhsatı; harcı OSB tahsil edip belediyeye veya il özel idaresine aktarır.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.4.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Ruhsat yoksa şerhsiz tapu yok.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Ruhsat alındı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da işletme kaydı ve zon katılımcı statüsü <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.8</span><span class="stitle">Kapasite raporu ve sanayi sicil belgesi</span><span class="ssure">1 ay</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Firmanın sanayici statüsünü belgelemek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Sanayi veya ticaret odası (kapasite raporu), Sanayi ve Teknoloji İl Müdürlüğü (sanayi sicil).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Ruhsatlar, makine listesi, üretim bilgileri.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Kapasite raporu, sanayi sicil belgesi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>6948 sayılı Sanayi Sicili Kanunu <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>; Yön. m.58 tapu koşulu.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Tapu ve teşvik başvurularının gecikmesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Belge alındı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da gümrük muafiyetli hammadde listesi direksiyonda 7 iş gününde onaylanır (UP-153).</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">9.9</span><span class="stitle">Üretime geçiş ve tapu</span><span class="ssure">Ruhsattan 2 yıl; uzatmayla 5 yıla kadar</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yatırımı tamamlamak ve mülkiyeti almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Firma, OSB, Bakanlık (ek süre ve kredili tapu görüşü).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Tam ödeme veya teminat, noter taahhütnamesi, m.43/1 uyumu, işyeri ruhsatı, sanayi sicil.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Şerhsiz tapu; üretime geçmemiş ama yapı kullanma izni olan firmaya geri alım şerhli tapu. Sabit yatırımın en az %50&#x27;si kadar yatırım kredisi olana Bakanlık görüşüyle üretim şartı aranmadan şerhsiz tapu.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Yön. m.58 ve m.60. Sözleşme örneği: ruhsat tarihinden 2 yıl içinde üretim. Ek süre: Bakanlık en fazla 3 yıl, 6&#x27;şar aylık dilimlerle ve ücret karşılığı, MEYDİP üzerinden; YK&#x27;nın verebileceği ek süre 2 yıldan 1 yıla indi. Geçici m.13 (17.10.2025): süresi dolanlar 31.12.2025&#x27;e kadar başvurursa 31.03.2028&#x27;e kadar ek süre.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Türkiye&#x27;de 60 bin parselin 48,4 bini tahsisli, 36,3 bini faaliyette; 5 binden fazla yatırım süresini aştı (Ekonomi Gazetesi). Döner sermaye harcı ruhsatsız parselde ilk 6 ay sonrası aylık bedelin %0,5&#x27;i.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>Üretim başladı; tesis kiralama tapudan 1 yıl sonra mümkün (Yön. m.63, 2024 sonrası tahsisler).</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da arsa çoğunlukla kira hakkıyla kalır; küçük sanayi zonlarında arsa ve devlet mülkünün özelleştirilmesi gündemde <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>.</p></div>
+</div></details>
+</div></div>
+<div class="phase" id="a10"><div class="phase-h"><div class="phase-no">10</div><div><h3>İşletim ve yönetimin devri</h3><div class="meta"><span>Faz 6</span><span>Sürekli</span></div></div></div><div class="steps">
+<details class="step"><summary><span class="sid">10.1</span><span class="stitle">Ortak hizmetler ve aidat</span><span class="ssure">Sürekli</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Bölgeyi işletmek ve gelirini düzenli almak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Bölge müdürlüğü, 14 hizmet birimi (OSTİM şablonu).</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Aidat ve hizmet tarifeleri, bütçe.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Aidat ve hizmet faturaları, yıllık YMM denetimi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.16, m.20, m.24: altyapı hizmeti yalnızca OSB&#x27;den alınır, aidat parsel büyüklüğüne göre ve ödemekten kaçınılamaz; ihtarlara rağmen ödenmezse hizmet kısıtlanabilir.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Aidat tahsilatı ve hizmet kalitesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>—</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da hizmet bedeli direksiyon veya işletmeci sözleşmesine göre.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">10.2</span><span class="stitle">Genel kurula geçiş</span><span class="ssure">Doluluğa bağlı</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Yönetimi kurucu kurumlardan sanayicilere devretmek.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Müteşebbis heyet, katılımcılar, Bakanlık.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>İşyeri açma ruhsatı alan parsel oranı.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Parsellerin 1/3&#x27;ü ruhsat alınca katılımcılar heyete 7 asıl ve 7 yedek üye seçer; 1/2&#x27;si alınca genel kurul süreci başlar, ilk genel kurul Bakanlık talimatından sonra 3 ay içinde yapılır.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>4562 m.25; Yön. m.9, m.11. Olağan genel kurul her yılın ilk 6 ayında; kararlarına 3 ay içinde iptal davası.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Kurucu kurumların yönetimi bırakmak istememesi.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>İlk genel kurul yapıldı.</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da katılımcıların yönetimi devraldığı bir genel kurul yok; OSTİM modeli için katılımcı danışma kurulu önerilebilir.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">10.3</span><span class="stitle">Kiralama, boş parsel ve Yeşil OSB</span><span class="ssure">Sürekli</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>Parsellerin üretimde kalmasını ve bölgenin dönüşümünü sağlamak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>OSB, TSE, Bakanlık.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>Parsel durum verisi, enerji ve su tüketimi.</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Kiralama onayları, boş parsel uyarıları, Yeşil OSB belgesi.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>7451: boş sanayi parseli sahibi 1 yıl içinde ruhsat almalı veya devretmeli <span class="tag tag-d" title="Birincil metinden doğrulanmalı">doğrulanmalı</span>. Yeşil OSB belgesi 1.1.2025&#x27;ten beri TSE&#x27;den, 40 kriter, 4 alan.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Arsa spekülasyonu.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>—</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da boş arsa için kira sözleşmesindeki yatırım taahhüdü ve fesih şartı kullanılır <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span>.</p></div>
+</div></details>
+<details class="step"><summary><span class="sid">10.4</span><span class="stitle">Ekosistem kurulumu</span><span class="ssure">Faz 3&#x27;ten itibaren yıllar</span></summary><div class="body">
+<div class="f"><h4>Amaç</h4><p>OSTİM modelini bir OSB&#x27;den fazlası yapmak.</p></div>
+<div class="f"><h4>Sorumlu ve paydaşlar</h4><p>Üniversite, teknopark, meslek okulu, kümeler, girişim sermayesi fonu.</p></div>
+<div class="f"><h4>Girdi belgeler</h4><p>OSTİM ekosistem şablonu (kooperatif, vakıf, OSB, yatırım şirketi, üniversite).</p></div>
+<div class="f"><h4>Çıktı ve onay</h4><p>Küme yapısı, eğitim programları, teknopark ve fon planı.</p></div>
+<div class="f law"><h4>Yasal dayanak</h4><p>Kuruma göre değişir.</p></div>
+<div class="f"><h4>Tipik riskler</h4><p>Ekosistemin yalnızca altyapı olarak kalması.</p></div>
+<div class="f gate"><h4>Sonraki adıma geçiş şartı</h4><p>—</p></div>
+<div class="f ulke"><h4>Ülkeye göre değişen · Özbekistan</h4><p>Özbekistan&#x27;da teknopark ve gençlik sanayi zonları ayrı statüde; OSTİM Teknik Üniversitesi ve kümeler ortaklık modeliyle taşınabilir.</p></div>
+</div></details>
+</div></div>
+</section>
+<section id="firma"><h2>Bir firmanın yolu: parselden üretime</h2>
+<div class="chain"><span>Başvuru</span><i>→</i><span>Tahsis kararı (10 iş günü)</span><i>→</i><span>Sözleşme (15 gün)</span><i>→</i><span>Proje ve ÇED</span><i>→</i><span>Yapı ruhsatı (1 yıl)</span><i>→</i><span>İnşaata başlama (+1 yıl)</span><i>→</i><span>İskan</span><i>→</i><span>GFB ve çevre izni</span><i>→</i><span>İşyeri ruhsatı</span><i>→</i><span>Sanayi sicil</span><i>→</i><span>Üretim (ruhsattan 2 yıl)</span><i>→</i><span>Şerhsiz tapu</span></div>
+<p class="prose">İdeal koşullarda bu zincir 1–1,5 yıl sürüyor (Dünya, 2026). Gecikmeler en çok taşra teşkilatına bağlı adımlarda (ÇED, itfaiye, çevre izni) birikiyor. Platformda her parsel için bu zincir bir sayaç dizisi olarak tutulmalı ve süreler OSB ve ülke bazında ayarlanabilir olmalı.</p></section>
+<section id="ulke"><h2>Türkiye ve Özbekistan farkları</h2><div class="tbl"><table><thead><tr><th>Konu</th><th>Türkiye</th><th>Özbekistan</th><th>Platformda karşılığı</th></tr></thead><tbody>
+<tr><td>Kuruluş kararı</td><td>Valilik uygun görüşü, Bakanlık yer seçimi ve protokol onayı</td><td>Cumhurbaşkanı kararı veya Bakanlar Kurulu kararı; sınır ve hektar kararnamede</td><td>Ülke şablonunda &quot;kuruluş kararı&quot; tek adım, kurum ve belge adı parametre</td></tr>
+<tr><td>Arazi rejimi</td><td>Özel mülk kamulaştırılır, Hazine arazisi devredilir; tapu OSB adına</td><td>Arazi devlet mülkü; kategori değişikliği ve kira hakkı</td><td>Arazi modülünde &quot;mülkiyet&quot; ve &quot;kira hakkı&quot; iki ayrı tip</td></tr>
+<tr><td>Yönetim</td><td>OSB tüzel kişiliği: müteşebbis heyet, sonra genel kurul</td><td>Zon direksiyonu (devlet); 2025&#x27;ten beri ortak şirkete %49&#x27;a kadar ortaklık</td><td>Yönetişim modeli seçimi: tüzel kişilik, direksiyon, ortak girişim, özel işletmeci</td></tr>
+<tr><td>Ön şart</td><td>İldeki OSB&#x27;lerde %75 doluluk</td><td>Sayısal eşik yok</td><td>Ülke bazlı ön şart kuralları</td></tr>
+<tr><td>Çevre onayı</td><td>ÇED (Çevre Bakanlığı), olumlu karar 5 yıl geçerli</td><td>Devlet ekolojik ekspertizi <span class="tag tag-g" title="Genel bilgiye dayanıyor, kaynak gösterilmedi">genel bilgi</span></td><td>İzin kataloğu ülke bazlı</td></tr>
+<tr><td>Parsel tahsisi</td><td>Bakanlık çevrimiçi sistemi, puanlama, kura veya ihale</td><td>Elektronik açık artırma (E-auksion), 12 ay taksit</td><td>Tahsis yöntemi eklentisi: puanlama, kura, ihale, açık artırma</td></tr>
+<tr><td>Ruhsat veren</td><td>OSB&#x27;nin kendisi (yapı ruhsatı, iskan, işyeri ruhsatı)</td><td>Devlet kurumları; direksiyon yatırım projesine 10 iş gününde karar verir</td><td>Ruhsat adımlarında &quot;veren kurum&quot; alanı</td></tr>
+<tr><td>Teşvik</td><td>Bölgesel teşvik, vergi ve harç muafiyetleri, Bakanlık kredisi</td><td>Yatırım büyüklüğüne göre 3–10 yıl vergi muafiyeti, gümrük muafiyeti</td><td>Teşvik hesaplayıcısı ülke tablosuyla</td></tr>
+<tr><td>Yabancı yatırımcı</td><td>4875 ve 2644 sayılı Kanunlara tabi</td><td>Yabancı yatırım ana hedef; istihdamın en az %90&#x27;ı vatandaş</td><td>Yatırımcı profili ve uyum kuralları</td></tr>
+<tr><td>Süre baskısı</td><td>Terkin (6 ay ve 2 yıl), yer seçimi belgeleri 1 yıl, parsel sayaçları</td><td>Kararname takvimi ve yatırım anlaşması süreleri</td><td>Sayaçlar ülke parametresi</td></tr>
+</tbody></table></div><p class="note">Özbekistan satırları kanun ve kararname özetlerinden; yerel hukuk ortağıyla doğrulanmalı. Aynı tablo her yeni hedef ülke için doldurulacak bir ülke profili şablonu olarak kullanılabilir.</p></section>
+<section id="yeni"><div class="cols"><div><h2>Kapsam dokümanına yeni eklenenler</h2><ul class="list">
+<li>Yer Seçimi Yönetmeliği ayrıntıları: davet en az 15 gün önce, katılmayan kurum 30 gün içinde görüş vermezse olumlu sayılır, kesinleşme belgeleri 1 yıl içinde verilmezse süreç sona erer, ihtisas OSB&#x27;de ÇED yer seçiminde alınır.</li>
+<li>ÇED süreleri ve olumlu kararın 5 yıl geçerliliği; altyapı gecikirse karar düşebilir.</li>
+<li>2024 yönetmelik değişiklikleri: malik taahhüdüyle kamulaştırmasız yer verme, yatırım süresinin asgari altyapıyla başlaması, sanayi alanının %15&#x27;ine kadar stratejik rezerv, lojman alanı, üstyapılı satış ve kiralama, %49&#x27;u aşan pay değişikliğinde iptal, tesis kiralamanın tapudan 1 yıl sonra mümkün olması.</li>
+<li>Ek süre rejimi: Bakanlık en fazla 3 yıl (6&#x27;şar ay, en fazla 6 kez, ücretli, MEYDİP üzerinden); YK ek süresi 1 yıla indi; Geçici m.13 ile 31.03.2028&#x27;e kadar ek süre.</li>
+<li>EPDK OSB dağıtım lisansı (2024): şirket kurmadan, 10–49 yıl; lisans yoksa dağıtım bedeli alınamaz.</li>
+<li>Çevre izin ve lisans takvimi: GFB 30 gün, 1 yıl geçerli, 180 gün içinde izin başvurusu, belge 5 yıl.</li>
+<li>Firma yerleşim zinciri sırası: proje, ÇED, yapı ruhsatı, inşaat ve bağlantılar, iskan, çevre ve itfaiye, işyeri ruhsatı, sanayi sicil, üretim ve tapu.</li>
+<li>Ulusal gecikme verisi: 60 bin parselin 12 bininden fazlası üretimde değil, 5 binden fazlası süreyi aşmış.</li>
+<li>Her adımda Türkiye ile Özbekistan arasındaki farkın işaretlenmesi ve ülke farkları tablosu.</li>
+</ul></div><div><h2>Doğrulanması gerekenler</h2><ul class="list">
+<li>Uygulama Yönetmeliği m.55–61&#x27;in güncel tam metni (tahsis, ön tahsis süreleri, m.60 ruhsat, inşaat ve üretim süreleri, iade bedeli). Bu ortamdan mevzuat.gov.tr, sanayi.gov.tr ve Resmî Gazete açılmıyor; Lexpera ve alomaliye metinleri ilk 36 maddede kesiliyor.</li>
+<li>Yatırım süresi 36 ay mı, sözleşme örneğindeki 1+1+2 yıl zinciri mi esas? Ekonomi Gazetesi 36 ay diyor.</li>
+<li>ÇED Yönetmeliği eklerinde OSB&#x27;nin yeri ve hektar eşiği.</li>
+<li>Bakanlık kredisinde kredi iştirak payı ve öz kaynak oranı.</li>
+<li>Yer Seçimi Yönetmeliği Ek-1&#x27;in güncel kurum listesi (elimizdeki liste 2008 bakanlık adlarıyla).</li>
+<li>İmar planı ilan süresi: 1 hafta mı, 1 ay mı.</li>
+<li>Özbekistan: küçük sanayi zonu mevzuatı, arsa özelleştirmesi, ekolojik ekspertiz ve inşaat izni süreleri. Yerel hukuk ortağı önerilir.</li>
+</ul></div></div></section>
+<section id="kaynaklar"><h2>Kaynaklar</h2><ol class="src">
+<li><a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/organize-sanayi-bolgeleri-yer-secimi-yonetmeligi-3" target="_blank" rel="noopener">OSB Yer Seçimi Yönetmeliği, Lexpera konsolide metin</a></li>
+<li><a href="https://www.alomaliye.com/2024/09/05/organize-sanayi-bolgeleri-uygulama-yonetmeliginde-degisiklik-05-09-2024/" target="_blank" rel="noopener">OSB Uygulama Yönetmeliği değişikliği, 05.09.2024 (alomaliye)</a></li>
+<li><a href="https://www.alomaliye.com/2025/10/17/organize-sanayi-bolgeleri-uygulama-yonetmeliginde-degisiklik-17-10-2025/" target="_blank" rel="noopener">OSB Uygulama Yönetmeliği değişikliği, 17.10.2025, Geçici m.13 (alomaliye)</a></li>
+<li><a href="https://www.alomaliye.com/wp-content/uploads/2019/02/org-san-uyg-01-02-2025.pdf" target="_blank" rel="noopener">OSB Uygulama Yönetmeliği konsolide PDF, 01.02.2025 (alomaliye; m.1–36 okunabildi)</a></li>
+<li><a href="https://aosb.org.tr/upload/imar/tahsis-kilavuzu-imar.pdf" target="_blank" rel="noopener">Tahsis kılavuzu, 3. revizyon 17.04.2025 (aosb.org.tr)</a></li>
+<li><a href="https://www.dunya.com/ekonomi/osblerde-yer-secimi-ve-kamulastirma-surecleri-hizlanacak-haberi-691059" target="_blank" rel="noopener">Dünya, 11.04.2023: 7451 ile yer seçimi ve kamulaştırma</a></li>
+<li><a href="https://www.dunya.com/sektorler/osblerde-izinsiz-arsa-devrinin-onune-geciliyor-haberi-744839" target="_blank" rel="noopener">Dünya, 06.09.2024: izinsiz arsa devri ve yeni tahsis düzeni</a></li>
+<li><a href="https://www.dunya.com/dunya-hashtag/yatirimcinin-mevzuatla-bitmeyen-imtihani-haberi-834461" target="_blank" rel="noopener">Dünya, 01.08.2026: yatırımcının mevzuatla imtihanı</a></li>
+<li><a href="https://www.ekonomigazetesi.com/ekonomi/osblerde-suresinde-bitmeyen-yatirimlarin-sayisi-5-bini-gecti-62635" target="_blank" rel="noopener">Ekonomi Gazetesi: süresinde bitmeyen yatırımlar 5 bini geçti</a></li>
+<li><a href="https://www.hukukihaber.net/organize-sanayi-bolgeleri-uygulama-yonetmeliginde-ongorulen-degisiklikler-burak-alcan" target="_blank" rel="noopener">Hukuki Haber, Burak Alcan, 20.12.2023: m.61 devir değişiklikleri</a></li>
+<li><a href="https://www.alomaliye.com/2022/07/29/2022-cevresel-etki-degerlendirmesi-yonetmeligi/" target="_blank" rel="noopener">ÇED Yönetmeliği, RG 29.07.2022 (alomaliye)</a></li>
+<li><a href="https://webdosya.csb.gov.tr/db/ardahan/icerikler/7.5.39647-20231031135919.doc" target="_blank" rel="noopener">ÇED Yönetmeliği metni (ÇŞİDB Ardahan)</a></li>
+<li><a href="https://www.alomaliye.com/2024/07/25/osb-ve-endustri-bolgeleri-icin-yeni-elektrik-yonetmeligi/" target="_blank" rel="noopener">OSB&#x27;lerin elektrik piyasası yönetmeliği, RG 25.07.2024 (alomaliye)</a></li>
+<li><a href="https://hukukcularevi.com/danismanlik/cevre-izin-ve-lisansi-gfb-2872/" target="_blank" rel="noopener">Çevre izin ve lisansı özeti (Hukukçular Evi)</a></li>
+<li><a href="https://fka.gov.tr/sharepoint/userfiles/Icerik_Dosya_Ekleri/FKA_ARASTIRMA_RAPORLARI/OSB%20MEVZUATI.pdf" target="_blank" rel="noopener">FKA, OSB Mevzuatı raporu, 2012</a></li>
+<li><a href="https://gratanet.com/news/law-on-special-economic-zones" target="_blank" rel="noopener">Gratanet: Özbekistan SEZ Kanunu, 2020</a></li>
+<li><a href="https://gratanet.com/news/uzbekistan-has-taken-measures-to-improve-the-efficiency-of-special-economic-zones" target="_blank" rel="noopener">Gratanet: UP-153, 13.06.2022</a></li>
+<li><a href="https://gratanet.com/news/uzbekistan-improves-the-activities-of-industrial-zones-and-the-fund-to-support-young-entrepreneurs" target="_blank" rel="noopener">Gratanet: Karar 105, 13.03.2023</a></li>
+<li><a href="https://www.ey.com/en_uz/technical/tax-alerts/2024/09/the-decree-of-the-president-of-the-republic-of-uzbekistan-on-est" target="_blank" rel="noopener">EY: PP-283, 06.08.2024 ve SEZ vergi muafiyetleri</a></li>
+<li><a href="https://www.spot.uz/oz/2025/12/23/industrial-zones/" target="_blank" rel="noopener">Spot.uz, 23.12.2025: sanayi zonu direksiyonları</a></li>
+<li><a href="https://claude.ai/artifact/Y42v7oLk3t2wRBz8ezX3Y2" target="_blank" rel="noopener">İqostim kapsam dokümanı ve Tacirsoft notları (önceki çalışma)</a></li>
+</ol></section>
+<footer>Bu sayfa hukuki görüş değildir. Madde numaraları ve süreler okunabilen metinlerden aktarıldı; işaretli olanlar birincil kaynaktan kontrol edilmeden uygulamada kullanılmamalı.</footer></div>
+<script>
+(function(){
+  var all=function(){return document.querySelectorAll('details.step')};
+  document.getElementById('openAll').addEventListener('click',function(){all().forEach(function(d){d.open=true})});
+  document.getElementById('closeAll').addEventListener('click',function(){all().forEach(function(d){d.open=false})});
+  var b=document.getElementById('onlyUlke');
+  b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));document.body.classList.toggle('only-ulke',on);if(on)all().forEach(function(d){d.open=true})});
+  var first=document.querySelector('details.step'); if(first) first.open=true;
+})();
+</script>
