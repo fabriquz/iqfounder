@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const OZET = '02a2c4c11e7682e6628722cc28665f8337ec8dbcd1012823b08f08c224d965d5';
+const OZET = '3243a63b14eda31ce1ee78ce681d1108b3414c6d80848905297f8500cf6a725d';
 const CEREZ = 'iqf_giris';
 const ozet = (s) => crypto.createHash('sha256').update('iqf|' + s).digest('hex');
 const beklenen = () => (process.env.PLATFORM_PAROLA ? ozet(process.env.PLATFORM_PAROLA) : OZET);
