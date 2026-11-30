@@ -110,7 +110,7 @@ function simOzet(){ const T=smTop(), ok=SIRA.length-T.n===0;
 function simSayfa(){ const T=smTop(), cur=SIRA[SM.i];
   const hatlar=SABLON.hatlar.map(h=>{ const l=SIRA.filter(x=>x[0]===h.id), b=l.filter(x=>SM.d[x]).length;
     return `<button class="shat ${cur[0]===h.id&&!SM.ozet?'on':''}" data-act="simhat" data-id="${h.id}" data-noc>${ic(h.ikon)}<span>${h.id}</span><small>${b}/${l.length}</small></button>`; }).join('');
-  return `<div class="page-h"><span class="ico">${ic('play')}</span><div><h1>Simülasyon</h1><p>Serbest demo · ${esc(SM.ayar.ad)} · gerçek verilere dokunmaz</p></div></div>
+  return `<div class="page-h"><span class="ico">${ic('play')}</span><div><h1>Simülasyon</h1><p>Serbest demo · gerçek verilere dokunmaz</p></div></div>
     <div class="smet"><div><b>${fx1(T.s)}</b><span>${ic('clock')}ay / ${HEDEF_A()}</span></div><div><b>${Math.round(T.m).toLocaleString('tr-TR')}</b><span>${ic('wallet')}mn USD</span></div><div class="${T.seviye[1]==='late'?'late':T.seviye[1]==='onayda'?'wait':'ok'}"><b>${T.seviye[0]}</b><span>${ic('shield')}risk</span></div>
       <button class="smprg" data-act="simliste" data-noc><b>${T.n}/${SIRA.length}</b><span>${ic('list')}adımlar</span></button></div>
     <div class="shats">${hatlar}</div>

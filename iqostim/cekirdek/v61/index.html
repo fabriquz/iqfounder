@@ -1697,7 +1697,7 @@ function genel(){
   const dahaVar=Math.max(0,o.n-1);
   const simdi=hedef?`<section class="now"><span class="now-i">${ic(nxk?'gate':'play')}</span><div class="now-t"><small>${nx?'Sıradaki işiniz':'Şu an sırada'}</small><b><span class="num">${hedef.id}</span> ${esc(hedef.ad)}</b><span class="sub">${nx?(dahaVar?`+${dahaVar} iş daha sizi bekliyor`:'Başka bekleyen işiniz yok'):`${esc(nxk?hedef.makam:hedef.birim)} yürütüyor · ${esc(u.ad.split(' ')[0])} için işlem yok`}</span></div>${pill(nxst)}<button class="btn pri" data-act="git" data-id="${hedef.id}">${ic('chev')}${nx?nxeylem:'Görüntüle'}</button></section>`
     :`<section class="now ok"><span class="now-i">${ic('check')}</span><div class="now-t"><b>Bekleyen iş yok</b><span class="sub">Yeni iş açılınca burada görünür.</span></div></section>`;
-  return `<section class="hero"><div class="hero-t"><h1>${esc(ORNEK.kurulum.ad)}</h1><p>${esc(ORNEK.kurucu)} · ${SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} · ${ORNEK.kurulum.alan} ha</p></div>
+  return `<section class="hero"><div class="hero-t"><h1>Genel bakış</h1><p>${SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} kurulumu</p></div>
     <div class="stats num">${st.map(x=>`<div class="stat"><span class="si">${ic(x[0])}</span><div><b>${x[1]}</b><span class="sl">${x[2]}</span></div></div>`).join('')}</div></section>
     ${simdi}
     ${atananlar(u,o)}
@@ -2046,7 +2046,7 @@ function simOzet(){ const T=smTop(), ok=SIRA.length-T.n===0;
 function simSayfa(){ const T=smTop(), cur=SIRA[SM.i];
   const hatlar=SABLON.hatlar.map(h=>{ const l=SIRA.filter(x=>x[0]===h.id), b=l.filter(x=>SM.d[x]).length;
     return `<button class="shat ${cur[0]===h.id&&!SM.ozet?'on':''}" data-act="simhat" data-id="${h.id}" data-noc>${ic(h.ikon)}<span>${h.id}</span><small>${b}/${l.length}</small></button>`; }).join('');
-  return `<div class="page-h"><span class="ico">${ic('play')}</span><div><h1>Simülasyon</h1><p>Serbest demo · ${esc(SM.ayar.ad)} · gerçek verilere dokunmaz</p></div></div>
+  return `<div class="page-h"><span class="ico">${ic('play')}</span><div><h1>Simülasyon</h1><p>Serbest demo · gerçek verilere dokunmaz</p></div></div>
     <div class="smet"><div><b>${fx1(T.s)}</b><span>${ic('clock')}ay / ${HEDEF_A()}</span></div><div><b>${Math.round(T.m).toLocaleString('tr-TR')}</b><span>${ic('wallet')}mn USD</span></div><div class="${T.seviye[1]==='late'?'late':T.seviye[1]==='onayda'?'wait':'ok'}"><b>${T.seviye[0]}</b><span>${ic('shield')}risk</span></div>
       <button class="smprg" data-act="simliste" data-noc><b>${T.n}/${SIRA.length}</b><span>${ic('list')}adımlar</span></button></div>
     <div class="shats">${hatlar}</div>
@@ -2195,7 +2195,7 @@ let toastT;
 function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toastT=setTimeout(()=>{ ui.toast=null; ui.yeni=[]; const e=document.querySelector('.toast'); if(e) e.remove(); },3800); }
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
-  $('#crumb').innerHTML=`<strong>${esc(ORNEK.kurulum.ad)}</strong>`;
+  $('#crumb').innerHTML='';
   $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
