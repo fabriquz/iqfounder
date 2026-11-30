@@ -565,6 +565,15 @@ b.up,.tu.up{color:var(--ok)}b.dn,.tu.dn{color:var(--late)}
 .shs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.sst{flex:none;min-width:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600}.sst.ok{background:var(--ok-soft);color:var(--ok)}.sst.at{background:var(--sunk);color:var(--faint)}.sst.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .sinp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sinp label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.sinp label svg.i{width:13px;height:13px}.sinp input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}.scard h3 small{font-weight:400;color:var(--muted);font-size:11.5px}.sset{margin-bottom:10px}
 
+/* Hedef ülkeler */
+.ulg{margin-top:6px}.ulgh{font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);padding:6px 2px 2px}
+.ulr{border-top:1px solid var(--line)}
+.ulb{width:100%;display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 2px;text-align:left}
+.ulb b{flex:none;min-width:130px;font-size:14px}.ulb .ulo{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ulb>svg.i{flex:none;color:var(--muted);transition:transform .15s}.ulr.op .ulb>svg.i{transform:rotate(90deg)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.uld{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--sunk);display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:12.5px}
+.uld dt{font-weight:600;color:var(--muted)}.uld dd{margin:0}
 /* Ülke uyarlaması */
 .uyseg{display:flex;gap:6px;flex-wrap:wrap}.uyseg button{flex:1;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
 .uyseg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1271,6 +1280,7 @@ function menuHtml(){
     +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
 }
 /*SIM*/
+/*ULKELER*/
 /*UYARLAMA*/
 /*BAKANLIK*/
 function katman(){

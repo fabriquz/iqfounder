@@ -1,9 +1,16 @@
 /* ---------- Ülke uyarlaması (yalnız yönetici): bölüm/adım sırası, açık-kapalı, onay makamı. Kaydetmeden önce zincir doğrulanır. ---------- */
-const UY={t:null,ac:{},ilk:''};
+const UY={t:null,ac:{},ilk:'',ul:''};
 function uyBaslat(){ const e=SABLON.etkin; UY.t={ayar:Object.assign({},e.ayar),kapali:e.kapali.slice(),bloklar:e.bloklar.slice(),adimSira:JSON.parse(JSON.stringify(e.adimSira)),makam:Object.assign({},e.makam)}; UY.ilk=JSON.stringify(UY.t); }
 const uyHata=()=>MOTOR.dogrula(MOTOR.etkin(SABLON.pid,UY.t));
 const uyAd=id=>(MOTOR.PROFILLER[SABLON.pid].duzelt[id]||{}).ad||MOTOR.ADIM[id].ad;
 function uyTasi(l,i,y){ const j=i+y; if(j<0||j>=l.length) return; [l[i],l[j]]=[l[j],l[i]]; }
+function ulkeKutu(){
+  const hz=ULKELER.filter(u=>u.hazir).length;
+  const h=ULKELER.map(u=>{ const op=UY.ul===u.ad;
+    return `<div class="ulr ${op?'op':''}"><button class="ulb" data-act="uyul" data-id="${esc(u.ad)}" aria-expanded="${op}" data-noc><b>${esc(u.ad)}</b><span class="ulo">${esc(u.kurucu)}</span>${u.hazir?'<span class="tag ok">profil var</span>':'<span class="tag teyit">profil hazır değil</span>'}${ic('chev')}</button>
+      ${op?`<dl class="uld">${u.kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Kaynak</dt><dd>Hedef ülke raporu${u.hazir?'':' (adım ve mevzuat profili yok)'}</dd></dl>`:''}</div>`; }).join('');
+  return kutu('u-ulke','map','Hedef ülkeler',`${hz}/${ULKELER.length} profil hazır`,`<div class="ulbl">${h}</div>`,true);
+}
 function uyarlamaSayfa(){
   if(!UY.t) uyBaslat();
   const T=UY.t, E=MOTOR.etkin(SABLON.pid,T), hata=uyHata(), kirli=JSON.stringify(T)!==UY.ilk, P=MOTOR.PROFILLER;
@@ -30,6 +37,7 @@ function uyarlamaSayfa(){
     return `<label class="uyk"><span><b>${k.id}</b> ${esc(k.ad)}</span><select data-uyc="makam" data-id="${k.id}">${o.map(m=>`<option ${m===k.makam?'selected':''}>${esc(m)}</option>`).join('')}</select></label>`; }).join('');
   return `<div class="page-h"><span class="ico">${ic('flag')}</span><div><h1>Ülke uyarlaması</h1><p>Yalnız yönetici görür. Kurucu sırayı değiştiremez, profilin sırasını izler.</p></div></div>
     <div class="chips" style="display:flex">${prof}</div>
+    ${ulkeKutu()}
     ${kutu('u-arazi','key','Arazi şartı',esc(MOTOR.ARAZI_SECENEK[T.ayar.arazi].ad),arazi,true)}
     ${durum}
     ${kutu('u-bolum','list','Bölümler ve sıra',`${T.bloklar.length} bölüm`,`<div class="uybl">${bl}</div>`,true)}
@@ -41,6 +49,7 @@ function uyTik(act,id,b,val){
   const T=UY.t||(uyBaslat(),UY.t), a=act.replace(/^uyc-/,'uyc:');
   if(a==='uyprofil'){ try{ localStorage.setItem('iq60-profil',id); }catch(e){} location.hash='uyarlama'; return location.reload(); }
   if(a==='uyac'){ UY.ac[id]=!UY.ac[id]; }
+  else if(a==='uyul'){ UY.ul=UY.ul===id?'':id; }
   else if(a==='uyarazi'){ T.ayar.arazi=id; const bl=T.bloklar; if(bl.includes('p')){ bl.splice(bl.indexOf('p'),1); bl.splice(id==='vaat'?bl.indexOf('s'):bl.indexOf('y'),0,'p'); } }
   else if(a==='uybyu') uyTasi(T.bloklar,T.bloklar.indexOf(id),-1);
   else if(a==='uybas') uyTasi(T.bloklar,T.bloklar.indexOf(id),1);
