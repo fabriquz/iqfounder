@@ -607,7 +607,7 @@ body{background:#f3f6f4;background-image:none;font-size:14px;line-height:1.4}
 .bkhd,.bkp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
 .bkhd h2{font-family:var(--display);font-size:15px;margin:0;padding-bottom:6px;border-bottom:3px solid var(--accent);display:flex;align-items:baseline;gap:8px}
 .bkhd h2.v{border-color:var(--ok)}.bkhd h2 span{font-family:var(--body);font-size:12px;font-weight:500;color:var(--muted)}
-.bkhd h2 .btn{margin-left:auto;align-self:center}
+.bkhd{position:sticky;top:46px;z-index:15;background:#fff;padding-top:6px}.bkhd h2{font-size:17px;align-items:center}.bkhd h2 svg.i{width:20px;height:20px;align-self:center}.bkhd h2.o svg.i{color:var(--accent)}.bkhd h2.v svg.i{color:var(--ok)}.bkhd h2{padding-bottom:8px}
 .bkp{align-items:start;border-top:1px solid var(--hair)}.bkp:first-child{border-top:0}
 .bkpl{min-width:0}.bkpr{min-width:0;padding:6px 8px 6px 0}
 .bkc{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:10px;padding:6px 10px}
@@ -978,7 +978,7 @@ function adimSatir(a){
       <div><dt>${ic('in')}İster</dt><dd>${a.girdi.length?a.girdi.map(x=>esc(MOTOR.ART[x]||x)).join(', '):'Önkoşul yok'}</dd></div><div><dt>${ic('out')}Üretir</dt><dd>${esc(MOTOR.ART[a.cikti]||a.cikti)}</dd></div></dl>`
       +(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
-    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}<span style="flex:1"></span><button class="btn sm" data-act="asistan">${ic('chat')}Asistana sor</button></div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
+    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,`<div class="docs">${a.belgeler.map((b,i)=>{const v=st.bel[i];
       return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:TURAD[evrakTur(b)]+' · yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
@@ -1105,7 +1105,7 @@ function hatSayfa(id){
   rows+=bkEk(id); const sy=bkSay(id);
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div><div class="bar ph"><i style="width:${b/n*100}%"></i></div></div>
-    <div class="bkhd"><h2>Özel sektör akışı <span class="num">${n} adım</span></h2><h2 class="v">Bakanlık akışı <span class="num">${sy.d} dolu · ${sy.y} gerek yok · ${sy.n} öneri</span><button class="btn sm" data-act="bkhep" data-id="${id}">Kutuları aç / kapat</button></h2></div>
+    <div class="bkhd"><h2 class="o">${ic('building')}Özel sektör akışı <span class="num">${n} adım · ${b} tamam</span></h2><h2 class="v">${ic('flag')}Bakanlık akışı <span class="num">${sy.d} dolu · ${sy.y} gerek yok · ${sy.n} öneri</span></h2></div>
     <section class="box open pad0"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
@@ -1262,12 +1262,12 @@ function menuHtml(){
   const nav=(id,ik,t,c='')=>`<button class="nav ${sy===id?'on':''}" data-act="sayfa" data-id="${id}">${ic(ik)}<span class="t">${t}</span>${c}</button>`;
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
-  const dg=['sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
+  const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
   return nav('genel','home','Genel bakış',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
-    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')
+    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
-    +(dAc?'<div class="sub">'+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
+    +(dAc?'<div class="sub">'+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
     +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
 }
 /*SIM*/
@@ -1315,7 +1315,7 @@ let toastT;
 function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toastT=setTimeout(()=>{ ui.toast=null; ui.yeni=[]; const e=document.querySelector('.toast'); if(e) e.remove(); },3800); }
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
-  $('#crumb').innerHTML=`<span>${esc(ORNEK.kurucu)}</span>${ic('chev')}<strong>${esc(ORNEK.kurulum.ad)}</strong>`;
+  $('#crumb').innerHTML=`<strong>${esc(ORNEK.kurulum.ad)}</strong>`;
   $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
