@@ -113,7 +113,7 @@ const SAYACLAR=[
  {id:'S3',ad:'Kurum görüşleri süresi',tetik:'C4',olay:'tamam',gun:30,bagli:'C5',teyit:true},
  {id:'S4',ad:'Yer seçimi çalışması süresi',tetik:'Ö3',olay:'gecildi',gun:365,bagli:'C9',teyit:true},
  {id:'S5',ad:'İmar askı, itiraz ve onay süresi',tetik:'D10',olay:'basladi',gun:29,bagli:'D10',yalniz:['TR']},
- {id:'S6',ad:'Bakanlar Kurulu inceleme süresi',tetik:'C3',olay:'basladi',gun:30,bagli:'C3',yalniz:['UZ','UZ-SEZ']}
+ {id:'S6',ad:'Bakanlar Kurulu inceleme süresi',tetik:'C3',olay:'basladi',gun:30,bagli:'C3',yalniz:['UZ']}
 ];
 // ---- Bölümler (ülke uyarlamasında taşınan birimler). Sıra = kurulum sırası. ----
 const BLOKLAR=[
@@ -171,83 +171,6 @@ const PROFILLER={
      'Ö5':{ad:'Yönetim şirketi statüsü kazanıldı',makam:'Yönetim şirketi, MIIT',kanit:'Statü yazısı',dayanak:'ZRU-604 m.25; statü verme usulü teyit bekliyor',teyit:true}
     }}}
 };
-// ---- Özbekistan bölge türleri: aynı profil, tür başına kuran makam, yönetici ve adım uyarlaması ----
-(function(){
- const UZP=PROFILLER.UZ;
- const D=(ad,muhatap,belgeler,dayanak,teyit)=>({ad,muhatap,belgeler,dayanak,teyit});
- const G=(ad,makam,kanit,dayanak,teyit)=>({ad,makam,kanit,dayanak,teyit});
- const tur=(id,ad,tur,bt,duz,gate)=>{ PROFILLER[id]={id,ulke:'UZ',ad,tur,surum:'UZ 0.3',ayar:Object.assign({},UZP.ayar),kapali:UZP.kapali.slice(),bloklar:UZP.bloklar.slice(),bt,
-   duzelt:Object.assign({},UZP.duzelt,duz,{gate:Object.fromEntries(Object.keys(Object.assign({},UZP.duzelt.gate,gate)).map(k=>[k,Object.assign({},UZP.duzelt.gate[k],gate[k])]))})}; };
- UZP.ad='Özbekistan · Özel sanayi zonu'; UZP.ulke='UZ';
- UZP.bt={kisa:'Özel sanayi zonu',bir:'Yatırımcı kurar ve işletir',ad:'Özel sanayi zonu (özel yönetimli)',akis:'Özel sektör akışı',
-  kuran:'Hükümet (yatırım sözleşmesi ve bölge işleyiş kuralları)',onerir:'Hokimlik veya bakanlık (kamu önericisi şart)',yonetir:'Yatırımcının kurduğu yönetim şirketi (yabancı ortak olabilir)',
-  arazi:'Devlet arazisi, yönetim şirketine tahsis; katılımcılara e-açık artırma ve kira',girenler:'Online açık artırma, yatırım anlaşması, katılımcı sertifikası',
-  zincir:['Kamu önericisi teklif eder','Yatırımcı yönetim şirketini kurar','Yatırım sözleşmesi (Hükümet Komisyonu)','Bölge işleyiş kuralları (hükümet kararı)','Arazi tahsisi, master plan, altyapı'],
-  dayanak:'ZRU-604 m.14, m.20, m.25; УП-41 (04.03.2025) m.8; ПП-243 (04.08.2025)'};
- const direksiyonA={
-  A3:D('Direksiyon bütçesi ve hesabı','Maliye makamı',['Bütçe kaydı','Hesap açılış yazısı'],'Öneri',true)};
- const sez=Object.assign({},direksiyonA,{
-  A1:D('Teklif sahipleri: bakanlıklar ve hokimlik','Hokimlik, bakanlıklar',['Teklif sahibi kurumların ortak kararı'],'ZRU-604 m.20: teklifi kamu önericisi verir',false),
-  A2:D('Direksiyonun kurulması (devlet kuruluşu)','Bakanlar Kurulu',['Direksiyon kuruluş kararı'],'Direksiyonu Bakanlar Kurulu kurar (BK № 196, 10.04.2017); güncel usul teyit bekliyor',true),
-  A4:D('İdari Konsey ve direktör','Bakanlar Kurulu',['İdari Konsey bileşimi','Direktör ataması'],'BK № 196 tip yapı; konsey bileşimi metni okunmadı, teyit bekliyor',true),
-  A6:D('Direksiyon tüzüğü taslağı','Bakanlık',['Tüzük taslağı'],'BK № 196 (Ek 6-9 direksiyon tüzükleri)',false),
-  A7:D('Tüzüğün onayı','Bakanlar Kurulu',['Onaylı tüzük'],'BK № 196; onay usulü teyit bekliyor',true),
-  A8:D('Direksiyonun tescili ve statüsü','Bakanlık, devlet tescil makamı',['Tescil ve statü yazısı'],'Tescil usulü teyit bekliyor',true),
-  A9:D('İdari Konsey toplantısı ve direksiyon müdürlüğü','Bakanlık',['İdari Konsey kararı','Müdür ataması'],'BK № 196 tip yapı; teyit bekliyor',true)});
- tur('UZ-SEZ','Özbekistan · Özel ekonomik bölge','Özel ekonomik bölge, devlet direksiyonu (ZRU-604 m.20-22)',
-  {kisa:'Özel ekonomik bölge',bir:'Cumhurbaşkanı kararıyla devlet kurar',ad:'Serbest / özel ekonomik bölge (SEZ, FEZ)',akis:'Bakanlık akışı',
-   kuran:'Cumhurbaşkanı (ferman veya karar)',onerir:'Bakanlıklar (ekonomi, yatırım, maliye) ve vilayet hokimliği',yonetir:'Direksiyon (devlet kuruluşu) ve İdari Konsey',
-   arazi:'Devlet arazisi direksiyona tahsis edilir (hokimlik ve kadastro, yaklaşık 1 ay)',girenler:'Online açık artırma, yatırım anlaşması, katılımcı sertifikası',
-   zincir:['Bakanlıklar ve hokimlik teklif eder','Bakanlar Kurulu inceler (30 gün)','Cumhurbaşkanı kuruluş kararı','Sınır ve kadastro, direksiyon kurulur','Genel plan, altyapı, katılımcılar'],
-   dayanak:'ZRU-604 m.20-22; BK № 196 (10.04.2017)'},
-  sez,
-  {'Ö1':G('Kurucu yapı hazır','Bakanlar Kurulu','Direksiyon kuruluş kararı','BK № 196; usul teyit bekliyor',true),
-   'Ö5':G('Direksiyon kuruldu','Bakanlar Kurulu','Tüzük ve statü yazısı','BK № 196; usul teyit bekliyor',true)});
- tur('UZ-KSZ','Özbekistan · Küçük sanayi zonu','Küçük sanayi zonu, Kenes kararı (BK № 134, 09.03.2020)',
-  {kisa:'Küçük sanayi zonu',bir:'Kenes kararıyla hokimlik kurar',ad:'Küçük sanayi zonu (KSZ)',akis:'Bakanlık akışı',
-   kuran:'Vilayet veya Taşkent halk deputatları Kenesi (Ekonomi ve Sanayi Bakanlığı ile mutabık)',onerir:'Vilayet idari konseyi (mutabakat dosyası)',yonetir:'Hokimlik yanında tek direksiyon (devlet kurumu); özel yönetim sözleşmeyle mümkün',
-   arazi:'Atıl üretim alanı veya tarım dışı boş arazi; Kenes kararı tahsis için yeterli temel',girenler:'Muhürlü zarf ihalesi, yatırım başvurusu ve iş planı, katılımcı sertifikası',
-   zincir:['Mutabakat dosyası (gerekçe, arazi, altyapı maliyeti)','Ekonomi ve Sanayi Bakanlığı mutabakatı','Kenes kuruluş kararı','Direksiyon, master plan (İdari Konsey onayı)','İhale, sertifika, üretim 6 ay içinde'],
-   dayanak:'BK № 134 (09.03.2020) m.3-9'},
-  Object.assign({},direksiyonA,{
-   A1:D('Teklif: vilayet idari konseyi','Hokimlik',['Yeni KSZ gerekçesi ve hesaplı analiz'],'BK № 134 m.6',false),
-   A2:D('Direksiyonun kurulması (hokimlik yanında devlet kurumu)','Hokimlik',['Direksiyon kuruluş kararı'],'BK № 134 m.8-9',false),
-   A4:D('İdari Konsey bileşimi','Hokimlik, Ekonomi ve Sanayi Bakanlığı',['İdari Konsey kararı'],'BK № 134; konsey bileşimi teyit bekliyor',true),
-   A6:D('Direksiyon tüzüğü taslağı (Ek-1 yapısı)','Hokimlik',['Tüzük taslağı'],'BK № 134 m.8, Ek-1',false),
-   A7:D('Tüzüğün hokimlikçe onayı','Hokimlik',['Onaylı tüzük'],'BK № 134 m.8',false),
-   A8:D('Direksiyonun tescili','Hokimlik, devlet tescil makamı',['Tescil belgesi'],'Tescil usulü teyit bekliyor',true),
-   A9:D('Direktör ataması','Hokimlik, Ekonomi ve Sanayi Bakanlığı',['İdari Konsey kararı','Bakanlık mutabakatı'],'BK № 134 m.9',false),
-   C1:D('Mutabakat dosyası (m.6)','Hokimlik, Ekonomi ve Sanayi Bakanlığı',['Gerekçe ve hesaplı analiz','Arazi sınır ve alan bilgisi, atıl alan listesi','Altyapı maliyet hesabı ve finansman kaynağı'],'BK № 134 m.6',false),
-   C2:D('İdari Konsey önerisi','Hokimlik',['Öneri yazısı'],'BK № 134 m.6',false),
-   C3:D('Ekonomi ve Sanayi Bakanlığı mutabakatı','Ekonomi ve Sanayi Bakanlığı',['Mutabakat yazısı'],'BK № 134 m.4',false),
-   C10:D('KSZ kuruluş kararı (Kenes)','Vilayet veya Taşkent Kenesi',['Kenes kararı'],'BK № 134 m.4',false)}),
-  {'Ö1':G('Kurucu yapı hazır','Hokimlik','Direksiyon kuruluş kararı','BK № 134 m.8',false),
-   'Ö3':G('Mutabakat alındı','Ekonomi ve Sanayi Bakanlığı','Mutabakat yazısı','BK № 134 m.4',false),
-   'Ö4':G('Kuruluş kararı çıktı','Kenes','Kenes kararı','BK № 134 m.4',false),
-   'Ö5':G('Direksiyon kuruldu','Hokimlik','Tüzük ve tescil belgesi','BK № 134 m.8; tescil usulü teyit bekliyor',true)});
- tur('UZ-YSZ','Özbekistan · Genç sanayi zonu','Genç sanayi ve girişimcilik zonu (BK № 294, 10.05.2021)',
-  {kisa:'Genç sanayi zonu',bir:'Hokimlik kurar, Bakanlar Kurulu onaylar',ad:'Genç sanayi ve girişimcilik zonu (Yosh sanoat)',akis:'Bakanlık akışı',
-   kuran:'Bakanlar Kurulu kararı (hokimlik kararı ve bakanlık uygunluk görüşüyle)',onerir:'Vilayet veya Taşkent hokimliği',yonetir:'Küçük ve genç zonlar için ortak tek direksiyon',
-   arazi:'Atıl üretim alanı veya tarım dışı arazi; yatırım yeri online açık artırma veya kira',girenler:'18-30 yaş Özbek girişimciler; Genç Girişimcileri Destekleme Fonu, ticari banka kredisi',
-   zincir:['Hokimlik dosyayı bakanlığa verir','Bakanlık uygunluk görüşü (1 hafta)','Bakanlar Kurulu kararı (10 gün)','Ortak direksiyon, altyapı programı','Açık artırma, kira, fon kredisi'],
-   dayanak:'BK № 294 (10.05.2021) Ek-1 m.3-7, m.23'},
-  Object.assign({},direksiyonA,{
-   A1:D('Teklif: vilayet veya Taşkent hokimliği','Hokimlik',['Hokimlik teklif yazısı'],'BK № 294 m.4',false),
-   A2:D('Ortak direksiyon (küçük ve genç zonlar)','Hokimlik',['Direksiyon kuruluş kararı'],'2023 değişikliğiyle ortak tek direksiyon; tam metin teyit bekliyor',true),
-   A4:D('Koordinasyon: hokim yardımcıları ve Gençlik İşleri Ajansı','Hokimlik',['Koordinasyon kararı'],'BK № 294 Ek-1; teyit bekliyor',true),
-   A6:D('Direksiyon tüzüğü taslağı','Hokimlik',['Tüzük taslağı'],'Tüzük metni bu çalışmada okunmadı, teyit bekliyor',true),
-   A7:D('Tüzüğün hokimlikçe onayı','Hokimlik',['Onaylı tüzük'],'Teyit bekliyor',true),
-   A8:D('Direksiyonun tescili','Hokimlik, devlet tescil makamı',['Tescil belgesi'],'Tescil usulü teyit bekliyor',true),
-   A9:D('Direktör ataması','Hokimlik',['Direktör atama kararı'],'Teyit bekliyor',true),
-   C1:D('Bakanlık dosyası (m.5)','Hokimlik, yatırım bakanlığı',['Kadastro planı özeti ve sınırlar','Arazi sahipleri ve kullanıcıları listesi, yazılı rızalar','Yol-ulaşım ve mühendislik altyapı programı'],'BK № 294 Ek-1 m.5',false),
-   C2:D('Hokimlik kararı (sınırlar)','Hokimlik',['Hokimlik kararı'],'BK № 294 m.4',false),
-   C3:D('Bakanlık uygunluk görüşü (1 hafta)','Yatırım bakanlığı',['Uygunluk görüşü'],'BK № 294 m.6; bakanlığın 2025 sonrası adı teyit bekliyor',true),
-   C10:D('Bakanlar Kurulu kararı (10 gün)','Bakanlar Kurulu',['Bakanlar Kurulu kararı'],'BK № 294 m.7',false)}),
-  {'Ö1':G('Kurucu yapı hazır','Hokimlik','Direksiyon kuruluş kararı','Teyit bekliyor',true),
-   'Ö3':G('Bakanlık uygunluk görüşü alındı','Yatırım bakanlığı','Uygunluk görüşü','BK № 294 m.6',true),
-   'Ö4':G('Kuruluş kararı çıktı','Bakanlar Kurulu','Bakanlar Kurulu kararı','BK № 294 m.7',false),
-   'Ö5':G('Direksiyon kuruldu','Hokimlik','Tüzük ve tescil belgesi','Teyit bekliyor',true)});
-})();
 // ---- Arazi şartına göre türetilen ek girdiler ----
 function ayarGirdi(ay){
  const g={};
@@ -311,7 +234,7 @@ function kur(pid,ed){
  const kapilar=kapiler.map(k=>{ const n=Object.assign({},k); trMaske(pid,n,(e.duzelt.gate||{})[k.id]); n.onkosul=k.girdi.map(a=>ureticiAdim[a]).filter(Boolean); return n; });
  const aktif=new Set(adimlar.map(a=>a.id)), kid=new Set(kapilar.map(k=>k.id));
  const sayaclar=SAYACLAR.filter(s=>(!s.yalniz||s.yalniz.includes(pid))&&aktif.has(s.bagli)&&(aktif.has(s.tetik)||kid.has(s.tetik)));
- return {profil:e.ad,pid,bt:PROFILLER[pid].bt||null,tur:e.tur,surum:e.surum,hatlar:HATLAR.map(h=>Object.assign({},h)),kapilar,adimlar,sayaclar,sira:flat.map(x=>x.id),etkin:e,hatalar:dogrula(e)};
+ return {profil:e.ad,pid,tur:e.tur,surum:e.surum,hatlar:HATLAR.map(h=>Object.assign({},h)),kapilar,adimlar,sayaclar,sira:flat.map(x=>x.id),etkin:e,hatalar:dogrula(e)};
 }
 return {ART,HATLAR,BLOKLAR,PROFILLER,ADIM,ADIM_KAT,KAPI_KAT,ARAZI_SECENEK,MAKAM_SECENEK,etkin,kur,dogrula,blokAdimlari,ayarGirdi,girdiOf,kapiOf};
 })();

@@ -61,18 +61,3 @@ function uyTik(act,id,b,val){
   else if(a==='uysifirla'){ try{ localStorage.removeItem('iq60-uyarlama-'+SABLON.pid); }catch(e){} location.hash='uyarlama'; return location.reload(); }
   ciz();
 }
-
-const turSecildi=()=>{ try{ return !!localStorage.getItem('iq101-tur'); }catch(e){ return true; } };
-function turSayfa(){
-  const P=MOTOR.PROFILLER, ids=Object.keys(P).filter(k=>P[k].bt), ilk=!turSecildi();
-  const kart=k=>{ const b=P[k].bt, on=k===SABLON.pid&&!ilk;
-    return `<button class="turc ${on?'on':''}" data-act="turs" data-id="${k}" data-noc aria-pressed="${on}"><h3>${esc(b.kisa)}</h3><p>${esc(b.bir)}</p><span class="ak ${b.akis[0]==='Ö'?'o':''}">${esc(b.akis)}</span></button>`; };
-  return `<div class="page-h"><span class="ico">${ic('flag')}</span><div><h1>Bölge türü</h1><p>Hangi türde bölge kuruyorsunuz?</p></div></div>
-    <div class="turg">${ids.map(kart).join('')}</div>`;
-}
-
-function turEkran(){
-  if(turSecildi()) return '';
-  const P=MOTOR.PROFILLER, ids=Object.keys(P).filter(k=>P[k].bt);
-  return `<div class="turfs"><div class="lg">IQ<span style="color:#e5711f">Founder</span></div><h1>Hangi türde bölge kuruyorsunuz?</h1><div class="turg">${ids.map(k=>{ const b=P[k].bt; return `<button class="turc" data-act="turs" data-id="${k}" data-noc><h3>${esc(b.kisa)}</h3><p>${esc(b.bir)}</p><span class="ak ${b.akis[0]==='Ö'?'o':''}">${esc(b.akis)}</span></button>`; }).join('')}</div></div>`;
-}

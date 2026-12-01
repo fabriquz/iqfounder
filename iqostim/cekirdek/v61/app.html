@@ -574,17 +574,6 @@ b.up,.tu.up{color:var(--ok)}b.dn,.tu.dn{color:var(--late)}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .uld{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--sunk);display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:12.5px}
 .uld dt{font-weight:600;color:var(--muted)}.uld dd{margin:0}
-/* Bölge türü */
-.turg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;max-width:880px}
-.turc{display:flex;flex-direction:column;gap:8px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer}
-.turc:hover{border-color:var(--ink)}.turc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-.turc h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.turc .ak{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ink);color:#fff}.turc .ak.o{background:#e5711f}
-.turc dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:3px 8px;font-size:12.5px}.turc dt{color:var(--muted)}.turc dd{margin:0}
-.turc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font-size:12.5px;counter-reset:z}
-.turc li{counter-increment:z;display:flex;gap:6px}.turc li:before{content:counter(z);flex:none;width:17px;height:17px;border-radius:50%;background:var(--line);font-size:11px;display:grid;place-items:center;font-weight:700}
-.turc .alt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:auto}
-.turfs{position:fixed;inset:0;z-index:200;background:var(--bg,#f4f6f5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;overflow:auto}.turfs h1{margin:0;font-size:26px}.turfs .lg{font-weight:800;font-size:22px}.turfs .turg{width:100%}
 /* Ülke uyarlaması */
 .uyseg{display:flex;gap:6px;flex-wrap:wrap}.uyseg button{flex:1;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
 .uyseg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1053,7 +1042,7 @@ function genel(){
   const dahaVar=Math.max(0,o.n-1);
   const simdi=hedef?`<section class="now"><span class="now-i">${ic(nxk?'gate':'play')}</span><div class="now-t"><small>${nx?'Sıradaki işiniz':'Şu an sırada'}</small><b><span class="num">${hedef.id}</span> ${esc(hedef.ad)}</b><span class="sub">${nx?(dahaVar?`+${dahaVar} iş daha sizi bekliyor`:'Başka bekleyen işiniz yok'):`${esc(nxk?hedef.makam:hedef.birim)} yürütüyor · ${esc(u.ad.split(' ')[0])} için işlem yok`}</span></div>${pill(nxst)}<button class="btn pri" data-act="git" data-id="${hedef.id}">${ic('chev')}${nx?nxeylem:'Görüntüle'}</button></section>`
     :`<section class="now ok"><span class="now-i">${ic('check')}</span><div class="now-t"><b>Bekleyen iş yok</b><span class="sub">Yeni iş açılınca burada görünür.</span></div></section>`;
-  return `<section class="hero"><div class="hero-t"><h1>Genel bakış</h1><p>${SABLON.bt?esc(SABLON.bt.ad):SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} kurulumu</p></div>
+  return `<section class="hero"><div class="hero-t"><h1>Genel bakış</h1><p>${SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} kurulumu</p></div>
     <div class="stats num">${st.map(x=>`<div class="stat"><span class="si">${ic(x[0])}</span><div><b>${x[1]}</b><span class="sl">${x[2]}</span></div></div>`).join('')}</div></section>
     ${simdi}
     ${atananlar(u,o)}
@@ -1283,7 +1272,7 @@ function menuHtml(){
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
   const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
-  return nav('tur','flag','Bölge türü')+nav('genel','home','Genel bakış',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
+  return nav('genel','home','Genel bakış',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
     +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
@@ -1342,9 +1331,9 @@ function ciz(){
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Genel',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','tur','butce','kasa','ik','araclar'].includes(sy));
-  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='tur'?turSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
-  $('#layer').innerHTML=turEkran()+asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Genel',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
+  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
   const b=$('#as-b'); if(b) b.scrollTop=b.scrollHeight;
@@ -1387,7 +1376,6 @@ document.addEventListener('click',e=>{
     M.hareket({t,tur:F.tur||'cikis',tutar,ad:F.ad.trim(),hesap:F.hesap||'h1',kalem:F.kalem||'A'},t); ui.frm={}; sakla(); return toast('Para hareketi kaydedildi.'); }
   if(act==='sifirla'){ tohum(); sakla(); ui.acik=null; return toast('Örnek veriye dönüldü.'); }
   if(act.startsWith('sim')) return simTik(act,id,b);
-  if(act==='turs'){ try{ localStorage.setItem('iq60-profil',id); localStorage.setItem('iq101-tur','1'); }catch(e){} location.hash='genel'; return location.reload(); }
   if(act.startsWith('bk')) return bkTik(act,id,b);
   if(act.startsWith('uy')) return uyTik(act,id,b);
   let m=''; ui.yeni=[];
@@ -1408,7 +1396,7 @@ window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 const h0=location.hash.slice(1);
-if(/^(genel|sim|hat-[a-g]|kapilar|arazi|kayit|islerim|evrak|konsept|kullanicilar|uyarlama|tur|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+if(/^(genel|sim|hat-[a-g]|kapilar|arazi|kayit|islerim|evrak|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else { const a0=SABLON.adimlar.find(a=>HAT[a.hat].aktif&&['devam','onayda','acik'].includes(S.adim[a.id].d)); if(a0) git('hat-'+a0.hat.toLowerCase(),a0.id,true); else git('genel',null); }
 window.__iq={get S(){return S;},M,tutan,degerlendir,ui,MISS,ciz};
 })();
