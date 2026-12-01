@@ -670,6 +670,22 @@ main{gap:10px}
 .stat .si{width:24px;height:24px;background:var(--sunk)}
 .stat b{font-size:15px}
 .stat .sl{font-size:11px;white-space:nowrap}
+/* Ana sayfa: üç kompakt sütun */
+.ana{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.ac{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;min-width:0}
+.ac-now{background:var(--accent-soft);border-color:rgba(229,113,31,.45)}
+.ac-h{display:flex;align-items:center;gap:7px;padding:2px 4px 8px;font-family:var(--display);font-size:14px}
+.ac-h svg.i{width:17px;height:17px;color:var(--accent)}.ac-h b{flex:1;font-weight:600}.ac-h .num{font-size:12px;color:var(--muted)}
+.ac-b{display:flex;flex-direction:column;gap:4px}
+.ar{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.ar:hover{border-color:var(--accent)}
+.ar .code{font-family:var(--mono,monospace);font-size:11.5px;font-weight:700;color:var(--accent-ink);flex:none}
+.ar .nm{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.25}
+.ar .nm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:1px}
+.ar-b{flex:none;font-size:12px;font-weight:600;background:var(--accent);color:#fff;border-radius:8px;padding:4px 9px}
+.ac-bos{display:flex;align-items:center;gap:7px;padding:8px;font-size:13px;color:var(--muted)}.ac-bos svg.i{color:var(--ok)}
+.ac-not{padding:6px 8px;font-size:13px;line-height:1.4}
+@media(max-width:900px){.ana{grid-template-columns:1fr}}
 .now{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);border:1.5px solid rgba(229,113,31,.45)}
 .now.ok{background:var(--ok-soft);border-color:rgba(28,135,87,.35)}
 .now-i{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
@@ -1157,7 +1173,7 @@ ORNEK.butce.forEach(b=>{b[2]=+(b[2]/15).toFixed(3);}); ORNEK.hareketler.forEach(
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
 const DIL = {
 // Menü ve genel
-'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],
+'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],'Ana sayfa':['Bosh sahifa','Главная','Home'],'Şimdi sizin yapmanız gereken':['Hozir sizning vazifangiz','Что нужно сделать вам сейчас','What you need to do now'],'Bekleyen adımlar':['Kutilayotgan qadamlar','Ожидающие шаги','Pending steps'],'Eksikler':['Yetishmayotganlar','Недостающее','Missing'],
 'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Bosqichlar','Вехи','Gates'],'Kapı':['Bosqich','Веха','Gate'],
 'Parseller':['Uchastkalar','Участки','Parcels'],'Evrak':['Hujjatlar','Документы','Documents'],'Konsept proje 3B':['3D konsept loyiha','Концепт-проект 3D','3D concept design'],
 'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Bakanlık akışı':['Vazirlik oqimi','Поток министерства','Ministry flow'],'Özel sektör akışı':['Xususiy sektor oqimi','Поток частного сектора','Private sector flow'],'Gerek yok':['Kerak emas','Не требуется','Not needed'],'Adım öner':['Qadam taklif qilish','Предложить шаг','Suggest a step'],'Kutuları aç / kapat':['Qutilarni ochish / yopish','Открыть / закрыть блоки','Open / close boxes'],'Türkiye’de nasıl yapılıyor':['Turkiyada qanday qilinadi','Как это делается в Турции','How it is done in Türkiye'],'Özbekistan için önerilen adım':['O‘zbekiston uchun taklif etilgan qadam','Предлагаемый шаг для Узбекистана','Suggested step for Uzbekistan'],'Sürüm V101':['Versiya V101','Версия V101','Version V101'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
@@ -1700,23 +1716,27 @@ function genel(){
   const gecik=akt.reduce((n,a)=>n+sayaclar(a.id).filter(x=>x.kalan<0).length,0);
   const st=[['gate',`${SABLON.kapilar.filter(k=>bitti(k.id)).length}<small>/12</small>`,'kapı geçildi'],['check',`${bit}<small>/${tum.length}</small>`,'adım tamam'],['cal',`${ay}<small>/${ORNEK.kurulum.hedefAy}</small>`,'ay'],['clock',`<span style="${gecik?'color:var(--late)':''}">${gecik}</span>`,'geciken sayaç']];
   const u=ben(), o=isler(u);
-  const nx=o.onay[0]||o.kap[0]||o.yap[0], sir=nx?null:sirada[0]||hazirK[0];
-  const hedef=nx||sir, nxk=hedef&&!!KAPI[hedef.id], nxst=hedef?(nxk?S.kapi[hedef.id].d:S.adim[hedef.id].d):'';
-  const nxeylem=!hedef?'':nxk?(nxst==='hazir'?'Kanıt belgesini kaydet':'Kapı kaydını onayla'):nxst==='onayda'?'Onayla':nxst==='devam'?'Devam et':'Başlat';
-  const dahaVar=Math.max(0,o.n-1);
-  const simdi=hedef?`<section class="now"><span class="now-i">${ic(nxk?'gate':'play')}</span><div class="now-t"><small>${nx?'Sıradaki işiniz':'Şu an sırada'}</small><b><span class="num">${hedef.id}</span> ${esc(hedef.ad)}</b><span class="sub">${nx?(dahaVar?`+${dahaVar} iş daha sizi bekliyor`:'Başka bekleyen işiniz yok'):`${esc(nxk?hedef.makam:hedef.birim)} yürütüyor · ${esc(u.ad.split(' ')[0])} için işlem yok`}</span></div>${pill(nxst)}<button class="btn pri" data-act="git" data-id="${hedef.id}">${ic('chev')}${nx?nxeylem:'Görüntüle'}</button></section>`
-    :`<section class="now ok"><span class="now-i">${ic('check')}</span><div class="now-t"><b>Bekleyen iş yok</b><span class="sub">Yeni iş açılınca burada görünür.</span></div></section>`;
-  return `<section class="hero"><div class="hero-t"><h1>Genel bakış</h1><p>${SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} kurulumu</p></div>
+  const benim=[...o.onay.map(a=>[a,'Onayla']),...o.kap.map(k=>[k,S.kapi[k.id].d==='hazir'?'Kanıtı kaydet':'Onayla']),...o.yap.map(a=>[a,S.adim[a.id].d==='devam'?'Devam et':'Başlat'])];
+  const bens=new Set(benim.map(x=>x[0].id));
+  const sat=(n,etiket,alt,sag)=>`<button class="ar" data-act="git" data-id="${n.id}"><span class="code">${n.id}</span><span class="nm">${esc(n.ad)}${alt?`<small>${alt}</small>`:''}</span>${sag||''}${etiket?`<span class="ar-b">${etiket}</span>`:''}</button>`;
+  const sutun=(cls,ik,bas,say,liste,bos,lim)=>`<section class="ac ${cls}"><div class="ac-h">${ic(ik)}<b>${bas}</b>${say?`<span class="num">${say}</span>`:''}</div><div class="ac-b">${liste.slice(0,lim||4).join('')||`<div class="ac-bos">${ic('check')}${bos}</div>`}${liste.length>(lim||4)?`<button class="link" data-act="sayfa" data-id="islerim">+${liste.length-(lim||4)} daha</button>`:''}</div></section>`;
+  // 1) Şimdi sizin yapmanız gereken
+  let simdi=benim.map(([n,e])=>sat(n,e,KAPI[n.id]?'Kapı · '+esc(n.makam):esc(n.birim)));
+  if(!simdi.length){ const say={}; sinir.forEach(k=>tutan(k.id).liste.forEach(x=>say[x]=(say[x]||0)+1));
+    const id=Object.keys(say).sort((x,y)=>say[y]-say[x])[0], h=(id&&dugum(id))||sirada[0];
+    if(h) simdi=[`<div class="ac-not">Sizden işlem gerekmiyor. Süreci en çok <b>${h.id} ${esc(h.ad)}</b> tutuyor; ${esc(h.birim||h.makam)} yürütüyor.</div>`,sat(h,'Görüntüle','Takip edin, gecikirse birime hatırlatın')]; }
+  // 2) Bekleyen adımlar (başkasında)
+  const bek=sirada.filter(a=>!bens.has(a.id)).map(a=>{ const g=sayaclar(a.id).find(x=>x.kalan<0), d=S.adim[a.id].d;
+    return sat(a,'',`${esc(a.birim)} · ${AD[d].toLowerCase()}`,g?`<span class="pill late">${-g.kalan} gün gecikme</span>`:''); });
+  // 3) Eksikler
+  const eks=[];
+  sirada.filter(a=>S.adim[a.id].d==='devam'&&eksik(a.id).length).forEach(a=>eks.push(sat(a,'',esc(eksik(a.id).join(' · ')))));
+  hazirK.forEach(k=>eks.push(sat(k,'',S.kapi[k.id].d==='hazir'?'Kanıt belgesi kaydedilmedi':'Yönetici onayı bekliyor')));
+  sinir.forEach(k=>{ const t=tutan(k.id).liste; eks.push(sat(k,'',t.length?`Tutan: ${t.join(', ')}`:'Önkoşul bekliyor')); });
+  return `<section class="hero"><div class="hero-t"><h1>Ana sayfa</h1><p>${SABLON.pid==='TR'?'Özel OSB':'Özel sanayi zonu'} kurulumu</p></div>
     <div class="stats num">${st.map(x=>`<div class="stat"><span class="si">${ic(x[0])}</span><div><b>${x[1]}</b><span class="sl">${x[2]}</span></div></div>`).join('')}</div></section>
-    ${simdi}
-    ${atananlar(u,o)}
+    <div class="ana">${sutun('ac-now','play','Şimdi sizin yapmanız gereken',benim.length||'',simdi,'Bekleyen işiniz yok',4)}${sutun('','clock','Bekleyen adımlar',bek.length,bek,'Bekleyen adım yok',4)}${sutun('','alert','Eksikler',eks.length,eks,'Eksik yok',4)}</div>
     ${ray()}
-    ${kutu('g2-yap','play','Sırada olan adımlar',sirada.length+' adım',`<div class="rows">${sirada.map(adimSatir).join('')||'<div class="note">Açık adım yok.</div>'}</div>`,false)}
-    ${kutu('g2-tut','lock','Kapıları ne tutuyor',hazirK.length+sinir.length,`<div class="hold">${
-      hazirK.map(k=>`<button class="holdc" data-act="git" data-id="${k.id}"><span class="g">${ic('gate')}${k.id} ${esc(k.ad)}</span><span class="by">${S.kapi[k.id].d==='hazir'?'Kanıt belgesi kaydedilecek':'Yönetici onayı bekliyor'}</span></button>`).join('')+
-      sinir.map(k=>{const t=tutan(k.id).liste;return `<button class="holdc" data-act="git" data-id="${t[0]||k.id}"><span class="g">${ic('gate')}${k.id} ${esc(k.ad)}</span>${t.map(x=>{const g=sayaclar(x).find(y=>y.kalan<0);
-        return `<span class="by"><b>${x}</b> ${esc(dugum(x).ad)} · ${AD[ADIM[x]?S.adim[x].d:S.kapi[x].d].toLowerCase()}${g?` · <span style="color:var(--late)">${-g.kalan} gün gecikme</span>`:''}</span>`;}).join('')}</button>`;}).join('')||'<div class="note">Bekleyen kapı yok.</div>'}</div>`,false)}
-    ${kutu('g2-para','wallet','Para durumu',para(finans().g-finans().c),paraOzet(finans())+`<div class="acts" style="margin-top:8px"><button class="link" data-act="sayfa" data-id="butce">Bütçe</button><button class="link" data-act="sayfa" data-id="kasa">Banka ve hareketler</button></div>`,false)}
     <div class="foot"><span>Prototip: örnek verilerle çalışır, belge gerçekten yüklenmez.</span><button class="link" data-act="sifirla">Örnek veriye dön</button></div>`;
 }
 function isler(u){ const o={onay:[],kap:[],yap:[],bek:[]};
@@ -1936,7 +1956,7 @@ function menuHtml(){
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
   const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
-  return nav('genel','home','Genel bakış',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
+  return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
     +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
@@ -2641,7 +2661,7 @@ function ciz(){
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Genel',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
   $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
