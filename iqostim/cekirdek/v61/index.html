@@ -41,6 +41,73 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .who{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none}
 
+
+/* Canlı akış */
+.an-ms{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 18px;border-left:2px solid var(--line);padding-left:6px}
+.an-st{display:flex;gap:7px;align-items:center;padding:4px 8px;border-radius:7px;font-size:12.5px;color:var(--muted);width:100%}
+.an-st .k{font-family:var(--display);font-weight:700;color:var(--ink);width:26px}
+.an-st.ok{color:var(--ok)}.an-st.ok .k{color:var(--ok)}.an-st.ok::after{content:"✓";margin-left:auto}
+.an-st.on{background:var(--accent);color:#fff;font-weight:600}.an-st.on .k{color:#fff}
+.an-st span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an{display:flex;flex-direction:column;gap:12px}
+.an-sahne{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;overflow:hidden}
+.an h4{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.an-sag h4:not(:first-child){margin-top:12px}
+.an-sol{display:flex;flex-direction:column;gap:6px}
+.an-y,.an-b{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:6px 10px;background:var(--bg);transition:box-shadow .2s,background .2s}
+.an-y{border-left-color:var(--ink)}.an-y i{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.an-b b,.an-y b{font-size:13px}
+.an-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.an-k{position:relative;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:5px 8px 7px;background:var(--bg);font-size:12px;overflow:hidden;transition:box-shadow .2s,background .2s}
+.an-k.p{border-left:3px dashed var(--faint)}
+.an-k b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-k i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .4s}
+.an-k.dar{border-color:var(--late);background:var(--late-soft)}
+.an-c{position:absolute;right:4px;top:3px;min-width:16px;text-align:center;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:600}
+.an-c:empty{display:none}
+.an .hot{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.an-zarf{position:absolute;left:0;top:0;width:36px;height:48px;pointer-events:none;opacity:0;z-index:3}
+.an-m{width:36px;height:48px;overflow:visible;transform-origin:50% 100%}
+.an-zarf.sol .an-m{transform:scaleX(-1)}
+.an-et{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px;width:210px;white-space:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:12px;line-height:1.2}
+.an-et small{display:block;color:#f2c9a0;font-size:10.5px}.an-et b{font-weight:600}
+.an-zarf.yuru .an-m{animation:anz .35s ease-in-out infinite}
+.an-zarf.yuru .b1{animation:anb .35s ease-in-out infinite}.an-zarf.yuru .b2{animation:anb .35s ease-in-out infinite reverse}
+@keyframes anz{50%{transform:translateY(-3px)}}.an-zarf.sol.yuru .an-m{animation-name:anzs}@keyframes anzs{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-3px)}}
+@keyframes anb{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}.an-m .b1,.an-m .b2{transform-box:fill-box;transform-origin:50% 0}
+.an-alt{display:flex;flex-direction:column;gap:8px}
+.an-cap{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:500;min-height:42px}
+.an-cap.kapi{background:var(--ok)}
+.an-hat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.an-h{position:relative;border:1px solid var(--line);border-radius:8px;padding:6px 8px 9px;font-size:12px;background:var(--surface);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.an-h.on{border-color:var(--accent);background:var(--accent-soft)}.an-h b{font-family:var(--display);color:var(--accent-ink)}
+.an-h i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--ok)}
+.an-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.an-hz{display:flex;gap:4px;margin-left:8px}.an-gun{margin-left:auto;color:var(--muted);font-size:13px}
+@media(max-width:0){.x{}}
+.an-dekor{position:relative;height:540px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:linear-gradient(#fbfcfb,#eef3f0)}
+.an-dekor[hidden],.an-sahne[hidden]{display:none}
+.an-dekor.kurulum{background:linear-gradient(90deg,#eef3f0 0 34%,#e3e9e5 34% 100%)}
+.an-bina{position:absolute;width:15%;height:24%;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-top:12px solid var(--ink);border-radius:6px;display:grid;place-items:start center;text-align:center;padding:2px}.an-ak[data-ak^=g] small{display:none}.an-bina b{font-size:12px}.an-bina.p{border-style:dashed;border-top-style:solid;border-color:#7a8;background:#fbfdfc}
+.an-dekor.ofis{background:repeating-linear-gradient(90deg,#eef3f0 0 60px,#e8eeea 60px 61px)}
+.an-tit{position:absolute;left:14px;top:10px;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);z-index:4}
+.an-ban{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-4deg);z-index:6;background:var(--ok);color:#fff;font:700 28px var(--display);padding:10px 28px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.an-oval{position:absolute;left:50%;top:52%;width:34%;height:30%;transform:translate(-50%,-50%);background:#d9c7ad;border:3px solid #b89d78;border-radius:50%}
+.an-door{position:absolute;left:0;top:30%;height:50%;width:30px;background:#c9d5cf;border-right:3px solid #9fb0a7;writing-mode:vertical-rl;text-align:center;font-size:11px;color:var(--muted)}
+.an-sign{position:absolute;right:0;top:18%;width:150px;padding:8px;background:var(--ink);color:#fff;font-size:11.5px;border-radius:8px 0 0 8px}
+.an-desk{position:absolute;width:11%;height:14%;transform:translate(-50%,-50%);background:#d9c7ad;border:2px solid #b89d78;border-radius:8px;display:grid;place-items:start center}.an-desk span{font-size:11px;font-weight:600;color:#5b4a2f;padding-top:2px}.an-desk.mud{background:#c8d6e8;border-color:#7f97b5}
+.an-ak{position:absolute;width:0;height:0;z-index:3}
+.an-ak .an-m{position:absolute;left:-18px;top:-48px;width:36px;height:48px;overflow:visible}
+.an-ak small{position:absolute;left:-50px;top:2px;width:100px;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.8);border-radius:5px}
+.an-say{position:absolute;left:-40px;bottom:54px;width:80px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 4px;font-size:11px;box-shadow:var(--shadow)}.an-say[hidden]{display:none}
+.an-ak.yuru .an-m{animation:anz .35s ease-in-out infinite}.an-ak.yuru .b1{animation:anb .35s ease-in-out infinite}.an-ak.yuru .b2{animation:anb .35s ease-in-out infinite reverse}
+.an-ak .b1,.an-ak .b2{transform-box:fill-box;transform-origin:50% 0}
+.an-ev{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;max-width:140px;text-align:center}.an-ev svg.i{width:20px;height:20px;color:var(--accent)}.an-ev b{font-size:10.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-top:2px}
+
+.an-ad{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.an-hr{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface)}
+.an-hr>b{display:block;font-size:11.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-hr>span{display:flex;flex-wrap:wrap;gap:3px}
+.an-s{font-size:11px;padding:1px 5px;border-radius:5px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}.an-s.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.an-s.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:900px){.an-sahne{grid-template-columns:1fr}.an-g{grid-template-columns:repeat(2,1fr)}}
+
 /* Kabuk */
 .shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .side{position:sticky;top:calc(84px + env(safe-area-inset-top,0px));align-self:start;display:flex;flex-direction:column;gap:2px}
@@ -2110,9 +2177,10 @@ function menuHtml(){
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
   const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
-  return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{const [b,m]=hatSay(h.id);
+  return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{ if(sy==='anim'&&AN.ev) return anMenuHat(h,nav);
+      const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
-    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)
+    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('anim','play','Canlı akış','<span class="tag">film</span>')
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
     +(dAc?'<div class="sub">'+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
     +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
@@ -2729,6 +2797,219 @@ function uyTik(act,id,b,val){
   ciz();
 }
 
+/* IQFounder — Canlı akış verisi. Film, SABLON.adimlar'dan (mevcut adım yapısı) otomatik üretilir.
+   Bu dosya yalnız "hangi dış kurum/partner hangi adımda muhataptır" eşlemesini tutar. Dayanak: kaynaklar/mevzuat-uz/08-kurumlar.md, 05-evrak-madde-tablosu.md.
+   Resmî Özbekçe adlar lex.uz yazımıyla. g:'d' devlet, 'p' partner (platformun önerisi, mevzuattan gelmez). Eşlemesi olmayan adım yalnız kurucunun içinde döner. */
+const ANK={
+ pre:{ad:'Oʻzbekiston Respublikasi Prezidenti',k:'Prezident',g:'d'},
+ vm:{ad:'Oʻzbekiston Respublikasi Vazirlar Mahkamasi',k:'Vazirlar Mahkamasi',g:'d'},
+ hk:{ad:'Hukumat komissiyasi',k:'Hukumat komissiyasi',g:'d'},
+ kg:{ad:'Xalq deputatlari Kengashi',k:'Kengash',g:'d'},
+ hok:{ad:'Hokimlik va direksiya',k:'Hokimlik',g:'d'},
+ miit:{ad:'Investitsiyalar, sanoat va savdo vazirligi',k:'MIIT',g:'d'},
+ dab:{ad:'Davlat aktivlarini boshqarish agentligi',k:'Davlat aktivlari',g:'d'},
+ kad:{ad:'Kadastr agentligi',k:'Kadastr',g:'d'},
+ adl:{ad:'Adliya vazirligi',k:'Adliya',g:'d'},
+ sol:{ad:'Soliq qoʻmitasi',k:'Soliq',g:'d'},
+ dxm:{ad:'Davlat xizmatlari markazi (YIDXP)',k:'Davlat xizmatlari',g:'d'},
+ eko:{ad:'Ekologiya, atrof-muhitni muhofaza qilish va iqlim oʻzgarishi vazirligi',k:'Ekologiya',g:'d'},
+ qur:{ad:'Qurilish va uy-joy kommunal xoʻjaligi vazirligi',k:'Qurilish vazirligi',g:'d'},
+ ins:{ad:'Qurilish sohasida nazorat qilish inspeksiyasi',k:'Qurilish inspeksiyasi',g:'d'},
+ ene:{ad:'Energetika vazirligi · Hududiy elektr tarmoqlari AJ',k:'Elektr',g:'d'},
+ gaz:{ad:'Hududgaztaʼminot AJ',k:'Gaz',g:'d'},
+ su:{ad:'Oʻzsuvtaʼminot AJ',k:'Su',g:'d'},
+ kab:{ad:'Davlat qabul komissiyasi (üyeleri bulunamadı)',k:'Qabul komissiyasi',g:'d'},
+ not:{ad:'Notarius',k:'Noter',g:'p'},
+ ban:{ad:'Banka',k:'Banka',g:'p'},
+ sig:{ad:'Sigorta kuruluşu',k:'Sigorta',g:'p'},
+ pro:{ad:'Loyihalash byurosi (proje ve planlama bürosu)',k:'Proje bürosu',g:'p'},
+ har:{ad:'Geodeziya va kadastr firması (harita)',k:'Harita firması',g:'p'},
+ eks:{ad:'Ekspertiz ve etüt kuruluşu',k:'Ekspertiz',g:'p'},
+ yuk:{ad:'Pudratchi (yüklenici)',k:'Yüklenici',g:'p'},
+ den:{ad:'Nazorat firması (kontrollük)',k:'Denetim firması',g:'p'},
+ dan:{ad:'Hukuk, mali ve fizibilite danışmanı',k:'Danışman',g:'p'},
+ kat:{ad:'Ishtirokchi (katılımcı) firmalar',k:'Katılımcılar',g:'p'},
+ mah:{ad:'Mahalla ve arazi kullanıcıları',k:'Arazi kullanıcıları',g:'p'}
+};
+const ANE={ A1:['hok','miit'],A2:['adl','dxm'],A3:['sol','ban'],A4:['not'],D1:['kat'],D3:['dan'],B1:['hok','kad'],B2:['kad','mah'],D4:['har','kad'],
+ D5:['gaz','su','ene'],D6:['pro'],D7:['dan','ban'],E2:['ban'],B7:['mah','hok','kad','dab'],C1:['hok','miit'],C2:['hok'],C3:['vm','pre'],C6:['eks'],C7:['eko'],
+ C10:['pre','vm'],B6:['kad'],A6:['miit','hk'],A7:['hk','miit'],A8:['hk','miit'],A9:['miit','adl'],D8:['pro'],D9:['qur','eko','ene','gaz','su'],D10:['hok'],
+ D11:['pro','kad'],D12:['pro'],D13:['qur','eks'],D14:['ene','gaz','su'],E3:['ban'],E4:['ban','sig'],E5:['miit'],F1:['yuk'],F2:['yuk'],F3:['den'],F4:['yuk','den'],
+ F5:['ins'],F6:['kab','ins'],F7:['ene','gaz','su'],G1:['kat','dab','dxm'],E6:['kat'],G2:['kad'],G3:['den'],G4:['kab'],G6:['kat'] };
+/* IQFounder — Canlı akış: kurulumu baştan sona film gibi oynatır. Olaylar SABLON.adimlar/kapilar'dan üretilir (adım değişirse film değişir). */
+const AN={ev:null,e:0,play:false,hiz:2,timer:null,st:null};
+function anKur(){
+  const ev=[], bas={}, ay=1; let gun=0; const bit=new Set();
+  const S0=typeof SK0==='number'?SK0:1, gunOf=id=>{ const v=(typeof SIMV!=='undefined'&&SIMV[id])?SIMV[id][0]*S0*30:20; return Math.max(2,Math.round(v)); };
+  const MS0=SABLON.hatlar.flatMap(h=>SABLON.adimlar.filter(x=>x.hat===h.id).map(x=>x.id));
+  AN.sira=MS0;
+  // ---- Perde 1 (kurucu heyet) ve Perde 2 (kurucu firma): A1-A5 dekorlu sahneler ----
+  const GA=id=>SABLON.adimlar.find(x=>x.id===id), PD=['A1','A2','A3','A4','A5'];
+  const perdeVar=PD.every(GA);
+  if(perdeVar){
+    const bl=(id,i)=>(GA(id).belgeler[i]||GA(id).ad), kisi=ORNEK.kisiler, ad=k=>k.ad.replace(/^(\S+)\s+(\S)\S*$/,'$1 $2.');
+    const kf=(p,s,ms,cap,o)=>{ ev.push({t:'dk',perde:p,s,a:null,b:null,ms,cap,kf:o}); };
+    const O=(id,x,y,e)=>Object.assign({id,x,y,c:'#e5711f'},e||{});
+    // Perde 1
+    const orts=[['o1','Ortak 1',36,36],['o2','Ortak 2',50,33],['o3','Ortak 3',64,36]];
+    const hkK=kisi.find(k=>k.birimler.includes('Hukuk')), mud=kisi.find(k=>k.rol==='Kurucu yöneticisi');
+    const SG='Davlat xizmatlari markazi · Yagona portal (e-başvuru)';
+    const kapi=()=>orts.map((o,j)=>O(o[0],8,40+j*10,{ad:o[1]}));
+    const otur=(say)=>orts.map((o,j)=>O(o[0],o[2],o[3],{ad:o[1],say:say&&say[j]}));
+    const T='Perde 1 · Kurucu heyet (muassislar)';
+    bas.A1=ev.length;
+    kf(1,'A1',1800,`Perde 1 · Kurucu heyet · A1 · ${GA('A1').ad} — kurucular (muassislar) toplantıya geliyor`,{dk:'salon',tit:T,a:kapi(),e:[]});
+    kf(1,'A1',1900,`A1 · Ta'sis yig'ilishi: firma adı, adres, ustav fondu ve rol dağılımı konuşuluyor (${bl('A1',1)})`,{dk:'salon',tit:T,a:otur(['Firma adı?','Ustav fondu?','Roller?']),e:[{id:'e1',x:50,y:50,ad:bl('A1',1)}]});
+    kf(1,'A1',1900,`A1 · Oylama: ustav onaylanıyor, direktör seçiliyor — ${bl('A1',0)}`,{dk:'salon',tit:T,a:otur(['✓ Ustav','✓ Direktör','✓ Kabul']),e:[{id:'e1',x:50,y:50,ad:bl('A1',0)}]});
+    ev.push({s:'A1',t:'bitti',perde:1,a:null,b:null,ms:600,cap:`A1 tamam: ${MOTOR.ART[GA('A1').cikti]||GA('A1').cikti}`,gun:gunOf('A1')}); bit.add('A1');
+    bas.A2=ev.length;
+    kf(1,'A2',2000,`A2 · ${GA('A2').ad} — kurucular ustav ve ta'sis shartnomasini imzalıyor`,{dk:'salon',tit:T,a:otur(['✍ İmza','✍ İmza','✍ İmza']),e:[{id:'e1',x:46,y:50,ad:bl('A2',0)},{id:'e2',x:56,y:50,ad:"Ta'sis shartnomasi"}]});
+    kf(1,'A2',2100,`A2 · Bir kurucu e-başvuruyu yapıyor: ustav ve ta'sis hujjatları, ERI imzası, harç (Davlat xizmatlari markazi / Yagona portal)`,{dk:'salon',tit:T,sign:SG,a:[O('o1',80,58,{ad:'Ortak 1'}),O('o2',50,33,{ad:'Ortak 2'}),O('o3',64,36,{ad:'Ortak 3'})],e:[{id:'e1',x:80,y:40,ad:'Tescil başvurusu (ERI imzalı)'}]});
+    kf(1,'A2',2100,`A2 · Tescil en çok 30 dakikada tamam: Davlat roʻyxatidan oʻtkazilganligi toʻgʻrisidagi guvohnoma — şirket kuruldu`,{dk:'salon',tit:T,sign:SG,ban:'Şirket kuruldu',a:otur(['🎉','🎉','🎉']),e:[{id:'e1',x:50,y:52,ad:'Davlat roʻyxatidan oʻtkazilganligi toʻgʻrisidagi guvohnoma'}]});
+    ev.push({s:'A2',t:'bitti',perde:1,a:null,b:null,ms:600,cap:`A2 tamam: ${MOTOR.ART[GA('A2').cikti]||GA('A2').cikti}`,gun:gunOf('A2')}); bit.add('A2');
+    // Perde 2
+    const pers=kisi.filter(k=>k.birimler.length&&k.rol!=='Danışman'&&k.rol!=='Kurucu yöneticisi');
+    const dk=[['Şirket YK',82,40],['Hukuk',18,40],['Mali',34,40],['Muhasebe',50,40],['İK',66,40],['Arazi',18,70],['Planlama',34,70],['Harita',50,70],['Fen işleri',66,70],['Satış',82,70]];
+    const masa=b=>dk.find(d=>d[0]===b)||dk[0];
+    const mk=(k,i,dur)=>{ const m=masa(k.birimler[0]); return dur==='kapi'?O('p'+k.id,6,34+i*6,{ad:ad(k),c:'#1c8757'}):O('p'+k.id,m[1],m[2]+9,{ad:ad(k),c:'#1c8757'}); };
+    const mudP=(x,y,say)=>O('mud',x,y,{ad:'Kurulum yöneticisi',c:'#14201c',say});
+    const base=(extra)=>Object.assign({dk:'ofis',tit:'Perde 2 · Kurucu firma',desks:dk.map(d=>d[0]==='Satış'?['Satış · Devir',d[1],d[2]]:d)},extra);
+    bas.A3=ev.length;
+    kf(2,'A3',1900,`Perde 2 · Kurucu firma — şirket kuruldu, kurulum yöneticisi göreve başlıyor`,base({a:[mudP(50,24)],e:[]}));
+    kf(2,'A3',2100,`Yönetici personeli işe alıyor: ${pers.length} kişi kapıdan giriyor`,base({a:[mudP(50,24,'Hoş geldiniz'),...pers.map((k,i)=>mk(k,i,'kapi'))],e:[]}));
+    kf(2,'A3',2600,`Yönetici personeli birimlere yerleştiriyor: ${[...new Set(pers.map(k=>k.birimler[0]))].join(', ')}`,base({a:[mudP(50,24),...pers.map(k=>mk(k,0,'masa'))],e:[]}));
+    const ml=masa('Mali'), hu=masa('Hukuk'), yk=masa('Şirket YK');
+    const bel=(id,m)=>GA(id).belgeler.map((b,i)=>({id:'e'+id+i,x:m[1]-8+i*8,y:m[2]-9-(i%2)*7,ad:b}));
+    const tum=(say)=>[mudP(50,24,say),...pers.map(k=>mk(k,0,'masa'))];
+    kf(2,'A3',2100,`A3 · ${GA('A3').ad} — Mali birimi hazırlıyor`,base({a:tum(),e:bel('A3',ml)}));
+    ev.push({s:'A3',t:'bitti',perde:2,a:null,b:null,ms:500,cap:`A3 tamam: ${MOTOR.ART[GA('A3').cikti]||GA('A3').cikti}`,gun:gunOf('A3')}); bit.add('A3');
+    bas.A4=ev.length;
+    kf(2,'A4',2100,`A4 · ${GA('A4').ad} — Hukuk birimi hazırlıyor (muhatap: ${GA('A4').muhatap})`,base({a:tum(),e:bel('A4',hu)}));
+    ev.push({s:'A4',t:'bitti',perde:2,a:null,b:null,ms:500,cap:`A4 tamam: ${MOTOR.ART[GA('A4').cikti]||GA('A4').cikti}`,gun:gunOf('A4')}); bit.add('A4');
+    bas.A5=ev.length;
+    kf(2,'A5',2100,`A5 · ${GA('A5').ad} — Şirket YK karar veriyor`,base({a:tum('✓ Onay'),e:bel('A5',yk)}));
+    kf(2,'A5',2000,`Birimler tamam: kurulum işlemleri başlıyor`,base({ban:'Birimler tamam',a:tum('Kuruluma başlıyoruz'),e:[]}));
+    ev.push({s:'A5',t:'bitti',perde:2,a:null,b:null,ms:500,cap:`A5 tamam: ${MOTOR.ART[GA('A5').cikti]||GA('A5').cikti}`,gun:gunOf('A5')}); bit.add('A5');
+  }
+  const MS=MS0.filter(id=>!bit.has(id));
+  MS.forEach(id=>{
+    const a=SABLON.adimlar.find(x=>x.id===id); if(!a)return;
+    const eks=(a.onkosul||[]).filter(x=>!bit.has(x)), not=eks.length?` · önkoşul: ${eks.join(', ')} (sonraki sahnede tamamlanır)`:'';
+    const ks=(ANE[id]||[]).slice(0,4), g=gunOf(id), pay=Math.max(1,Math.round(g/Math.max(1,ks.length)));
+    bas[id]=ev.length;
+    const b=a.belgeler[0]||a.ad, cikti=MOTOR.ART[a.cikti]||a.cikti, hat=SABLON.hatlar.find(h=>h.id===a.hat);
+    const kisi=ORNEK.kisiler.find(k=>k.birimler.includes(a.birim)), wad=kisi?kisi.ad.replace(/^(\S+)\s+(\S)\S*$/,'$1 $2.'):a.birim;
+    const PS={1:[[74,46]],2:[[62,30],[84,58]],3:[[60,26],[83,26],[72,66]],4:[[60,26],[83,26],[60,68],[83,68]]}[ks.length]||[];
+    const bin=ks.map((k,i)=>({id:k,x:PS[i][0],y:PS[i][1],ad:ANK[k].k,p:ANK[k].g==='p',tam:ANK[k].ad}));
+    const tit=`Perde 3 · Kurulum · ${a.hat} ${hat?hat.kisa:''}`;
+    const O2=(id2,x,y,e)=>Object.assign({id:id2,x,y,c:'#e5711f'},e||{});
+    const mud=(say)=>O2('mud',16,30,{ad:'Kurulum yöneticisi',c:'#14201c',say});
+    const wk=(x,y,say)=>O2('w',x,y,{ad:wad+' · '+a.birim,c:'#1c8757',say});
+    const gor=(say)=>bin.map(n=>O2('g'+n.id,n.x,n.y+9,{ad:ANK[n.id].k,c:n.p?'#7a8':'#14201c',say:say===n.id?'inceliyor':''}));
+    const F=(o)=>Object.assign({dk:'kurulum',tit,desks:[[a.birim,12,68]],bin},o);
+    const kf3=(t,ms,cap,o,x)=>ev.push(Object.assign({s:id,t,perde:3,a:null,b:null,ms,cap,kf:F(o)},x||{}));
+    kf3('gorev',1900,`Sahne ${MS0.indexOf(id)+1}/${MS0.length} · ${id} · ${a.ad} — yönetici ${a.birim} birimine görevi verdi${not}`,{a:[mud('Görev: '+id),wk(16,74),...gor()],e:[{id:'e',x:16,y:52,ad:'Görev emri '+id}]});
+    kf3('hazir',1800,`${a.birim} hazırlıyor: ${b}`,{a:[mud(),wk(16,74,'Hazırlıyorum'),...gor()],e:[{id:'e',x:12,y:60,ad:b}]});
+    ks.forEach((k,i)=>{ const n=bin[i], son=i===ks.length-1;
+      kf3('git',2300,`${b} → ${ANK[k].ad}`,{a:[mud(),wk(n.x-12,n.y+9),...gor()],e:[{id:'e',x:n.x-12,y:n.y-3,ad:b}]});
+      kf3('bekle',1600,`${ANK[k].k} inceliyor (${pay} gün)`,{a:[mud(),wk(n.x-12,n.y+9,'Bekliyorum'),...gor(k)],e:[{id:'e',x:n.x,y:n.y+2,ad:b}]},{k,gun:pay});
+      kf3('don',2300,`${ANK[k].k} → ${a.birim}: ${son?cikti:'görüş ve imza'}`,{a:[mud(),wk(16,74),...gor()],e:[{id:'e',x:16,y:63,ad:son?cikti:'Görüş ve imza'}]},{k});
+    });
+    kf3('onay',2000,`${a.birim} → Yönetici: onaya gönderildi · ${cikti}`,{a:[mud('✓ Onay'),wk(24,40),...gor()],e:[{id:'e',x:24,y:31,ad:cikti}]});
+    ev.push({s:id,t:'bitti',perde:3,a:null,b:null,ms:600,cap:`${id} tamam: ${cikti}`,gun:ks.length?0:g});
+    bit.add(id);
+    SABLON.kapilar.forEach(k=>{ if(!bit.has(k.id)&&k.onkosul.length&&k.onkosul.every(x=>bit.has(x))&&k.onkosul.includes(id)){ bit.add(k.id); kf3('kapi',1700,`Kapı ${k.id} açıldı: ${k.ad} · kanıt: ${k.kanit}`,{ban:'Kapı '+k.id+' açıldı',a:[mud('✓'),wk(24,40),...gor()],e:[]},{kapi:k.id}); } });
+  });
+  AN.ev=ev; AN.bas=bas; AN.e=0; anSifir();
+}
+function anSifir(){ AN.st={bitti:new Set(),kapi:new Set(),say:{},top:{},gun:0,perde:0,kf:null,cap:'Oynat\'a basın: kurulum ilk adımdan işletmeye kadar canlı izlenir.'}; }
+function anUygula(ev){ const s=AN.st; if(ev.perde){ s.perde=ev.perde; if(ev.kf) s.kf=ev.kf; } else s.perde=0;
+  if(ev.t==='bekle'){ s.say[ev.k]=(s.say[ev.k]||0)+1; s.top[ev.k]=(s.top[ev.k]||0)+ev.gun; s.gun+=ev.gun; }
+  if(ev.t==='don') s.say[ev.k]=Math.max(0,(s.say[ev.k]||1)-1);
+  if(ev.t==='bitti'){ s.bitti.add(ev.s); s.gun+=ev.gun; }
+  if(ev.t==='kapi') s.kapi.add(ev.kapi);
+  s.cap=ev.cap; }
+function anAdim(){ const ev=AN.ev[Math.min(AN.e,AN.ev.length-1)]; return ev?ev.s:AN.sira[0]; }
+function anSayfa(){
+  if(!AN.ev) anKur();
+  const kd=Object.keys(ANK).filter(k=>ANK[k].g==='d'), kp=Object.keys(ANK).filter(k=>ANK[k].g==='p');
+  const br=[...new Set(SABLON.adimlar.map(a=>a.birim))];
+  const kut=k=>`<div class="an-k ${ANK[k].g==='p'?'p':''}" data-an="k:${k}" title="${esc(ANK[k].ad)}"><b>${esc(ANK[k].k)}</b><i></i><span class="an-c num"></span></div>`;
+  const hatlar=SABLON.hatlar.filter(h=>SABLON.adimlar.some(a=>a.hat===h.id));
+  return `<div class="an">
+  <div class="page-h"><div class="ico">${ic('play')}</div><div><h1>Canlı akış</h1><p class="sub">Kurulum, mevcut adımlardan film gibi oynatılır: birim evrakı hazırlar, ilgili kuruma götürür, yanıtla döner, yönetici onaylar.</p></div></div>
+  <div class="an-dekor" id="an-dekor" hidden><div class="an-tit" id="an-tit"></div><div class="an-ban" id="an-ban" hidden></div><div class="an-sgn" id="an-sgn" hidden></div><div class="an-fur" id="an-fur"></div><div class="an-act" id="an-act"></div></div>
+  <div class="an-sahne" id="an-sahne">
+   <div class="an-sol"><h4>Kendi birimlerimiz</h4><div class="an-y" data-an="yon"><b>Kurulum yöneticisi</b><i>görev verir, onaylar</i></div>${br.map(b=>`<div class="an-b" data-an="b:${esc(b)}"><b>${esc(b)}</b><span class="an-c num"></span></div>`).join('')}</div>
+   <div class="an-sag"><h4>Devlet kurumları (${kd.length})</h4><div class="an-g">${kd.map(kut).join('')}</div><h4>Partnerler · öneri (${kp.length})</h4><div class="an-g">${kp.map(kut).join('')}</div></div>
+   <div class="an-zarf" id="an-zarf" aria-hidden="true"><div class="an-et"><small></small><b></b></div><svg class="an-m" viewBox="0 0 36 48"><circle cx="18" cy="9" r="7" fill="#f2c9a0" stroke="#14201c" stroke-width="1.6"/><path d="M10 8c0-6 16-6 16 0" fill="#14201c"/><rect x="9" y="17" width="18" height="17" rx="5" fill="#e5711f" stroke="#14201c" stroke-width="1.6"/><g class="an-bacak"><path class="b1" d="M14 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/><path class="b2" d="M22 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/></g><path d="M27 21l6 6" stroke="#e5711f" stroke-width="4" stroke-linecap="round"/><rect x="29" y="23" width="7" height="9" rx="1" fill="#fff" stroke="#14201c" stroke-width="1.3"/></svg></div>
+  </div>
+  <div class="an-alt"><div class="an-cap" id="an-cap" role="status"></div>
+   <div class="an-hat" id="an-hat">${hatlar.map(h=>{ const ids=SABLON.adimlar.filter(a=>a.hat===h.id).map(a=>a.id); return `<button class="an-h" data-act="anatla" data-id="${ids[0]}" data-h="${h.id}"><b>${h.id}</b> ${esc(h.kisa)} <small class="num"></small><i></i></button>`; }).join('')}</div>
+   <div class="an-ad" id="an-ad">${hatlar.map(h=>`<div class="an-hr"><b>${h.id} ${esc(h.kisa)}</b><span>${SABLON.adimlar.filter(a=>a.hat===h.id).map(a=>`<button class="an-s" data-act="anatla" data-id="${a.id}" data-an="s:${a.id}" title="${esc(a.ad)}">${a.id}</button>`).join('')}</span></div>`).join('')}</div>
+   <div class="an-ctl"><button class="btn sm" data-act="anbasa" aria-label="Başa sar">${ic('chev')}Başa</button><button class="btn pri sm" data-act="anoynat" id="an-oyn">Oynat</button><button class="btn sm" data-act="ansonra">Sonraki adım</button>
+    <span class="an-hz">${[1,2,4,8].map(h=>`<button class="chip ${AN.hiz===h?'on':''}" data-act="anhiz" data-id="${h}">×${h}</button>`).join('')}</span>
+    <span class="an-gun num" id="an-gun"></span></div></div>
+  <p class="uynot">Kurumlar ve evraklar 08-kurumlar ve 05-evrak-madde-tablosu kaynaklarından. Partnerler platformun önerisidir, mevzuattan gelmez. Süreler örnek simülasyon takvimidir.</p></div>`;
+}
+const anEl=k=>document.querySelector(`[data-an="${CSS.escape?k.replace(/"/g,'\\"'):k}"]`);
+function anMerkez(k){ const e=anEl(k), sh=document.getElementById('an-sahne'); if(!e||!sh)return null; const r=e.getBoundingClientRect(), s=sh.getBoundingClientRect(); return {x:r.left-s.left+r.width/2-18,y:r.top-s.top+r.height/2-24}; }
+function anCiz(ev,anim){
+  const sh=document.getElementById('an-sahne'); if(!sh)return; const s=AN.st;
+  const dkEl=document.getElementById('an-dekor'), pr=!!s.perde;
+  dkEl.hidden=!pr; sh.hidden=pr; if(pr&&s.kf) anDekor(s.kf,ev&&ev.ms?ev.ms:600,anim);
+  document.querySelectorAll('.an [data-an]').forEach(el=>el.classList.remove('hot'));
+  Object.keys(ANK).forEach(k=>{ const el=anEl('k:'+k); if(!el)return; const n=s.say[k]||0, t=s.top[k]||0; el.querySelector('.an-c').textContent=n?n:''; el.querySelector('i').style.width=Math.min(100,t*1.1)+'%'; el.classList.toggle('dar',t>=60); });
+  if(ev&&ev.a){ [ev.a,ev.b].forEach(k=>{ const el=anEl(k); if(el) el.classList.add('hot'); }); const z=document.getElementById('an-zarf'), A=anMerkez(ev.a), B=anMerkez(ev.b);
+    if(z&&A&&B){ z.style.transition='none'; z.style.transform=`translate(${A.x}px,${A.y}px)`; if(anim&&ev.a!==ev.b){ void z.offsetWidth; z.style.transition=`transform ${ev.ms/AN.hiz*.9}ms ease-in-out`; z.style.transform=`translate(${B.x}px,${B.y}px)`; } z.style.opacity=ev.t==='bitti'||ev.t==='kapi'?'0':'1'; z.classList.toggle('yuru',!!anim&&ev.a!==ev.b); z.classList.toggle('sol',B.x<A.x); const kk=ORNEK.kisiler.find(x=>x.birimler.includes(ev.kim)), et=z.querySelector('.an-et'); et.querySelector('b').textContent=ev.evr||''; et.querySelector('small').textContent=ev.kim==='yon'?'Kerem A.':(kk?kk.ad.replace(/^(\S+)\s+(\S)\S*$/,'$1 $2.'):ev.kim); } }
+  const cap=document.getElementById('an-cap'); if(cap){ cap.textContent=s.cap; cap.classList.toggle('kapi',!!(ev&&ev.t==='kapi')); }
+  const a=anAdim(), A0=SABLON.adimlar.find(x=>x.id===a);
+  document.querySelectorAll('#an-hat .an-h').forEach(b=>{ const ids=SABLON.adimlar.filter(x=>x.hat===b.dataset.h).map(x=>x.id), d=ids.filter(x=>s.bitti.has(x)).length; b.querySelector('i').style.width=(100*d/ids.length)+'%'; b.querySelector('small').textContent=d+'/'+ids.length; b.classList.toggle('on',A0&&A0.hat===b.dataset.h); });
+  document.querySelectorAll('.an-s').forEach(b=>{ b.classList.toggle('ok',s.bitti.has(b.dataset.id)); b.classList.toggle('on',b.dataset.id===a); });
+  anMenuCiz();
+  const g=document.getElementById('an-gun'); if(g) g.textContent=`Gün ${s.gun} · ${s.bitti.size}/${SABLON.adimlar.length} adım · ${s.kapi.size}/${SABLON.kapilar.length} kapı`;
+  const o=document.getElementById('an-oyn'); if(o) o.textContent=AN.play?'Durdur':(AN.e>=AN.ev.length?'Yeniden':'Oynat');
+}
+function anAdimla(){ clearTimeout(AN.timer); if(!AN.play||ui.sayfa!=='anim')return;
+  if(AN.e>=AN.ev.length){ AN.play=false; AN.st.cap='Kurulum tamam: bölge işletmeye hazır. Kırmızı çerçeveli kurumlar en çok bekletenlerdir.'; anCiz(null); return; }
+  const ev=AN.ev[AN.e]; anUygula(ev); AN.e++; anCiz(ev,true); AN.timer=setTimeout(anAdimla,ev.ms/AN.hiz); }
+function anAtla(id){ clearTimeout(AN.timer); anSifir(); AN.e=0; const hedef=AN.bas[id]||0; while(AN.e<hedef){ anUygula(AN.ev[AN.e]); AN.e++; } AN.st.cap=`${id} adımından devam: oynat`; anCiz(null); }
+function anOlay(act,id){
+  if(act==='anoynat'){ if(AN.e>=AN.ev.length){ anSifir(); AN.e=0; } AN.play=!AN.play; anCiz(null); if(AN.play) anAdimla(); return true; }
+  if(act==='anbasa'){ AN.play=false; anSifir(); AN.e=0; anCiz(null); return true; }
+  if(act==='anhiz'){ AN.hiz=+id; document.querySelectorAll('.an-hz .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id)); return true; }
+  if(act==='anatla'){ anAtla(id); return true; }
+  if(act==='ansonra'){ const s=anAdim(), ids=AN.sira, i=ids.indexOf(s); const n=ids[Math.min(ids.length-1,(AN.e>0&&AN.ev[AN.e-1].t==='bitti'||AN.e===0)?i+(AN.e===0?0:1):i+1)]; AN.play=false; anAtla(ids[Math.min(ids.length-1,i+1)]); return true; }
+  return false; }
+function anSonCiz(){ if(ui.sayfa==='anim') requestAnimationFrame(()=>anCiz(AN.e>0?AN.ev[AN.e-1]:null,false)); }
+
+function anKisiSvg(c){ return `<svg class="an-m" viewBox="0 0 36 48"><circle cx="18" cy="9" r="7" fill="#f2c9a0" stroke="#14201c" stroke-width="1.6"/><path d="M10 8c0-6 16-6 16 0" fill="#14201c"/><rect x="9" y="17" width="18" height="17" rx="5" fill="${c}" stroke="#14201c" stroke-width="1.6"/><path class="b1" d="M14 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/><path class="b2" d="M22 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/></svg>`; }
+function anDekor(kf,ms,anim){
+  const D=document.getElementById('an-dekor'), F=document.getElementById('an-fur'), A=document.getElementById('an-act'); if(!D)return;
+  const tr=anim?`left ${ms/AN.hiz*.85}ms ease-in-out,top ${ms/AN.hiz*.85}ms ease-in-out`:'none';
+  const sig=kf.dk+'|'+(kf.sign||'')+'|'+(kf.desks?kf.desks.map(d=>d[0]).join():'')+'|'+(kf.bin?kf.bin.map(d=>d.id).join():'');
+  if(F.dataset.sig!==sig){ F.dataset.sig=sig; D.className='an-dekor '+kf.dk;
+    F.innerHTML=kf.dk==='salon'?`<div class="an-door">Giriş</div><div class="an-oval"></div>${kf.sign?`<div class="an-sign">${esc(kf.sign)}</div>`:''}`:(kf.desks||[]).map(d=>`<div class="an-desk" style="left:${d[1]}%;top:${d[2]}%"><span>${esc(d[0])}</span></div>`).join('')+(kf.dk==='kurulum'?'<div class="an-desk mud" style="left:12%;top:30%"><span>Genel müdür</span></div><div class="an-yol"></div>':'<div class="an-desk mud" style="left:50%;top:14%"><span>Genel müdür</span></div>')+(kf.bin||[]).map(n=>`<div class="an-bina ${n.p?'p':''}" style="left:${n.x}%;top:${n.y}%" title="${esc(n.tam)}"><b>${esc(n.ad)}</b></div>`).join(''); }
+  document.getElementById('an-tit').textContent=kf.tit||'';
+  const ban=document.getElementById('an-ban'); ban.hidden=!kf.ban; ban.textContent=kf.ban||'';
+  const mk=(cls,id,html)=>{ let el=A.querySelector(`[data-ak="${id}"]`); if(!el){ el=document.createElement('div'); el.className=cls; el.dataset.ak=id; el.innerHTML=html; el.style.transition='none'; A.appendChild(el); } return el; };
+  const ids=new Set();
+  (kf.a||[]).forEach(o=>{ ids.add(o.id); const yeni=!A.querySelector(`[data-ak="${o.id}"]`); const el=mk('an-ak',o.id,`${anKisiSvg(o.c)}<small></small><span class="an-say"></span>`);
+    const x0=parseFloat(el.style.left)||0; el.style.transition=yeni||!anim?'none':tr; el.style.left=o.x+'%'; el.style.top=o.y+'%';
+    el.querySelector('small').textContent=o.ad||''; const sy=el.querySelector('.an-say'); sy.textContent=o.say||''; sy.hidden=!o.say;
+    const m=el.querySelector('.an-m'); m.style.transform=(o.x<x0)?'scaleX(-1)':''; el.classList.toggle('yuru',!!anim&&!yeni&&Math.abs(o.x-x0)+0>0.5);
+    if(anim) setTimeout(()=>el.classList.remove('yuru'),ms/AN.hiz); });
+  (kf.e||[]).forEach(o=>{ ids.add(o.id); const yeni=!A.querySelector(`[data-ak="${o.id}"]`); const el=mk('an-ev',o.id,`${ic('file')}<b></b>`); el.style.transition=yeni||!anim?'none':tr; el.style.left=o.x+'%'; el.style.top=o.y+'%'; el.querySelector('b').textContent=o.ad; });
+  A.querySelectorAll('[data-ak]').forEach(el=>{ if(!ids.has(el.dataset.ak)) el.remove(); });
+}
+
+function anMenuHat(h,nav){
+  const st=AN.st, ids=SABLON.adimlar.filter(a=>a.hat===h.id), cur=anAdim(), A0=SABLON.adimlar.find(x=>x.id===cur), aktif=A0&&A0.hat===h.id, d=ids.filter(a=>st.bitti.has(a.id)).length;
+  const hd=`<button class="nav ${aktif?'on':''}" data-act="anatla" data-id="${ids[0]?ids[0].id:''}">${ic(h.ikon)}<span class="t"><span class="k">${h.id}</span> ${esc(h.kisa)}</span><span class="c num">${d}/${ids.length}</span></button>`;
+  return hd+(aktif?`<div class="an-ms">${ids.map(a=>`<button class="an-st ${st.bitti.has(a.id)?'ok':''} ${a.id===cur&&!st.bitti.has(a.id)?'on':''}" data-act="anatla" data-id="${a.id}" title="${esc(a.ad)}"><span class="k">${a.id}</span><span>${esc(a.ad)}</span></button>`).join('')}</div>`:'');
+}
+function anMenuCiz(){ const sd=document.getElementById('side'); if(!sd||ui.sayfa!=='anim')return; sd.innerHTML=menuHtml(); const o=sd.querySelector('.an-st.on'); if(o&&o.scrollIntoView) o.scrollIntoView({block:'nearest'}); }
+
 /* gen3.py üretir: iqostim/yan-yana/gen3.py. Elle değiştirmeyin. */
 const BKV=[{"k": "A", "ad": "Kurucu", "rows": [{"l": {"id": "A1", "ad": "Kurucu yapı: heyet veya kurucu şirket kararı", "alt": "Kurucu ortaklar · Hokimlik, bakanlık, ortaklar · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Heyete temsilci verir", "who": ["Hokimlik", "Bakanlık"], "alt": "Dayanak: Öneri", "tey": true}}, {"l": {"id": "A2", "ad": "Şirketin kurulması (yönetim şirketi)", "alt": "Hukuk · Devlet tescil makamı · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Devlet tescil makamı tescil eder", "who": ["Diğer kurum"], "alt": "Dayanak: m.25; usul", "tey": true}}, {"l": {"id": "A3", "ad": "Vergi, banka, sermaye", "alt": "Mali · Vergi dairesi, banka · 3 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Vergi ve banka işi özel. Devlet adımı yok.", "tr": {"ad": "Vergi, banka, sermaye", "muh": "Vergi dairesi, banka", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "A4", "ad": "Yetkililer", "alt": "Hukuk · Noter · 3 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Şirket içi yetki. Devlet işlem yapmaz.", "tr": {"ad": "Yetkililer", "muh": "Noter", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "A5", "ad": "Proje kararı ve bütçe", "alt": "Şirket YK · Şirket YK · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Şirket içi karar. Teklifte iş planı olarak girer (C1).", "tr": {"ad": "Proje kararı ve bütçe", "muh": "Şirket YK", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "A6", "ad": "Yatırım anlaşması hazırlama", "alt": "Hukuk · MIIT · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Taslağı alır, şartları görüşür", "who": ["Bakanlık"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "A7", "ad": "Anlaşma imzası", "alt": "Şirket YK · MIIT · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Anlaşmayı imzalar", "who": ["Bakanlık"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "A8", "ad": "Yönetim şirketi statüsü", "alt": "Hukuk · MIIT, Hükümet · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Hükümet kararı ve statü yazısı verir", "who": ["Bakanlık", "Bakanlar Kurulu"], "alt": "Süre: usul teyit · Dayanak: m.14, m.25", "tey": true}}, {"l": {"id": "A9", "ad": "Yönetim şirketi organları ve bölge müdürlüğü", "alt": "Şirket YK · Yetkili devlet organı · 3 evrak", "tey": false}, "r": {"id": "", "ad": "Bildirimi alır, yönetim şirketini koordine ve denetler", "who": ["Bakanlık"], "alt": "Süre: sürekli · Dayanak: m.25", "tey": false}}]}, {"k": "B", "ad": "Arazi", "rows": [{"l": {"id": "B1", "ad": "Aday alan ve ön değerlendirme", "alt": "Planlama · Şirket YK · 3 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Kurucunun iç çalışması.", "tr": {"ad": "Aday alan ve ön değerlendirme", "muh": "Şirket YK", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "B2", "ad": "Arazi ve kullanıcı tespiti", "alt": "Arazi · Kadastro · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Kadastro kayıt örneği ve arazi kullanıcı listesini verir", "who": ["Kadastro"], "alt": "Dayanak: m.21", "tey": false}}, {"l": {"id": "B7", "ad": "Arazi kullanıcı muvafakati ve devlet arazisi", "alt": "Arazi · Hokimlik, kadastro · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Devlet arazisini gösterir, kadastro planını verir", "who": ["Hokimlik", "Kadastro"], "alt": "Dayanak: m.7, m.21", "tey": false}}, {"l": {"id": "B6", "ad": "Sınır ve kadastro kaydı", "alt": "Harita · Kadastro · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Sınırı kadastroya işler", "who": ["Kadastro"], "alt": "Dayanak: m.21", "tey": false}}]}, {"k": "C", "ad": "İzinler", "rows": [{"l": {"id": "C1", "ad": "Bölge teklif dosyası (m.21 paketi)", "alt": "Planlama · Hokimlik, MIIT · 4 evrak", "tey": false}, "r": {"id": "", "ad": "Teklif sahibi olarak dosyayı alır", "who": ["Hokimlik"], "alt": "Dayanak: m.20, m.21", "tey": false}}, {"l": {"id": "C2", "ad": "Hokimlik görüşü ve önericilik", "alt": "Hukuk · Hokimlik · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Öneri yazısıyla teklifi verir", "who": ["Hokimlik"], "alt": "Süre: süre teyit · Dayanak: m.20", "tey": true}}, {"l": {"id": "C3", "ad": "Bakanlar Kurulu incelemesi (30 gün) ve Cumhurbaşkanlığına iletim", "alt": "Hukuk · Bakanlar Kurulu, Cumhurbaşkanlığı İdaresi · 2 evrak", "tey": false}, "r": {"id": "", "ad": "İnceler, uygunsa Cumhurbaşkanlığı İdaresi’ne iletir", "who": ["Bakanlar Kurulu"], "alt": "Süre: 30 gün · Dayanak: m.20", "tey": false}}, {"l": {"id": "C6", "ad": "Gözlemsel jeolojik etüt", "alt": "Planlama · Etüt firması · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Değerlendiren kurum teyit bekliyor", "who": [], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "C7", "ad": "ÇED", "alt": "Planlama · Çevre il müdürlüğü · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Çevre il müdürlüğü karar verir", "who": ["Diğer kurum"], "alt": "Süre: süre teyit · Dayanak: teyit", "tey": true}}, {"l": {"id": "C10", "bos": {"sec": "yok", "ng": "Kurucu karar çıkana kadar bekler. Eksik istenirse C1 dosyasını tamamlar.", "tr": null}}, "r": {"id": "", "ad": "Cumhurbaşkanı kararı verir (en çok 30 yıl), Bakanlar Kurulu işletme kararı alır", "who": ["Cumhurbaşkanı", "Bakanlar Kurulu"], "alt": "Süre: kanunda yok · Dayanak: m.20–22", "tey": false}}]}, {"k": "D", "ad": "Planlama", "rows": [{"l": {"id": "D0", "ad": "Tahsis ve fiyat ilkeleri taslağı", "alt": "Şirket YK · Şirket YK · 1 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Kurucunun iç ilkesi. Devlet onaylamaz.", "tr": {"ad": "Tahsis ve fiyat ilkeleri taslağı", "muh": "Şirket YK", "day": "Kanun m.15, m.18; Uyg. Yön. m.23(2). Taslağın erkene alınması: öneri", "not": "4562 m.15: arsa satışı yönetim kurulu yetkisinde, müteşebbis heyet ilkeleriyle ve şeffaf yapılır; Bakanlığa bilgi verilir. m.18: tahsis edilen arsa amaç dışı kullanılamaz, borç bitmeden ve üretime geçmeden satılamaz (tapuya şerh). Uyg. Yön. m.23(2): tahsis ve satış ilkeleri yönetim kuruluna devredilemez.", "oner": "Yönetim şirketi parsel tahsis ve kira ilkelerini yazılı belirler, yetkili organa bildirir.", "tey": false, "law": true}}}}, {"l": {"id": "D1", "ad": "Ön talep formu ve ön tahsis", "alt": "Satış · Şirket YK · 2 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Yatırımcı talebini kurucu toplar.", "tr": {"ad": "Ön talep formu ve ön tahsis", "muh": "Şirket YK", "day": "YSY Ek-2; Uyg. Yön. m.54/A (06.11.2026 değişikliği, metin teyit bekliyor)", "not": "Yer Seçimi Yön. Ek-2 yatırımcı ön talep formu: firma, sermaye, sektör, istenen arazi, istihdam, enerji ve su tüketimi, sabit yatırım. Bölgeye talep olduğunu gösterir. Uyg. Yön. m.54/A metni okunamadı.", "oner": "Yönetim şirketi ön talep formlarını toplar; teklif dosyasındaki iş planına talep kanıtı olarak eklenir. Bakanlık dosyada arar.", "tey": true, "law": true}}}}, {"l": {"id": "D2", "ad": "Tür ve büyüklük", "alt": "Planlama · Şirket YK · 1 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Karar teklifte görülür (C1). Ayrı devlet adımı yok.", "tr": {"ad": "Tür ve büyüklük", "muh": "Şirket YK", "day": "Kanun m.3", "not": "4562 m.3: OSB türleri tanımlıdır (karma, ihtisas: aynı sektör grubu).", "oner": "Bölge türü ve uzmanlaşma teklif dosyasında yazılır (ZRU-604 m.9, m.21); bakanlık türü teyit eder.", "tey": false, "law": true}}}}, {"l": {"id": "D3", "ad": "Ön fizibilite", "alt": "Planlama · Danışman · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Kurucunun iç değerlendirmesi.", "tr": {"ad": "Ön fizibilite", "muh": "Danışman", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "D4", "ad": "Halihazır harita ve kadastro", "alt": "Harita · Kadastro · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Kadastro halihazır haritayı verir", "who": ["Kadastro"], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "D5", "ad": "Altyapı ihtiyacı ve ön görüşler", "alt": "Planlama · Dağıtım şirketleri · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Dağıtım şirketleri ön görüş yazar", "who": ["Diğer kurum"], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "D6", "ad": "Konsept proje", "alt": "Planlama · Plancı firma · 2 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "İç çalışma. Plan D10’da onaya girer.", "tr": {"ad": "Konsept proje", "muh": "Plancı firma", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "D7", "ad": "Fizibilite ve finansal model", "alt": "Mali · Danışman · 2 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "İç model. İş planı olarak C1’e girer.", "tr": {"ad": "Fizibilite ve finansal model", "muh": "Danışman", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "D8", "ad": "Master plan ve genel plan hazırlama", "alt": "Planlama · Plancı firma · 3 evrak", "tey": false}, "r": {"bos": {"sec": "oner", "ng": "Planı kurucu hazırlar. Onay D10’da.", "tr": {"ad": "İmar planı hazırlama", "muh": "Plancı firma", "day": "Uyg. Yön. m.36, m.45 (m.45 okunamadı)", "not": "Uyg. Yön. m.36(1): imar planı sanayi parsellerini, ortak kullanım ve hizmet alanlarını ve plan şartnamesini içerir. m.36(2): rezerv alan Bakanlık yetkisindedir. m.45 (özel OSB) okunamadı.", "oner": "Genel planın zorunlu içeriği belirlenir: sanayi parselleri, ortak alanlar, hizmet alanları, plan şartnamesi.", "tey": true, "law": true}}}}, {"l": {"id": "D9", "ad": "Plan için kurum görüşleri", "alt": "Planlama · İlgili kurumlar · 1 evrak", "tey": false}, "r": {"id": "", "ad": "İlgili kurumlar görüş yazar", "who": ["Diğer kurum"], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "D10", "ad": "Genel plan onayı", "alt": "Planlama · Hokimlik, yönetim şirketi · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Vilayet hokimi onaylar (yönetim şirketiyle uyumlu)", "who": ["Hokimlik"], "alt": "Dayanak: m.1", "tey": false}}, {"l": {"id": "D11", "ad": "Parselasyon planı", "alt": "Harita · Bakanlık · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Onaylayan makam teyit bekliyor", "who": ["Bakanlık"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "D12", "ad": "Altyapı uygulama projeleri", "alt": "Fen işleri · Proje firmaları · 2 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Projeleri kurucu hazırlar. Onay D13’te.", "tr": {"ad": "Altyapı uygulama projeleri", "muh": "Proje firmaları", "day": "Kanun m.26", "not": "4562 m.26 (özel OSB). Proje kapsamına dair madde metni notlarda yok.", "oner": "Altyapı uygulama projelerinin kapsamı ve kimin onaylayacağı tanımlanır.", "tey": true, "law": true}}}}, {"l": {"id": "D13", "ad": "Proje onayları", "alt": "Fen işleri · Bakanlık, dağıtım şirketi · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Bakanlık ve dağıtım şirketi onayı; kim onaylar teyit bekliyor", "who": ["Bakanlık", "Diğer kurum"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "D14", "ad": "Bağlantı anlaşmaları", "alt": "Planlama · Dağıtım şirketi, DSİ · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Dağıtım şirketi ve su idaresi anlaşma imzalar", "who": ["Diğer kurum"], "alt": "Dayanak: Öneri", "tey": false}}]}, {"k": "E", "ad": "Finansman", "rows": [{"l": {"id": "E1", "ad": "Maliyet ve kaynak planı", "alt": "Mali · Şirket YK · 2 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Ortaklar arası iş. Devlet işlemi yok.", "tr": {"ad": "Maliyet ve kaynak planı", "muh": "Şirket YK", "day": "Kanun m.12 (gelirler)", "not": "4562 m.12: OSB gelirleri tek tek sayılır (katılma payı, aidat, arsa satışı, altyapı katılım payı, su, elektrik, doğalgaz gelirleri, kira).", "oner": "Yönetim şirketinin gelir kalemleri mevzuatta sayılır: kira, altyapı katılım payı, hizmet gelirleri.", "tey": false, "law": true}}}}, {"l": {"id": "E2", "ad": "Ortak sermaye ve katkılar", "alt": "Mali · Ortaklar, banka · 2 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Ortaklar arası iş. Devlet işlemi yok.", "tr": {"ad": "Ortak sermaye ve katkılar", "muh": "Ortaklar, banka", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "E3", "ad": "Banka kredisi başvurusu", "alt": "Mali · Banka · 2 evrak", "tey": false}, "r": {"id": "", "ad": "Banka özel taraf, devlet adımı yok", "who": [], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "E4", "ad": "Kredi sözleşmesi ve teminat", "alt": "Mali · Banka · 2 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Banka özel taraf. Devlet adımı yok.", "tr": {"ad": "Kredi sözleşmesi ve teminat", "muh": "Banka", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "E5", "ad": "Bakanlık kredisi ve teşvik uygunluğu", "alt": "Mali · Bakanlık · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Uygunluk yazısı verir", "who": ["Bakanlık"], "alt": "Süre: teyit · Dayanak: teyit", "tey": true}}, {"l": {"id": "E6", "ad": "Arsa satış geliri takibi", "alt": "Mali · Satış · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Yıllık bağımsız denetimli tablolar yetkili organa sunulur", "who": ["Bakanlık"], "alt": "Süre: yılda 1 · Dayanak: m.25", "tey": false}}, {"l": {"bos": {"sec": "yok", "ng": "Bütçeyi devlet ayırır. Özel sektör adımı yok.", "tr": {"ad": "Bakanlık kredisi ve teşvik uygunluğu", "muh": "Bakanlık", "day": "Kanun m.14; Uyg. Yön. m.49-51 (okunamadı)", "not": "4562 m.14: OSB, proje, genel idare, ilk altyapı ve kamulaştırma için Bakanlık kredisi kullanır; teminat ve tip sözleşme şarttır.", "oner": "Yönetim şirketi altyapı bütçe talebini gelişim programıyla birlikte sunar.", "tey": true, "law": true}}}, "r": {"id": "", "ad": "Altyapı için devlet bütçesi", "who": ["Bakanlık"], "alt": "Dayanak: ZRU-604 m.6 (mühendislik ve yol altyapısına kaynak)", "tey": false}}]}, {"k": "F", "ad": "Yapım", "rows": [{"l": {"id": "F1", "ad": "İhale ve sözleşme", "alt": "Fen işleri · Yükleniciler · 3 evrak", "tey": true}, "r": {"bos": {"sec": "oner", "ng": "Yükleniciyle özel sözleşme. Devlet katılmaz.", "tr": {"ad": "İhale ve sözleşme", "muh": "Yükleniciler", "day": "Öneri; Bakanlık kredili OSB’de ihale usulü teyit bekliyor", "not": "4562 m.23: Bakanlık kredisi kullanan OSB’de ihale usulünü Bakanlık belirler ve denetler. Usulün ayrıntısı okunamadı.", "oner": "Devlet bütçesiyle yapılan altyapıda (ZRU-604 m.6) ihale usulünü yetkili organ belirler.", "tey": true, "law": true}}}}, {"l": {"id": "F2", "ad": "Yer teslimi", "alt": "Fen işleri · Yüklenici · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Yükleniciyle iş. Devlet katılmaz.", "tr": {"ad": "Yer teslimi", "muh": "Yüklenici", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "F3", "ad": "Kontrollük", "alt": "Fen işleri · Kontrol firması · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Kontrol firmasıyla iş. Devlet katılmaz.", "tr": {"ad": "Kontrollük", "muh": "Kontrol firması", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "F4", "ad": "Yapım ve hakediş", "alt": "Fen işleri · Yüklenici · 2 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Yükleniciyle iş. Devlet katılmaz.", "tr": {"ad": "Yapım ve hakediş", "muh": "Yüklenici", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "F5", "ad": "Bölge müdürlüğü binası", "alt": "Fen işleri · OSB · 2 evrak", "tey": true}, "r": {"id": "", "ad": "Ruhsatı veren kurum teyit bekliyor", "who": ["Diğer kurum"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "F6", "ad": "Geçici kabul", "alt": "Fen işleri · Kabul komisyonu · 2 evrak", "tey": false}, "r": {"id": "", "ad": "m.7 devlet kabul komisyonu özel sanayi zonuna uygulanmaz; kabulü kimin yaptığı teyit bekliyor", "who": ["Diğer kurum"], "alt": "Dayanak: m.7; teyit", "tey": true}}, {"l": {"id": "F7", "ad": "Enerji, su, doğalgaz devreye alma", "alt": "Fen işleri · Dağıtım şirketleri · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Dağıtım şirketleri devreye alır", "who": ["Diğer kurum"], "alt": "Dayanak: teyit", "tey": true}}]}, {"k": "G", "ad": "Satış", "rows": [{"l": {"id": "G1", "ad": "Parsel tahsis ilkeleri (e-açık artırma ve kira)", "alt": "Şirket YK · OSB yönetim kurulu · 1 evrak", "tey": false}, "r": {"id": "", "ad": "Yetkili organ koordine eder ve denetler", "who": ["Bakanlık"], "alt": "Süre: sürekli · Dayanak: m.25", "tey": false}}, {"l": {"id": "G2", "ad": "Parsel envanteri", "alt": "Devir · Kadastro · 1 evrak", "tey": false}, "r": {"id": "", "ad": "Kadastro parselleri kaydeder", "who": ["Kadastro"], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "G3", "ad": "Parsel bazında altyapı doğrulama", "alt": "Devir · Kontrollük · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Yönetim şirketinin iç kontrolü.", "tr": {"ad": "Parsel bazında altyapı doğrulama", "muh": "Kontrollük", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "G4", "ad": "Kesin kabul", "alt": "Fen işleri · Kabul komisyonu · 1 evrak", "tey": false}, "r": {"bos": {"sec": "yok", "ng": "Yönetim şirketinin iç kontrolü.", "tr": {"ad": "Kesin kabul", "muh": "Kabul komisyonu", "day": "Öneri", "not": "Türkiye’de bu adım mevzuatta düzenlenmemiş, uygulamayla yürür. Dayanak yok.", "oner": "", "tey": false, "law": false}}}}, {"l": {"id": "G5", "ad": "Hazır kararı", "alt": "Şirket YK · Yönetim kurulu · 1 evrak", "tey": true}, "r": {"id": "", "ad": "Yetkili organa bildirim alınır; onay şartı teyit bekliyor", "who": ["Bakanlık"], "alt": "Dayanak: teyit", "tey": true}}, {"l": {"id": "G6", "ad": "Devir", "alt": "Devir · IQInvest, IQPark · 1 evrak", "tey": false}, "r": {"id": "", "ad": "Katılımcı sicili 2 iş günü, anlaşma açık artırmadan 3 iş günü sonra", "who": ["Diğer kurum"], "alt": "Süre: 2 + 3 iş günü · Dayanak: m.28, 29, 34", "tey": false}}, {"l": {"bos": {"sec": "oner", "ng": "Takibi devlet yapar. Özel sektör adımı yok.", "tr": {"ad": "Yatırım sürelerinin takibi", "muh": "OSB yönetimi, Bakanlık", "day": "Uyg. Yön. m.60 (okunamadı)", "not": "Türkiye’de tahsis edilen parselde yatırım süreleri yönetmelikle belirlenir (Uyg. Yön. m.60). Madde metni okunamadı.", "oner": "Yönetim şirketi ilk katılımcı kaydını ve ilk yatırımın başladığını yetkili organa bildirir (1 yıl ve 6 ay süreleri).", "tey": true, "law": true}}}, "r": {"id": "", "ad": "Katılımcı ve süre takibi", "who": ["Bakanlık"], "alt": "Dayanak: ZRU-604 m.22 (1 yılda katılımcı, 6 ayda yatırım yoksa tasfiye riski)", "tey": false}}]}, {"k": "Ö", "ad": "Kapılar", "rows": [{"l": {"id": "Ö1", "ad": "Kurucu yapı hazır", "alt": "Kanıt: Tescil belgesi", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Devlet tescil makamı", "who": [], "alt": "Dayanak: Tescil usulü teyit bekliyor", "tey": true}}, {"l": {"id": "Ö2", "ad": "Arazi kullanım hakkı güvende", "alt": "Kanıt: Yazılı muvafakat dökümü", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Noter, tapu", "who": [], "alt": "Dayanak: ZRU-604 m.21", "tey": false}}, {"l": {"id": "Ö3", "ad": "Teklif iletildi", "alt": "Kanıt: Bakanlar Kurulu iletim yazısı", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Bakanlar Kurulu", "who": [], "alt": "Dayanak: ZRU-604 m.20", "tey": false}}, {"l": {"id": "Ö4", "ad": "Bölge kuruluş kararı çıktı", "alt": "Kanıt: Cumhurbaşkanı kararı", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Cumhurbaşkanlığı", "who": [], "alt": "Dayanak: ZRU-604 m.20", "tey": false}}, {"l": {"id": "Ö5", "ad": "Yönetim şirketi statüsü kazanıldı", "alt": "Kanıt: Statü yazısı", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Yönetim şirketi, MIIT", "who": [], "alt": "Dayanak: ZRU-604 m.25; statü verme usulü teyit bekliyor", "tey": true}}, {"l": {"id": "Ö6", "ad": "Arazi bölge sınırında kayıtlı", "alt": "Kanıt: Onaylı sınır paftası", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Kadastro, hokimlik", "who": [], "alt": "Dayanak: ZRU-604 m.21", "tey": false}}, {"l": {"id": "Ö7", "ad": "Genel plan onaylı", "alt": "Kanıt: Genel plan onay yazısı", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Hokimlik", "who": [], "alt": "Dayanak: ZRU-604 m.1", "tey": false}}, {"l": {"id": "Ö8", "ad": "Parselasyon onaylı", "alt": "Kanıt: Parselasyon onayı", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Bakanlık", "who": [], "alt": "Dayanak: Bu ülkedeki karşılığı henüz bağlanmadı", "tey": true}}, {"l": {"id": "Ö9", "ad": "Finansman kapandı", "alt": "Kanıt: Kredi sözleşmesi", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Banka", "who": [], "alt": "Dayanak: Öneri", "tey": true}}, {"l": {"id": "Ö10", "ad": "Projeler onaylı", "alt": "Kanıt: Proje onay yazıları", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Bakanlık, dağıtım şirketi", "who": [], "alt": "Dayanak: Bu ülkedeki karşılığı henüz bağlanmadı", "tey": true}}, {"l": {"id": "Ö11", "ad": "Altyapı tamam", "alt": "Kanıt: Bağlantı ve kabul tutanakları", "tey": false}, "r": {"id": "", "ad": "Onay makamı: Kabul komisyonu", "who": [], "alt": "Dayanak: Öneri", "tey": false}}, {"l": {"id": "Ö12", "ad": "Hazır, satışa açık", "alt": "Kanıt: Hazır kararı", "tey": true}, "r": {"id": "", "ad": "Onay makamı: Yönetim kurulu", "who": [], "alt": "Dayanak: Bu ülkedeki karşılığı henüz bağlanmadı", "tey": true}}]}];
 /* ---------- V101: her adımın yanında bakanlık karşılığı (hat sayfalarında). Her adımın iki yanı: dolu ya da boş.
@@ -2815,13 +3096,13 @@ function ciz(){
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
-  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['anim','kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
+  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='anim'?anSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
   const b=$('#as-b'); if(b) b.scrollTop=b.scrollHeight;
-  init3d();
+  init3d(); anSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
 function git(sayfa,acik,kaydir){
@@ -2838,6 +3119,7 @@ function acilanMetin(l){ ui.yeni=l||[]; return l&&l.length?' Kilidi açılan: '+
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled)return;
   const act=b.dataset.act, id=b.dataset.id, t=bugun();
+  if(act.startsWith('an')&&anOlay(act,id)) return;
   if(act==='sayfa') return git(id,null);
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'){ const n=dugum(id); ui.evrak=null; ui.fx.row=id; return git(ui.sayfa==='kapilar'&&KAPI[id]?'kapilar':'hat-'+n.hat.toLowerCase(),id,true); }
@@ -2880,7 +3162,7 @@ window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 const h0=location.hash.slice(1);
-if(/^(genel|sim|hat-[a-g]|kapilar|arazi|kayit|islerim|evrak|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+if(/^(genel|sim|hat-[a-g]|anim|kapilar|arazi|kayit|islerim|evrak|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else { const a0=SABLON.adimlar.find(a=>HAT[a.hat].aktif&&['devam','onayda','acik'].includes(S.adim[a.id].d)); if(a0) git('hat-'+a0.hat.toLowerCase(),a0.id,true); else git('genel',null); }
 window.__iq={get S(){return S;},M,tutan,degerlendir,ui,MISS,ciz};
 })();
