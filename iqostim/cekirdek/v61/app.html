@@ -363,6 +363,11 @@ button.urow:hover{background:var(--sunk)}
 .evc small{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
 .evc small svg.i{width:11px;height:11px;stroke-width:2.4}
 .evc small.var{color:var(--ok)}
+.ks{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;line-height:1.5}
+.ks.M{background:#e3f3ea;color:#16704a}.ks.T{background:#fdeedd;color:#9a4a0c}
+.evb{margin:0;padding:0 14px 14px;display:grid;gap:6px;font-size:12.5px;max-width:340px}
+.evf{margin-top:2px;font-size:12px}.evf summary{cursor:pointer;font-weight:700;font-size:11.5px;color:var(--muted)}.evf .fh{font-weight:700;margin:6px 0 4px}.evf .fs{color:var(--muted);margin:3px 0}.evf .fb{margin-top:6px}.evf ol{margin:3px 0 0;padding-left:18px}.evf li{margin:2px 0;line-height:1.35}
+.evb dt{font-weight:700;font-size:11.5px;color:var(--muted)}.evb dd{margin:0;line-height:1.4}
 .vwrap{position:fixed;inset:0;z-index:42;display:grid;place-items:center;pointer-events:none;padding:12px}
 .viewer{pointer-events:auto;background:var(--surface);border-radius:16px;box-shadow:0 24px 70px rgba(20,32,28,.35);display:flex;flex-direction:column;max-width:100%}
 .viewer .vh{display:flex;align-items:flex-start;gap:10px;padding:11px 12px 9px 14px}
@@ -370,6 +375,7 @@ button.urow:hover{background:var(--sunk)}
 .viewer .vh b{display:block;font-family:var(--display);font-size:15px;line-height:1.2}
 .viewer .vh small{color:var(--muted);font-size:12px}
 .viewer .vb{padding:0 14px 14px;display:grid;place-items:center}
+.viewer{max-height:calc(100vh - 20px);overflow:auto}
 .viewer .pw{cursor:default;border-radius:6px}
 
 /* ===== 3B konsept ===== */
@@ -906,7 +912,8 @@ const hatSay=h=>{const l=hatAdim(h);return [l.filter(a=>bitti(a.id)).length,l.le
 function ref(id,soft){ const ok=bitti(id), n=dugum(id);
   return `<button class="ref ${ok?'ok':soft?'soft':'no'}" data-act="git" data-id="${id}" title="${esc(n.ad)}">${ic(ok?'check':KAPI[id]?'gate':soft?'alert':'lock')}${id}${soft&&!ok?' · öneri':''}</button>`; }
 
-/* ---------- Evrak örnek görüntüsü (şablondan üretilir) ---------- */
+/*EVRAK*/
+/* ---------- Evrak şablon görüntüsü (şablondan üretilir; gerçek belge değildir) ---------- */
 function evrakTur(ad){ const s=ad.toLocaleLowerCase('tr');
   if(/pafta|harita|yerleşim|uygulama planı|nazım|parselasyon planı/.test(s))return 'cizim';
   if(/dekont|fatura|tablo|döküm|liste|envanter|nakit|hakediş|program|formlar/.test(s))return 'tablo';
@@ -919,6 +926,12 @@ function evrakTur(ad){ const s=ad.toLocaleLowerCase('tr');
 const TURAD={cizim:'Pafta',tablo:'Tablo',rapor:'Rapor',sozlesme:'Sözleşme',tutanak:'Tutanak',karar:'Karar',belge:'Resmî belge',yazi:'Resmî yazı'};
 const IMZA='<svg viewBox="0 0 54 20"><path d="M3 15c5-9 8-12 10-9s-4 10 0 9 6-11 9-10-1 9 3 8 5-6 8-6 2 5 6 4 6-3 11-5"/></svg>';
 const LN=n=>Array.from({length:n},(_,i)=>`<div class="ln ${i===n-1?'s':''}"></div>`).join('');
+const KS=e=>e?`<span class="ks ${e.k}">${e.k==='M'?'Mevzuat':'Önerilen tasarım'}</span>`:'';
+function evBilgi(e){ if(!e)return '';
+  const r=(a,b)=>b?`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`:'';
+  const frm=e.ex&&e.ex.form?`<details class="evf" open><summary>Türkçe tercüme (aslı Özbekçe; resmî değildir)</summary><div class="fh">${esc(e.ex.form.baslik)}</div>${e.ex.form.hitap?`<div class="fs">${esc(e.ex.form.hitap)}</div>`:''}${e.ex.form.bol.map(b=>`<div class="fb"><b>${esc(b[0])}</b><ol>${b[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>`).join('')}${e.ex.form.imza?`<div class="fs">${esc(e.ex.form.imza)}</div>`:''}</details>`:'';
+  const x=e.ex?`<div><dt>Gerçek örnek belge</dt><dd><a href="${esc(e.ex.url)}" target="_blank" rel="noopener">${esc(e.ex.ad)}</a><br>${esc(e.ex.not)}</dd></div>`:r('Gerçek örnek belge','Bulunamadı. Soldaki çizim şablondur, gerçek belge değildir.');
+  return `<dl class="evb">${e.k==='M'?r('Dayanak (mevzuat)',e.day)+r('Madde ne istiyor',e.ic):r('Durum','Önerilen tasarım: gerekli adımın evrakı. '+EVK.TEY+'; Türkiye uygulamasından uyarlandı.')+r('Türkiye karşılığı',e.tr)+r('İçermesi gerekenler',e.ic)+r('Bağlı olduğu madde veya not',e.day==='Öneri'?'Dayanak yok; öneri':e.day)}${x}${frm}</dl>`; }
 function evrakCtx(e){
   if(e.p!=null){ const p=S.parsel[e.p]; return {ad:p.d==='tapu'?'Tapu senedi':DEVLET()?'Yazılı muvafakat':'Satış vaadi sözleşmesi',id:DEVLET()?'B7':'B3',muhatap:DEVLET()?'Hokimlik':'Noter',birim:'Arazi',ek:`${p.no} parsel · ${p.malik} · ${p.alan} ha`,durum:PAD[p.d]}; }
   if(e.g){ const [k,i]=e.g.split(':');
@@ -927,16 +940,16 @@ function evrakCtx(e){
     const a=ORNEK.araclar[i]; return {ad:/SN/.test(a[1])?'Demirbaş zimmet tutanağı':'Araç ruhsatı',id:'Demirbaş',muhatap:'Trafik tescil',birim:'Mali',ek:a[0],durum:a[1]}; }
   if(e.k) return {ad:e.k,id:'D6',muhatap:'Plancı firma',birim:'Planlama',durum:'Örnek görüntü'};
   const n=dugum(e.id);
-  if(KAPI[e.id]){ const st=S.kapi[e.id]; return {ad:n.kanit,id:e.id,muhatap:n.makam,birim:ADIM[n.sonra].birim,tarih:st.kanit,durum:st.kanit?`Kaydedildi · ${tarih(st.kanit)}`:'Örnek görüntü, henüz kaydedilmedi'}; }
+  if(KAPI[e.id]){ const st=S.kapi[e.id]; return {ad:n.kanit,id:e.id,muhatap:n.makam,birim:ADIM[n.sonra].birim,tarih:st.kanit,durum:st.kanit?`Kaydedildi · ${tarih(st.kanit)}`:'Şablon, henüz kaydedilmedi',ev:EVK.kapi(e.id)}; }
   const v=S.adim[e.id].bel[e.i];
-  return {ad:n.belgeler[e.i],id:e.id,muhatap:n.muhatap,birim:n.birim,tarih:v&&v.t,durum:v?`Yüklü · ${v.dosya} · ${tarih(v.t)}`:'Örnek görüntü, henüz yüklenmedi'}; }
+  return {ad:n.belgeler[e.i],id:e.id,muhatap:n.muhatap,birim:n.birim,tarih:v&&v.t,durum:v?`Yüklü · ${v.dosya} · ${tarih(v.t)}`:'Şablon, henüz yüklenmedi',ev:EVK.get(e.id,e.i),exk:e.id+':'+e.i}; }
 function kagit(c,s){
   const tur=evrakTur(c.ad), K=ORNEK.kurulum, tr=c.tarih?tarih(c.tarih):'..…/..…/20…', mu=c.muhatap.split(',')[0], kisi=birimKisi(c.birim);
   const gelen=/görüş|onay|kesinleştirme|uygunluk|tahsis|hesap yazısı|sicil numarası|imar durumu|tescil yazısı|vasıf|iletim/.test(c.ad.toLocaleLowerCase('tr'));
   const sig=(...l)=>`<div class="sig">${l.map(x=>x==='M'?`<div class="seal">${esc(mu.toLocaleUpperCase('tr').slice(0,14))}</div>`:`<div>${IMZA}${esc(x)}</div>`).join('')}</div>`;
   let g;
   if(tur==='yazi') g=`<div class="hd">${esc(gelen?mu:ORNEK.kurucu)}<small>${gelen?'':esc(c.birim)+' birimi'}</small></div><div class="hr"></div>
-    <div class="f"><span>Sayı: E-2026/${c.id.replace(/\D/g,'')||'0'}17</span><span>${tr}</span></div><div class="t"><b>Konu:</b> ${esc(c.ad)}</div>
+    <div class="f"><span>Sayı: ………</span><span>${tr}</span></div><div class="t"><b>Konu:</b> ${esc(c.ad)}</div>
     <div class="t" style="text-align:center;font-weight:600;margin-top:6px">${esc(gelen?ORNEK.kurucu:mu.toLocaleUpperCase('tr')+' MAKAMINA')}</div>
     <div class="t">${esc(K.ad)} (${K.alan} ha, ${K.tur.toLowerCase()}) kuruluş işlemleri kapsamında ${gelen?'ilgi başvurunuz incelenmiştir.':'aşağıdaki talebimizi bilgilerinize sunarız.'}</div>${LN(5)}${LN(3)}
     ${gelen?sig('M','Yetkili imza'):sig(kisi.ad+' · '+kisi.rol,'Şirket kaşesi')}`;
@@ -950,10 +963,10 @@ function kagit(c,s){
     <table><tr><th>No</th><th>Tespit</th><th>Sonuç</th></tr>${[1,2,3].map(i=>`<tr><td>${i}</td><td><div class="ln"></div></td><td><div class="ln s"></div></td></tr>`).join('')}</table>
     ${sig('Üye','Üye','Başkan')}`;
   else if(tur==='karar') g=`<div class="hd">${esc(/satış kararı/i.test(c.ad)?mu:ORNEK.kurucu)}<small>${/satış kararı/i.test(c.ad)?'Karar':'Yönetim Kurulu Kararı'}</small></div><div class="hr"></div>
-    <div class="f"><span>Karar no: 2026/${c.id.replace(/\D/g,'')||'1'}</span><span>${tr}</span></div><div class="t"><b>Gündem:</b> ${esc(c.ad)}</div>${LN(4)}
+    <div class="f"><span>Karar no: ………</span><span>${tr}</span></div><div class="t"><b>Gündem:</b> ${esc(c.ad)}</div>${LN(4)}
     <div class="t">Yukarıdaki hususlara oybirliğiyle karar verilmiştir.</div>${sig('Üye','Üye','Başkan')}`;
   else if(tur==='belge') g=`<div class="frame"></div><div class="hd" style="margin-top:14px">${esc(c.ad)}<small>${esc(mu)}</small></div>
-    <table style="margin-top:10px"><tr><th>Unvan</th><td>${esc(c.ek||ORNEK.kurucu)}</td></tr><tr><th>Belge no</th><td>2026-${c.id.replace(/\D/g,'')||'0'}4${c.ad.length}</td></tr><tr><th>Tarih</th><td>${tr}</td></tr><tr><th>Düzenleyen</th><td>${esc(mu)}</td></tr></table>
+    <table style="margin-top:10px"><tr><th>Unvan</th><td>${esc(c.ek||ORNEK.kurucu)}</td></tr><tr><th>Belge no</th><td>………</td></tr><tr><th>Tarih</th><td>${tr}</td></tr><tr><th>Düzenleyen</th><td>${esc(mu)}</td></tr></table>
     ${LN(3)}${sig('M','Yetkili imza')}`;
   else if(tur==='tablo') g=`<div class="hd">${esc(c.ad)}<small>${esc(K.ad)}</small></div><div class="hr"></div><div class="f"><span>Hazırlayan: ${esc(c.birim)}</span><span>${tr}</span></div>
     <table><tr><th>Kalem</th><th>Açıklama</th><th>Tutar</th></tr>${[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td><div class="ln ${i%2?'':'s'}"></div></td><td><div class="ln s"></div></td></tr>`).join('')}<tr><th colspan="2">Toplam</th><th><div class="ln"></div></th></tr></table>
@@ -967,7 +980,7 @@ function kagit(c,s){
     <path d="M222 22v-14l-4 7M222 8l4 7" stroke="#1c2522" fill="none"/><text x="219" y="30" font-size="7" fill="#1c2522">K</text>
     <path d="M22 258h60M22 255v6M52 255v6M82 255v6" stroke="#1c2522" fill="none"/><text x="22" y="270" font-size="6" fill="#1c2522">0   250   500 m</text>
     <rect x="130" y="254" width="106" height="38" fill="#fff" stroke="#1c2522"/><text x="134" y="265" font-size="7" font-weight="700" fill="#1c2522">${esc(c.ad.slice(0,26))}</text><text x="134" y="275" font-size="6" fill="#1c2522">${esc(K.ad.slice(0,30))}</text><text x="134" y="285" font-size="6" fill="#1c2522">Ölçek 1/5000 · ${tr}</text></svg>`;
-  return `<span class="pw" style="width:${Math.round(300*s)}px;height:${Math.round(425*s)}px"><span class="paper" style="transform:scale(${s})"><span class="in" style="display:flex">${g}</span><span class="wm">ÖRNEK</span></span></span>`;
+  return `<span class="pw" style="width:${Math.round(300*s)}px;height:${Math.round(425*s)}px"><span class="paper" style="transform:scale(${s})"><span class="in" style="display:flex">${g}</span><span class="wm">ŞABLON</span></span></span>`;
 }
 
 /* ---------- Açılır kutu ---------- */
@@ -1006,7 +1019,7 @@ function adimSatir(a){
     h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,`<div class="docs">${a.belgeler.map((b,i)=>{const v=st.bel[i];
-      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:TURAD[evrakTur(b)]+' · yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
+      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
     if(a.ozel==='vaat'){const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
       h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">Parseller</button></div>`;}
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
@@ -1104,13 +1117,15 @@ function kullanicilarSayfa(){
       <tr><td>Salt okur</td><td>—</td><td>—</td><td>Tümü, işlem yok</td></tr></table></div>`,true,'pad0')}
     <div class="note">Valilik, Bakanlık, tapu ve banka kullanıcı değildir; adımlarda muhatap olarak yer alır.</div>`;
 }
+function EVSAY(){ const c={M:0,T:0}; SABLON.adimlar.forEach(a=>a.belgeler.forEach((_,i)=>{const e=EVK.get(a.id,i); if(e)c[e.k]++;})); SABLON.kapilar.forEach(k=>{const e=EVK.kapi(k.id); if(e)c[e.k]++;}); return c; }
 function evrakSayfa(){
   const f=ui.ehat, L=[]; let top=0, var_=0;
-  SABLON.adimlar.forEach(a=>a.belgeler.forEach((b,i)=>{ top++; const v=S.adim[a.id].bel[i]; if(v)var_++; if(a.hat===f) L.push({e:{id:a.id,i},ad:b,ref:a.id,v:!!v}); }));
-  SABLON.kapilar.forEach(k=>{ top++; const v=S.kapi[k.id].kanit; if(v)var_++; if(k.hat===f) L.push({e:{id:k.id},ad:k.kanit,ref:k.id+' kapı kanıtı',v:!!v}); });
-  return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} belge türü · ${var_} yüklü · her birinin örnek görüntüsü</p></div></div>
+  SABLON.adimlar.forEach(a=>a.belgeler.forEach((b,i)=>{ top++; const v=S.adim[a.id].bel[i]; if(v)var_++; if(a.hat===f) L.push({e:{id:a.id,i},ad:b,ref:a.id,v:!!v,ev:EVK.get(a.id,i)}); }));
+  SABLON.kapilar.forEach(k=>{ top++; const v=S.kapi[k.id].kanit; if(v)var_++; if(k.hat===f) L.push({e:{id:k.id},ad:k.kanit,ref:k.id+' kapı kanıtı',v:!!v,ev:EVK.kapi(k.id)}); });
+  return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} evrak · ${var_} yüklü · ${EVSAY().M} mevzuat, ${EVSAY().T} önerilen tasarım</p></div></div>
+    <div class="note" style="margin:0 0 10px"><b>Mevzuat:</b> evrakı kanun veya karar madde olarak sayıyor. <b>Önerilen tasarım:</b> adım gerekli, ama Özbekistan’da evrakı sayan madde bulunamadı; Türkiye uygulamasından uyarlandı. Çizimler şablondur, gerçek belge değildir.</div>
     <div class="chips" style="display:flex">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===f?'on':''}" data-act="ehat" data-id="${x.id}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="evg">${L.map(x=>`<button class="evc" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b><small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
+    <div class="evg">${L.map(x=>`<button class="evc" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b>${KS(x.ev)}<small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
 }
 const ZON=[['sanayi','Sanayi parselleri',66,'#f3b27a'],['yol','Yollar ve otopark',14,'#9aa6a2'],['yesil','Yeşil ve ortak alan',10,'#7cc296'],['hizmet','Hizmet alanı',6,'#7fa8e0'],['teknik','Teknik altyapı',4,'#b59ad6']];
 function konseptSayfa(){
@@ -1309,8 +1324,8 @@ function katman(){
   if(ui.sheet==='menu') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Menü"><div class="side2">${menuHtml()}</div></div>`;
   if(ui.sheet==='kisi') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Kişi seç"><h3>Görüntüleyen kişi</h3>${ORNEK.kisiler.map(k=>`<button class="urow" data-act="kisi" data-id="${k.id}">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)}</small></span>${k.id===ben().id?ic('check'):''}</button>`).join('')}</div>`;
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
-  if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-150)/425));
-    h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${kagit(c,s)}</div></div></div>`; }
+  if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
+    h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${c.exk&&EVK.EX[c.exk]&&EVK.EX[c.exk].form?'':kagit(c,s)}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.EX[c.exk]}):c.ev)}</div></div>`; }
   return h;
 }
 

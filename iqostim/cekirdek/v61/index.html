@@ -363,6 +363,11 @@ button.urow:hover{background:var(--sunk)}
 .evc small{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:3px}
 .evc small svg.i{width:11px;height:11px;stroke-width:2.4}
 .evc small.var{color:var(--ok)}
+.ks{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;line-height:1.5}
+.ks.M{background:#e3f3ea;color:#16704a}.ks.T{background:#fdeedd;color:#9a4a0c}
+.evb{margin:0;padding:0 14px 14px;display:grid;gap:6px;font-size:12.5px;max-width:340px}
+.evf{margin-top:2px;font-size:12px}.evf summary{cursor:pointer;font-weight:700;font-size:11.5px;color:var(--muted)}.evf .fh{font-weight:700;margin:6px 0 4px}.evf .fs{color:var(--muted);margin:3px 0}.evf .fb{margin-top:6px}.evf ol{margin:3px 0 0;padding-left:18px}.evf li{margin:2px 0;line-height:1.35}
+.evb dt{font-weight:700;font-size:11.5px;color:var(--muted)}.evb dd{margin:0;line-height:1.4}
 .vwrap{position:fixed;inset:0;z-index:42;display:grid;place-items:center;pointer-events:none;padding:12px}
 .viewer{pointer-events:auto;background:var(--surface);border-radius:16px;box-shadow:0 24px 70px rgba(20,32,28,.35);display:flex;flex-direction:column;max-width:100%}
 .viewer .vh{display:flex;align-items:flex-start;gap:10px;padding:11px 12px 9px 14px}
@@ -370,6 +375,7 @@ button.urow:hover{background:var(--sunk)}
 .viewer .vh b{display:block;font-family:var(--display);font-size:15px;line-height:1.2}
 .viewer .vh small{color:var(--muted);font-size:12px}
 .viewer .vb{padding:0 14px 14px;display:grid;place-items:center}
+.viewer{max-height:calc(100vh - 20px);overflow:auto}
 .viewer .pw{cursor:default;border-radius:6px}
 
 /* ===== 3B konsept ===== */
@@ -856,7 +862,7 @@ const ADIM_KAT=[
 ['C10','Bölge kuruluş kararı','Planlama','MIIT, Cumhurbaşkanlığı',['Cumhurbaşkanı kararı'],'ZRU-604 m.20-22; teyit bekliyor',true,['talep_iletildi','jeoloji','ced'],'bolge_karari'],
 
 ['D0','Tahsis ve fiyat ilkeleri taslağı','Şirket YK','Şirket YK',['İlke taslağı (tahsis, fiyat, kiralama, devir şartları)'],'Kanun m.15, m.18; Uyg. Yön. m.23(2). Taslağın erkene alınması: öneri',false,['proje_karari'],'ilke_taslagi'],
-['D1','Ön talep formu ve ön tahsis','Satış','Şirket YK',['Ön talep formları (YSY Ek-2)','Ön tahsis niyet mektupları (bağlayıcı değil)'],'YSY Ek-2; Uyg. Yön. m.54/A (06.11.2026 değişikliği, metin teyit bekliyor)',true,['ilke_taslagi'],'on_talep'],
+['D1','Ön talep formu ve ön tahsis','Satış','Şirket YK',['Ön talep formları','Ön tahsis niyet mektupları (bağlayıcı değil)'],'YSY Ek-2; Uyg. Yön. m.54/A (06.11.2026 değişikliği, metin teyit bekliyor)',true,['ilke_taslagi'],'on_talep'],
 ['D2','Tür ve büyüklük','Planlama','Şirket YK',['Tür ve alan kararı'],'Kanun m.3',false,['on_talep'],'tur_alan'],
 ['D3','Ön fizibilite','Planlama','Danışman',['Ön fizibilite raporu'],D,false,['tur_alan'],'on_fizibilite'],
 ['D4','Halihazır harita ve kadastro','Harita','Kadastro',['Halihazır harita','Paftalar'],D,false,['aday_alan'],'halihazir'],
@@ -866,9 +872,9 @@ const ADIM_KAT=[
 ['D8','İmar planı hazırlama','Planlama','Plancı firma',['Nazım plan','Uygulama planı','Plan şartnamesi'],'Uyg. Yön. m.36, m.45 (m.45 okunamadı)',true,['yer_kesin','tuzel_kisilik','jeoloji'],'imar_taslak'],
 ['D9','Plan için kurum görüşleri','Planlama','İlgili kurumlar',['Görüş yazıları'],D,false,['imar_taslak'],'plan_gorusleri'],
 ['D10','Bakanlık imar onayı','Planlama','Bakanlık',['Komisyon kararı','Askı ve itiraz tutanağı','Onay yazısı'],'Uyg. Yön. m.37',false,['plan_gorusleri'],'imar_adim'],
-['D11','Parselasyon planı','Harita','Bakanlık',['Parselasyon planı','Tescil belgeleri'],'Uyg. Yön. m.6(7), m.39 (m.39 okunamadı)',true,['imar_onay','arazi_sinirda'],'parselasyon_adim'],
+['D11','Parselasyon planı','Harita','Bakanlık',['Detaylı planlama projesi (parselasyon)','Tescil belgeleri'],'Uyg. Yön. m.6(7), m.39 (m.39 okunamadı)',true,['imar_onay','arazi_sinirda'],'parselasyon_adim'],
 ['D12','Altyapı uygulama projeleri','Fen işleri','Proje firmaları',['Yol, su, kanal, arıtma','Elektrik, doğalgaz, haberleşme'],'Kanun m.26',false,['imar_onay'],'altyapi_proje'],
-['D13','Proje onayları','Fen işleri','Bakanlık, dağıtım şirketi',['Bakanlık proje onayı','Elektrik proje onayı'],'Kanun m.26',false,['altyapi_proje'],'proje_onay_adim'],
+['D13','Proje onayları','Fen işleri','Bakanlık, dağıtım şirketi',['Proje uzmanlık (ekspertiz) sonucu','Şebeke işletmecisi proje onayı'],'Kanun m.26',false,['altyapi_proje'],'proje_onay_adim'],
 ['D14','Bağlantı anlaşmaları','Planlama','Dağıtım şirketi, DSİ',['Enerji bağlantı anlaşması','Su tahsis yazısı'],D,false,['altyapi_ihtiyac','tuzel_kisilik'],'baglanti_anlasma'],
 
 ['E1','Maliyet ve kaynak planı','Mali','Şirket YK',['Maliyet tablosu','Kaynak planı'],'Kanun m.12 (gelirler)',false,['on_talep','on_fizibilite','ilke_taslagi'],'kaynak_plani'],
@@ -882,11 +888,11 @@ const ADIM_KAT=[
 ['F2','Yer teslimi','Fen işleri','Yüklenici',['Yer teslim tutanağı'],D,false,['ihale','arazi_sinirda'],'yer_teslim'],
 ['F3','Kontrollük','Fen işleri','Kontrol firması',['Kontrol sözleşmesi'],D,false,['yer_teslim'],'kontrol'],
 ['F4','Yapım ve hakediş','Fen işleri','Yüklenici',['İş programı','Hakediş raporları'],D,false,['kontrol'],'yapim'],
-['F5','Bölge müdürlüğü binası','Fen işleri','OSB',['Yapı ruhsatı','Kullanma izni'],'Kanun m.4, m.10',false,['yer_teslim'],'bina'],
-['F6','Geçici kabul','Fen işleri','Kabul komisyonu',['Geçici kabul tutanağı','Eksik iş listesi'],D,false,['yapim'],'gecici_kabul'],
+['F5','Bölge müdürlüğü binası','Fen işleri','OSB',['Yapı ruhsatı','İşletme izni'],'Kanun m.4, m.10',false,['yer_teslim'],'bina'],
+['F6','Geçici kabul','Fen işleri','Kabul komisyonu',['Teslim-kabul akti (geçici kabul)','Eksik iş listesi'],D,false,['yapim'],'gecici_kabul'],
 ['F7','Enerji, su, doğalgaz devreye alma','Fen işleri','Dağıtım şirketleri',['Bağlantı tutanakları'],'Kanun m.20',false,['gecici_kabul','baglanti_anlasma'],'enerji_su'],
 
-['G1','Tahsis, satış ve kiralama ilkelerinin kabulü','Şirket YK','OSB yönetim kurulu',['İlke kararı'],'Kanun m.15, m.18; Uyg. Yön. m.23(2)',false,['tuzel_kisilik','ilke_taslagi'],'ilkeler_kabul'],
+['G1','Tahsis, satış ve kiralama ilkelerinin kabulü','Şirket YK','OSB yönetim kurulu',['İlke kararı','Yatırım başvurusu (katılımcıdan)','Katılımcı sertifikası'],'Kanun m.15, m.18; Uyg. Yön. m.23(2)',false,['tuzel_kisilik','ilke_taslagi'],'ilkeler_kabul'],
 ['G2','Parsel envanteri','Devir','Tapu',['Parsel listesi'],D,false,['arazi_sinirda','parselasyon_onay'],'envanter'],
 ['G3','Parsel bazında altyapı doğrulama','Devir','Kontrollük',['Parsel tutanakları'],D,false,['envanter','altyapi_tamam'],'parsel_dogrulama'],
 ['G4','Kesin kabul','Fen işleri','Kabul komisyonu',['Kesin kabul tutanağı'],D,false,['gecici_kabul'],'kesin_kabul'],
@@ -1570,7 +1576,147 @@ const hatSay=h=>{const l=hatAdim(h);return [l.filter(a=>bitti(a.id)).length,l.le
 function ref(id,soft){ const ok=bitti(id), n=dugum(id);
   return `<button class="ref ${ok?'ok':soft?'soft':'no'}" data-act="git" data-id="${id}" title="${esc(n.ad)}">${ic(ok?'check':KAPI[id]?'gate':soft?'alert':'lock')}${id}${soft&&!ok?' · öneri':''}</button>`; }
 
-/* ---------- Evrak örnek görüntüsü (şablondan üretilir) ---------- */
+/* Evrak kaynak tablosu. Her evrak ya MEVZUAT (madde adıyla öngörüyor) ya ÖNERİLEN TASARIM (gerekli adımın evrakı; Özbekistan'da zorunlu kılan madde bulunamadı, Türkiye uygulamasından uyarlandı).
+   Sıra sablon.js'teki belgeler dizisiyle aynıdır. Kaynak notu: iqostim/kaynaklar/mevzuat-uz/05-evrak-madde-tablosu.md
+   m(dayanak, içerik)            -> mevzuatta öngörülen evrak
+   t(Türkiye karşılığı, içerik, bağlı olduğu madde veya not) -> önerilen tasarım */
+const EVK=(function(){
+const m=(day,ic)=>({k:'M',day,ic}), t=(tr,ic,day)=>({k:'T',tr,ic,day:day||''});
+const TEY='Özbekistan’da bu evrakı zorunlu kılan madde bulunamadı';
+const D={
+A1:[t('Kurucu kurul kararı / niyet mektubu','Taraflar; amaç ve bölge türü; her tarafın rolü ve payı; teklifi verecek kamu önericisi; imzalar','ZRU-604 m.20 (teklifi kamu önericisi verir) adımına bağlı'),
+    t('Ortaklık sözleşmesi taslağı','Ortaklar ve paylar; sermaye taahhüdü; karar usulü; çıkış şartları','ZRU-604 m.25 (AŞ veya LŞ) adımına bağlı')],
+A2:[t('Ana sözleşme / şirket tüzüğü','Unvan, merkez, faaliyet; sermaye ve paylar; organlar ve yetkileri; denetim','ZRU-604 m.25 (yönetim şirketi AŞ veya LŞ) adımına bağlı; tüzük içeriğini madde saymıyor'),
+    t('Ticaret sicili tescil belgesi','Unvan; kayıt numarası ve tarihi; yetkililer; faaliyet konusu','Tescil usulü teyit bekliyor')],
+A3:[t('Vergi levhası','Vergi mükellefi numarası; unvan; vergi dairesi','Özbekistan karşılığı (vergi mükellefi belgesi) teyit bekliyor'),
+    t('Banka hesap yazısı','Banka; hesap numarası ve para birimi; yetkili imzalar','Öneri'),
+    t('Sermaye ödeme dekontları','Ortak; tutar; tarih; açıklama','Öneri')],
+A4:[t('Yönetim kurulu yetki kararı','Yetkililerin adı; yetki sınırı ve tutarlar; süre','Öneri'),
+    t('İmza sirküleri','Ad; imza örneği; imza şekli (tek veya müşterek)','Öneri'),
+    t('Vekaletname','Vekil; yetkilendirilen işler; süre; noter onayı','Öneri')],
+A5:[t('Proje kararı ve bütçe onayı','Bölge türü ve alan; bütçe tavanı; arazi bütçesi; takvim','ZRU-604 m.21 iş planının ön adımı')],
+D0:[t('Tahsis ve fiyat ilkeleri','Kimlere ve hangi usulle tahsis; fiyat ve kira ölçütü; devir şartları','ZRU-604 m.25 (arazi e-açık artırmayla kiraya verilir) ile uyumlu olmalı')],
+D1:[t('Ön talep formu (Türkiye OSB uygulaması)','Firma; istihdam; elektrik, su, gaz ihtiyacı; ihtiyaç duyulan alan; yatırım tutarı','Talep ölçüsü için; zorunluluk kaynağı yok'),
+    t('Ön tahsis niyet mektubu','Firma; alan; bağlayıcı olmadığı beyanı; geçerlilik süresi','Öneri')],
+D2:[t('Tür ve alan kararı','Bölge türü (ZRU-604 m.9); alan; gerekçe','ZRU-604 m.9, m.14 adımına bağlı')],
+D3:[t('Ön fizibilite raporu','Talep; yer; maliyet aralığı; gelir; risk ve ilk karar önerisi','ZRU-604 m.21 iş planının ön çalışması')],
+B1:[t('Pafta','Aday alanın sınırı; çevre; yol ve altyapı','Öneri'),
+    t('İmar durumu yazısı','Alanın mevcut plandaki kullanımı; yapılaşma şartı','Şehircilik Kanunu (ZRU-676) kapsamı; evrak adı teyit bekliyor'),
+    t('Ön değerlendirme notu','Alan uygunluğu; tarım dışı arazi kontrolü; engeller','ZRU-604 m.7 (tarım dışı arazi) kontrolüne bağlı')],
+B2:[t('Kadastro kayıt örnekleri','Parsel numarası; alan; kullanıcı; hak türü','ZRU-604 m.21 (kadastro planı) adımına bağlı'),
+    m('ZRU-604 m.21','Arazi kullanıcıları, malikler ve kiracılar listesi')],
+D4:[t('Halihazır harita','Mevcut yapılar; kotlar; yol ve hatlar; ölçüm tarihi','Öneri'),
+    t('Pafta','Parsel sınırları ve numaraları','Öneri')],
+D5:[t('Altyapı ihtiyaç raporu','Elektrik, su, gaz, kanal ihtiyacı; şebeke noktaları; ön maliyet','ZRU-604 m.6 (mühendislik ve yol altyapısı) adımına bağlı'),
+    t('Kurum ön görüş yazıları','İlgili şebeke işletmecisi; bağlantı noktası; kapasite beyanı','Öneri')],
+D6:[t('Kaba yerleşim paftası','Parsel, yol, yeşil ve hizmet alanı dağılımı','ZRU-604 m.21 gelişim programının ön çalışması'),
+    t('Açıklama notu','Yerleşim ilkeleri; alan dağılım oranları','Öneri')],
+D7:[t('Fizibilite raporu','Talep; yatırım; gelir-gider; finansman; risk','ZRU-604 m.21 (iş planı: ekonomik analiz ve mali gerekçe) ile uyumlu'),
+    t('Nakit akışı tablosu','Yıllara göre gelir ve gider; finansman ihtiyacı','Öneri')],
+E1:[t('Maliyet tablosu','Kalem; miktar; birim fiyat; toplam','Öneri'),
+    t('Kaynak planı','Özkaynak; kredi; devlet altyapı payı (ZRU-604 m.6); takvim','ZRU-604 m.6 (finansman kaynakları) adımına bağlı')],
+E2:[t('Sermaye artırım kararı','Tutar; ortak payları; ödeme takvimi','Öneri'),
+    t('Ödeme dekontları','Ortak; tutar; tarih','Öneri')],
+B7:[m('ZRU-604 m.21','Arazi kullanıcılarının yazılı muvafakati'),
+    m('ZRU-604 m.21','Kadastro planı ve sınırlar')],
+C1:[m('ZRU-604 m.21','Cumhurbaşkanı kararı taslağı: ad, süre, amaç, tür, özel rejim, uzmanlaşma, alan ve sınır, tedbirler'),
+    m('ZRU-604 m.21, m.6','Gelişim programı (sorumlular, finansman) ve iş planı (sosyal, çevresel, ekonomik analiz, özel rejimin mali gerekçesi)'),
+    m('ZRU-604 m.21','Kadastro planı ve sınırlar'),
+    m('ZRU-604 m.21','Arazi kullanıcıları, malikler, kiracılar listesi ve yazılı muvafakatler')],
+C2:[t('Resmî öneri yazısı','Teklif sahibi (hokimlik veya bakanlık); bölge adı ve türü; gerekçe; ekler','ZRU-604 m.20 (teklif hakkı) adımına bağlı; yazının biçimi madde değil')],
+C3:[m('ZRU-604 m.20','Bakanlar Kurulu’nun teklifi 30 gün içinde incelemesi ve uygun bulması'),
+    m('ZRU-604 m.20','Uygun bulunan teklifin Cumhurbaşkanlığı İdaresi’ne sunulması')],
+C6:[t('Jeolojik etüt raporu (Türkiye OSB uygulaması)','Zemin; fay ve taşkın; yapılaşmaya uygunluk sonucu','Okunmadı: Özbekistan jeoloji mevzuatı bulunamadı')],
+C7:[t('Çevre etki değerlendirmesi başvuru dosyası (Türkiye ÇED uygulaması)','Proje tanımı; çevresel etkiler; önlemler','Okunmadı: Özbekistan ekoloji uzmanlığı (KK-949) okunmadı'),
+    t('Ekoloji uzmanlık kararı','Sonuç; şartlar; geçerlilik','Okunmadı: Özbekistan ekoloji uzmanlığı (KK-949) okunmadı')],
+C10:[m('ZRU-604 m.20','Cumhurbaşkanı kararı (en çok 30 yıl)'),
+     m('ZRU-604 m.20','Bakanlar Kurulu işletme kararı')],
+B6:[m('ZRU-604 m.21','Kadastro planı ve sınırlar (sınır paftaları)'),
+    t('Kadastro kaydı','Parsel numarası; sınır; hak sahibi; kayıt tarihi','ZRU-604 m.21 sınırlarının tescili adımına bağlı')],
+A6:[m('PP-243 p.5-a (Nurabad örneği; genel kural değil)','Yatırım anlaşması: yükümlülükler, proje şartları, yönetim ölçütleri'),
+    t('Kira ve alt kira şartları eki','Kira süresi (UP-41: 49 yıla kadar); bedel; alt kira; fesih','UP-41 p.5 (kira süresi) ile uyumlu')],
+A7:[m('PP-243 p.5-a (Nurabad örneği)','İmzalı yatırım anlaşması (Hükümet Komisyonu ile)')],
+A8:[m('PP-243 p.5-b (Nurabad örneği)','Hükümet kararı: bölgenin işleyiş kuralları'),
+    t('Yönetim şirketi statü yazısı','Şirket; bölge; yetkiler; geçerlilik','Statü verme usulünü düzenleyen metin bulunamadı')],
+A9:[t('Yönetim kurulu kararı','Gündem; karar; oy; imzalar','ZRU-604 m.25 adımına bağlı'),
+    t('Yetkili organa bildirim','Şirket organları; yönetici; iletişim','ZRU-604 m.25 (yetkili organ koordine ve denetler) adımına bağlı'),
+    t('Bölge müdürü atama kararı','Ad; yetki; maaş; süre','Öneri')],
+D8:[t('Nazım plan','Arazi kullanım dağılımı; yol ağı; altyapı koridorları','ZRU-604 m.1, m.7 (genel plan); ZRU-676 m.45'),
+    t('Uygulama planı','Parsel ve yapılaşma esasları; yapılaşma sırası','ZRU-676 m.57-58 (detaylı planlama) adımına bağlı'),
+    t('Plan şartnamesi','Yapılaşma koşulları; yükseklik; cephe; yeşil oranı','Öneri')],
+D9:[t('Kurum görüş yazıları','Kurum; plana görüş; şartlar','ZRU-676 m.45 (uyum süresi en çok 1 ay)')],
+D10:[m('ZRU-604 m.1, m.7','Onaylı genel plan'),
+     t('Genel plan onay yazısı','Onaylayan makam; plan adı; tarih','ZRU-604 m.1 (onaylayan: vilayet hokimi veya yetkili organ)')],
+D11:[m('ZRU-676 m.57-58','Detaylı planlama projesi (kırmızı çizgiler, parsel sınırları, imar bölgeleri, yol ve altyapı parametreleri)'),
+     t('Parsel tescil belgeleri','Parsel numarası; alan; kullanım şekli','Öneri')],
+D12:[t('Yol, su, kanal, arıtma projeleri','Güzergâh; kesit; hesap; metraj','ZRU-604 m.6, m.25 (iç altyapıyı yönetim şirketi kurar)'),
+     t('Elektrik, doğalgaz, haberleşme projeleri','Hat; trafo; hesap; metraj','ZRU-604 m.6, m.25')],
+D13:[m('ZRU-676 m.23','Proje uzmanlık (ekspertiz) sonucu: deprem ve yangın güvenliği zorunlu'),
+     t('Şebeke işletmecisi proje onayı','İşletmeci; proje; şartlar','Okunmadı: enerji ve su bağlantı usulleri')],
+D14:[t('Enerji bağlantı anlaşması','Güç; bağlantı noktası; bedel; süre','ZRU-604 m.25 (enerji tek sözleşmeyle) adımına bağlı'),
+     t('Su tahsis yazısı','Debi; bağlantı noktası; şartlar','Okunmadı: su bağlantı usulü')],
+E3:[t('Kredi başvuru dosyası','Proje özeti; finansal tablo; teminat','Öneri'),
+    t('Teminat önerisi','Teminat türü; değer; sahibi','Öneri')],
+E4:[t('Kredi sözleşmesi','Tutar; faiz; vade; ödeme planı','Öneri'),
+    t('Teminat belgeleri','Teminat; değerleme; tescil','Öneri')],
+E5:[t('Uygunluk yazısı','Bakanlık; teşvik veya kredi uygunluğu; şartlar','ZRU-604 m.37-39 (teşvikler) adımına bağlı; evrakın adı teyit bekliyor')],
+F1:[t('İhale dokümanı','Kapsam; teknik şartname; değerlendirme ölçütü','Öneri'),
+    t('Teklifler','Teklif sahibi; fiyat; süre','Öneri'),
+    t('Yapım sözleşmesi','Taraflar; bedel; süre; ceza; teminat','Öneri')],
+F2:[t('Yer teslim tutanağı','Taraflar; tarih; sınır; kot','Öneri')],
+F3:[t('Kontrol hizmet sözleşmesi','Kontrol firması; görev; bedel','Öneri')],
+F4:[t('İş programı','İş kalemleri; süre; kilometre taşları','Öneri'),
+    t('Hakediş raporu','Dönem; yapılan iş; bedel; kesintiler','Öneri')],
+F5:[t('Yapı ruhsatı','Yapı sahibi; yapı; proje; süre','Özbekistan karşılığı teyit bekliyor'),
+    m('ZRU-676 m.32','İşletme izni (bölgesel denetim müfettişliği verir; izin tarihi işletmeye alma tarihidir)')],
+F6:[m('ZRU-676 m.32','Teslim-kabul akti (geçici kabul): müşteri onaylı belgelere uygunluk ve teknik-mimari denetim görüşleriyle kabul eder'),
+    t('Eksik iş listesi','Eksik iş; sorumlu; süre','Öneri')],
+F7:[t('Bağlantı tutanakları','Şebeke; tarih; sayaç; devreye alma sonucu','ZRU-604 m.25 (enerji ve hizmet tek sözleşmeyle) adımına bağlı')],
+G1:[t('Tahsis ilkeleri kararı','Açık artırma usulü; başlangıç bedeli; kira süresi; şartlar','ZRU-604 m.25, m.34 (e-açık artırma; sonuçtan 3 iş günü içinde anlaşma) adımına bağlı'),
+    m('ZRU-604 m.26; küçük sanayi bölgesi için KK-134 2-ilova','Madde 26: yatırım başvurusu özel ekonomik bölge direksiyasına verilir; formu Bakanlar Kurulu onaylar. Ekler: tüzel kişi tüzüğünün kopyası (yabancı tüzel kişi için ayrıca devlet tescil belgesinin kopyası); iş planı veya yatırım projesinin teknik-ekonomik gerekçesi; yatırım anlaşması taslağı. Başvuruda vergi mükellefi kimlik numarası yazılır. Başvuruda arazi parselinin online açık artırmadaki başlangıç fiyatı ve yıllık kira bedeli önerisi de olabilir. Yabancı tüzel kişi belgeleri legalize (veya apostilli), devlet diline ve İngilizceye noterce onaylı tercümeyle sunar.'),
+    m('ZRU-604 m.29 (katılımcı statüsü yatırım anlaşması ve sicil kaydıyla); KSZ için KK-134 4-ilova','Katılımcı sertifikası: sıra no; kuruluş adı; verilme tarihi; dayanak karar no; vergi numarası; direksiya müdürü imzası')],
+E6:[t('Parsel kira sözleşmeleri','Parsel; kira bedeli; süre; yükümlülükler','ZRU-604 m.25, m.34 adımına bağlı'),
+    t('Tahsilat dökümü','Kiracı; tutar; tarih; kalan','Öneri')],
+G2:[t('Parsel envanteri','Parsel numarası; alan; durum; altyapı hazır mı','Öneri')],
+G3:[t('Parsel altyapı tutanağı','Parsel; her hizmetin bağlantı durumu; imza','Öneri')],
+G4:[t('Kesin kabul tutanağı','Taraflar; kapsam; tarih; sonuç','ZRU-676 m.32 (teslim-kabul akti) adımına bağlı')],
+G5:[t('Yönetim kurulu hazır kararı','Altyapı kabul; satışa açılış tarihi; imzalar','Öneri')],
+G6:[t('Envanter aktarım tutanağı','Parsel ve altyapı listesi; teslim eden ve alan','Öneri')]
+};
+const K={
+'Ö1':t('Ticaret sicili tescil belgesi','Unvan; kayıt numarası ve tarihi','Tescil usulü teyit bekliyor'),
+'Ö2':m('ZRU-604 m.21','Yazılı muvafakat dökümü (kullanıcı, malik, kiracı)'),
+'Ö3':m('ZRU-604 m.20','Bakanlar Kurulu’nun teklifi Cumhurbaşkanlığı İdaresi’ne iletmesi'),
+'Ö4':m('ZRU-604 m.20','Cumhurbaşkanı kararı'),
+'Ö5':t('Statü yazısı','Şirket; bölge; yetkiler','Statü verme usulü bulunamadı'),
+'Ö6':m('ZRU-604 m.21','Kadastro planı ve sınırlar'),
+'Ö7':t('Genel plan onay yazısı','Onaylayan makam; tarih','ZRU-604 m.1'),
+'Ö8':t('Parselasyon onay yazısı','Onaylayan makam; plan; tarih','ZRU-676 m.57-58; onay makamı m.45 son bölümü okunmadı'),
+'Ö9':t('Kredi sözleşmesi','Tutar; faiz; vade','Öneri'),
+'Ö10':t('Proje onay yazıları','Proje; onaylayan; tarih','ZRU-676 m.23 (ekspertiz)'),
+'Ö11':t('Bağlantı ve kabul tutanakları','Hizmet; tarih; sonuç','ZRU-676 m.32'),
+'Ö12':t('Yönetim kurulu hazır kararı','Altyapı kabulü; satışa açılış','Öneri')
+};
+const EX={
+'G1:1':{ad:'Yatırım başvurusu formu (Investitsiya buyurtmanomasi), KK-134 2-ilova',url:'https://lex.uz/uz/docs/4758585',
+ not:'Küçük sanayi bölgesi (kichik sanoat zonasi) için resmî form. Aslı Özbekçe (Kiril). Aşağıdaki Türkçe tercüme bizimdir, resmî değildir. Formdaki "İdari Konsey" 2022 sonrası UP-153 ile kaldırıldı, form buna göre güncellenmemiş olabilir (teyit).',
+ form:{baslik:'«______» küçük sanayi bölgesinde bulunan yatırım projesinin hayata geçirilmesi için YATIRIM BUYURTMANOMASI (başvuru formu)',hitap:'__________ vilayetinin Serbest ekonomik bölgeler ve küçük sanayi bölgeleri İdari Konseyi’ne',
+ bol:[['1. Talip hakkında bilgi',['Talip kuruluşun adı, bulunduğu ülke','Talip hakkında bilgiler, devlet tescilinin tarihi ve yeri, kurucusu(ları) ve diğerleri','Tüzel kişinin teşkilat-hukuk şekli, kuruluş sermayesinde kurucu paylarının dağılımı ve payların şekli','Talip kuruluşun bulunduğu yer (adresi)']],
+ ['2. Yatırım projesi hakkında bilgiler',['Yatırım projesinin adı','Yatırım projesinin tanımı ve amacı, planlanan yıllık üretim kapasitesi dahil','Üretilecek ürünün adı, amacı ve temel özellikleri','Ürün üretiminin ortalama yıllık hacmi, ihracata ve iç pazara ayrılan hacimler dahil (fiziki ve değer olarak)','Hammadde, malzeme ve bileşenlerin ana türleri (yerli ve ithal), bunların bitmiş üründeki payı (%)','Hammadde, malzeme ve bileşenlere yıllık ihtiyaç (so‘m veya ABD doları karşılığı), yerli ve ithal dahil','Ürün standartları: O‘zDSt, ISO 9001 ve ISO 14001 ve diğerleri','Üretimin başlama tarihi','Yaratılan yeni iş yeri sayısı, yerel işçiler dahil']],
+ ['3. Gerekli alan ve altyapı hakkında bilgi',['Gerekli alan (ha)','Gerekli üretim alanı (m²)','Elektrik enerjisi ihtiyacı (yılda kWh), belirlenen güç (kW veya MW)','Doğal gaz ihtiyacı (yılda m³), basınç (atm.)','İçme ve teknik su ihtiyacı (yılda m³) ile kanalizasyon ihtiyacı','Mevcut atıklar: gazlar (adı) yılda veya saatte kg, katı atıklar (adı) ayda t, sıvı atıklar (adı) ayda t ve diğerleri']],
+ ['4. Projenin mali-ekonomik göstergeleri',['Yatırım projesinin değeri (so‘m veya ABD doları karşılığı)','Finansman kaynakları (doğrudan yabancı yatırımlar, kurucuların fonları, ticari bankaların kredileri)','Makine ve teçhizatın değeri (so‘m veya ABD doları karşılığı), yerli ve ithal dahil','İnşaat-montaj işlerinin değeri (so‘m veya ABD doları karşılığı)','İşletme (dönen) sermaye tutarı (so‘m veya ABD doları karşılığı)','Yatırım yapma takvimi ve şekli','Projenin geri ödeme süresi (iş planına göre)']]],
+ imza:'Rahbar (müdür): ______ (imza)   ______ (Ad Soyad)'}},
+'G1:2':{ad:'Katılımcı sertifikası (Guvohnoma), KK-134 4-ilova',url:'https://lex.uz/uz/docs/4758585',
+ not:'Küçük sanayi bölgesi (kichik sanoat zonasi) için resmî form. Aslı Özbekçe (Kiril). Aşağıdaki Türkçe tercüme bizimdir, resmî değildir. SEZ’de katılımcı statüsü ZRU-604 m.29’a göre yatırım anlaşması ve sicil kaydıyla kazanılır.',
+ form:{baslik:'«______» küçük sanayi bölgesi direksiyası devlet kurumu: SERTİFİKA (Guvohnoma)',
+ bol:[['Alanlar',['Sıra numarası: ______','Verilen: ______ (kuruluşun adı)','KÜÇÜK SANAYİ BÖLGESİ KATILIMCISI OLARAK','Verilme tarihi: ______','Dayanak: ______ («______» vilayeti Serbest ekonomik bölgeler ve küçük sanayi bölgeleri İdari Konseyi kararının numarası ve tarihi)','Vergi mükellefi kimlik numarası (STIR kodu): ______','KSB direksiyası müdürü: ______ (imza)  ______ (Ad Soyad)']]]}}};
+const gerek=(id,i)=>{const x=D[id]; return x&&x[i]||null;};
+return {D,K,TEY,EX,get:gerek,
+  kapi:id=>K[id]||null,
+  etiket:e=>!e?'':e.k==='M'?'Mevzuat':'Önerilen tasarım'};
+})();
+
+/* ---------- Evrak şablon görüntüsü (şablondan üretilir; gerçek belge değildir) ---------- */
 function evrakTur(ad){ const s=ad.toLocaleLowerCase('tr');
   if(/pafta|harita|yerleşim|uygulama planı|nazım|parselasyon planı/.test(s))return 'cizim';
   if(/dekont|fatura|tablo|döküm|liste|envanter|nakit|hakediş|program|formlar/.test(s))return 'tablo';
@@ -1583,6 +1729,12 @@ function evrakTur(ad){ const s=ad.toLocaleLowerCase('tr');
 const TURAD={cizim:'Pafta',tablo:'Tablo',rapor:'Rapor',sozlesme:'Sözleşme',tutanak:'Tutanak',karar:'Karar',belge:'Resmî belge',yazi:'Resmî yazı'};
 const IMZA='<svg viewBox="0 0 54 20"><path d="M3 15c5-9 8-12 10-9s-4 10 0 9 6-11 9-10-1 9 3 8 5-6 8-6 2 5 6 4 6-3 11-5"/></svg>';
 const LN=n=>Array.from({length:n},(_,i)=>`<div class="ln ${i===n-1?'s':''}"></div>`).join('');
+const KS=e=>e?`<span class="ks ${e.k}">${e.k==='M'?'Mevzuat':'Önerilen tasarım'}</span>`:'';
+function evBilgi(e){ if(!e)return '';
+  const r=(a,b)=>b?`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`:'';
+  const frm=e.ex&&e.ex.form?`<details class="evf" open><summary>Türkçe tercüme (aslı Özbekçe; resmî değildir)</summary><div class="fh">${esc(e.ex.form.baslik)}</div>${e.ex.form.hitap?`<div class="fs">${esc(e.ex.form.hitap)}</div>`:''}${e.ex.form.bol.map(b=>`<div class="fb"><b>${esc(b[0])}</b><ol>${b[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>`).join('')}${e.ex.form.imza?`<div class="fs">${esc(e.ex.form.imza)}</div>`:''}</details>`:'';
+  const x=e.ex?`<div><dt>Gerçek örnek belge</dt><dd><a href="${esc(e.ex.url)}" target="_blank" rel="noopener">${esc(e.ex.ad)}</a><br>${esc(e.ex.not)}</dd></div>`:r('Gerçek örnek belge','Bulunamadı. Soldaki çizim şablondur, gerçek belge değildir.');
+  return `<dl class="evb">${e.k==='M'?r('Dayanak (mevzuat)',e.day)+r('Madde ne istiyor',e.ic):r('Durum','Önerilen tasarım: gerekli adımın evrakı. '+EVK.TEY+'; Türkiye uygulamasından uyarlandı.')+r('Türkiye karşılığı',e.tr)+r('İçermesi gerekenler',e.ic)+r('Bağlı olduğu madde veya not',e.day==='Öneri'?'Dayanak yok; öneri':e.day)}${x}${frm}</dl>`; }
 function evrakCtx(e){
   if(e.p!=null){ const p=S.parsel[e.p]; return {ad:p.d==='tapu'?'Tapu senedi':DEVLET()?'Yazılı muvafakat':'Satış vaadi sözleşmesi',id:DEVLET()?'B7':'B3',muhatap:DEVLET()?'Hokimlik':'Noter',birim:'Arazi',ek:`${p.no} parsel · ${p.malik} · ${p.alan} ha`,durum:PAD[p.d]}; }
   if(e.g){ const [k,i]=e.g.split(':');
@@ -1591,16 +1743,16 @@ function evrakCtx(e){
     const a=ORNEK.araclar[i]; return {ad:/SN/.test(a[1])?'Demirbaş zimmet tutanağı':'Araç ruhsatı',id:'Demirbaş',muhatap:'Trafik tescil',birim:'Mali',ek:a[0],durum:a[1]}; }
   if(e.k) return {ad:e.k,id:'D6',muhatap:'Plancı firma',birim:'Planlama',durum:'Örnek görüntü'};
   const n=dugum(e.id);
-  if(KAPI[e.id]){ const st=S.kapi[e.id]; return {ad:n.kanit,id:e.id,muhatap:n.makam,birim:ADIM[n.sonra].birim,tarih:st.kanit,durum:st.kanit?`Kaydedildi · ${tarih(st.kanit)}`:'Örnek görüntü, henüz kaydedilmedi'}; }
+  if(KAPI[e.id]){ const st=S.kapi[e.id]; return {ad:n.kanit,id:e.id,muhatap:n.makam,birim:ADIM[n.sonra].birim,tarih:st.kanit,durum:st.kanit?`Kaydedildi · ${tarih(st.kanit)}`:'Şablon, henüz kaydedilmedi',ev:EVK.kapi(e.id)}; }
   const v=S.adim[e.id].bel[e.i];
-  return {ad:n.belgeler[e.i],id:e.id,muhatap:n.muhatap,birim:n.birim,tarih:v&&v.t,durum:v?`Yüklü · ${v.dosya} · ${tarih(v.t)}`:'Örnek görüntü, henüz yüklenmedi'}; }
+  return {ad:n.belgeler[e.i],id:e.id,muhatap:n.muhatap,birim:n.birim,tarih:v&&v.t,durum:v?`Yüklü · ${v.dosya} · ${tarih(v.t)}`:'Şablon, henüz yüklenmedi',ev:EVK.get(e.id,e.i),exk:e.id+':'+e.i}; }
 function kagit(c,s){
   const tur=evrakTur(c.ad), K=ORNEK.kurulum, tr=c.tarih?tarih(c.tarih):'..…/..…/20…', mu=c.muhatap.split(',')[0], kisi=birimKisi(c.birim);
   const gelen=/görüş|onay|kesinleştirme|uygunluk|tahsis|hesap yazısı|sicil numarası|imar durumu|tescil yazısı|vasıf|iletim/.test(c.ad.toLocaleLowerCase('tr'));
   const sig=(...l)=>`<div class="sig">${l.map(x=>x==='M'?`<div class="seal">${esc(mu.toLocaleUpperCase('tr').slice(0,14))}</div>`:`<div>${IMZA}${esc(x)}</div>`).join('')}</div>`;
   let g;
   if(tur==='yazi') g=`<div class="hd">${esc(gelen?mu:ORNEK.kurucu)}<small>${gelen?'':esc(c.birim)+' birimi'}</small></div><div class="hr"></div>
-    <div class="f"><span>Sayı: E-2026/${c.id.replace(/\D/g,'')||'0'}17</span><span>${tr}</span></div><div class="t"><b>Konu:</b> ${esc(c.ad)}</div>
+    <div class="f"><span>Sayı: ………</span><span>${tr}</span></div><div class="t"><b>Konu:</b> ${esc(c.ad)}</div>
     <div class="t" style="text-align:center;font-weight:600;margin-top:6px">${esc(gelen?ORNEK.kurucu:mu.toLocaleUpperCase('tr')+' MAKAMINA')}</div>
     <div class="t">${esc(K.ad)} (${K.alan} ha, ${K.tur.toLowerCase()}) kuruluş işlemleri kapsamında ${gelen?'ilgi başvurunuz incelenmiştir.':'aşağıdaki talebimizi bilgilerinize sunarız.'}</div>${LN(5)}${LN(3)}
     ${gelen?sig('M','Yetkili imza'):sig(kisi.ad+' · '+kisi.rol,'Şirket kaşesi')}`;
@@ -1614,10 +1766,10 @@ function kagit(c,s){
     <table><tr><th>No</th><th>Tespit</th><th>Sonuç</th></tr>${[1,2,3].map(i=>`<tr><td>${i}</td><td><div class="ln"></div></td><td><div class="ln s"></div></td></tr>`).join('')}</table>
     ${sig('Üye','Üye','Başkan')}`;
   else if(tur==='karar') g=`<div class="hd">${esc(/satış kararı/i.test(c.ad)?mu:ORNEK.kurucu)}<small>${/satış kararı/i.test(c.ad)?'Karar':'Yönetim Kurulu Kararı'}</small></div><div class="hr"></div>
-    <div class="f"><span>Karar no: 2026/${c.id.replace(/\D/g,'')||'1'}</span><span>${tr}</span></div><div class="t"><b>Gündem:</b> ${esc(c.ad)}</div>${LN(4)}
+    <div class="f"><span>Karar no: ………</span><span>${tr}</span></div><div class="t"><b>Gündem:</b> ${esc(c.ad)}</div>${LN(4)}
     <div class="t">Yukarıdaki hususlara oybirliğiyle karar verilmiştir.</div>${sig('Üye','Üye','Başkan')}`;
   else if(tur==='belge') g=`<div class="frame"></div><div class="hd" style="margin-top:14px">${esc(c.ad)}<small>${esc(mu)}</small></div>
-    <table style="margin-top:10px"><tr><th>Unvan</th><td>${esc(c.ek||ORNEK.kurucu)}</td></tr><tr><th>Belge no</th><td>2026-${c.id.replace(/\D/g,'')||'0'}4${c.ad.length}</td></tr><tr><th>Tarih</th><td>${tr}</td></tr><tr><th>Düzenleyen</th><td>${esc(mu)}</td></tr></table>
+    <table style="margin-top:10px"><tr><th>Unvan</th><td>${esc(c.ek||ORNEK.kurucu)}</td></tr><tr><th>Belge no</th><td>………</td></tr><tr><th>Tarih</th><td>${tr}</td></tr><tr><th>Düzenleyen</th><td>${esc(mu)}</td></tr></table>
     ${LN(3)}${sig('M','Yetkili imza')}`;
   else if(tur==='tablo') g=`<div class="hd">${esc(c.ad)}<small>${esc(K.ad)}</small></div><div class="hr"></div><div class="f"><span>Hazırlayan: ${esc(c.birim)}</span><span>${tr}</span></div>
     <table><tr><th>Kalem</th><th>Açıklama</th><th>Tutar</th></tr>${[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td><div class="ln ${i%2?'':'s'}"></div></td><td><div class="ln s"></div></td></tr>`).join('')}<tr><th colspan="2">Toplam</th><th><div class="ln"></div></th></tr></table>
@@ -1631,7 +1783,7 @@ function kagit(c,s){
     <path d="M222 22v-14l-4 7M222 8l4 7" stroke="#1c2522" fill="none"/><text x="219" y="30" font-size="7" fill="#1c2522">K</text>
     <path d="M22 258h60M22 255v6M52 255v6M82 255v6" stroke="#1c2522" fill="none"/><text x="22" y="270" font-size="6" fill="#1c2522">0   250   500 m</text>
     <rect x="130" y="254" width="106" height="38" fill="#fff" stroke="#1c2522"/><text x="134" y="265" font-size="7" font-weight="700" fill="#1c2522">${esc(c.ad.slice(0,26))}</text><text x="134" y="275" font-size="6" fill="#1c2522">${esc(K.ad.slice(0,30))}</text><text x="134" y="285" font-size="6" fill="#1c2522">Ölçek 1/5000 · ${tr}</text></svg>`;
-  return `<span class="pw" style="width:${Math.round(300*s)}px;height:${Math.round(425*s)}px"><span class="paper" style="transform:scale(${s})"><span class="in" style="display:flex">${g}</span><span class="wm">ÖRNEK</span></span></span>`;
+  return `<span class="pw" style="width:${Math.round(300*s)}px;height:${Math.round(425*s)}px"><span class="paper" style="transform:scale(${s})"><span class="in" style="display:flex">${g}</span><span class="wm">ŞABLON</span></span></span>`;
 }
 
 /* ---------- Açılır kutu ---------- */
@@ -1670,7 +1822,7 @@ function adimSatir(a){
     h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,`<div class="docs">${a.belgeler.map((b,i)=>{const v=st.bel[i];
-      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:TURAD[evrakTur(b)]+' · yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
+      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
     if(a.ozel==='vaat'){const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
       h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">Parseller</button></div>`;}
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
@@ -1768,13 +1920,15 @@ function kullanicilarSayfa(){
       <tr><td>Salt okur</td><td>—</td><td>—</td><td>Tümü, işlem yok</td></tr></table></div>`,true,'pad0')}
     <div class="note">Valilik, Bakanlık, tapu ve banka kullanıcı değildir; adımlarda muhatap olarak yer alır.</div>`;
 }
+function EVSAY(){ const c={M:0,T:0}; SABLON.adimlar.forEach(a=>a.belgeler.forEach((_,i)=>{const e=EVK.get(a.id,i); if(e)c[e.k]++;})); SABLON.kapilar.forEach(k=>{const e=EVK.kapi(k.id); if(e)c[e.k]++;}); return c; }
 function evrakSayfa(){
   const f=ui.ehat, L=[]; let top=0, var_=0;
-  SABLON.adimlar.forEach(a=>a.belgeler.forEach((b,i)=>{ top++; const v=S.adim[a.id].bel[i]; if(v)var_++; if(a.hat===f) L.push({e:{id:a.id,i},ad:b,ref:a.id,v:!!v}); }));
-  SABLON.kapilar.forEach(k=>{ top++; const v=S.kapi[k.id].kanit; if(v)var_++; if(k.hat===f) L.push({e:{id:k.id},ad:k.kanit,ref:k.id+' kapı kanıtı',v:!!v}); });
-  return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} belge türü · ${var_} yüklü · her birinin örnek görüntüsü</p></div></div>
+  SABLON.adimlar.forEach(a=>a.belgeler.forEach((b,i)=>{ top++; const v=S.adim[a.id].bel[i]; if(v)var_++; if(a.hat===f) L.push({e:{id:a.id,i},ad:b,ref:a.id,v:!!v,ev:EVK.get(a.id,i)}); }));
+  SABLON.kapilar.forEach(k=>{ top++; const v=S.kapi[k.id].kanit; if(v)var_++; if(k.hat===f) L.push({e:{id:k.id},ad:k.kanit,ref:k.id+' kapı kanıtı',v:!!v,ev:EVK.kapi(k.id)}); });
+  return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} evrak · ${var_} yüklü · ${EVSAY().M} mevzuat, ${EVSAY().T} önerilen tasarım</p></div></div>
+    <div class="note" style="margin:0 0 10px"><b>Mevzuat:</b> evrakı kanun veya karar madde olarak sayıyor. <b>Önerilen tasarım:</b> adım gerekli, ama Özbekistan’da evrakı sayan madde bulunamadı; Türkiye uygulamasından uyarlandı. Çizimler şablondur, gerçek belge değildir.</div>
     <div class="chips" style="display:flex">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===f?'on':''}" data-act="ehat" data-id="${x.id}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="evg">${L.map(x=>`<button class="evc" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b><small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
+    <div class="evg">${L.map(x=>`<button class="evc" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b>${KS(x.ev)}<small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
 }
 const ZON=[['sanayi','Sanayi parselleri',66,'#f3b27a'],['yol','Yollar ve otopark',14,'#9aa6a2'],['yesil','Yeşil ve ortak alan',10,'#7cc296'],['hizmet','Hizmet alanı',6,'#7fa8e0'],['teknik','Teknik altyapı',4,'#b59ad6']];
 function konseptSayfa(){
@@ -2619,8 +2773,8 @@ function katman(){
   if(ui.sheet==='menu') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Menü"><div class="side2">${menuHtml()}</div></div>`;
   if(ui.sheet==='kisi') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Kişi seç"><h3>Görüntüleyen kişi</h3>${ORNEK.kisiler.map(k=>`<button class="urow" data-act="kisi" data-id="${k.id}">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)}</small></span>${k.id===ben().id?ic('check'):''}</button>`).join('')}</div>`;
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
-  if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-150)/425));
-    h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${kagit(c,s)}</div></div></div>`; }
+  if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
+    h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${c.exk&&EVK.EX[c.exk]&&EVK.EX[c.exk].form?'':kagit(c,s)}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.EX[c.exk]}):c.ev)}</div></div>`; }
   return h;
 }
 

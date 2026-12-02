@@ -28,7 +28,7 @@ Tarih: 2026-10-27. Dayanak: aynı klasördeki 00–05 dosyaları (ülke profille
 ## 3. Başarısızlık kalıpları (platformdaki uyarı kuralları)
 
 - Siyasi yer seçimi ve tepeden ilan (Bangladeş'te en az 30 bölge siyasi baskıyla onaylandı; Kırgız SEZ'leri).
-- Altyapısız ilan (Özbek küçük zonları, Moğolistan parkları "hiçbiri planlandığı gibi çalışmıyor").
+- Altyapısız ilan (Özbek küçük sanayi bölgeleri, Moğolistan parkları "hiçbiri planlandığı gibi çalışmıyor").
 - Spekülatif parsel tutma (Ruanda'da 600 m² parsel 250 bin $; Pakistan'da 10 yıldır boş parseller; Nkok'ta parsellerin %80'i satılmış, 22 firma faal).
 - Mikro KOBİ'ye ulaşmayan teşvik eşikleri (Özbekistan SEZ 0,3–3 M$, Great Stone 0,5–5 M$, Kazakistan'da özel vergi rejimindeki küçük firma katılımcı olamıyor).
 - Yabancı geliştiriciye aşırı pay (Bangladeş Araihazar'da Sumitomo %76; ERD "ulusal çıkara aykırı" dedi).
@@ -45,10 +45,10 @@ Tarih: 2026-10-27. Dayanak: aynı klasördeki 00–05 dosyaları (ülke profille
 
 ### 4.2 Yönetişim modeli seçenekleri (ülke profili parametresi)
 - A. Katılımcı tüzel kişiliği (Türkiye 4562).
-- B. KOBİ ortaklı geliştirici-işletmeci şirket: devletten 30–50 yıl kira/intifa, katılımcılara alt kira; sanayiciler hissedar, genel kurul işlevini şirket yapısı görür. (Kırgızistan 2025 yönetmeliği, Özbekistan direksiyon %49 ortaklık, Mısır, Umman, Endonezya kooperatif.)
+- B. KOBİ ortaklı geliştirici-işletmeci şirket: devletten 30–50 yıl kira/intifa, katılımcılara alt kira; sanayiciler hissedar, genel kurul işlevini şirket yapısı görür. (Kırgızistan 2025 yönetmeliği, Özbekistan direksiya %49 ortaklık, Mısır, Umman, Endonezya kooperatif.)
 - C. Devlet bölge idaresi + OSTİM işletme/yönetim sözleşmesi, sanayiciler yatırımcılar konseyiyle yönetime katılır. (Moğolistan Nalaykh, Umman Madayn, Suriye Şehir Meclisi, Bangladeş BSCIC devri.)
 - D. Mevcut büyük bölge içinde OSTİM KOBİ alt parkı/adası. (Belarus Great Stone, Mısır SCZone Türk bölgesi, Kazakistan boş SEZ alanları, Endonezya KIT Batang, Gabon Nkok yanı.)
-- E. Atıl bölge canlandırma hizmeti (işletme + doluluk programı). (Özbekistan 400 küçük zon ve 163 gençlik zonu, Kazakistan, İran, Bangladeş BSCIC.)
+- E. Atıl bölge canlandırma hizmeti (işletme + doluluk programı). (Özbekistan 400 küçük sanayi bölgesi ve 163 gençlik zonu, Kazakistan, İran, Bangladeş BSCIC.)
 
 ### 4.3 Süreç: 6 faz + 5 kapıya eklenecek kurallar
 - Faz 0 (yeni, Faz 1 içinde de olabilir) Ülke uyarlama analizi: ülke profili doldurulur, yönetişim modeli (A–E) seçilir, risk derecesi atanır.
