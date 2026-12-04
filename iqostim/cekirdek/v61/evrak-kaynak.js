@@ -103,10 +103,29 @@ G2:[t('Parsel envanteri','Parsel numarası; alan; durum; altyapı hazır mı','�
 G3:[t('Parsel altyapı tutanağı','Parsel; her hizmetin bağlantı durumu; imza','Öneri')],
 G4:[t('Kesin kabul tutanağı','Taraflar; kapsam; tarih; sonuç','ZRU-676 m.32 (teslim-kabul akti) adımına bağlı')],
 G5:[t('Yönetim kurulu hazır kararı','Altyapı kabul; satışa açılış tarihi; imzalar','Öneri')],
-G6:[t('Envanter aktarım tutanağı','Parsel ve altyapı listesi; teslim eden ve alan','Öneri')]
+G6:[t('Envanter aktarım tutanağı','Parsel ve altyapı listesi; teslim eden ve alan','Öneri')],
+A11:[m('MChJ-K m.11 (kuruluş kararı), AJ-K m.10, m.12','Kuruluşta kurucuların toplantı kararı: kuruluş, firma nomi, yer, ustav fondu miktarı, ustavın onayı, yürütme organlarının seçimi. Ustav ve ayni katkı değeri oybirliğiyle'),
+    m('MChJ-K m.12-14; AJ-K m.13','Kuruluş sözleşmesi (ta’sis shartnomasi): ortaklar, ustav fondu ve paylar, katkı usulü, kâr-zarar paylaşımı, organlar. Ustav: firma adı, faaliyet, adres, organlar, ustav fondu, payların nominal değeri. Tek kurucuda yalnız ustav')],
+A10:[t('Yönetim şirketi teklifi','Teklif sahibi; altyapı kurma taahhüdü; yatırım yükümlülükleri; yönetim ölçütleri','PF-41 m.8(a): rekabetle özel yönetim; altyapıyı kurma ve yatırım yükümlülüğü şartı'),
+    t('Hükümet Komisyonu uzlaşı kararı','Teklif sahibi; devredilen alan ve yetkiler; şartlar','PF-41 m.8(b): devir Hükümet Komisyonu uyumuyla')],
+C11:[t('İş planı, master plan ve finansal verimlilik hesabı','Yeni zon için iş planı; master plan; finansal verimlilik hesabı; arazinin tarım dışı ve altyapılı olduğu beyanı','PF-41 m.5(b): yeni zon bu üç belgeyle ve Hükümet Komisyonu uyumuyla kurulur'),
+    t('Hükümet Komisyonu uygun görüşü','Komisyon kararı; tarih; kapsam; şartlar','PF-41 m.5(b)')],
+D15:[t('Faaliyet türleri kontrol listesi','Planlanan faaliyetler; yasak faaliyet listesine karşı kontrol (silah, nükleer, alkol-tütün, çimento, beton, tuğla, kömür ürünleri, kireç, alçı, atık işleme, rafineri vb.)','ZRU-604 m.19 yasak faaliyetleri sayar')],
+B8:[t('Arazi kategorisi yazısı','Parsel; mevcut kategori; tarım dışı olduğunun teyidi','ZRU-604 m.7: bölge tarım dışı arazide kurulur'),
+    t('Kategori değişikliği kararı','Parsel; eski ve yeni kategori; karar makamı','ZRU-604 m.7 (Arazi Kanunu’na göre kategori değişikliği); Arazi Kanunu m.24 okunmadı')],
+D16:[t('Master plan uzlaşma yazıları','İlgili hokimlik ve bakanlıkların uzlaşı yazıları (en çok 1 ay)','Şehircilik Kanunu m.45 (uzlaşma süresi en çok 1 ay)'),
+    t('Mimari-Şehircilik Kurulu görüşü','Kurul kararı; plan; şartlar','Şehircilik Kanunu m.45')],
+G7:[t('Açık artırma ilanı ve şartnamesi','Parsel; başlangıç bedeli; kira süresi; şartlar; yatırım yükümlülükleri','ZRU-604 m.25: arazi yatırım projeleri için e-açık artırmayla kiraya verilir'),
+    t('Açık artırma sonuç tutanağı','Parsel; kazanan; bedel; tarih','ZRU-604 m.25, m.34')],
+G8:[m('ZRU-604 m.34','Yatırım anlaşması açık artırma sonucundan 3 iş günü içinde imzalanır; arazi kira şartları anlaşmanın içindedir'),
+    m('ZRU-604 m.29','Katılımcı statüsü yatırım anlaşması imzası ve katılımcı siciline kayıtla kazanılır; sicil 2 iş günü, vergi/gümrük/istatistik bildirimi 1 iş günü')],
+G9:[t('Gümrük muafiyeti başvurusu','Katılımcı; yerelde üretilmeyen inşaat malzemesi ve teknolojik ekipman listesi','ZRU-604 m.37-39 (gümrük vergisi muafiyeti); başvuru usulü okunmadı'),
+    t('KDV ithalat erteleme belgesi','Katılımcı; ithalat; erteleme süresi (120 güne kadar)','ZRU-604 m.37-39; usul okunmadı')],
+G10:[m('ZRU-604 m.25','Yönetim şirketinin mali tabloları her yıl zorunlu bağımsız denetimden geçer ve yetkili organa sunulur'),
+    t('Yetkili organa sunum yazısı','Rapor; dönem; imza','ZRU-604 m.25')]
 };
 const K={
-'Ö1':t('Ticaret sicili tescil belgesi','Unvan; kayıt numarası ve tarihi','Tescil usulü teyit bekliyor'),
+'Ö1':m('VMQ-66 p.3, p.17-18','Tescil guvohnomasi: ERI ve QR kodlu elektronik belge; unvan, kayıt numarası ve tarihi'),
 'Ö2':m('ZRU-604 m.21','Yazılı muvafakat dökümü (kullanıcı, malik, kiracı)'),
 'Ö3':m('ZRU-604 m.20','Bakanlar Kurulu’nun teklifi Cumhurbaşkanlığı İdaresi’ne iletmesi'),
 'Ö4':m('ZRU-604 m.20','Cumhurbaşkanı kararı'),
@@ -132,7 +151,13 @@ const EX={
  not:'Küçük sanayi bölgesi (kichik sanoat zonasi) için resmî form. Aslı Özbekçe (Kiril). Aşağıdaki Türkçe tercüme bizimdir, resmî değildir. SEZ’de katılımcı statüsü ZRU-604 m.29’a göre yatırım anlaşması ve sicil kaydıyla kazanılır.',
  form:{baslik:'«______» küçük sanayi bölgesi direksiyası devlet kurumu: SERTİFİKA (Guvohnoma)',
  bol:[['Alanlar',['Sıra numarası: ______','Verilen: ______ (kuruluşun adı)','KÜÇÜK SANAYİ BÖLGESİ KATILIMCISI OLARAK','Verilme tarihi: ______','Dayanak: ______ («______» vilayeti Serbest ekonomik bölgeler ve küçük sanayi bölgeleri İdari Konseyi kararının numarası ve tarihi)','Vergi mükellefi kimlik numarası (STIR kodu): ______','KSB direksiyası müdürü: ______ (imza)  ______ (Ad Soyad)']]]}}};
-const gerek=(id,i)=>{const x=D[id]; return x&&x[i]||null;};
+const UZD={
+A2:[m('VMQ-66 p.9, p.12-13','Başvuru (so‘rovnoma) internetten doldurulur; ekler davlat dilinde ta’sis hujjatlari; iki ve daha fazla kurucuda her kurucunun rızası (Face-ID veya ERI); yabancı kurucuda başvuru ERI ile imzalanır'),
+    m('VMQ-66 p.3, p.17-18','Tadbirkorlik subyekti davlat ro‘yxatidan o‘tkazilganligi to‘g‘risidagi guvohnoma: ERI ve QR kodlu elektronik belge; tescil süresi en çok 30 dakika (3-ilova)')],
+C7:[m('O‘RQ-1036 m.6, m.8, m.11','Yer seçimi materyalleri devlet ekologik ekspertizasına zorunlu sunulur; bedeli yatırımcıdan'),
+    m('O‘RQ-1036 m.12, m.15','Ekspertiza süresi 25 iş günü, en çok 3 ay uzatılır; sonuç yetkili organca verilir')]
+};
+const gerek=(id,i)=>{const u=(typeof SABLON!=='undefined'&&SABLON.pid==='UZ')?UZD[id]:null; const x=u||D[id]; return x&&x[i]||null;};
 return {D,K,TEY,EX,get:gerek,
   kapi:id=>K[id]||null,
   etiket:e=>!e?'':e.k==='M'?'Mevzuat':'Önerilen tasarım'};

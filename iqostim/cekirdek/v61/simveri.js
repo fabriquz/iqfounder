@@ -2,6 +2,16 @@
    Seçenek: [ad, artı, eksi, süre çarpanı, maliyet çarpanı, risk puanı]. İlk seçenek = önerilen (örnek veriyle doldurmada seçilir). */
 const SIMV = {
   hedefAy: 45,
+  A10:[1.5,0.4,[['Hükümet Komisyonu’na tam teklif','Karar netleşir','Hazırlığı uzun',1,1,2],['Önce MIIT ön görüşmesi','Beklentiler baştan bilinir','Randevu bekletir',1.1,1,2],['Kısa teklif','Hızlı','Eksik şart geri döner',.6,.8,6]]],
+  A11:[0.5,0.2,[['Tüm kurucular toplantıda','Oybirliği tek seferde alınır','Takvim ayarlamak gerekir',1,1,2],['Vekil aracılığıyla','Kurucu uzakta olabilir','Vekaletname gerekir',.8,1.1,3]]],
+  B8:[1,0.3,[['Kadastro kategorisini önce sorgula','Engel erken görülür','Ek yazışma',1,1,2],['Doğrudan kategori değişikliği başvurusu','Hızlı','Tarım arazisiyse ret riski',.7,.9,6]]],
+  C11:[1,0.3,[['Tam dosyayla başvur','Komisyon tek turda karar verir','Hazırlığı uzun',1,1,2],['Önce ön görüşme','Beklenti netleşir','Süre uzar',1.2,1,2]]],
+  D15:[0.3,0.1,[['Faaliyet listesini madde madde kontrol et','Yasaklı faaliyet baştan elenir','Küçük bir iş yükü',1,1,1],['Kontrolü sonraya bırak','Hızlı başlanır','Sonradan ret riski',.3,.5,7]]],
+  D16:[1,0.3,[['Uzlaşma yazılarını paralel iste','En çok 1 ayda biter','Takip yükü',1,1,2],['Sırayla iste','Cevaplar düzenli gelir','Çok uzar',2,1,2]]],
+  G7:[1.5,0.6,[['Şartname hazır, e-açık artırma','Şeffaf fiyat','Hazırlık gerekir',1,1,2],['Önce ön talep sahiplerine duyur','Katılım artar','Süre uzar',1.2,1,2]]],
+  G8:[0.5,0.3,[['Sonuçtan sonra 3 iş günü içinde imza','Kanundaki süreye uyar','Taslak önceden hazır olmalı',1,1,1],['Önce şartları görüş','Uyuşmazlık azalır','Süreyi kaçırma riski',1.5,1,4]]],
+  G9:[0.5,0.2,[['Katılımcıya teşvik rehberi ver','Başvuru hızlı','Rehber hazırlığı',1,1,2],['Katılımcı kendi başvursun','Yük yok','Hata riski',.5,.8,4]]],
+  G10:[0.5,0.2,[['Yıllık sözleşmeli denetçi','Düzenli sunum','Sabit maliyet',1,1,1],['Her yıl yeni denetçi','Esnek','Süreklilik zayıf',1,1.1,3]]],
   D0:[1,.5,[['Taslak ilkeler, sonra YK kabulü','Fiyat ve tahsis erken netleşir','Sonra gözden geçirme gerekir',1,1,2],['İlkeleri tüzel kişilikten sonra yaz','Hukuken daha temiz','Ön talep ve finans planı belirsiz kalır',.4,.5,6],['Danışmana yazdır','Kapsamlı','Maliyet artar',.8,1.6,2]]],
   B7:[2,.8,[['Tüm kullanıcılardan yazılı muvafakat','Hukuki risk düşük','Uzun sürer',1,1,2],['Hokimlik toplu görüşme','Hızlı','Bireysel itiraz kalabilir',.6,.9,5],['Danışman aracılığı','Takip düzenli','Maliyet artar',.8,1.4,2]]],
   C10:[3,.5,[['Eksiksiz teklif dosyası','Karar hızlı çıkar','Hazırlığı uzun',1,1,2],['Kısa dosya','Hızlı','Eksik soru dosyayı geri getirir',.6,.8,6],['Bakanlık ön görüşmesi','Beklentiler baştan netleşir','Randevu bekletir',1.1,1,2]]],

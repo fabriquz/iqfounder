@@ -32,7 +32,7 @@ const ANK={
  kat:{ad:'Ishtirokchi (katılımcı) firmalar',k:'Katılımcılar',g:'p'},
  mah:{ad:'Mahalla ve arazi kullanıcıları',k:'Arazi kullanıcıları',g:'p'}
 };
-const ANE={ A1:['hok','miit'],A2:['adl','dxm'],A3:['sol','ban'],A4:['not'],D1:['kat'],D3:['dan'],B1:['hok','kad'],B2:['kad','mah'],D4:['har','kad'],
+const ANE={ A10:['hk','miit'],A11:['dxm'],C11:['hk','miit'],B8:['hok','kad'],D15:['miit'],D16:['qur','hok'],G7:['kat','dxm'],G8:['kat','dxm'],G9:['kat'],G10:['miit'],A1:['hok','miit'],A2:['adl','dxm'],A3:['sol','ban'],A4:['not'],D1:['kat'],D3:['dan'],B1:['hok','kad'],B2:['kad','mah'],D4:['har','kad'],
  D5:['gaz','su','ene'],D6:['pro'],D7:['dan','ban'],E2:['ban'],B7:['mah','hok','kad','dab'],C1:['hok','miit'],C2:['hok'],C3:['vm','pre'],C6:['eks'],C7:['eko'],
  C10:['pre','vm'],B6:['kad'],A6:['miit','hk'],A7:['hk','miit'],A8:['hk','miit'],A9:['miit','adl'],D8:['pro'],D9:['qur','eko','ene','gaz','su'],D10:['hok'],
  D11:['pro','kad'],D12:['pro'],D13:['qur','eks'],D14:['ene','gaz','su'],E3:['ban'],E4:['ban','sig'],E5:['miit'],F1:['yuk'],F2:['yuk'],F3:['den'],F4:['yuk','den'],
