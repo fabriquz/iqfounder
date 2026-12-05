@@ -802,6 +802,11 @@ main{gap:10px}
 .rows{gap:0}
 
 /* Tamamlananları tek satırda topla */
+.bag{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px 66px;margin-top:-4px}
+.bagl{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);padding:3px 9px;border-radius:8px;background:var(--sunk)}
+.bagl svg.i{width:13px;height:13px}.bagl b{color:var(--ink);font-weight:600}.bagl i{font-style:normal}
+.bagl:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.evc.hl,.isl-r.hl{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px;background:var(--accent-soft)}
 .donebar{display:flex;align-items:center;gap:8px;width:100%;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-top:1px solid var(--hair)}
 .donebar:first-child{border-top:0;border-radius:11px 11px 0 0}
 .donebar svg.i{width:15px;height:15px;stroke-width:2.4}
@@ -1583,7 +1588,7 @@ Object.assign(DIL,{
 'İşletimde':['Foydalanishda','В эксплуатации','In operation'],'İşletimde:':['Foydalanishda:','В эксплуатации:','In operation:'],
 'işletim modülü hazır değil; devir kapanmaz.':['foydalanish moduli tayyor emas; topshirish yopilmaydi.','модулей не готовы; передача не закроется.','operations modules not ready; handover cannot close.'],
 'Bütün işletim modülleri hazır.':['Barcha foydalanish modullari tayyor.','Все модули эксплуатации готовы.','All operations modules are ready.'],
-'Devir listesi':['Topshirish ro‘yxati','Перечень передачи','Handover list'],
+'Evrak:':['Hujjatlar:','Документы:','Records:'],'belge':['hujjat','док.','documents'],'Devir listesi':['Topshirish ro‘yxati','Перечень передачи','Handover list'],
 'Bakanlık karşılığı henüz bağlanmadı.':['Vazirlik tomondagi qadam hali bog‘lanmagan.','Шаг министерства ещё не привязан.','Ministry counterpart not linked yet.'],
 // gruplar
 'Genel':['Umumiy','Общее','General'],'Yatırım ve yerleşim':['Investitsiya va joylashtirish','Инвестиции и размещение','Investment and settlement'],'Firmalar ve hizmetler':['Korxonalar va xizmatlar','Компании и услуги','Companies and services'],'Operasyon ve altyapı':['Operatsiya va infratuzilma','Эксплуатация и инфраструктура','Operations and infrastructure'],'Gelişim ofisleri':['Rivojlanish ofislari','Офисы развития','Development offices'],'Finans ve yönetim':['Moliya va boshqaruv','Финансы и управление','Finance and management'],'Ayarlar':['Sozlamalar','Настройки','Settings'],'İşletmeci şirketi':['Boshqaruv kompaniyasi','Управляющая компания','Operating company'],'Firma hesabı':['Korxona hisobi','Кабинет компании','Company account'],
@@ -2011,13 +2016,18 @@ const AKIS_A=['kilitli','acik','devam','onayda','tamam'], AKIS_K=['kapali','hazi
 const rolKilit=(k,ne)=>`<div class="lockbox role">${avatar(k,22)}<div>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} olarak geç</button>`}</div></div>`;
 function kilitKutu(id){ const n=dugum(id), bek=n.onkosul.filter(x=>!bitti(x)), tt=tutan(id).liste.filter(x=>!bek.includes(x));
   return `<div class="lockbox">${ic('lock')}<div><b>Kilitli.</b> ${id==='B5'&&dugum(id).girdi.includes('yer_kesin')&&!bitti('Ö4')?'Risk kuralı: yer seçimi kesinleşmeden tapu devri yapılmaz. ':''}${id==='B5'&&!dugum(id).girdi.includes('yer_kesin')?'Mülkiyet şartı: tapu, talepten önce kurucuya geçer (YSY m.6/1-c, teyit bekliyor). ':''}Bekleyen:<div class="refs">${bek.map(x=>ref(x)).join('')}</div>${tt.length?`<div style="margin-top:7px">Kilidi açacak iş:</div><div class="refs">${tt.map(x=>ref(x)).join('')}</div>`:''}</div></div>`; }
+function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işletim bağı
+  const st=S.adim[a.id], n=a.belgeler.filter((_,i)=>st.bel[i]).length; if(st.d!=='tamam'&&!n) return '';
+  const L=[...new Set(ISL_ADIM[a.id]||[])];
+  return `<div class="bag"><button class="bagl" data-act="evgit" data-id="${a.id}">${ic('file')}<span>Evrak:</span> <b class="num">${n}/${a.belgeler.length}</b> <span>belge</span></button>`
+    +(L.length?`<button class="bagl" data-act="islgit" data-id="${a.id}">${ic('gear')}<span>İşletimde:</span> <span class="bn">${L.slice(0,3).map(x=>`<b>${esc(x)}</b>`).join(', ')}${L.length>3?` +${L.length-3}`:''}</span></button>`:'')+'</div>'; }
 function adimSatir(a){
   const st=S.adim[a.id], aktif=HAT[a.hat].aktif, d=aktif||bitti(a.id)?st.d:'plan', open=ui.acik===a.id, u=ben(), yr=yurutur(u,a), sor=birimKisi(a.birim);
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
   const alt=d==='kilitli'?`${ic('lock')}${bek.join(', ')} bekleniyor`:`${avatar(sor,15)}${esc(a.birim)} · ${esc(a.muhatap)}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
     <span class="code">${a.id}</span><span class="nm">${esc(a.ad)}<small>${alt}</small></span>
-    ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`;
+    ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+adimBag(a);
   if(open){
     let kb='', btn='';
     if(!aktif) btn=`<span class="why">Bu bölüm ilk sürümde yalnız görünür.</span>`;
@@ -2143,7 +2153,7 @@ function evrakSayfa(){
   return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} evrak · ${var_} yüklü · ${EVSAY().M} mevzuat, ${EVSAY().T} önerilen tasarım</p></div></div>
     <div class="note" style="margin:0 0 10px"><b>Mevzuat:</b> evrakı kanun veya karar madde olarak sayıyor. <b>Önerilen tasarım:</b> adım gerekli, ama Özbekistan’da evrakı sayan madde bulunamadı; Türkiye uygulamasından uyarlandı. Çizimler şablondur, gerçek belge değildir.</div>
     <div class="chips" style="display:flex">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===f?'on':''}" data-act="ehat" data-id="${x.id}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="evg">${L.map(x=>`<button class="evc" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b>${KS(x.ev)}<small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
+    <div class="evg">${L.map(x=>`<button class="evc ${ui.bagId===x.e.id?'hl':''}" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b>${KS(x.ev)}<small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
 }
 const ZON=[['sanayi','Sanayi parselleri',66,'#f3b27a'],['yol','Yollar ve otopark',14,'#9aa6a2'],['yesil','Yeşil ve ortak alan',10,'#7cc296'],['hizmet','Hizmet alanı',6,'#7fa8e0'],['teknik','Teknik altyapı',4,'#b59ad6']];
 function konseptSayfa(){
@@ -2159,11 +2169,7 @@ function hatSayfa(id){
   const h0=HAT[id], [b,n]=hatSay(id); const items=[];
   const cift=(xid,h)=>`<div class="bkp"><div class="bkpl">${h}</div><div class="bkpr">${bkYan(xid)}</div></div>`;
   hatAdim(id).forEach(a=>{ items.push({id:a.id,html:cift(a.id,adimSatir(a)),done:bitti(a.id)}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>items.push({id:k.id,html:cift(k.id,kapiSatir(k)),done:bitti(k.id)})); });
-  let rows='', run=[];
-  const flush=()=>{ if(run.length>=2){ const key='h-tm-'+id+'-'+run[0].id, ac=run.some(x=>x.id===ui.acik)||ui.kutu[key]===true;
-      rows+=`<button class="donebar ${ac?'open':''}" data-act="kutu" data-id="${key}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic('check')}<span>${run.length} adım ve kapı tamamlandı</span><span class="chev">${ic('chev')}</span></button>`+(ac?run.map(x=>x.html).join(''):''); }
-    else rows+=run.map(x=>x.html).join(''); run=[]; };
-  items.forEach(x=>{ if(x.done) run.push(x); else { flush(); rows+=x.html; } }); flush();
+  let rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
   rows+=bkEk(id); const sy=bkSay(id);
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div><div class="bar ph"><i style="width:${b/n*100}%"></i></div></div>
@@ -3312,7 +3318,7 @@ const islPill=d=>`<span class="pill ${ISD[d][1]}">${ic(ISD[d][2])}${ISD[d][0]}</
 function islRef(id){ if(!ADIM[id]) return `<span class="ref no" title="Bu profilde kapalı">${id}</span>`; const g6=islSira('G6');
   return g6>=0&&islSira(id)>g6?`<button class="ref soft" data-act="git" data-id="${id}" title="${esc(ADIM[id].ad)}">${ic('clock')}${id} · devirden sonra</button>`:ref(id); }
 function islSatir(r){ const d=islDurum(r);
-  return `<div class="isl-r"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${r[3]==='M'?'Mevzuat':'Önerilen tasarım'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
+  return `<div class="isl-r ${ui.bagId&&r[2].includes(ui.bagId)?'hl':''}"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${r[3]==='M'?'Mevzuat':'Önerilen tasarım'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
 function islSay(g){ const c={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0}; g.m.forEach(r=>c[islDurum(r)]++); return c; }
 function isletimSayfa(){
   const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
@@ -3402,7 +3408,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled)return;
   const act=b.dataset.act, id=b.dataset.id, t=bugun();
   if(act.startsWith('an')&&anOlay(act,id)) return;
-  if(act==='sayfa') return git(id,null);
+  if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'){ const n=dugum(id); ui.evrak=null; ui.fx.row=id; return git(ui.sayfa==='kapilar'&&KAPI[id]?'kapilar':'hat-'+n.hat.toLowerCase(),id,true); }
   if(act==='asistan'){ ui.asistan=true; ui.sohbet=[]; ui.fx.asist=1; return ciz(); }
@@ -3413,6 +3419,8 @@ document.addEventListener('click',e=>{
   if(act==='evrak'){ ui.evrak=b.dataset.g?{g:b.dataset.g}:b.dataset.p!=null?{p:+b.dataset.p}:b.dataset.k?{k:b.dataset.k}:{id,i:b.dataset.i!=null?+b.dataset.i:undefined}; ui.fx.viewer=1; return ciz(); }
   if(act==='kutu'){ const c=ui.kutu[id]!==undefined?ui.kutu[id]:b.dataset.v==='1'; ui.kutu[id]=!c; ui.fx.kutu=id; try{ localStorage.setItem('iq50-kutu',JSON.stringify(ui.kutu)); }catch(e){} return ciz(),odak(); }
   if(act==='ehat'){ ui.ehat=id; return ciz(); }
+  if(act==='evgit'){ ui.ehat=id[0]; ui.bagId=id; git('evrak'); const e=document.querySelector('.evc.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
+  if(act==='islgit'){ ui.bagId=id; ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(id))) ui.kutu['isl-'+g.id]=true; }); git('isletim'); const e=document.querySelector('.isl-r.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
   if(act==='zon'){ ui.zon=ui.zon===id?null:id; return ciz(); }
   if(act==='k3'){ const C=ui.cam; if(id==='ust'){C.tph=.06;C.auto=false;} else if(id==='3b'){C.tph=1;} else C.auto=!C.auto; return; }
   if(act==='kisi'){ ui.kisi=id; ui.sheet=null; try{ localStorage.setItem('iq50-kisi',id); }catch(e){}

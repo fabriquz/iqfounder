@@ -114,7 +114,7 @@ const islPill=d=>`<span class="pill ${ISD[d][1]}">${ic(ISD[d][2])}${ISD[d][0]}</
 function islRef(id){ if(!ADIM[id]) return `<span class="ref no" title="Bu profilde kapalı">${id}</span>`; const g6=islSira('G6');
   return g6>=0&&islSira(id)>g6?`<button class="ref soft" data-act="git" data-id="${id}" title="${esc(ADIM[id].ad)}">${ic('clock')}${id} · devirden sonra</button>`:ref(id); }
 function islSatir(r){ const d=islDurum(r);
-  return `<div class="isl-r"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${r[3]==='M'?'Mevzuat':'Önerilen tasarım'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
+  return `<div class="isl-r ${ui.bagId&&r[2].includes(ui.bagId)?'hl':''}"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${r[3]==='M'?'Mevzuat':'Önerilen tasarım'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
 function islSay(g){ const c={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0}; g.m.forEach(r=>c[islDurum(r)]++); return c; }
 function isletimSayfa(){
   const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;

@@ -294,7 +294,7 @@ Object.assign(DIL,{
 'İşletimde':['Foydalanishda','В эксплуатации','In operation'],'İşletimde:':['Foydalanishda:','В эксплуатации:','In operation:'],
 'işletim modülü hazır değil; devir kapanmaz.':['foydalanish moduli tayyor emas; topshirish yopilmaydi.','модулей не готовы; передача не закроется.','operations modules not ready; handover cannot close.'],
 'Bütün işletim modülleri hazır.':['Barcha foydalanish modullari tayyor.','Все модули эксплуатации готовы.','All operations modules are ready.'],
-'Devir listesi':['Topshirish ro‘yxati','Перечень передачи','Handover list'],
+'Evrak:':['Hujjatlar:','Документы:','Records:'],'belge':['hujjat','док.','documents'],'Devir listesi':['Topshirish ro‘yxati','Перечень передачи','Handover list'],
 'Bakanlık karşılığı henüz bağlanmadı.':['Vazirlik tomondagi qadam hali bog‘lanmagan.','Шаг министерства ещё не привязан.','Ministry counterpart not linked yet.'],
 // gruplar
 'Genel':['Umumiy','Общее','General'],'Yatırım ve yerleşim':['Investitsiya va joylashtirish','Инвестиции и размещение','Investment and settlement'],'Firmalar ve hizmetler':['Korxonalar va xizmatlar','Компании и услуги','Companies and services'],'Operasyon ve altyapı':['Operatsiya va infratuzilma','Эксплуатация и инфраструктура','Operations and infrastructure'],'Gelişim ofisleri':['Rivojlanish ofislari','Офисы развития','Development offices'],'Finans ve yönetim':['Moliya va boshqaruv','Финансы и управление','Finance and management'],'Ayarlar':['Sozlamalar','Настройки','Settings'],'İşletmeci şirketi':['Boshqaruv kompaniyasi','Управляющая компания','Operating company'],'Firma hesabı':['Korxona hisobi','Кабинет компании','Company account'],
