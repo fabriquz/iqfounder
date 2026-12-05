@@ -144,7 +144,8 @@ function zipYap(files){ // files: [{ad, veri:Uint8Array}] -> Blob (STORE)
 const DEPO=(()=>{ let dbP=null;
   const ac=()=>dbP||(dbP=new Promise((r,j)=>{ try{ const q=indexedDB.open('iqf-depo',1); q.onupgradeneeded=()=>q.result.createObjectStore('d'); q.onsuccess=()=>r(q.result); q.onerror=()=>j(q.error); }catch(e){ j(e); } }));
   const tx=(m,f)=>ac().then(db=>new Promise((r,j)=>{ const t=db.transaction('d',m), q=f(t.objectStore('d')); t.oncomplete=()=>r(q&&q.result); t.onerror=()=>j(t.error); }));
-  return {koy:(k,v)=>tx('readwrite',st=>st.put(v,k)), al:k=>tx('readonly',st=>st.get(k))}; })();
+  const bel=new Map(); // depo açılamazsa (ör. kısıtlı pencere) bu oturumda bellekte tutulur
+  return {koy:(k,v)=>tx('readwrite',st=>st.put(v,k)).catch(()=>{ bel.set(k,v); }), al:k=>tx('readonly',st=>st.get(k)).then(r=>r||bel.get(k),()=>bel.get(k))}; })();
 const dsKey=(id,i)=>ANAHTAR+'|'+id+':'+i;
 const dsMeta=(id,i)=>{ const v=i==='k'?S.kapi[id]:S.adim[id]&&S.adim[id].bel[i]; return v&&v.iz?v:null; };
 const dsBoy=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
