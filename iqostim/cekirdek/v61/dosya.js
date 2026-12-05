@@ -1,6 +1,7 @@
 /* ---------- Kurulum dosyası: basılabilir dosya (A4) + dijital arşiv (ZIP) + mühür ----------
    Kaynak: SABLON.adimlar / SABLON.kapilar (menüdeki sıra), EVK (Mevzuat / Önerilen tasarım), S (durum ve kayıt zinciri).
-   Kurulum sürerken TASLAK; G6 Devir tamamlanınca KESİN olur ve mühürlenebilir. Örnek bölge ve kurucu adı yazılmaz. */
+   Dosya kurulumun SONUNDA çıkar (G6 İşletime devir onaylanınca). İçinde yalnız ONAYLANMIŞ evrak yer alır: onaylı adımların
+   evrakı ve geçilen kapıların kanıt belgesi, yani bölgenin açıldığını gösteren evrak. Taslak ve "bekliyor" satırı yoktur. Örnek bölge ve kurucu adı yazılmaz. */
 const DS_CSS=`
 .ds-kagitlar{display:flex;flex-direction:column;gap:18px;align-items:center}
 .ds-s{scroll-margin-top:76px;position:relative;width:210mm;min-height:297mm;padding:15mm 14mm 14mm;background:#fff;color:#14201c;box-shadow:0 1px 3px rgba(20,32,28,.12),0 8px 28px rgba(20,32,28,.08);font:9.5pt/1.45 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;display:flex;flex-direction:column}
@@ -29,6 +30,13 @@ const DS_CSS=`
 .ds-m{display:inline-block;font-size:6.8pt;font-weight:600;padding:.2mm 1.4mm;border-radius:2mm;margin-right:1mm;background:#e3f4eb;color:#1c8757}
 .ds-m.o{background:#edf2ef;color:#5b6a64}
 .ds-d{font-weight:600}.ds-d.var{color:#1c8757}.ds-d.yok{color:#8a6410}.ds-d.ger{color:#8a9792}
+.ds-bh{display:flex;align-items:center;gap:3mm;border-bottom:1.2px solid #14201c;padding-bottom:2mm;margin-bottom:3mm;font-size:8pt;color:#5b6a64}
+.ds-bh b{font:700 9.5pt 'Space Grotesk',Inter,sans-serif;color:#14201c}.ds-bh code{margin-left:auto;font:500 7.5pt 'JetBrains Mono',ui-monospace,monospace}
+.ds-bimg{flex:1;display:flex;flex-direction:column;align-items:center;gap:4mm}
+.ds-bimg img{display:block;max-width:100%;max-height:246mm;object-fit:contain;border:1px solid #dde5e1}
+.ds-bimg img+img{break-before:page;page-break-before:always}
+.ds-bimg .yuk{margin:auto;color:#8a9792;font-size:9pt}
+.ds-dsy{font-size:7.4pt;color:#8a9792;font-family:'JetBrains Mono',ui-monospace,monospace}
 .ds-kapak{justify-content:flex-start}
 /* */.ds-kapak .ds-logo b{font-weight:700}.ds-kapak .ds-logo{font:700 13pt 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:2mm}.ds-kapak .ds-logo i{font-style:normal;color:#e5711f}
 .ds-kapak .ds-logo span{display:inline-flex;gap:.8mm}.ds-kapak .ds-logo span u{width:1.6mm;height:1.6mm;background:#e5711f;display:block}
@@ -83,6 +91,17 @@ document.head.insertAdjacentHTML('beforeend',`<style id="ds-css">${DS_CSS}
 .ds-yan .ar{padding:6px 8px;font-size:12.5px;color:var(--muted)}
 .ds-yan .ar b{display:block;color:var(--ink);font-size:13px}
 .ds-yan .ar code{font-family:var(--mono);font-size:11px}
+.ds-gor{display:flex;flex-direction:column;gap:6px;max-height:72vh;overflow:auto;background:#fff;padding:8px;border-radius:8px}
+.ds-gor .ds-bimg img{max-width:100%;max-height:none;border:1px solid var(--line)}.ds-gor .ds-bimg img+img{margin-top:8px}.ds-gor small{color:var(--muted);font-size:12px;word-break:break-all}
+.ds-kilit{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;max-width:860px}
+.ds-kilit>.ico{width:48px;height:48px;border-radius:14px;background:var(--sunk);color:var(--muted);display:grid;place-items:center;flex:none}
+.ds-kilit h2{font-size:20px;margin-bottom:6px}.ds-kilit p{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:68ch}
+.ds-sy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ds-sy div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.ds-sy small{display:block;font-size:12px;color:var(--muted)}.ds-sy b{font-family:var(--display);font-size:18px}
+.ds-hb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin-bottom:16px}
+.ds-hb div{display:grid;grid-template-columns:18px 90px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:13px}
+.ds-hb .k{font-family:var(--display);font-weight:700}.ds-hb .c{text-align:right;color:var(--muted);font-size:12px}
+.ds-hb .bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}.ds-hb .bar i{display:block;height:100%;background:var(--ok)}
 .ds-ust2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .ds-ust2 .page-h{flex:1;min-width:280px}
 .ds-btn{display:flex;gap:8px;flex-wrap:wrap}
@@ -120,35 +139,74 @@ function zipYap(files){ // files: [{ad, veri:Uint8Array}] -> Blob (STORE)
   E.setUint32(0,0x06054b50,true); E.setUint16(8,files.length,true); E.setUint16(10,files.length,true); E.setUint32(12,cl,true); E.setUint32(16,off,true);
   return new Blob([...P,...CD,new Uint8Array(E.buffer)],{type:'application/zip'}); }
 
+// ---- Depo: evrakın kendisi (imzalı, QR kodlu tarama veya PDF) tarayıcı deposunda (IndexedDB) saklanır.
+// Sunucu dosya deposu kurulunca aynı arayüz oraya bağlanır. Kayıtta ad, tür, boyut ve SHA-256 tutulur.
+const DEPO=(()=>{ let dbP=null;
+  const ac=()=>dbP||(dbP=new Promise((r,j)=>{ try{ const q=indexedDB.open('iqf-depo',1); q.onupgradeneeded=()=>q.result.createObjectStore('d'); q.onsuccess=()=>r(q.result); q.onerror=()=>j(q.error); }catch(e){ j(e); } }));
+  const tx=(m,f)=>ac().then(db=>new Promise((r,j)=>{ const t=db.transaction('d',m), q=f(t.objectStore('d')); t.oncomplete=()=>r(q&&q.result); t.onerror=()=>j(t.error); }));
+  return {koy:(k,v)=>tx('readwrite',st=>st.put(v,k)), al:k=>tx('readonly',st=>st.get(k))}; })();
+const dsKey=(id,i)=>ANAHTAR+'|'+id+':'+i;
+const dsMeta=(id,i)=>{ const v=i==='k'?S.kapi[id]:S.adim[id]&&S.adim[id].bel[i]; return v&&v.iz?v:null; };
+const dsBoy=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function dsSha(buf){ try{ if(window.crypto&&crypto.subtle){ const h=await crypto.subtle.digest('SHA-256',buf); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join(''); } }catch(e){} return SHA256(new Uint8Array(buf)); }
+async function dsKaydet(id,i,file,t){ // evrakı depoya koyar ve adıma bağlar
+  const buf=await file.arrayBuffer(), iz=await dsSha(buf), tur=file.type||(/\.pdf$/i.test(file.name)?'application/pdf':'');
+  await DEPO.koy(dsKey(id,i),{blob:file,ad:file.name,tur,boyut:file.size,iz});
+  if(i==='k') M.kanit(id,t); else M.bel(id,t,i);
+  const v=i==='k'?(S.kapi[id].kanit?S.kapi[id]:null):S.adim[id].bel[i]; if(v) Object.assign(v,{dosya:file.name,tur,boyut:file.size,iz}); delete DS_IMG[dsKey(id,i)]; }
+function dsYukleSec(id,i){ const f=document.createElement('input'); f.type='file'; f.accept='.pdf,image/*'; f.style.display='none';
+  f.onchange=async()=>{ const x=f.files&&f.files[0]; f.remove(); if(!x) return;
+    try{ await dsKaydet(id,i,x,bugun()); sakla(); toast(`Belge kaydedildi: ${x.name}`); }catch(e){ toast('Belge kaydedilemedi: tarayıcı deposu kapalı.'); } };
+  document.body.appendChild(f); f.click(); }
+// Görüntü: resim olduğu gibi, PDF sayfa sayfa resme çevrilir (pdf.js). Önbellek: anahtar -> sayfa resimleri.
+const DS_IMG={}, DS_PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let dsPdfP=null;
+const dsPdfJs=()=>dsPdfP||(dsPdfP=new Promise((r,j)=>{ if(window.pdfjsLib) return r(window.pdfjsLib); const sc=document.createElement('script'); sc.src=DS_PDFJS+'pdf.min.js';
+  sc.onload=()=>{ pdfjsLib.GlobalWorkerOptions.workerSrc=DS_PDFJS+'pdf.worker.min.js'; r(pdfjsLib); }; sc.onerror=()=>{ dsPdfP=null; j(new Error('pdf.js')); }; document.head.appendChild(sc); }));
+async function dsSayfalar(k){ if(DS_IMG[k]) return DS_IMG[k];
+  const v=await DEPO.al(k); if(!v||!v.blob) return DS_IMG[k]=[];
+  if(/^image\//.test(v.tur)) return DS_IMG[k]=[URL.createObjectURL(v.blob)];
+  const lib=await dsPdfJs(), pdf=await lib.getDocument({data:new Uint8Array(await v.blob.arrayBuffer())}).promise, out=[];
+  for(let n=1;n<=pdf.numPages;n++){ const pg=await pdf.getPage(n), vp=pg.getViewport({scale:1.6}), c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height;
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; out.push(c.toDataURL('image/jpeg',.86)); }
+  return DS_IMG[k]=out; }
+const dsGorHtml=(k,ilk)=>DS_IMG[k]?(DS_IMG[k].length?(ilk?DS_IMG[k].slice(0,1):DS_IMG[k]).map(u=>`<img src="${u}" alt="">`).join(''):'<span class="yuk">Dosya bulunamadı</span>'):`<span class="yuk" data-dk="${k}" data-ilk="${ilk?1:''}">Belge yükleniyor…</span>`;
+async function dsDoldur(kok){ const L=[...(kok||document).querySelectorAll('[data-dk]')];
+  for(const e of L){ const k=e.dataset.dk; try{ await dsSayfalar(k); }catch(x){ DS_IMG[k]=null; e.textContent='Önizleme açılamadı (PDF okuyucu yüklenemedi)'; e.removeAttribute('data-dk'); continue; }
+    if(e.isConnected) e.outerHTML=dsGorHtml(k,!!e.dataset.ilk); } }
+function dsSonCiz(){ if(document.querySelector('[data-dk]')) dsDoldur(); }
+function dsGercek(e){ if(!e||e.id==null) return ''; const i=e.i==null?(KAPI[e.id]?'k':null):e.i; if(i==null) return ''; const v=dsMeta(e.id,i); if(!v) return '';
+  return `<div class="ds-gor"><div class="ds-bimg">${dsGorHtml(dsKey(e.id,i),false)}</div><small>${esc(v.dosya)} · ${dsBoy(v.boyut||0)} · SHA-256 ${v.iz.slice(0,16)}</small></div>`; }
+
 // ---- Veri ----
 const dsKesin=()=>!!(S.adim.G6&&S.adim.G6.d==='tamam');
 const dsDay=(e,yedek)=>e?(e.k==='M'?{m:1,t:e.day}:{m:0,t:e.day&&e.day!=='Öneri'?e.day:''}):{m:/^Öneri/.test(yedek||'')?0:1,t:yedek||''};
 function dsVeri(){
   const kul=new Set(), B=SABLON.hatlar.map(h=>{ let n=0; const G=[];
-    const kapiEkle=k=>{ kul.add(k.id); const st=S.kapi[k.id];
-      G.push({kp:1,id:k.id,ad:k.ad,muhatap:k.makam,r:[{no:h.id+'-'+String(++n).padStart(2,'0'),ad:k.kanit,day:dsDay(EVK.kapi(k.id),k.dayanak),dur:st.kanit?'var':'yok',t:st.kanit||null,ref:k.id}]}); };
+    const kapiEkle=k=>{ kul.add(k.id); const st=S.kapi[k.id]; if(st.d!=='gecildi') return;
+      G.push({kp:1,id:k.id,ad:k.ad,muhatap:k.makam,onay:st.t,r:[{no:h.id+'-'+String(++n).padStart(2,'0'),ad:k.kanit,day:dsDay(EVK.kapi(k.id),k.dayanak),t:st.t,dosya:st.dosya||'',boyut:st.boyut,fiz:st.iz,tur:st.tur,k:dsKey(k.id,'k'),ref:k.id}]}); };
     hatAdim(h.id).forEach(a=>{ const st=S.adim[a.id];
-      G.push({id:a.id,ad:a.ad,muhatap:a.muhatap,r:a.belgeler.map((b,i)=>{ const v=st.bel[i];
-        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),dur:st.d==='atlandi'?'ger':v?'var':'yok',t:v?v.t:null,dosya:v?v.dosya:'',ref:a.id}; })});
+      if(st.d==='tamam') G.push({id:a.id,ad:a.ad,muhatap:a.muhatap,onay:st.bit,r:a.belgeler.map((b,i)=>{ const v=st.bel[i];
+        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),t:st.bit,dosya:v?v.dosya:'',boyut:v&&v.boyut,fiz:v&&v.iz,tur:v&&v.tur,k:dsKey(a.id,i),ref:a.id}; })});
       SABLON.kapilar.filter(k=>k.sonra===a.id&&!kul.has(k.id)).forEach(kapiEkle); });
     SABLON.kapilar.filter(k=>k.hat===h.id&&!kul.has(k.id)).forEach(kapiEkle);
-    const r=G.flatMap(g=>g.r);
-    return {h,G,top:r.length,var:r.filter(x=>x.dur==='var').length,ger:r.filter(x=>x.dur==='ger').length}; });
-  const top=B.reduce((s,b)=>s+b.top,0), var_=B.reduce((s,b)=>s+b.var,0), ger=B.reduce((s,b)=>s+b.ger,0);
-  const kapiOk=SABLON.kapilar.filter(k=>bitti(k.id)).length, kesin=dsKesin();
-  const iz=SHA256(JSON.stringify([SABLON.pid,SABLON.surum,B.map(b=>b.G.map(g=>[g.id,g.r.map(x=>[x.no,x.ad,x.dur,x.t,x.dosya||''])])),S.olay.filter(e=>e.ref!=='DS').map(e=>e.h)]));
-  const arsiv=S.arsiv||[], son=arsiv[arsiv.length-1];
-  return {B,top,var:var_,ger,kapiOk,kapiTop:SABLON.kapilar.length,kesin,iz,arsiv,son,surum:kesin?(son&&son.iz===iz?son.no:(arsiv.length+1)):null};
+    return {h,G,top:G.reduce((t,g)=>t+g.r.length,0),adim:G.filter(g=>!g.kp).length,kapi:G.filter(g=>g.kp).length}; }).filter(b=>b.top);
+  const top=B.reduce((s,b)=>s+b.top,0), kapiOk=SABLON.kapilar.filter(k=>bitti(k.id)).length, kesin=dsKesin();
+  const adimOk=SABLON.adimlar.filter(a=>S.adim[a.id].d==='tamam').length, adimTop=SABLON.adimlar.filter(a=>S.adim[a.id].d!=='atlandi').length;
+  const iz=SHA256(JSON.stringify([SABLON.pid,SABLON.surum,B.map(b=>b.G.map(g=>[g.id,g.onay,g.r.map(x=>[x.no,x.ad,x.t,x.dosya||'',x.fiz||''])])),S.olay.filter(e=>e.ref!=='DS').map(e=>e.h)]));
+  const arsiv=S.arsiv||[], son=arsiv[arsiv.length-1], acilis=kesin?S.adim.G6.bit:null;
+  const dosyali=B.reduce((s,b)=>s+b.G.reduce((t,g)=>t+g.r.filter(x=>x.fiz).length,0),0), hacim=B.reduce((s,b)=>s+b.G.reduce((t,g)=>t+g.r.reduce((u,x)=>u+(x.fiz?x.boyut||0:0),0),0),0);
+  return {B,top,dosyali,hacim,kapiOk,kapiTop:SABLON.kapilar.length,adimOk,adimTop,kesin,acilis,iz,arsiv,son,surum:son&&son.iz===iz?son.no:(arsiv.length+1)};
 }
 const dsIz=iz=>iz.slice(0,16).replace(/(.{4})(?!$)/g,'$1 ');
-const dsDurAd=D=>D.kesin?`Kesin · sürüm ${D.surum}`:'Taslak';
+const dsDurAd=D=>`Sürüm ${D.surum}`;
 
 // ---- Kâğıtlar ----
 function dsKagitlar(D){
-  const bugunT=tarih(bugun()), wm=D.kesin?'':'<div class="ds-wm">TASLAK</div>';
+  const bugunT=tarih(bugun()), wm='';
   const ust=(b)=>`<div class="ds-ust"><b>IQ<i>Founder</i> · Kurulum dosyası</b><span>${b}</span></div>`;
   const alt=(sol)=>`<div class="ds-alt"><span>${sol}</span><span>${dsDurAd(D)} · ${bugunT} · iz ${dsIz(D.iz)}</span></div>`;
-  const durH=x=>x.dur==='var'?`<span class="ds-d var">Yüklü</span><br><span class="num">${tarih(x.t)}</span>`:x.dur==='ger'?'<span class="ds-d ger">Gerekmedi</span>':'<span class="ds-d yok">Bekliyor</span>';
+  const durH=x=>`<span class="ds-d var">Onaylı</span><br><span class="num">${x.t?tarih(x.t):''}</span>`;
   const dayH=d=>`<span class="ds-m ${d.m?'':'o'}">${d.m?'Mevzuat':'Önerilen tasarım'}</span>${esc(d.t)}`;
   const s0=S.olay[0];
   let h=`<section class="ds-s ds-kapak" id="ds-kapak">${wm}
@@ -161,28 +219,31 @@ function dsKagitlar(D){
       <dt>Bölge türü</dt><dd>${esc(SABLON.tur)}</dd>
       <dt>Süreç şablonu</dt><dd class="num">${esc(SABLON.surum)}</dd>
       <dt>Kurulum başlangıcı</dt><dd class="num">${s0?tarih(s0.t):'—'}</dd>
-      <dt>Dosya durumu</dt><dd><span class="ds-dur ${D.kesin?'kesin':''}">${dsDurAd(D)}</span></dd>
+      <dt>Kurulum tamamlandı</dt><dd class="num">${D.acilis?tarih(D.acilis):'—'}</dd>
+      <dt>Dosya</dt><dd><span class="ds-dur kesin">${dsDurAd(D)}</span></dd>
       <dt>Düzenlendi</dt><dd class="num">${bugunT}</dd>
-      <dt>Evrak</dt><dd class="num">${D.top} evrak · ${D.var} yüklü · ${D.ger} gerekmedi · ${D.kapiOk}/${D.kapiTop} kapı kararı</dd>
+      <dt>Onaylı evrak</dt><dd class="num">${D.top} evrak · ${D.adimOk} onaylı adım · ${D.kapiOk}/${D.kapiTop} kapı kararı</dd>
+      <dt>Belge dosyaları</dt><dd class="num">${D.dosyali} dosya · ${dsBoy(D.hacim)}</dd>
       <dt>Parmak izi (SHA-256)</dt><dd class="ds-iz">${D.iz}</dd>
     </dl>
-    <p class="ds-kn">Bu dosya IQFounder kurulum kaydından üretilmiştir. Her evrak, klasörde dizindeki numarayla aynı ayraç arkasında durur. Dijital arşivin parmak izi bu sayfadaki izle aynı olmalıdır.${D.kesin?'':' <span>Kurulum sürdüğü için dosya taslaktır; G6 Devir tamamlanınca kesinleşir.</span>'}</p>
+    <p class="ds-kn"><span>Bu dosyadaki evrakın tamamı onaylanmıştır ve bölgenin açıldığını gösterir.</span> Bu dosya IQFounder kurulum kaydından üretilmiştir. Her evrak, klasörde dizindeki numarayla aynı ayraç arkasında durur. Dijital arşivin parmak izi bu sayfadaki izle aynı olmalıdır.</p>
   </section>`;
   h+=`<section class="ds-s" id="ds-icindekiler">${wm}${ust('İçindekiler')}<h2>İçindekiler</h2>
-    <table class="ds-ic">${D.B.map(b=>`<tr><td><span class="ds-ayr">${b.h.id}</span></td><td><b>${esc(b.h.ad)}</b>${b.h.aktif?'':' <small style="color:#8a9792">· sonraki sürümde yürütülür</small>'}<br><small style="color:#5b6a64">${b.G.filter(g=>!g.kp).length} adım · ${b.G.filter(g=>g.kp).length} kapı kararı</small></td><td class="r num">${b.var}/${b.top} evrak<span class="ds-cb"><i style="width:${b.top?b.var/b.top*100:0}%"></i></span></td></tr>`).join('')}
+    <table class="ds-ic">${D.B.map(b=>`<tr><td><span class="ds-ayr">${b.h.id}</span></td><td><b>${esc(b.h.ad)}</b><br><small style="color:#5b6a64">${b.adim} onaylı adım · ${b.kapi} kapı kararı</small></td><td class="r num">${b.top} evrak</td></tr>`).join('')}
       <tr><td><span class="ds-ayr t">Z</span></td><td><b>Kayıt zinciri</b><br><small style="color:#5b6a64">silinemez olay kaydı</small></td><td class="r num">${S.olay.length} olay</td></tr>
       <tr><td><span class="ds-ayr t">T</span></td><td><b>Teslim ve imza</b><br><small style="color:#5b6a64">teslim sayfası, klasör ve ayraç etiketleri</small></td><td class="r"></td></tr></table>
     <h3>Kapı kararları</h3>
-    <table class="ds-t"><tr><th>Kapı</th><th>Karar</th><th>Makam</th><th>Kanıt belgesi</th><th>Durum</th></tr>
-      ${SABLON.kapilar.map(k=>{ const st=S.kapi[k.id]; return `<tr><td class="no">${k.id}</td><td>${esc(k.ad)}</td><td>${esc(k.makam)}</td><td>${esc(k.kanit)}</td><td class="du">${st.d==='gecildi'?`<span class="ds-d var">Geçildi</span> <span class="num">${tarih(st.t)}</span>`:st.kanit?'<span class="ds-d yok">Onay bekliyor</span>':'<span class="ds-d yok">Bekliyor</span>'}</td></tr>`; }).join('')}</table>
+    <table class="ds-t"><tr><th>Kapı</th><th>Karar</th><th>Makam</th><th>Kanıt belgesi</th><th>Karar tarihi</th></tr>
+      ${SABLON.kapilar.filter(k=>S.kapi[k.id].d==='gecildi').map(k=>`<tr><td class="no">${k.id}</td><td>${esc(k.ad)}</td><td>${esc(k.makam)}</td><td>${esc(k.kanit)}</td><td class="du"><span class="num">${tarih(S.kapi[k.id].t)}</span></td></tr>`).join('')}</table>
     ${alt('İçindekiler')}</section>`;
   D.B.forEach(b=>{
     h+=`<section class="ds-s" id="ds-${b.h.id}">${wm}${ust('Ayraç '+b.h.id)}
-      <div class="ds-band"><span class="ds-ayr">${b.h.id}</span><div><h2>${esc(b.h.ad)}</h2><p class="num">${b.G.filter(g=>!g.kp).length} adım · ${b.top} evrak · ${b.var} yüklü${b.h.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>
-      <table class="ds-t"><tr><th>No</th><th>Evrak</th><th>Dayanak</th><th>Durum</th><th>Klasörde</th></tr>
+      <div class="ds-band"><span class="ds-ayr">${b.h.id}</span><div><h2>${esc(b.h.ad)}</h2><p class="num">${b.adim} onaylı adım · ${b.kapi} kapı kararı · ${b.top} evrak</p></div></div>
+      <table class="ds-t"><tr><th>No</th><th>Evrak</th><th>Dayanak</th><th>Onay</th><th>Klasörde</th></tr>
       ${b.G.map(g=>`<tr class="ad ${g.kp?'kp':''}"><td class="no">${g.id}</td><td colspan="4">${esc(g.ad)}${g.kp?' · kapı kararı':''} <small>· ${esc(g.muhatap)}</small></td></tr>`
-        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}${x.dosya?`<br><small style="color:#8a9792">${esc(x.dosya)}</small>`:''}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
-      </table>${alt('Ayraç '+b.h.id+' · '+esc(b.h.kisa))}</section>`; });
+        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}<br>${x.fiz?`<span class="ds-dsy">${esc(x.dosya)} · ${dsBoy(x.boyut||0)} · ${x.fiz.slice(0,12)}</span>`:'<span class="ds-d yok" style="font-size:7.4pt">Dosya yüklenmemiş</span>'}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
+      </table>${alt('Ayraç '+b.h.id+' · '+esc(b.h.kisa))}</section>`;
+    b.G.forEach(g=>g.r.filter(x=>x.fiz).forEach(x=>{ h+=`<section class="ds-s ds-bp" id="ds-b-${x.no}"><div class="ds-bh"><span class="ds-ayr" style="width:9mm;height:9mm;font-size:10pt;border-radius:2mm">${b.h.id}</span><div><b>${x.no} · ${esc(x.ad)}</b><br>${g.id} · ${esc(g.ad)}</div><code>${esc(x.dosya)} · SHA-256 ${x.fiz.slice(0,16)}</code></div><div class="ds-bimg" data-zip="${esc(dsZipAd(b,x))}">${dsGorHtml(x.k,false)}</div></section>`; })); });
   h+=`<section class="ds-s" id="ds-Z">${wm}${ust('Ayraç Z')}
     <div class="ds-band"><span class="ds-ayr t">Z</span><div><h2>Kayıt zinciri</h2><p class="num">${S.olay.length} olay · her kayıt bir öncekine bağlı; biri değişirse sonraki mühürler tutmaz</p></div></div>
     <table class="ds-t"><tr><th>Tarih</th><th>Olay</th><th>Kim</th><th>Mühür</th></tr>
@@ -190,7 +251,7 @@ function dsKagitlar(D){
     ${alt('Ayraç Z · Kayıt zinciri')}</section>`;
   h+=`<section class="ds-s" id="ds-T">${wm}${ust('Ayraç T')}
     <div class="ds-band"><span class="ds-ayr t">T</span><div><h2>Teslim ve imza</h2><p>Kurulum dosyası, işletmeye devirde teslim edilen paketin parçasıdır.</p></div></div>
-    <dl class="ds-alan"><dt>Dosya</dt><dd>${dsDurAd(D)} · ${D.top} evrak · ${D.var} yüklü</dd><dt>Dijital arşiv</dt><dd>kurulum-dosyasi.zip</dd><dt>Parmak izi (SHA-256)</dt><dd class="ds-iz">${D.iz}</dd></dl>
+    <dl class="ds-alan"><dt>Dosya</dt><dd>${dsDurAd(D)} · ${D.top} onaylı evrak</dd><dt>Dijital arşiv</dt><dd>kurulum-dosyasi.zip</dd><dt>Parmak izi (SHA-256)</dt><dd class="ds-iz">${D.iz}</dd></dl>
     <div class="ds-imz"><div><b>Teslim eden · kurucu firma</b><span>Ad soyad</span><span>Unvan</span><span>Tarih</span><span>İmza ve kaşe</span></div><div><b>Teslim alan · işletmeci</b><span>Ad soyad</span><span>Unvan</span><span>Tarih</span><span>İmza ve kaşe</span></div></div>
     <p class="ds-kn" style="margin-top:8mm">Teslim alan, dijital arşivi açıp parmak izini bu sayfadaki izle karşılaştırır. İzler aynıysa arşiv teslim edilen dosyayla birebir aynıdır.</p>
     ${alt('Ayraç T · Teslim')}</section>`;
@@ -204,17 +265,23 @@ function dsKagitlar(D){
 
 // ---- Ekran ----
 function dosyaSayfa(){
-  const D=dsVeri(), u=ben(), muhurOk=D.kesin&&onaylar(u)&&!(D.son&&D.son.iz===D.iz);
-  const muhurT=!D.kesin?'G6 Devir tamamlanınca açılır':!onaylar(u)?'Yalnız '+YONETICI.toLowerCase()+' mühürler':D.son&&D.son.iz===D.iz?'Bu sürüm mühürlü':'Kesin sürümü mühürle';
-  return `<div class="ds-ust2 ds-np"><div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Kurulum dosyası</h1><p class="num">${dsDurAd(D)} · ${D.var}/${D.top} evrak yüklü · ${D.kapiOk}/${D.kapiTop} kapı kararı</p></div></div>
-      <div class="ds-btn"><button class="btn pri" data-act="dsyaz">${ic('print')}Yazdır (A4)</button><button class="btn" data-act="dszip">${ic('in')}Arşivi indir (ZIP)</button><button class="btn" data-act="dsmuhur" title="${esc(muhurT)}" ${muhurOk?'':'disabled'}>${ic('lock')}Mühürle</button></div></div>
-    <div class="ds-st ds-np"><div><small>Dosya durumu</small><b class="${D.kesin?'kesin':'taslak'}">${D.kesin?'Kesin':'Taslak'}</b></div><div><small>Evrak yüklü</small><b class="num">${D.var} / ${D.top}</b></div><div><small>Kapı kararı</small><b class="num">${D.kapiOk} / ${D.kapiTop}</b></div><div><small>Parmak izi</small><b class="num" style="font-family:var(--mono);font-size:15px">${dsIz(D.iz)}</b></div></div>
-    <div class="note ds-np">${D.kesin?'<b>Kesin:</b> Kurulum tamamlandı. Mühürleyin, sonra basın ve arşivi saklayın.':'<b>Taslak:</b> Kurulum sürüyor, eksik evrak “Bekliyor” görünür. G6 Devir tamamlanınca dosya kesinleşir ve mühürlenir.'} <b>Kâğıt:</b> Yazdır ile A4 basın ya da PDF kaydedin; evrakı dizindeki numaralı ayracın arkasına koyun. <b>Dijital:</b> ZIP arşivi dosyanın kendisini, evrak dizinini, kayıt zincirini ve parmak izlerini taşır.</div>
+  const D=dsVeri(), u=ben();
+  const bas=(alt,btn)=>`<div class="ds-ust2 ds-np"><div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Kurulum dosyası</h1><p class="num">${alt}</p></div></div>${btn||''}</div>`;
+  if(!D.kesin){ const g6=S.adim.G6, hb=SABLON.hatlar.map(h=>{ const l=hatAdim(h.id).filter(a=>S.adim[a.id].d!=='atlandi'); return [h,l.filter(a=>S.adim[a.id].d==='tamam').length,l.length]; });
+    return bas('Kurulum sonunda çıkar')+`<div class="ds-kilit"><span class="ico">${ic('lock')}</span><div><h2>Kurulum dosyası kurulum bitince çıkar</h2>
+      <p>İçinde yalnız onaylanmış evrak yer alır: onaylı adımların evrakı ve geçilen kapıların kararları. Bunlar bölgenin açıldığını gösteren evraktır. Dosya, son adım G6 İşletime devir onaylanınca oluşur; basılır ve dijital arşiv olarak saklanır.</p>
+      <div class="ds-sy"><div><small>Onaylı adım</small><b class="num">${D.adimOk} / ${D.adimTop}</b></div><div><small>Kapı kararı</small><b class="num">${D.kapiOk} / ${D.kapiTop}</b></div><div><small>Son adım</small><b>G6 · ${esc(AD[g6.d]||g6.d)}</b></div></div>
+      <div class="ds-hb">${hb.map(([h,o,m])=>`<div><span class="k">${h.id}</span><span>${esc(h.kisa)}</span><span class="bar"><i style="width:${m?o/m*100:0}%"></i></span><span class="num c">${o}/${m}</span></div>`).join('')}</div>
+      <button class="btn" data-act="git" data-id="G6">${ic('chev')}G6 İşletime devir</button></div></div>`; }
+  const muhurOk=onaylar(u)&&!(D.son&&D.son.iz===D.iz), muhurT=!onaylar(u)?'Yalnız '+YONETICI.toLowerCase()+' mühürler':D.son&&D.son.iz===D.iz?'Bu sürüm mühürlü':'Dosyayı mühürle';
+  return bas(`${dsDurAd(D)} · ${D.top} onaylı evrak · ${D.kapiOk}/${D.kapiTop} kapı kararı`,`<div class="ds-btn"><button class="btn pri" data-act="dsyaz">${ic('print')}Yazdır (A4)</button><button class="btn" data-act="dszip">${ic('in')}Arşivi indir (ZIP)</button><button class="btn" data-act="dsmuhur" title="${esc(muhurT)}" ${muhurOk?'':'disabled'}>${ic('lock')}Mühürle</button></div>`)+`
+    <div class="ds-st ds-np"><div><small>Kurulum tamamlandı</small><b class="kesin num">${D.acilis?tarih(D.acilis):'—'}</b></div><div><small>Onaylı evrak</small><b class="num">${D.top}</b></div><div><small>Kapı kararı</small><b class="num">${D.kapiOk} / ${D.kapiTop}</b></div><div><small>Parmak izi</small><b class="num" style="font-family:var(--mono);font-size:15px">${dsIz(D.iz)}</b></div></div>
+    <div class="note ds-np"><b>Onaylı:</b> Dosyadaki evrakın tamamı onaylanmıştır ve bölgenin açıldığını gösterir. <b>Kâğıt:</b> Yazdır ile A4 basın ya da PDF kaydedin; evrakı dizindeki numaralı ayracın arkasına koyun. <b>Dijital:</b> ZIP arşivi dosyanın kendisini, evrak dizinini, kayıt zincirini ve parmak izlerini taşır.</div>
     <div class="ds-g"><aside class="ds-yan ds-np"><section><h4>Dosya</h4>
         <button class="r" data-act="dsgit" data-id="ds-kapak">${ic('file')}<span>Kapak</span></button><button class="r" data-act="dsgit" data-id="ds-icindekiler">${ic('list')}<span>İçindekiler</span></button>
-        ${D.B.map(b=>`<button class="r" data-act="dsgit" data-id="ds-${b.h.id}"><span class="k">${b.h.id}</span><span>${esc(b.h.kisa)}</span><span class="c num">${b.var}/${b.top}</span></button>`).join('')}
+        ${D.B.map(b=>`<button class="r" data-act="dsgit" data-id="ds-${b.h.id}"><span class="k">${b.h.id}</span><span>${esc(b.h.kisa)}</span><span class="c num">${b.top}</span></button>`).join('')}
         <button class="r" data-act="dsgit" data-id="ds-Z"><span class="k">Z</span><span>Kayıt zinciri</span></button><button class="r" data-act="dsgit" data-id="ds-T"><span class="k">T</span><span>Teslim ve imza</span></button><button class="r" data-act="dsgit" data-id="ds-etiket">${ic('flag')}<span>Klasör etiketleri</span></button></section>
-      <section><h4>Arşiv</h4>${D.arsiv.length?D.arsiv.slice().reverse().map(a=>`<div class="ar"><b>Sürüm ${a.no} · ${tarih(a.t)}</b><code>${dsIz(a.iz)}</code><br>${a.iz===D.iz?'<span style="color:var(--ok)">Kayıtla aynı</span>':'Sonradan değişiklik var'}</div>`).join(''):'<div class="ar">Henüz mühürlü sürüm yok. G6 Devir tamamlanınca ilk sürüm mühürlenir ve burada kalır.</div>'}</section></aside>
+      <section><h4>Arşiv</h4>${D.arsiv.length?D.arsiv.slice().reverse().map(a=>`<div class="ar"><b>Sürüm ${a.no} · ${tarih(a.t)}</b><code>${dsIz(a.iz)}</code><br>${a.iz===D.iz?'<span style="color:var(--ok)">Kayıtla aynı</span>':'Sonradan değişiklik var'}</div>`).join(''):'<div class="ar">Henüz mühürlü sürüm yok. Yönetici mühürleyince sürüm burada kalır.</div>'}</section></aside>
       <div class="ds-kagitlar">${dsKagitlar(D)}</div></div>`;
 }
 
@@ -222,26 +289,37 @@ function dosyaSayfa(){
 const dsAsc=s=>s.replace(/[çÇğĞıİöÖşŞüÜ]/g,c=>({ç:'c',Ç:'C',ğ:'g',Ğ:'G',ı:'i',İ:'I',ö:'o',Ö:'O',ş:'s',Ş:'S',ü:'u',Ü:'U'})[c]).replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-|-$/g,'');
 const dsCsv=rows=>'\ufeff'+rows.map(r=>r.map(v=>{ const s=String(v==null?'':v); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(';')).join('\r\n');
 function dsIndir(ad,blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=ad; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
-function dsZip(){
+const dsUzanti=x=>{ const m=(x.dosya||'').match(/\.([A-Za-z0-9]{2,5})$/); return m?m[1].toLowerCase():/pdf/.test(x.tur||'')?'pdf':'bin'; };
+const dsKlasor=b=>`${b.h.id}-${dsAsc(b.h.kisa)}`;
+function dsZipAd(b,x){ return `${dsKlasor(b)}/${x.no}-${dsAsc(x.ad).slice(0,60)}.${dsUzanti(x)}`; }
+async function dsZip(){
   const D=dsVeri(), enc=new TextEncoder(), el=document.querySelector('.ds-kagitlar');
-  const html=`<!DOCTYPE html><html lang="${ui.dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurulum dosyası</title><style>body{margin:0;background:#e9eeeb;padding:18px 0}${DS_CSS}${DS_YAZ}</style></head><body>${el?el.outerHTML:'<div class="ds-kagitlar">'+dsKagitlar(D)+'</div>'}</body></html>`;
-  const dizin=[['No','Bölüm','Adım / kapı','Adım adı','Evrak','Muhatap','Tür','Dayanak','Durum','Tarih','Dosya']];
-  D.B.forEach(b=>b.G.forEach(g=>g.r.forEach(x=>dizin.push([x.no,b.h.id+' '+b.h.ad,g.id,g.ad,x.ad,g.muhatap,x.day.m?'Mevzuat':'Önerilen tasarım',x.day.t,x.dur==='var'?'Yüklü':x.dur==='ger'?'Gerekmedi':'Bekliyor',x.t?tarih(x.t):'',x.dosya||'']))));
+  let govde=el?el.cloneNode(true):null;
+  if(govde) govde.querySelectorAll('.ds-bimg[data-zip]').forEach(e=>{ const yol=e.dataset.zip; e.innerHTML=`<a href="${yol}" style="margin:auto;font-size:11pt">${yol}</a>`; });
+  const html=`<!DOCTYPE html><html lang="${ui.dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurulum dosyası</title><style>body{margin:0;background:#e9eeeb;padding:18px 0}${DS_CSS}${DS_YAZ}</style></head><body>${govde?govde.outerHTML:'<div class="ds-kagitlar">'+dsKagitlar(D)+'</div>'}</body></html>`;
+  const dizin=[['No','Bölüm','Adım / kapı','Adım adı','Evrak','Muhatap','Tür','Dayanak','Onay tarihi','Dosya','Arşivdeki yeri','SHA-256']];
+  const F=[{ad:'00-kurulum-dosyasi.html',veri:enc.encode(html)}], eksik=[];
+  for(const b of D.B) for(const g of b.G) for(const x of g.r){
+    let yer='';
+    if(x.fiz){ const v=await DEPO.al(x.k).catch(()=>null); if(v&&v.blob){ yer=dsZipAd(b,x); F.push({ad:yer,veri:new Uint8Array(await v.blob.arrayBuffer())}); } else eksik.push(x.no); }
+    dizin.push([x.no,b.h.id+' '+b.h.ad,g.id,g.ad,x.ad,g.muhatap,x.day.m?'Mevzuat':'Önerilen tasarım',x.day.t,x.t?tarih(x.t):'',x.dosya||'',yer,x.fiz||'']); }
   const zincir=[['Tarih','Olay','Kim','Adım','Mühür']].concat(S.olay.map(e=>[tarih(e.t),e.ne,e.kim,e.ref||'','#'+e.h]));
-  const F=[{ad:'00-kurulum-dosyasi.html',veri:enc.encode(html)},{ad:'01-evrak-dizini.csv',veri:enc.encode(dsCsv(dizin))},{ad:'02-kayit-zinciri.csv',veri:enc.encode(dsCsv(zincir))}];
-  D.B.forEach(b=>{ const L=[`Ayraç ${b.h.id} · ${b.h.ad}`,'',...b.G.flatMap(g=>[`${g.id} · ${g.ad}${g.kp?' (kapı kararı)':''} · ${g.muhatap}`,...g.r.map(x=>`  ${x.no}  ${x.ad}  [${x.dur==='var'?'Yüklü '+tarih(x.t)+(x.dosya?' · '+x.dosya:''):x.dur==='ger'?'Gerekmedi':'Bekliyor'}]`)]),'','Evrak dosyaları dosya deposundan bu klasöre aynı numarayla (ör. '+b.h.id+'-01) eklenir.'];
-    F.push({ad:`${b.h.id}-${dsAsc(b.h.kisa)}/dizin.txt`,veri:enc.encode(L.join('\r\n'))}); });
-  const iz=['Kurulum dosyası · parmak izleri (SHA-256)','Dosya: '+dsDurAd(D)+' · '+tarih(bugun()),'Kayıt parmak izi: '+D.iz,'',...F.map(f=>SHA256(f.veri)+'  '+f.ad)];
+  F.splice(1,0,{ad:'01-evrak-dizini.csv',veri:enc.encode(dsCsv(dizin))},{ad:'02-kayit-zinciri.csv',veri:enc.encode(dsCsv(zincir))});
+  const iz=['Kurulum dosyası · parmak izleri (SHA-256)','Dosya: '+dsDurAd(D)+' · '+tarih(bugun()),'Kayıt parmak izi: '+D.iz,''];
+  for(const f of F) iz.push((await dsSha(f.veri.buffer.slice(f.veri.byteOffset,f.veri.byteOffset+f.veri.byteLength)))+'  '+f.ad);
+  if(eksik.length) iz.push('','Depoda bulunamayan dosyalar: '+eksik.join(', '));
   F.push({ad:'03-parmak-izi.txt',veri:enc.encode(iz.join('\r\n'))});
-  dsIndir(`kurulum-dosyasi-${D.kesin?'surum-'+D.surum:'taslak'}-${bugun()}.zip`,zipYap(F));
+  dsIndir(`kurulum-dosyasi-surum-${D.surum}-${bugun()}.zip`,zipYap(F));
+  return F.length;
 }
 function dsTik(act,id){
   if(act==='dsgit'){ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   const cerceve=(()=>{ try{ return window.self!==window.top; }catch(e){ return true; } })();
   if((act==='dsyaz'||act==='dszip')&&cerceve) return toast('Bu pencerede yazdırma ve indirme kapalı. Platformu kendi sekmesinde açın.');
-  if(act==='dsyaz'){ window.print(); return; }
-  if(act==='dszip'){ dsZip(); return toast('Arşiv hazırlandı: ZIP indiriliyor.'); }
-  if(act==='dsmuhur'){ const D=dsVeri(); if(!D.kesin||!onaylar(ben())||(D.son&&D.son.iz===D.iz)) return;
-    S.arsiv=S.arsiv||[]; S.arsiv.push({no:S.arsiv.length+1,t:bugun(),iz:D.iz,n:D.top,v:D.var});
+  if((act==='dszip'||act==='dsyaz'||act==='dsmuhur')&&!dsKesin()) return;
+  if(act==='dsyaz'){ toast('Belgeler hazırlanıyor…'); dsDoldur(document.querySelector('.ds-kagitlar')).then(()=>setTimeout(()=>window.print(),300)); return; }
+  if(act==='dszip'){ toast('Arşiv hazırlanıyor…'); dsZip().then(()=>toast('Arşiv hazırlandı: ZIP indiriliyor.'),()=>toast('Arşiv hazırlanamadı.')); return; }
+  if(act==='dsmuhur'){ const D=dsVeri(); if(!onaylar(ben())||(D.son&&D.son.iz===D.iz)) return;
+    S.arsiv=S.arsiv||[]; S.arsiv.push({no:S.arsiv.length+1,t:bugun(),iz:D.iz,n:D.top});
     kayit(bugun(),kimAd(ben()),`Kurulum dosyası sürüm ${S.arsiv.length} mühürlendi (iz ${D.iz.slice(0,12)})`,'DS'); sakla(); return toast(`Kurulum dosyası sürüm ${S.arsiv.length} mühürlendi.`); }
 }
