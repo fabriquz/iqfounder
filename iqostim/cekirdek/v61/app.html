@@ -865,7 +865,7 @@ main{gap:10px}
 (function(){
 'use strict';
 /* ---------- Simge seti ---------- */
-const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',building:'M4 21V5l8-3v19M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01M3 21h18',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',layout:'M3 5h18v14H3zM3 10h18M9 10v9',wallet:'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7zM3 7l2-3h12l2 3M16 13.5h2',helmet:'M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8.5V5h4v3.5',key:'M14 9a4 4 0 11-8 0 4 4 0 018 0zM13 12l7 7M17 16l2-2',gate:'M4 21V8l8-5 8 5v13M9 21v-7h6v7',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',check:'M5 12l5 5 9-10',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',file:'M7 3h7l5 5v13H7zM14 3v5h5',upload:'M12 16V5M7 10l5-5 5 5M5 20h14',chat:'M4 5h16v11H9l-5 4z',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',chev:'M9 6l6 6-6 6',x:'M6 6l12 12M18 6L6 18',reset:'M4 12a8 8 0 101.5-4.7M4 4v4h4',alert:'M12 4l9 16H3zM12 10v4M12 17v.01',users:'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M15.5 4.2a3.5 3.5 0 010 6.6',user:'M19 20v-1a5 5 0 00-5-5h-4a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8z',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5',play:'M7 5l12 7-12 7z',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',unlock:'M6 11h12v9H6zM9 11V8a3 3 0 015.8-1',brief:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',menu:'M4 7h16M4 12h16M4 17h16',flag:'M5 21V4M5 4h12l-2 4 2 4H5',skip:'M5 5l8 7-8 7zM17 5v14',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',rotate:'M20 12a8 8 0 11-2.3-5.6M20 4v4h-4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',bank:'M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18',in:'M12 5v14M6 13l6 6 6-6',out:'M12 19V5M6 11l6-6 6 6',plus:'M12 5v14M5 12h14',idcard:'M3 6h18v12H3zM8 13a2 2 0 100-4 2 2 0 000 4zM5.500 16c.5-1.500 4.500-1.500 5 0M14 10h4M14 14h4'};
+const IC={print:'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',home:'M3 11l9-8 9 8M5 10v10h14V10',building:'M4 21V5l8-3v19M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01M3 21h18',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',layout:'M3 5h18v14H3zM3 10h18M9 10v9',wallet:'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7zM3 7l2-3h12l2 3M16 13.5h2',helmet:'M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8.5V5h4v3.5',key:'M14 9a4 4 0 11-8 0 4 4 0 018 0zM13 12l7 7M17 16l2-2',gate:'M4 21V8l8-5 8 5v13M9 21v-7h6v7',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',check:'M5 12l5 5 9-10',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',file:'M7 3h7l5 5v13H7zM14 3v5h5',upload:'M12 16V5M7 10l5-5 5 5M5 20h14',chat:'M4 5h16v11H9l-5 4z',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',chev:'M9 6l6 6-6 6',x:'M6 6l12 12M18 6L6 18',reset:'M4 12a8 8 0 101.5-4.7M4 4v4h4',alert:'M12 4l9 16H3zM12 10v4M12 17v.01',users:'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M15.5 4.2a3.5 3.5 0 010 6.6',user:'M19 20v-1a5 5 0 00-5-5h-4a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8z',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5',play:'M7 5l12 7-12 7z',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',unlock:'M6 11h12v9H6zM9 11V8a3 3 0 015.8-1',brief:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',menu:'M4 7h16M4 12h16M4 17h16',flag:'M5 21V4M5 4h12l-2 4 2 4H5',skip:'M5 5l8 7-8 7zM17 5v14',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',rotate:'M20 12a8 8 0 11-2.3-5.6M20 4v4h-4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',bank:'M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18',in:'M12 5v14M6 13l6 6 6-6',out:'M12 19V5M6 11l6-6 6 6',plus:'M12 5v14M5 12h14',idcard:'M3 6h18v12H3zM8 13a2 2 0 100-4 2 2 0 000 4zM5.500 16c.5-1.500 4.500-1.500 5 0M14 10h4M14 14h4'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
@@ -1377,7 +1377,7 @@ function menuHtml(){
   return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{ if(sy==='anim'&&AN.ev) return anMenuHat(h,nav);
       const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
-    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('anim','play','Canlı akış','<span class="tag">film</span>')
+    +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/12</span>`)+nav('dosya','file','Kurulum dosyası')+nav('anim','play','Canlı akış','<span class="tag">film</span>')
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
     +(dAc?'<div class="sub">'+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
     +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
@@ -1387,6 +1387,7 @@ function menuHtml(){
 /*UYARLAMA*/
 /*ANIM*/
 /*BAKANLIK*/
+/*DOSYA*/
 function katman(){
   let h='';
   if(ui.sheet==='simlist') h+=simListe();
@@ -1435,8 +1436,8 @@ function ciz(){
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['anim','kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
-  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='anim'?anSayfa():sy==='evrak'?evrakSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['anim','dosya','kapilar','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
+  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='anim'?anSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
@@ -1482,6 +1483,7 @@ document.addEventListener('click',e=>{
   if(act==='sifirla'){ tohum(); sakla(); ui.acik=null; return toast('Örnek veriye dönüldü.'); }
   if(act.startsWith('sim')) return simTik(act,id,b);
   if(act.startsWith('bk')) return bkTik(act,id,b);
+  if(act.startsWith('ds')) return dsTik(act,id,b);
   if(act.startsWith('uy')) return uyTik(act,id,b);
   let m=''; ui.yeni=[];
   if(act==='bas'){ M.bas(id,t); m=`${id} başlatıldı.`; }
@@ -1501,7 +1503,7 @@ window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 const h0=location.hash.slice(1);
-if(/^(genel|sim|hat-[a-g]|anim|kapilar|arazi|kayit|islerim|evrak|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+if(/^(genel|sim|hat-[a-g]|anim|kapilar|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else { const a0=SABLON.adimlar.find(a=>HAT[a.hat].aktif&&['devam','onayda','acik'].includes(S.adim[a.id].d)); if(a0) git('hat-'+a0.hat.toLowerCase(),a0.id,true); else git('genel',null); }
 window.__iq={get S(){return S;},M,tutan,degerlendir,ui,MISS,ciz};
 })();
