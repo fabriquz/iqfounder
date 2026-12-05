@@ -71,5 +71,9 @@ const SIMV = {
   G3:[1.5,1,[['Parsel parsel doğrulama','Yatırımcı memnuniyeti','Zaman',1,1,1],['Örneklem doğrulama','Hızlı','Eksik riskler',.6,.6,6],['Yatırımcıyla birlikte doğrula','Güven yüksek','Koordinasyon',1.2,1,1]]],
   G4:[1,1,[['Kesin kabul + eksik listesi','Net','Yüklenici karşı çıkar',1,1,2],['Koşullu kabul','Hızlı','Eksik kalır',.5,1,6],['Bağımsız kabul komisyonu','Güvenilir','Maliyet',1.2,1.2,1]]],
   G5:[.7,1,[['Yönetim kurulu kararıyla hazır ilan','Resmî ve temiz','Zaman',1,1,1],['Erken hazır ilanı','Satışa erken başlanır','Eksik altyapı iddiası',.4,1,8],['Kademeli hazır ilanı','Bölümler açılır','Yönetim karmaşık',1.2,1,3]]],
-  G6:[1.5,1,[['IQInvest ve IQPark ile devir','Entegre süreç','Devir süresi uzun',1,1,1],['Doğrudan satış','Hızlı','Takip zayıf',.6,.9,4],['Üçüncü taraf işletmeci','Yük hafifler','Kontrol azalır',1.2,1,3]]]
+  G11:[2,0.6,[['Kadroyu yapım bitmeden kur','Birimler devirde hazır','Erken maaş yükü',1,1,1],['Devirden sonra işe al','Maliyet geç başlar','İlk aylar boşluk',.6,.7,5]]],
+  G12:[1,0.4,[['Ofisi bölge müdürlüğünde aç','Katılımcı tek yerde işini görür','Kurum yazışması gerekir',1,1,1],['Yalnız çevrim içi başvuru','Hızlı kurulur','Yüz yüze destek yok',.6,.7,4]]],
+  G13:[0.5,0.2,[['Maliyete dayalı tarife','Gelir gideri karşılar','Hesap ister',1,1,1],['Benzer bölgeden kopyala','Hızlı','Maliyetle uyuşmayabilir',.4,.6,5]]],
+  G14:[1,0.4,[['Paketi kabulde yükleniciden al','Eksik çizim kalmaz','Kabul uzar',1,1,1],['Sonradan topla','Kabul hızlı','Belge kaybı riski',.7,.8,6]]],
+  G6:[1.5,1,[['Modül bazında devir','Her birim hazır başlar','Devir süresi uzun',1,1,1],['Toplu tutanakla devir','Hızlı','Eksik görünmez',.6,.9,4],['Üçüncü taraf işletmeci','Yük hafifler','Kontrol azalır',1.2,1,3]]]
 };

@@ -36,4 +36,4 @@ const ANE={ A10:['hk','miit'],A11:['dxm'],C11:['hk','miit'],B8:['hok','kad'],D15
  D5:['gaz','su','ene'],D6:['pro'],D7:['dan','ban'],E2:['ban'],B7:['mah','hok','kad','dab'],C1:['hok','miit'],C2:['hok'],C3:['vm','pre'],C6:['eks'],C7:['eko'],
  C10:['pre','vm'],B6:['kad'],A6:['miit','hk'],A7:['hk','miit'],A8:['hk','miit'],A9:['miit','adl'],D8:['pro'],D9:['qur','eko','ene','gaz','su'],D10:['hok'],
  D11:['pro','kad'],D12:['pro'],D13:['qur','eks'],D14:['ene','gaz','su'],E3:['ban'],E4:['ban','sig'],E5:['miit'],F1:['yuk'],F2:['yuk'],F3:['den'],F4:['yuk','den'],
- F5:['ins'],F6:['kab','ins'],F7:['ene','gaz','su'],G1:['kat','dab','dxm'],E6:['kat'],G2:['kad'],G3:['den'],G4:['kab'],G6:['kat'] };
+ F5:['ins'],F6:['kab','ins'],F7:['ene','gaz','su'],G1:['kat','dab','dxm'],E6:['kat'],G2:['kad'],G3:['den'],G4:['kab'],G14:['yuk','den'],G6:['kat'] };
