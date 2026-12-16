@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="IQFounder: sanayi bölgenizin dijital kurucusu.">
 <title>IQFounder</title>
-<meta name="claude:search" content="IQFounder tanıtım sitesi: Özbekistan’da sanayi zonu kurulumunu adım adım yöneten platformun dört dilli tanıtım sayfası. Koyu açılışta 3B bölge görseli, ne işe yaradığını anlatan bölümler, dört hamlelik akış bandı, kazanımlar, iletişim kutuları ve alt bilgi.">
+<meta name="claude:search" content="IQFounder tanıtım sitesi: Özbekistan’da sanayi bölgesi kurulumunu adım adım yöneten platformun dört dilli tanıtım sayfası. Koyu açılışta canlı kurulum ikizi (3B bölge kendiliğinden kurulur), kurum ağı çizimi, hareketli akış bandı, canlı kurulum nabzı paneli, iletişim kutuları ve alt bilgi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* v3: sade beyaz zemin, tek yazı ailesi (Inter), büyük başlık, metin + büyük ekran dönüşümlü bölümler, koyu açılış. */
 :root{
@@ -193,6 +193,128 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
   .kaz,.cb,.ft{grid-template-columns:minmax(0,1fr);gap:32px}.cb{padding:32px 24px}
   .k4{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== Canlı görseller (DigiTwins tarzı telemetri) ===== */
+@property --h{syntax:'<length>';inherits:true;initial-value:0px}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.hero .w:first-of-type{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.hero-t{max-width:none}
+
+/* Canlı kurulum ikizi */
+.tw{position:relative;border-radius:10px;background:radial-gradient(120% 90% at 50% 0%,#1d3a33,#0c1714);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);padding:14px 14px 12px;overflow:hidden}
+.tw-ust{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.08em;color:#cfe8de}
+.tw-ust .canli{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:nabiz 1.6s infinite}
+@keyframes nabiz{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.tw-faz{margin-left:auto;display:flex;gap:4px}
+.tw-faz span{font-size:11px;letter-spacing:.02em;padding:4px 8px;border-radius:5px;color:rgba(255,255,255,.55);transition:background .4s,color .4s}
+.tw-faz span.on{background:#fff;color:var(--ink)}
+.tw-sahne{position:relative;height:330px;margin-top:8px;border-radius:8px;overflow:hidden;perspective:1200px;perspective-origin:50% 15%;background:radial-gradient(70% 70% at 50% 100%,rgba(229,113,31,.28),rgba(52,211,153,.08) 50%,transparent 75%)}
+.tw-sahne::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 40px 30px,#e6fff5,transparent),radial-gradient(1.2px 1.2px at 160px 18px,#e6fff5,transparent),radial-gradient(1.2px 1.2px at 420px 26px,#e6fff5,transparent),radial-gradient(1.2px 1.2px at 520px 60px,#e6fff5,transparent),radial-gradient(1.2px 1.2px at 290px 10px,#e6fff5,transparent);animation:yildiz 3s ease-in-out infinite}
+@keyframes yildiz{50%{opacity:.25}}
+.dunya{position:absolute;left:50%;top:60%;width:340px;height:340px;margin:-170px 0 0 -170px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-38deg);animation:don 40s linear infinite}
+@keyframes don{to{transform:rotateX(60deg) rotateZ(322deg)}}
+.dunya *{box-sizing:border-box}
+.zemin{position:absolute;inset:0;background:#10241e;box-shadow:0 0 0 1px #2f5a4c,0 30px 60px rgba(0,0,0,.5);overflow:hidden}
+.zemin .izgara{position:absolute;inset:0;background-image:linear-gradient(rgba(52,211,153,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.12) 1px,transparent 1px);background-size:17px 17px}
+.zemin .tarama{position:absolute;top:0;bottom:0;width:80px;left:-90px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.35),transparent);animation:tara 4.5s linear infinite}
+@keyframes tara{to{left:110%}}
+.zemin .toprak{position:absolute;inset:0;background:radial-gradient(40% 35% at 25% 30%,rgba(166,138,84,.35),transparent 70%),radial-gradient(45% 40% at 75% 70%,rgba(140,120,70,.3),transparent 70%),radial-gradient(35% 30% at 70% 25%,rgba(120,110,60,.25),transparent 70%);transition:opacity 1s}
+.yol{position:absolute;background:#2a3d37;opacity:0;transition:opacity .8s}
+.yol i{position:absolute;inset:0}
+.yol.d{left:153px;top:0;width:34px;height:100%}.yol.d i{left:50%;width:2px;margin-left:-1px;background:repeating-linear-gradient(#f5c46b 0 6px,transparent 6px 13px)}
+.yol.y{top:153px;left:0;height:34px;width:100%}.yol.y i{top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#f5c46b 0 6px,transparent 6px 13px)}
+.parsel{position:absolute;border:1.5px dashed #5eead4;background:rgba(94,234,212,.06);opacity:0;transition:opacity .6s}
+.hat{position:absolute;opacity:0;transition:opacity .8s}
+.hat.e{left:149px;top:0;width:3px;height:100%;background:repeating-linear-gradient(#e5711f 0 8px,transparent 8px 14px);background-size:3px 14px;animation:akY 1s linear infinite;box-shadow:0 0 8px #e5711f}
+.hat.s{top:189px;left:0;height:3px;width:100%;background:repeating-linear-gradient(90deg,#38bdf8 0 8px,transparent 8px 14px);background-size:14px 3px;animation:akX 1s linear infinite;box-shadow:0 0 8px #38bdf8}
+@keyframes akY{to{background-position:0 14px}}@keyframes akX{to{background-position:14px 0}}
+.bx{position:absolute;transform-style:preserve-3d;--h:0px;transition:--h 1.6s cubic-bezier(.3,.7,.2,1)}
+.bx .f{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.bx .tp{width:100%;height:100%;background:var(--c0,#e8efec);transform:translateZ(var(--h));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.bx .fr{width:100%;height:var(--h);background:var(--c1,#b9c8c2);transform:translateY(var(--d)) rotateX(90deg)}
+.bx .bk{width:100%;height:var(--h);background:var(--c2,#93a59e);transform:rotateX(90deg)}
+.bx .lf{width:var(--h);height:100%;background:var(--c2,#93a59e);transform:rotateY(-90deg)}
+.bx .rt{width:var(--h);height:100%;background:var(--c1,#b9c8c2);transform:translateX(var(--w)) rotateY(-90deg)}
+.bx.tur{--c0:#f28c38}
+.bx .fr::after,.bx .rt::after{content:"";position:absolute;inset:22% 10% 30%;background:repeating-linear-gradient(90deg,#fde68a 0 5px,transparent 5px 10px);opacity:0;transition:opacity .8s}
+.tw[data-f="4"] .bx .fr::after,.tw[data-f="4"] .bx .rt::after{opacity:.9;animation:pencere 3s ease-in-out infinite}
+@keyframes pencere{50%{opacity:.5}}
+.vinc{position:absolute;transform-style:preserve-3d;opacity:0;transition:opacity .6s}
+.vinc .m{position:absolute;left:0;top:0;width:3px;height:3px;transform-style:preserve-3d}
+.vinc .m b{position:absolute;left:0;top:0;width:3px;height:78px;background:#facc15;transform-origin:0 0;transform:rotateX(90deg)}
+.vinc .m b+b{transform:rotateY(-90deg);width:78px;height:3px}
+.vinc .k{position:absolute;left:-14px;top:0;width:60px;height:3px;background:#facc15;transform-origin:15px 1px;transform:translateZ(78px);animation:kol 6s ease-in-out infinite alternate}
+@keyframes kol{to{transform:translateZ(78px) rotateZ(120deg)}}
+.tw[data-f="3"] .vinc{opacity:1}
+.tw[data-f="0"] .yol,.tw[data-f="0"] .parsel{opacity:0}
+.tw:not([data-f="0"]) .yol,.tw:not([data-f="0"]) .parsel{opacity:1}
+.tw[data-f="2"] .hat,.tw[data-f="3"] .hat,.tw[data-f="4"] .hat{opacity:.9}
+.tw[data-f="3"] .zemin .toprak,.tw[data-f="4"] .zemin .toprak{opacity:.3}
+.gunes{position:absolute;inset:10%;transform:translateZ(calc(var(--h) + 1px));background:repeating-linear-gradient(90deg,#0f172a 0 5px,#1e3a8a 5px 6px);box-shadow:inset 0 0 0 1px #38bdf8;opacity:0;transition:opacity .8s}
+.tw[data-f="4"] .gunes{opacity:1}
+.tw-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tw-alt div{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);border-radius:6px;padding:9px 12px}
+.tw-alt small{display:block;font-size:11px;color:rgba(255,255,255,.55)}
+.tw-alt b{display:block;font-size:19px;color:#fff;font-weight:700;margin-top:2px}
+.tw-alt b i{font-style:normal;color:rgba(255,255,255,.4);font-size:13px;font-weight:500}
+.tw-not{position:absolute;right:16px;bottom:72px;font-size:10.5px;color:rgba(255,255,255,.35)}
+.tw-bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11px;color:#cfe8de}
+.tw-bar .cizgi{display:flex;gap:4px}.tw-bar .cizgi i{width:16px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .4s}.tw-bar .cizgi i.on{background:var(--accent)}
+
+/* Kurum ağı */
+.ag{position:relative;aspect-ratio:6/5;border-radius:8px;background:#fff;border:1px solid var(--line);background-image:radial-gradient(rgba(20,32,28,.09) 1px,transparent 1.2px);background-size:18px 18px;overflow:hidden}
+.ag svg{position:absolute;inset:0;width:100%;height:100%}
+.ag path{fill:none;stroke-width:2;stroke-linecap:round}
+.ag path.ak{stroke-dasharray:6 8;animation:agak 1.4s linear infinite}
+@keyframes agak{to{stroke-dashoffset:-28}}
+.ag .dg{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--c);border-radius:999px;padding:7px 14px 7px 8px;font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(20,32,28,.08)}
+.ag .dg i{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.ag .dg i svg.i{width:13px;height:13px}
+.ag .mrk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2b3d36,var(--ink));display:grid;place-items:center;box-shadow:0 0 0 10px rgba(229,113,31,.1),0 0 0 22px rgba(229,113,31,.05),0 20px 40px rgba(20,32,28,.3)}
+.ag .mrk::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(229,113,31,.5);animation:halka 2.4s ease-out infinite}
+@keyframes halka{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ag .mrk .lw{color:#fff;font-size:24px}
+.ag .mrk small{position:absolute;bottom:36px;font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+
+/* Kurulum nabzı */
+.nb{background:radial-gradient(120% 90% at 50% 0%,#1d3a33,#0c1714);color:#fff;border-radius:10px;padding:18px;box-shadow:0 30px 70px rgba(20,32,28,.25);border:1px solid rgba(255,255,255,.08)}
+.nb-ust{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.08em;color:#cfe8de}
+.nb-ust .saat{margin-left:auto;color:rgba(255,255,255,.5)}
+.nb-ort{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
+.halka{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center;transition:--p 1s}
+.halka>div{width:122px;height:122px;border-radius:50%;background:#10211c;display:grid;place-items:center;text-align:center}
+.halka b{font-size:32px;line-height:1}.halka small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:4px}
+.kp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:10px}
+.kp i{height:26px;border-radius:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;font-style:normal;font-size:10px;color:rgba(255,255,255,.4);transition:background .5s,color .5s}
+.kp i.on{background:rgba(229,113,31,.85);color:#fff;border-color:transparent}
+.kp i.su{background:rgba(229,113,31,.25);animation:yanip 1s ease-in-out infinite}
+@keyframes yanip{50%{background:rgba(229,113,31,.55)}}
+.nb-k{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.06em}
+.spark{height:46px;margin-top:12px}
+.spark svg{width:100%;height:100%}
+.akis-l{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;height:176px;overflow:hidden}
+.akis-l li{display:grid;grid-template-columns:70px 10px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);animation:gir .5s ease}
+.akis-l li:first-child{border-color:rgba(229,113,31,.5)}
+.akis-l time{color:rgba(255,255,255,.4)}
+.akis-l .n{width:8px;height:8px;border-radius:50%;background:#34d399}
+.akis-l .n.o{background:var(--accent)}.akis-l .n.b{background:#38bdf8}
+.akis-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.akis-l span em{font-style:normal;color:rgba(255,255,255,.5)}
+@keyframes gir{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+/* Nasıl çalışır: hareketli evrak */
+.akis li.on .n{border-color:var(--accent);box-shadow:0 0 0 6px rgba(229,113,31,.18)}
+.akis li.on h3{color:#f59a55}
+.evrak{position:absolute;top:13px;left:14px;width:30px;height:30px;border-radius:6px;background:#fff;color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:left .9s cubic-bezier(.5,0,.2,1);z-index:2}
+.evrak svg.i{width:16px;height:16px}
+
+@media (max-width:900px){
+  .hero .w:first-of-type{grid-template-columns:minmax(0,1fr)}
+  .nb-ort{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .dunya,.tarama,.hat,.vinc .k,.ag path.ak,.ag .mrk::after,.tw-ust .canli{animation:none!important}
+}
 /* Kaydırınca beliren öğeler */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.gor{opacity:1;transform:none}
@@ -239,6 +361,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
 </defs></svg>
 
@@ -265,7 +389,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
 </div></header>
 
 <div class="hero" id="ust">
-  <div class="hero-3d" aria-hidden="true"><img src="img/zona-3d.webp" alt="" width="1432" height="848"></div>
   <div class="w">
     <div class="hero-t">
       <span class="ey" data-t="h0"></span>
@@ -274,6 +397,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
       <div class="cta">
         <a class="btn pri" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a>
         <a class="btn ln" href="#nasil"><span data-t="m2"></span></a>
+      </div>
+    </div>
+    <div class="tw" id="tw" data-f="0" role="img">
+      <div class="tw-ust mono"><span class="canli"></span><span data-t="tw0"></span><span class="tw-faz" id="tw-faz"></span></div>
+      <div class="tw-sahne"><div class="dunya" id="dunya"><div class="zemin"><div class="izgara"></div><div class="toprak"></div><div class="tarama"></div></div></div></div>
+      <div class="tw-bar mono"><span class="cizgi" id="tw-cz"></span><span id="tw-ad"></span><span style="margin-left:auto;color:rgba(255,255,255,.35)" data-t="ornek"></span></div>
+      <div class="tw-alt mono">
+        <div><small data-t="tm1"></small><b><span id="tm1">0</span> <i>/ 67</i></b></div>
+        <div><small data-t="tm2"></small><b><span id="tm2">0</span> <i>/ 12</i></b></div>
+        <div><small data-t="tm3"></small><b id="tm3">0</b></div>
       </div>
     </div>
   </div>
@@ -293,12 +426,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
       <li><span class="d"></span><span><b data-t="n3"></b><small data-t="n3a"></small></span></li>
     </ul>
   </div>
-  <div class="rv d2"><div class="gorsel"><img src="img/zona-yakin.webp" alt="" width="2100" height="1050" loading="lazy"></div></div>
+  <div class="rv d2"><div class="ag" id="ag"><svg viewBox="0 0 600 500" preserveAspectRatio="none" id="ag-svg" aria-hidden="true"></svg><div class="mrk"><span class="lw"><span class="lq">IQ</span>Founder</span><small class="mono" data-t="ag0"></small></div></div></div>
 </div></section>
 
 <section id="nasil" style="padding-top:16px"><div class="w">
   <div class="rv"><div class="lbl" data-t="m2"></div><h2 data-t="a0"></h2></div>
-  <div class="akis rv d2"><ol>
+  <div class="akis rv d2"><ol id="akis-ol"><span class="evrak" id="evrak"><svg class="i"><use href="#i-doc"/></svg></span>
     <li><span class="n"><svg class="i"><use href="#i-play"/></svg></span><small>1</small><h3 data-t="a1"></h3><p data-t="a1a"></p></li>
     <li><span class="n"><svg class="i"><use href="#i-upload"/></svg></span><small>2</small><h3 data-t="a2"></h3><p data-t="a2a"></p></li>
     <li><span class="n"><svg class="i"><use href="#i-send"/></svg></span><small>3</small><h3 data-t="a3"></h3><p data-t="a3a"></p></li>
@@ -318,7 +451,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
       <div><h3 data-t="b4"></h3><p data-t="b4a"></p></div>
     </div>
   </div>
-  <div class="rv d2"><img src="img/zona-ust.webp" alt="" width="1104" height="1089" loading="lazy"></div>
+  <div class="rv d2"><div class="nb mono">
+    <div class="nb-ust"><span class="canli" style="width:8px;height:8px;border-radius:50%;background:#34d399;animation:nabiz 1.6s infinite"></span><span data-t="nb0"></span><span class="saat" id="saat"></span></div>
+    <div class="nb-ort">
+      <div class="halka" id="halka"><div><div><b id="yuzde">0%</b><small data-t="nb1"></small></div></div></div>
+      <div><div class="nb-k" data-t="nb2"></div><div class="kp" id="kp"></div><div class="nb-k" style="margin-top:14px" data-t="nb3"></div><div class="spark"><svg viewBox="0 0 300 46" preserveAspectRatio="none"><polyline id="spark" fill="none" stroke="#34d399" stroke-width="2" points=""/></svg></div></div>
+    </div>
+    <ul class="akis-l" id="akis-l"></ul>
+    <div class="nb-k" style="margin-top:10px;text-align:right" data-t="ornek"></div>
+  </div></div>
 </div></section>
 
 <section id="kimler"><div class="w">
@@ -362,10 +503,10 @@ var L=['tr','uz','ru','en'];
 /* Her anahtar: [Türkçe, Özbekçe, Rusça, İngilizce] */
 var T={
 ac:["Platforma giriş", "Platformaga kirish", "Вход на платформу", "Platform login"],
-h0:["Sanayi zonu kurulum robotu", "Sanoat zonasini qurish roboti", "Робот создания промзоны", "Industrial zone setup robot"],
+h0:["Sanayi bölgesi kurulum robotu", "Sanoat zonasini qurish roboti", "Робот создания промзоны", "Industrial zone setup robot"],
 h1:["Sanayi bölgenizin <em>dijital kurucusu</em>", "Sanoat zonangizning <em>raqamli ta’sischisi</em>", "<em>Цифровой учредитель</em> вашей промзоны", "The <em>digital founder</em> of your industrial zone"],
 h1p:["Sanayi bölgenizin dijital kurucusu", "Sanoat zonangizning raqamli ta’sischisi", "Цифровой учредитель вашей промзоны", "The digital founder of your industrial zone"],
-h2:["IQFounder, özel sektörün kurduğu sanayi zonunun kurulumunu şirket kuruluşundan parsel satışına kadar adım adım yönetir.", "IQFounder xususiy sektor quradigan sanoat zonasining tashkil etilishini kompaniya ochishdan uchastka sotuvigacha qadam-baqadam boshqaradi.", "IQFounder шаг за шагом ведёт создание частной промышленной зоны: от регистрации компании до продажи участков.", "IQFounder manages the setup of a privately developed industrial zone step by step, from company formation to plot sales."],
+h2:["IQFounder, özel sektörün kurduğu sanayi bölgesinin kurulumunu şirket kuruluşundan parsel satışına kadar adım adım yönetir.", "IQFounder xususiy sektor quradigan sanoat zonasining tashkil etilishini kompaniya ochishdan uchastka sotuvigacha qadam-baqadam boshqaradi.", "IQFounder шаг за шагом ведёт создание частной промышленной зоны: от регистрации компании до продажи участков.", "IQFounder manages the setup of a privately developed industrial zone step by step, from company formation to plot sales."],
 s1:["hat", "yo‘nalish", "линий", "tracks"],
 s2:["kapı", "bosqich", "вех", "gates"],
 s3:["adım", "qadam", "шагов", "steps"],
@@ -387,7 +528,7 @@ a4:["Onayla", "Tasdiqlash", "Утвердить", "Approve"],
 a4a:["Yalnız kurucu yöneticisi onaylar.", "Faqat ta’sischi rahbari tasdiqlaydi.", "Утверждает только руководитель учредителя.", "Only the founder manager approves."],
 a5:["Bağlı adımlar açılır", "Bog‘liq qadamlar ochiladi", "Связанные шаги открываются", "Dependent steps unlock"],
 a5a:["Sıradaki işler ilgili birimlerin ekranına düşer.", "Navbatdagi ishlar tegishli bo‘limlar ekraniga tushadi.", "Следующие задачи появляются у нужных отделов.", "The next tasks appear on the right units’ screens."],
-u1:["Özel sanayi zonu kurucuları", "Xususiy zona ta’sischilari", "Учредители частных промзон", "Private zone founders"],
+u1:["Özel sanayi bölgesi kurucuları", "Xususiy zona ta’sischilari", "Учредители частных промзон", "Private zone founders"],
 u3:["Kurucunun birimleri", "Ta’sischi bo‘limlari", "Отделы учредителя", "The founder’s units"],
 u3a:["Hukuk, arazi, mali işler, planlama, fen işleri, satış. Herkes kendi adımını yürütür.", "Yuristlar, yer, moliya, rejalashtirish, muhandislik, sotuv. Har kim o‘z qadamini yuritadi.", "Юристы, земля, финансы, планирование, инженерный отдел, продажи. Каждый ведёт свои шаги.", "Legal, land, finance, planning, engineering, sales. Everyone runs their own steps."],
 c0:["Platformu deneyin", "Platformani sinab ko‘ring", "Попробуйте платформу", "Try the platform"],
@@ -396,20 +537,20 @@ m1:["Ne işe yarar", "Nima uchun kerak", "Зачем это нужно", "Why it
 m2:["Nasıl çalışır", "Qanday ishlaydi", "Как работает", "How it works"],
 m3:["Ne kazandırır", "Nima beradi", "Что даёт", "What you get"],
 m5:["Kimler için", "Kimlar uchun", "Для кого", "Who it is for"],
-p0:["Sanayi zonu kurmak uzun ve dağınık bir yoldur", "Sanoat zonasini qurish uzoq va tarqoq yo‘l", "Создание промзоны: долгий и разрозненный путь", "Setting up an industrial zone is a long, scattered road"],
+p0:["Sanayi bölgesi kurmak uzun ve dağınık bir yoldur", "Sanoat zonasini qurish uzoq va tarqoq yo‘l", "Создание промзоны: долгий и разрозненный путь", "Setting up an industrial zone is a long, scattered road"],
 p0a:["Onlarca kurum, yüzü aşkın evrak, birbirine bağlı kararlar. Bir adım atlanırsa sonraki işler bekler. IQFounder bu yolu tek yerden ve sırasıyla yürütür.", "O‘nlab idoralar, yuzdan ortiq hujjat, bir-biriga bog‘liq qarorlar. Bitta qadam o‘tkazib yuborilsa, keyingi ishlar kutib qoladi. IQFounder bu yo‘lni bir joydan, navbati bilan yuritadi.", "Десятки органов, более сотни документов, взаимосвязанные решения. Пропущенный шаг задерживает все следующие. IQFounder ведёт этот путь из одного места и по порядку.", "Dozens of authorities, over a hundred documents, decisions that depend on each other. Skip one step and everything after it waits. IQFounder runs this road from one place, in order."],
 k1:["Kurulum baştan sona kontrol altında", "O‘rnatish boshidan oxirigacha nazoratda", "Создание под контролем от начала до конца", "The setup stays under control from start to finish"],
 b1:["Her adım mevzuata dayanır", "Har qadam qonunchilikka tayanadi", "Каждый шаг опирается на закон", "Every step rests on the law"],
 b1a:["Adımlar ilgili kanun ve karar maddesine bağlıdır. Neyin neden yapıldığı bellidir.", "Qadamlar tegishli qonun va qaror moddasiga bog‘langan. Nima nima uchun qilinishi aniq.", "Шаги привязаны к статьям законов и постановлений. Понятно, что и зачем делается.", "Steps are tied to the relevant articles of laws and decrees. What is done, and why, is clear."],
 b2:["Özel sektör ve devlet aynı zincirde", "Xususiy sektor va davlat bir zanjirda", "Частный сектор и государство в одной цепочке", "Private sector and state in one chain"],
-b2a:["Kurucunun adımları ile bakanlık ve hokimlik tarafının adımları yan yana ilerler.", "Ta’sischi qadamlari va vazirlik hamda hokimlik tomonining qadamlari yonma-yon boradi.", "Шаги учредителя и шаги министерства и хокимията идут рядом.", "The founder’s steps and the ministry and hokimiyat side move side by side."],
+b2a:["Kurucunun adımları ile bakanlık ve yerel yönetim tarafının adımları yan yana ilerler.", "Ta’sischi qadamlari va vazirlik hamda hokimlik tomonining qadamlari yonma-yon boradi.", "Шаги учредителя и шаги министерства и местных органов власти идут рядом.", "The founder’s steps and those of the ministry and local administration move side by side."],
 b3:["Kimin işi olduğu bellidir", "Kimning ishi ekani aniq", "Ясно, чья это работа", "It is clear whose job it is"],
 b3a:["Her adımın sorumlu birimi ve muhatap kurumu yazılıdır. İş, ilgili kişinin önüne düşer.", "Har qadamning mas’ul bo‘limi va murojaat qilinadigan idorasi yozilgan. Ish tegishli xodimning oldiga tushadi.", "У каждого шага указаны ответственный отдел и орган. Задача приходит к нужному человеку.", "Each step names its responsible unit and the authority involved. The task lands with the right person."],
 b4:["Kurulum bir dosyayla teslim edilir", "O‘rnatish bitta fayl bilan topshiriladi", "Создание сдаётся одним делом", "The setup is handed over as one file"],
 b4a:["Kurulum bitince onaylı evrak, kapı kararları ve kayıt zinciri tek dosyada ve arşivde toplanır.", "O‘rnatish tugagach, tasdiqlangan hujjatlar, bosqich qarorlari va qaydlar zanjiri bitta fayl va arxivda jamlanadi.", "По завершении утверждённые документы, решения по вехам и цепочка записей собираются в одно дело и архив.", "When the setup ends, approved documents, gate decisions and the record chain are gathered in one file and archive."],
-u0:["Sanayi zonu kuran herkes için", "Sanoat zonasini quruvchilar uchun", "Для всех, кто создаёт промзону", "For everyone who sets up an industrial zone"],
-u1a:["Sanayi zonu kuran ve yöneten şirketler.", "Sanoat zonasini quradigan va boshqaradigan kompaniyalar.", "Компании, которые создают промзону и управляют ею.", "Companies that build and manage an industrial zone."],
-u2:["Bakanlık ve hokimlikler", "Vazirlik va hokimliklar", "Министерства и хокимияты", "Ministries and hokimiyats"],
+u0:["Sanayi bölgesi kuran herkes için", "Sanoat zonasini quruvchilar uchun", "Для всех, кто создаёт промзону", "For everyone who sets up an industrial zone"],
+u1a:["Sanayi bölgesi kuran ve yöneten şirketler.", "Sanoat zonasini quradigan va boshqaradigan kompaniyalar.", "Компании, которые создают промзону и управляют ею.", "Companies that build and manage an industrial zone."],
+u2:["Bakanlıklar ve yerel yönetimler", "Vazirlik va hokimliklar", "Министерства и местные органы власти", "Ministries and local administrations"],
 u2a:["Devlet tarafının kararlarını ve sürelerini kurucunun adımlarıyla birlikte izler.", "Davlat tomonining qarorlari va muddatlarini ta’sischi qadamlari bilan birga kuzatadi.", "Отслеживают решения и сроки государственной стороны вместе с шагами учредителя.", "Track the state side’s decisions and deadlines alongside the founder’s steps."],
 f1:["Sayfa", "Sahifa", "Страница", "Page"],
 f2:["Platform", "Platforma", "Платформа", "Platform"],
@@ -422,23 +563,135 @@ f8:["Tüm hakları saklıdır.", "Barcha huquqlar himoyalangan.", "Все пра
 pr:["Önceki", "Oldingi", "Назад", "Previous"],
 nx:["Sonraki", "Keyingi", "Далее", "Next"],
 c0:["Kurulumunuzu bugün başlatın", "O‘rnatishni bugun boshlang", "Начните создание сегодня", "Start your setup today"],
-c1:["Platformu deneyin ya da bize yazın; sanayi zonunuzun kurulumunu birlikte konuşalım.", "Platformani sinab ko‘ring yoki bizga yozing: sanoat zonangizni o‘rnatishni birga muhokama qilamiz.", "Попробуйте платформу или напишите нам: обсудим создание вашей промзоны вместе.", "Try the platform or write to us, and we will talk through your zone’s setup together."],
+c1:["Platformu deneyin ya da bize yazın; sanayi bölgenizin kurulumunu birlikte konuşalım.", "Platformani sinab ko‘ring yoki bizga yozing: sanoat zonangizni o‘rnatishni birga muhokama qilamiz.", "Попробуйте платформу или напишите нам: обсудим создание вашей промзоны вместе.", "Try the platform or write to us, and we will talk through your zone’s setup together."],
 f9:["Başlayın", "Boshlash", "Начать", "Get started"],
 f10:["Telegram · WhatsApp", "Telegram · WhatsApp", "Telegram · WhatsApp", "Telegram · WhatsApp"],
 f11:["Mesajla yazın", "Xabar yozing", "Напишите сообщение", "Send a message"],
 f12:["Taşkent, Özbekistan", "Toshkent, O‘zbekiston", "Ташкент, Узбекистан", "Tashkent, Uzbekistan"],
-ft:["Özbekistan’da sanayi zonu kurulumunu özel sektör ve devlet için adım adım yöneten platform.", "O‘zbekistonda sanoat zonasini o‘rnatishni xususiy sektor va davlat uchun qadam-baqadam boshqaradigan platforma.", "Платформа, которая шаг за шагом ведёт создание промзоны в Узбекистане для частного сектора и государства.", "A platform that runs industrial zone setup in Uzbekistan step by step, for the private sector and the state."]
+ft:["Özbekistan’da sanayi bölgesi kurulumunu özel sektör ve devlet için adım adım yöneten platform.", "O‘zbekistonda sanoat zonasini o‘rnatishni xususiy sektor va davlat uchun qadam-baqadam boshqaradigan platforma.", "Платформа, которая шаг за шагом ведёт создание промзоны в Узбекистане для частного сектора и государства.", "A platform that runs industrial zone setup in Uzbekistan step by step, for the private sector and the state."]
 };
+/* Canlı görsel metinleri */
+T.tw0=['CANLI KURULUM İKİZİ','JONLI O‘RNATISH EGIZI','ЖИВОЙ ДВОЙНИК СОЗДАНИЯ','LIVE SETUP TWIN'];
+T.ornek=['örnek canlandırma','namunaviy animatsiya','пример анимации','sample animation'];
+T.tm1=['Onaylı adım','Tasdiqlangan qadam','Утверждено шагов','Approved steps'];
+T.tm2=['Geçilen kapı','O‘tilgan bosqich','Пройдено вех','Gates passed'];
+T.tm3=['Evrak','Hujjat','Документы','Documents'];
+T.ag0=['TEK MERKEZ','YAGONA MARKAZ','ЕДИНЫЙ ЦЕНТР','ONE HUB'];
+T.nb0=['KURULUM NABZI','O‘RNATISH PULSI','ПУЛЬС СОЗДАНИЯ','SETUP PULSE'];
+T.nb1=['tamamlandı','bajarildi','выполнено','complete'];
+T.nb2=['KAPILAR','BOSQICHLAR','ВЕХИ','GATES'];
+T.nb3=['EVRAK AKIŞI','HUJJATLAR OQIMI','ПОТОК ДОКУМЕНТОВ','DOCUMENT FLOW'];
+var FAZ=[['Arazi','Yer','Земля','Land'],['Parseller','Uchastkalar','Участки','Parcels'],['Altyapı','Infratuzilma','Инфраструктура','Infrastructure'],['Yapım','Qurilish','Строительство','Construction'],['Hazır','Tayyor','Готово','Ready']];
+var FAZDEGER=[[0,0,0],[11,2,26],[24,5,58],[46,9,104],[67,12,142]];
+var DUGUM=[
+ ['kurucu','building',110,80,'#e5711f',['Kurucu şirket','Ta’sischi kompaniya','Компания-учредитель','Founder company']],
+ ['birim','users',110,190,'#e5711f',['Birimler','Bo‘limlar','Отделы','Units']],
+ ['ortak','users',110,310,'#e5711f',['Ortaklar','Hamkorlar','Партнёры','Partners']],
+ ['banka','bank',110,420,'#e5711f',['Banka','Bank','Банк','Bank']],
+ ['bakanlik','bank',490,80,'#1c8757',['Bakanlık','Vazirlik','Министерство','Ministry']],
+ ['yerel','building',490,190,'#1c8757',['Yerel yönetim','Hokimlik','Местная администрация','Local administration']],
+ ['arazi','key',490,310,'#1c8757',['Arazi kayıt kurumu','Kadastr agentligi','Кадастровое агентство','Cadastre agency']],
+ ['noter','doc',490,420,'#1c8757',['Noter','Notarius','Нотариус','Notary']]];
+var OLAY=[['Belge yüklendi','Hujjat yuklandi','Документ загружен','Document uploaded','b'],['Onaya gönderildi','Tasdiqqa yuborildi','Отправлено на утверждение','Sent for approval','b'],['Adım onaylandı','Qadam tasdiqlandi','Шаг утверждён','Step approved','g'],['Kapı geçildi','Bosqich o‘tildi','Веха пройдена','Gate passed','o'],['Sıradaki adımlar açıldı','Keyingi qadamlar ochildi','Открыты следующие шаги','Next steps unlocked','g']];
+var BIRIM=[['Hukuk','Yuristlar','Юристы','Legal'],['Arazi','Yer','Земля','Land'],['Mali işler','Moliya','Финансы','Finance'],['Planlama','Rejalashtirish','Планирование','Planning'],['Fen işleri','Muhandislik','Инженерный отдел','Engineering'],['Satış','Sotuv','Продажи','Sales']];
 var DILAD={tr:'TR',uz:'UZ',ru:'RU',en:'EN'};
 var dil='tr';
 try{ var d=localStorage.getItem('iqsite-dil'); if(L.indexOf(d)>=0) dil=d; }catch(e){}
 var $=function(s){return document.querySelector(s);}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var az=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ic=function(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>';};
+
+/* --- Canlı kurulum ikizi: sahneyi kur --- */
+var KUT=[];
+(function(){
+  var w=$('#dunya'), h='';
+  h+='<div class="yol d"><i></i></div><div class="yol y"><i></i></div><div class="hat e"></div><div class="hat s"></div>';
+  var Q=[[0,0],[187,0],[0,187],[187,187]], P=[[8,8],[80,8],[8,80],[80,80]];
+  Q.forEach(function(q,qi){ P.forEach(function(p,pi){
+    var x=q[0]+p[0], y=q[1]+p[1];
+    h+='<div class="parsel" style="left:'+x+'px;top:'+y+'px;width:64px;height:64px;transition-delay:'+((qi*4+pi)*60)+'ms"></div>';
+    if((qi+pi)%5===3) return;
+    var bw=40+((qi*7+pi*5)%3)*6, bd=36+((qi*3+pi)%3)*7, hh=22+((qi*5+pi*3)%4)*14, tur=(qi+pi)%3===0;
+    KUT.push(hh);
+    h+='<div class="bx'+(tur?' tur':'')+'" data-k="'+(KUT.length-1)+'" style="left:'+(x+(64-bw)/2)+'px;top:'+(y+(64-bd)/2)+'px;width:'+bw+'px;height:'+bd+'px;--w:'+bw+'px;--d:'+bd+'px;transition-delay:'+(KUT.length*70)+'ms"><i class="f tp">'+(tur?'':'<i class="gunes"></i>')+'</i><i class="f fr"></i><i class="f bk"></i><i class="f lf"></i><i class="f rt"></i></div>';
+  });});
+  h+='<div class="vinc" style="left:110px;top:60px"><div class="m"><b></b><b></b></div><div class="k"></div></div><div class="vinc" style="left:250px;top:240px"><div class="m"><b></b><b></b></div><div class="k" style="animation-delay:-3s"></div></div>';
+  w.insertAdjacentHTML('beforeend',h);
+  $('#tw-cz').innerHTML=FAZ.map(function(){return '<i></i>';}).join('');
+})();
+var faz=0, sayac={tm1:0,tm2:0,tm3:0};
+function sayiGit(id,hedef){
+  var el=document.getElementById(id), bas=sayac[id], t0=null;
+  function adim(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/1200), v=Math.round(bas+(hedef-bas)*k); el.textContent=v; if(k<1) requestAnimationFrame(adim); else sayac[id]=hedef; }
+  requestAnimationFrame(adim);
+}
+function fazCiz(){
+  var li=L.indexOf(dil), tw=$('#tw');
+  tw.dataset.f=faz;
+  $('#tw-faz').innerHTML=FAZ.map(function(f,i){return '<span'+(i===faz?' class="on"':'')+'>'+f[li]+'</span>';}).join('');
+  $('#tw-ad').textContent=(faz+1)+' / 5 · '+FAZ[faz][li];
+  $$('#tw-cz i').forEach(function(x,i){ x.classList.toggle('on',i<=faz); });
+  $$('.bx').forEach(function(b){ var hh=KUT[+b.dataset.k]; b.style.setProperty('--h',(faz<3?0:faz===3?Math.round(hh*.55):hh)+'px'); });
+  var v=FAZDEGER[faz]; sayiGit('tm1',v[0]); sayiGit('tm2',v[1]); sayiGit('tm3',v[2]);
+}
+function fazIlerle(){ faz=(faz+1)%5; fazCiz(); setTimeout(fazIlerle,faz===4?5200:faz===0?2200:3200); }
+
+/* --- Kurum ağı --- */
+function agCiz(){
+  var li=L.indexOf(dil), s='', ag=$('#ag');
+  $$('#ag .dg').forEach(function(x){x.remove();});
+  DUGUM.forEach(function(n,i){
+    var x=n[2],y=n[3],c=n[4],dx=300-x, p='M'+x+' '+y+' C'+(x+dx*.6)+' '+y+','+(300-dx*.25)+' 250,300 250';
+    s+='<path d="'+p+'" stroke="'+c+'" stroke-opacity=".18" id="ap'+i+'"/><path class="ak" d="'+p+'" stroke="'+c+'" style="animation-delay:-'+(i*.3)+'s"/>';
+    if(!az) s+='<circle r="4" fill="'+c+'"><animateMotion dur="'+(2.4+(i%3)*.5)+'s" repeatCount="indefinite" begin="-'+(i*.4)+'s"'+(i<4?'':' keyPoints="1;0" keyTimes="0;1" calcMode="linear"')+'><mpath href="#ap'+i+'"/></animateMotion></circle>';
+    ag.insertAdjacentHTML('beforeend','<div class="dg" style="--c:'+c+';left:'+(x/6)+'%;top:'+(y/5)+'%"><i>'+ic(n[1])+'</i>'+n[5][li]+'</div>');
+  });
+  $('#ag-svg').innerHTML=s;
+}
+
+/* --- Nasıl çalışır: evrak dolaşır --- */
+var aAdim=0;
+function evrakGit(){
+  var lis=$$('#akis-ol li'); if(!lis.length) return;
+  lis.forEach(function(l,i){ l.classList.toggle('on',i===aAdim); });
+  var n=lis[aAdim].querySelector('.n'); $('#evrak').style.left=(lis[aAdim].offsetLeft+13)+'px';
+  aAdim=(aAdim+1)%lis.length;
+}
+
+/* --- Kurulum nabzı --- */
+var yuzde=8, akisVeri=[], olayNo=0;
+for(var i=0;i<30;i++) akisVeri.push(14+Math.round(Math.random()*18));
+function nabizCiz(){
+  var on=Math.floor(yuzde/100*12);
+  $('#halka').style.setProperty('--p',yuzde); $('#halka').style.background='conic-gradient(var(--accent) '+yuzde+'%,rgba(255,255,255,.08) 0)';
+  $('#yuzde').textContent=Math.round(yuzde)+'%';
+  $('#kp').innerHTML=Array.apply(null,Array(12)).map(function(_,i){return '<i class="'+(i<on?'on':i===on?'su':'')+'">'+(i+1)+'</i>';}).join('');
+  var mx=Math.max.apply(null,akisVeri);
+  $('#spark').setAttribute('points',akisVeri.map(function(v,i){return (i*300/29).toFixed(1)+','+(44-v/mx*40).toFixed(1);}).join(' '));
+}
+function saat(){ var d=new Date(); return [d.getHours(),d.getMinutes(),d.getSeconds()].map(function(x){return (x<10?'0':'')+x;}).join(':'); }
+function olayEkle(){
+  var li=L.indexOf(dil), o=OLAY[olayNo%OLAY.length], b=BIRIM[(olayNo*5+1)%BIRIM.length], ul=$('#akis-l');
+  var ek=o[4]==='o'?' <em>· '+(Math.floor(yuzde/100*12)||1)+'/12</em>':' <em>· '+b[li]+'</em>';
+  ul.insertAdjacentHTML('afterbegin','<li data-o="'+(olayNo%OLAY.length)+'" data-b="'+((olayNo*5+1)%BIRIM.length)+'"><time>'+saat()+'</time><span class="n '+o[4]+'"></span><span>'+o[li]+ek+'</span></li>');
+  while(ul.children.length>5) ul.removeChild(ul.lastChild);
+  olayNo++;
+}
+function nabizAdim(){
+  yuzde+=2.2+Math.random()*3; if(yuzde>100){ yuzde=4; }
+  akisVeri.shift(); akisVeri.push(10+Math.round(Math.random()*24));
+  nabizCiz(); olayEkle();
+}
+
 function ciz(){
   var li=L.indexOf(dil);
   document.documentElement.lang=dil;
   $$('[data-t]').forEach(function(el){ var v=T[el.dataset.t][li]; if(el.hasAttribute('data-html')) el.innerHTML=v; else el.textContent=v; });
   $$('.dil li button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.dil===dil?'true':'false'); });
   $('#dil-ad').textContent=DILAD[dil];
+  $('#tw').setAttribute('aria-label',T.tw0[li]);
+  fazCiz(); agCiz();
+  $$('#akis-l li').forEach(function(x){ var o=OLAY[+x.dataset.o], b=BIRIM[+x.dataset.b]; x.lastChild.innerHTML=o[li]+(o[4]==='o'?x.lastChild.querySelector('em').outerHTML:' <em>· '+b[li]+'</em>'); });
 }
 function dilMenu(ac){ $('#dil-l').hidden=!ac; $('#dil-ac').setAttribute('aria-expanded',ac?'true':'false'); }
 document.addEventListener('click',function(e){
@@ -448,7 +701,6 @@ document.addEventListener('click',function(e){
   if(!e.target.closest('.dil')) dilMenu(false);
 });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') dilMenu(false); });
-/* Üst çubuk: açılıştan çıkınca beyaz olur; menüde bulunulan bölüm işaretlenir */
 var top=$('#top'), secs=['ne','nasil','kazanc','kimler','iletisim'].map(function(id){return document.getElementById(id);});
 function kay(){
   top.classList.toggle('solid',window.scrollY>40);
@@ -457,12 +709,18 @@ function kay(){
   $$('.menu a').forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+akt); });
 }
 window.addEventListener('scroll',kay,{passive:true}); kay();
-/* Kaydırınca belirme */
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('gor'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:.08});
   $$('.rv').forEach(function(el){ io.observe(el); });
 } else $$('.rv').forEach(function(el){ el.classList.add('gor'); });
 ciz();
+for(var j=0;j<5;j++) olayEkle();
+nabizCiz(); evrakGit();
+$('#saat').textContent=saat();
+setInterval(function(){ $('#saat').textContent=saat(); },1000);
+if(!az){ setTimeout(fazIlerle,1600); setInterval(nabizAdim,2000); setInterval(evrakGit,1800); }
+else { faz=4; fazCiz(); }
+window.addEventListener('resize',function(){ aAdim=(aAdim+4)%5; evrakGit(); });
 })();
 </script>
 </body>
