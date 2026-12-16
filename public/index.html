@@ -166,21 +166,15 @@ h2{font-size:clamp(32px,3.2vw,44px);line-height:1.1}
 
 /* Çağrı bandı */
 .cagri{padding-top:0;padding-bottom:72px}
-.cb{background:var(--ink);color:#fff;border-radius:6px;padding:52px 56px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;position:relative;overflow:hidden}
+.cb{background:var(--ink);color:#fff;border-radius:6px;padding:52px 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;position:relative;overflow:hidden}
 .cb::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(229,113,31,.22),transparent)}
 .cb h2{font-size:clamp(30px,2.8vw,40px)}
 .cb p{color:rgba(255,255,255,.7);font-size:17px;margin-top:14px;max-width:52ch}
-.cb .cta{margin-top:26px}
-.ilt{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
-.ilt a{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(255,255,255,.04);transition:border-color .2s,background .2s}
-.ilt a:hover{border-color:var(--accent);background:rgba(255,255,255,.07)}
-.ilt .ic{width:44px;height:44px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none;color:#f59a55}
-.ilt b{display:block;font-size:17px;font-weight:700}
-.ilt small{display:block;font-size:14px;color:rgba(255,255,255,.6)}
+.cb .cta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 
 /* Alt bilgi */
 footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
-.ft{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:48px;padding-block:64px 44px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;padding-block:64px 44px}
 .ft .lw{color:#fff;font-size:28px}
 .ft p{font-size:15px;margin-top:18px;max-width:38ch}
 .ft h4{margin:0 0 16px;color:#fff;font-size:16px;font-weight:700}
@@ -471,27 +465,20 @@ footer{background:var(--ink);color:rgba(255,255,255,.66);margin-top:0}
   </div>
 </div></section>
 
-<section id="iletisim" class="cagri"><div class="w">
+<section id="basla" class="cagri"><div class="w">
   <div class="cb rv">
     <div>
       <h2 data-t="c0"></h2>
       <p data-t="c1"></p>
-      <div class="cta"><a class="btn pri" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a></div>
     </div>
-    <div class="ilt">
-      <a href="mailto:info@digitwins.uz"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span><b>info@digitwins.uz</b><small data-t="f4"></small></span></a>
-      <a href="tel:+998902777366"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span><b>+998 90 277 73 66</b><small data-t="f5"></small></span></a>
-      <a href="https://wa.me/998902777366" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span><b data-t="f10"></b><small data-t="f11"></small></span></a>
-    </div>
+    <div class="cta"><a class="btn pri" href="/platform"><span data-t="ac"></span><svg class="i"><use href="#i-arrow"/></svg></a><a class="btn ln" href="mailto:info@digitwins.uz"><span data-t="c2"></span></a></div>
   </div>
 </div></section>
 
-<footer><div class="w">
+<footer id="iletisim"><div class="w">
   <div class="ft">
     <div><span class="lw"><span class="lq">IQ</span>Founder<span class="dots2"><i></i><i class="f1"></i><i class="f2"></i><i class="f3"></i></span></span><p data-t="ft"></p></div>
-    <div><h4 data-t="f2"></h4><ul><li><a href="#ne" data-t="m1"></a></li><li><a href="#nasil" data-t="m2"></a></li><li><a href="#kazanc" data-t="m3"></a></li><li><a href="#kimler" data-t="m5"></a></li></ul></div>
-    <div><h4 data-t="f9"></h4><ul><li><a href="/platform" data-t="ac"></a></li><li><a href="#iletisim" data-t="f3"></a></li></ul></div>
-    <div><h4 data-t="f3"></h4><ul><li><a href="mailto:info@digitwins.uz">info@digitwins.uz</a></li><li><a href="tel:+998902777366">+998 90 277 73 66</a></li><li data-t="f12"></li><li><a href="https://digitwins.uz" target="_blank" rel="noopener">digitwins.uz</a></li></ul></div>
+    <div><h4 data-t="f3"></h4><ul><li><a href="mailto:info@digitwins.uz">info@digitwins.uz</a></li><li><a href="tel:+998902777366">+998 90 277 73 66</a></li><li><a href="https://wa.me/998902777366" target="_blank" rel="noopener" data-t="f10"></a></li><li data-t="f12"></li><li><a href="https://digitwins.uz" target="_blank" rel="noopener">digitwins.uz</a></li></ul></div>
   </div>
   <div class="alt"><span>© 2026 IQFounder · DigiTwins</span><span data-t="h1p"></span></div>
 </div></footer>
@@ -564,6 +551,7 @@ pr:["Önceki", "Oldingi", "Назад", "Previous"],
 nx:["Sonraki", "Keyingi", "Далее", "Next"],
 c0:["Kurulumunuzu bugün başlatın", "O‘rnatishni bugun boshlang", "Начните создание сегодня", "Start your setup today"],
 c1:["Platformu deneyin ya da bize yazın; sanayi bölgenizin kurulumunu birlikte konuşalım.", "Platformani sinab ko‘ring yoki bizga yozing: sanoat zonangizni o‘rnatishni birga muhokama qilamiz.", "Попробуйте платформу или напишите нам: обсудим создание вашей промзоны вместе.", "Try the platform or write to us, and we will talk through your zone’s setup together."],
+c2:["Bize yazın", "Bizga yozing", "Напишите нам", "Write to us"],
 f9:["Başlayın", "Boshlash", "Начать", "Get started"],
 f10:["Telegram · WhatsApp", "Telegram · WhatsApp", "Telegram · WhatsApp", "Telegram · WhatsApp"],
 f11:["Mesajla yazın", "Xabar yozing", "Напишите сообщение", "Send a message"],
@@ -706,6 +694,7 @@ function kay(){
   top.classList.toggle('solid',window.scrollY>40);
   var y=window.scrollY+140, akt=null;
   secs.forEach(function(s){ if(s.offsetTop<=y) akt=s.id; });
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) akt='iletisim';
   $$('.menu a').forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+akt); });
 }
 window.addEventListener('scroll',kay,{passive:true}); kay();
