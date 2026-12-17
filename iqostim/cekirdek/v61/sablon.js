@@ -16,7 +16,7 @@ imar_taslak:'İmar planı taslağı',plan_gorusleri:'Plan kurum görüşleri',im
 altyapi_proje:'Altyapı uygulama projeleri',proje_onay_adim:'Proje onay dosyaları',projeler_onayli:'Projeler onaylı',baglanti_anlasma:'Enerji ve su bağlantı anlaşmaları',
 kredi_basvuru:'Kredi başvurusu',kredi_sozlesme:'Kredi sözleşmesi ve teminat',finansman_kapandi:'Finansman kapandı',kredi_uygunluk:'Bakanlık kredi uygunluğu',satis_takip:'Satış geliri takibi',
 ihale:'İhale ve yapım sözleşmesi',yer_teslim:'Yer teslimi',kontrol:'Kontrollük',yapim:'Yapım ve hakediş',bina:'Bölge müdürlüğü binası',gecici_kabul:'Geçici kabul',enerji_su:'Enerji, su, gaz devrede',altyapi_tamam:'Altyapı tamam',
-ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi seçildi',ta_sis_belgeleri:'Kuruluş sözleşmesi ve ustav',komisyon_uygun:'Hükümet Komisyonu uygun görüşü',yasak_kontrol:'Yasak faaliyet kontrolü',arazi_kategori:'Arazi kategorisi (tarım dışı)',plan_uzlasma:'Master plan uzlaşması',acik_artirma:'Parsel e-açık artırma sonucu',katilimci_kaydi:'Katılımcı kaydı ve yatırım anlaşması',tesvik:'Gümrük ve KDV teşviki',denetim_sunuldu:'Yıllık bağımsız denetim sunuldu',envanter:'Parsel envanteri',parsel_dogrulama:'Parsel altyapı doğrulaması',kesin_kabul:'Kesin kabul',hazir_karar:'Hazır kararı',hazir:'Hazır, satışa açık',devir:'İşletime devir',isletim_kadro:'İşletim kadrosu ve birimleri',tek_pencere:'Tek pencere ofisi çalışıyor',tarife:'Hizmet bedeli ve aidat tarifesi',isletim_paket:'İşletim belgeleri paketi'
+ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi seçildi',ta_sis_belgeleri:'Kuruluş sözleşmesi ve ustav',komisyon_uygun:'Hükümet Komisyonu uygun görüşü',yasak_kontrol:'Yasak faaliyet kontrolü',arazi_kategori:'Arazi kategorisi (tarım dışı)',plan_uzlasma:'Master plan uzlaşması',acik_artirma:'Parsel e-açık artırma sonucu',katilimci_kaydi:'Katılımcı kaydı ve yatırım anlaşması',tesvik:'Gümrük ve KDV teşviki',denetim_sunuldu:'Yıllık bağımsız denetim sunuldu',envanter:'Parsel envanteri',parsel_dogrulama:'Parsel altyapı doğrulaması',kesin_kabul:'Kesin kabul',hazir_karar:'Hazır kararı',hazir:'Hazır, satışa açık',devir:'İşletime devir',isletim_kadro:'İşletim kadrosu ve birimleri',tek_pencere:'Tek pencere ofisi çalışıyor',tarife:'Hizmet bedeli ve aidat tarifesi',isletim_paket:'İşletim belgeleri paketi',devam_karari:'Devam kararı',tanitim_plani:'Hedef sektör ve tanıtım planı'
 };
 const HATLAR=[
  {id:'A',ad:'Kurucu yapı ve tüzel kişilik',kisa:'Kurucu',ikon:'building'},{id:'B',ad:'Arazi',kisa:'Arazi',ikon:'map'},{id:'C',ad:'Yer ve çevre izinleri',kisa:'İzinler',ikon:'shield'},
@@ -35,7 +35,8 @@ const KAPI_KAT=[
 ['Ö9','Finansman kapandı','Banka','Kredi sözleşmesi','Öneri',true,['arazi_fonu','kredi_sozlesme'],'finansman_kapandi'],
 ['Ö10','Projeler onaylı','Bakanlık, dağıtım şirketi','Proje onay yazıları','Kanun m.26',false,['proje_onay_adim'],'projeler_onayli'],
 ['Ö11','Altyapı tamam','Kabul komisyonu','Bağlantı ve kabul tutanakları','Öneri',false,['enerji_su'],'altyapi_tamam'],
-['Ö12','Hazır, satışa açık','Yönetim kurulu','Hazır kararı','Kanun m.15, m.18',false,['hazir_karar'],'hazir']
+['Ö12','Hazır, satışa açık','Yönetim kurulu','Hazır kararı','Kanun m.15, m.18',false,['hazir_karar'],'hazir'],
+['Ö13','Devam kararı','Yönetim kurulu','Devam / dur kararı','Öneri. UNIDO Sanayi Parkları Rehberi s.46: fizibilite, devam / dur kararıyla sonuçlanır',false,['fizibilite'],'devam_karari']
 ].map(k=>({id:k[0],ad:k[1],makam:k[2],kanit:k[3],dayanak:k[4],teyit:k[5],girdi:k[6],cikti:k[7]}));
 // ---- Adımlar: [id, ad, birim, muhatap, belgeler, dayanak, teyit, girdi, çıktı, ek] ----
 const D='Öneri';
@@ -52,7 +53,7 @@ const ADIM_KAT=[
 ['A8','Bakanlık onayı ve sicil','Hukuk','Bakanlık',['Başvuru dosyası','Şirket organ kararı','Bakanlık onay yazısı'],'Uyg. Yön. m.5(1), m.5(6)',false,['protokol_imza'],'onay_sicil'],
 ['A9','OSB organları ve müdürlük','Şirket YK','Bakanlık',['Heyet üye listesi','Yönetim ve denetim kurulu kararı','Bakanlığa bildirim','Bölge müdürü ataması'],'Kanun m.6-10',false,['tuzel_kisilik'],'organlar'],
 
-['B1','Aday alan ve ön değerlendirme','Planlama','Şirket YK',['Paftalar','İmar durumu yazısı','Ön değerlendirme notu'],D,false,['tur_alan'],'aday_alan'],
+['B1','Aday alan ve ön değerlendirme','Planlama','Şirket YK',['Paftalar','İmar durumu yazısı','Ön değerlendirme notu','Aday alan karşılaştırma matrisi'],D,false,['tur_alan'],'aday_alan'],
 ['B2','Mülkiyet tespiti','Arazi','Tapu müdürlüğü',['Tapu kayıt örnekleri','Parsel tablosu'],D,false,['aday_alan'],'parsel_tablo',{oneri:['D4']}],
 ['B3','Malik pazarlığı ve satış vaadi','Arazi','Noter',['Ekspertiz raporu','Satış vaadi sözleşmeleri'],'Kanun m.26 (kamulaştırma yok)',false,['parsel_tablo','arazi_fonu'],'vaat',{ozel:'vaat'}],
 ['B4','Hazine ve kamu arazisi','Arazi','Milli emlak',['Satış başvurusu','Satış kararı'],'Uyg. Yön. m.6(5); usul teyit bekliyor',true,['parsel_tablo'],'hazine_karar',{kosul:'hazine',ozel:'hazine'}],
@@ -61,14 +62,14 @@ const ADIM_KAT=[
 ['B7','Arazi kullanıcı muvafakati ve devlet arazisi','Arazi','Hokimlik, Kadastro Ajansı',['Arazi kullanıcılarının yazılı muvafakati','Kadastro planı'],'ZRU-604 m.21; teyit bekliyor',true,['parsel_tablo','arazi_fonu'],'devlet_tahsis'],
 ['B8','Tarım dışı arazi ve kategori değişikliği','Arazi','Tarım Bakanlığı, hokimlik',['Arazi kategorisi yazısı','Kategori değişikliği kararı (tarım arazisi ise)'],'ZRU-604 m.7; Arazi Kanunu m.24 okunmadı',true,['parsel_tablo'],'arazi_kategori'],
 
-['C1','Bilgilendirme raporu ve talep dilekçesi','Planlama','Valilik',['Bilgilendirme raporu','Kuruluş talep dilekçesi'],'YSY m.5(1)',true,['kurucu_hazir','proje_karari'],'talep_dosyasi',{oneri:['D3']}],
+['C1','Bilgilendirme raporu ve talep dilekçesi','Planlama','Valilik',['Bilgilendirme raporu','Kuruluş talep dilekçesi'],'YSY m.5(1)',true,['kurucu_hazir','proje_karari','devam_karari'],'talep_dosyasi',{oneri:['D3']}],
 ['C11','Hükümet Komisyonu uygunluğu','Planlama','Hükümet Komisyonu (Hukumat komissiyasi)',['İş planı, master plan ve finansal verimlilik hesabı','Hükümet Komisyonu uygun görüşü'],'PF-41 m.5(b)',false,['talep_dosyasi'],'komisyon_uygun'],
 ['C2','İl özel idaresi ve belediye görüşü','Hukuk','İl özel idaresi, belediye',['İl özel idaresi görüş yazısı','Belediye görüş yazısı'],'YSY m.5(2)',true,['talep_dosyasi'],'ioi_belediye'],
 ['C3','Valilik uygun görüşü ve iletim','Hukuk','Valilik',['Valilik uygun görüş yazısı','Bakanlığa iletim yazısı'],'Kanun m.26',false,['ioi_belediye'],'valilik_uygun'],
 ['C4','Bakanlık etüdü ve yer seçimi komisyonu','Planlama','Bakanlık',['Eşik analizi','Komisyon tutanağı'],'Kanun m.4',false,['talep_iletildi'],'etut_komisyon',{kosul:'tamUsul'}],
 ['C5','Kurum görüşleri','Planlama','DSİ, tarım, çevre, kültür, AFAD, karayolları',['Kurum görüş yazıları'],'YSY m.20-21 (eski metin)',true,['etut_komisyon'],'kurum_gorusleri',{kosul:'tamUsul'}],
 ['C6','Gözlemsel jeolojik etüt','Planlama','Etüt firması',['Jeolojik etüt raporu'],'YSY m.22 (eski metin)',true,['talep_iletildi'],'jeoloji'],
-['C7','ÇED','Planlama','Çevre il müdürlüğü',['ÇED başvuru dosyası','ÇED kararı'],'YSY m.22 (ihtisas OSB’de şart)',true,['talep_iletildi'],'ced',{kosul:'ihtisas'}],
+['C7','ÇED','Planlama','Çevre il müdürlüğü',['ÇED başvuru dosyası','ÇED kararı','Çevresel ve sosyal yönetim planı','Şikâyet mekanizması'],'YSY m.22 (ihtisas OSB’de şart)',true,['talep_iletildi'],'ced',{kosul:'ihtisas'}],
 ['C8','Mera ve Hazine tescil şartları','Arazi','Milli emlak, mera komisyonu',['Vasıf değişikliği','Hazine tescil yazısı'],'YSY m.22 (eski metin)',true,['talep_iletildi'],'tescil_sartlari',{kosul:'hazine'}],
 ['C9','Yer seçiminin kesinleşmesi','Planlama','Bakanlık',['Kesinleştirme yazısı'],'Kanun m.4; YSY m.22',false,['kurum_gorusleri','jeoloji','ced','tescil_sartlari'],'yer_kesin_adim'],
 ['C10','Bölge kuruluş kararı','Planlama','MIIT, Cumhurbaşkanlığı',['Cumhurbaşkanı kararı'],'ZRU-604 m.20-22; teyit bekliyor',true,['talep_iletildi','jeoloji','ced'],'bolge_karari'],
@@ -77,11 +78,11 @@ const ADIM_KAT=[
 ['D1','Ön talep formu ve ön tahsis','Satış','Şirket YK',['Ön talep formları','Ön tahsis niyet mektupları (bağlayıcı değil)'],'YSY Ek-2; Uyg. Yön. m.54/A (06.11.2026 değişikliği, metin teyit bekliyor)',true,['ilke_taslagi'],'on_talep'],
 ['D2','Tür ve büyüklük','Planlama','Şirket YK',['Tür ve alan kararı'],'Kanun m.3',false,['on_talep'],'tur_alan'],
 ['D15','Faaliyet yasak listesi kontrolü','Planlama','MIIT, yönetim şirketi',['Faaliyet türleri kontrol listesi'],'ZRU-604 m.19',false,['tur_alan'],'yasak_kontrol'],
-['D3','Ön fizibilite','Planlama','Danışman',['Ön fizibilite raporu'],D,false,['tur_alan'],'on_fizibilite'],
+['D3','Ön fizibilite','Planlama','Danışman',['Ön fizibilite raporu','Pazar ve talep etüdü'],D,false,['tur_alan'],'on_fizibilite'],
 ['D4','Halihazır harita ve kadastro','Harita','Kadastro',['Halihazır harita','Paftalar'],D,false,['aday_alan'],'halihazir'],
-['D5','Altyapı ihtiyacı ve ön görüşler','Planlama','Dağıtım şirketleri',['İhtiyaç raporu','Ön görüş yazıları'],D,false,['tur_alan'],'altyapi_ihtiyac'],
+['D5','Altyapı ihtiyacı ve ön görüşler','Planlama','Dağıtım şirketleri',['İhtiyaç raporu','Ön görüş yazıları','Atık ve enerji planı'],D,false,['tur_alan'],'altyapi_ihtiyac'],
 ['D6','Konsept proje','Planlama','Plancı firma',['Kaba yerleşim','Açıklama notu'],D,false,['on_fizibilite','halihazir','altyapi_ihtiyac'],'konsept',{ozel:'konsept'}],
-['D7','Fizibilite ve finansal model','Mali','Danışman',['Fizibilite raporu','Nakit akışı'],D,false,['konsept'],'fizibilite'],
+['D7','Fizibilite ve finansal model','Mali','Danışman',['Fizibilite raporu','Nakit akışı','Ekonomik etki etüdü','Rol ve hizmet sunum modeli'],D,false,['konsept'],'fizibilite'],
 ['D8','İmar planı hazırlama','Planlama','Plancı firma',['Nazım plan','Uygulama planı','Plan şartnamesi'],'Uyg. Yön. m.36, m.45 (m.45 okunamadı)',true,['yer_kesin','tuzel_kisilik','jeoloji'],'imar_taslak'],
 ['D9','Plan için kurum görüşleri','Planlama','İlgili kurumlar',['Görüş yazıları'],D,false,['imar_taslak'],'plan_gorusleri'],
 ['D16','Master plan uzlaşması ve Mimari-Şehircilik Kurulu','Planlama','İnşaat ve Konut-Belediye Hizmetleri Bakanlığı, hokimlik',['Master plan uzlaşma yazıları (en çok 1 ay)','Mimari-Şehircilik Kurulu görüşü','Ortak tesis ve hizmet alanları listesi'],'Şehircilik Kanunu (O‘RQ-676) m.45, m.57-58',false,['imar_taslak'],'plan_uzlasma'],
@@ -98,7 +99,7 @@ const ADIM_KAT=[
 ['E5','Bakanlık kredisi ve teşvik uygunluğu','Mali','Bakanlık',['Uygunluk yazısı'],'Kanun m.14; Uyg. Yön. m.49-51 (okunamadı)',true,['kaynak_plani'],'kredi_uygunluk'],
 ['E6','Arsa satış geliri takibi','Mali','Satış',['Satış sözleşmeleri','Tahsilat dökümü'],'Kanun m.12, m.15',false,['kaynak_plani','ilkeler_kabul'],'satis_takip'],
 
-['F1','İhale ve sözleşme','Fen işleri','Yükleniciler',['İhale dokümanı','Teklifler','Sözleşme'],'Öneri; Bakanlık kredili OSB’de ihale usulü teyit bekliyor',true,['finansman_kapandi','projeler_onayli'],'ihale'],
+['F1','İhale ve sözleşme','Fen işleri','Yükleniciler',['İhale dokümanı','Teklifler','Sözleşme','İnşaat yönetim planı'],'Öneri; Bakanlık kredili OSB’de ihale usulü teyit bekliyor',true,['finansman_kapandi','projeler_onayli'],'ihale'],
 ['F2','Yer teslimi','Fen işleri','Yüklenici',['Yer teslim tutanağı'],D,false,['ihale','arazi_sinirda'],'yer_teslim'],
 ['F3','Kontrollük','Fen işleri','Kontrol firması',['Kontrol sözleşmesi'],D,false,['yer_teslim'],'kontrol'],
 ['F4','Yapım ve hakediş','Fen işleri','Yüklenici',['İş programı','Hakediş raporları'],D,false,['kontrol'],'yapim'],
@@ -106,19 +107,20 @@ const ADIM_KAT=[
 ['F6','Geçici kabul','Fen işleri','Kabul komisyonu',['Teslim-kabul akti (geçici kabul)','Eksik iş listesi'],D,false,['yapim'],'gecici_kabul'],
 ['F7','Enerji, su, doğalgaz devreye alma','Fen işleri','Dağıtım şirketleri',['Bağlantı tutanakları'],'Kanun m.20',false,['gecici_kabul','baglanti_anlasma'],'enerji_su'],
 
+['G15','Hedef sektör ve tanıtım planı','Satış','Şirket YK, danışman',['Hedef sektör ve çapa yatırımcı listesi','Tanıtım planı ve takvimi'],'Öneri. UNIDO Sanayi Parkları Rehberi s.94–96 (sektör belirleme, çapa yatırımcı, tanıtım zamanlaması)',false,['fizibilite','devam_karari'],'tanitim_plani'],
 ['G1','Tahsis, satış ve kiralama ilkelerinin kabulü','Şirket YK','OSB yönetim kurulu',['İlke kararı','Yatırım başvurusu (katılımcıdan)','Katılımcı sertifikası'],'Kanun m.15, m.18; Uyg. Yön. m.23(2)',false,['tuzel_kisilik','ilke_taslagi'],'ilkeler_kabul'],
 ['G2','Parsel envanteri','Devir','Tapu',['Parsel listesi'],D,false,['arazi_sinirda','parselasyon_onay'],'envanter'],
 ['G3','Parsel bazında altyapı doğrulama','Devir','Kontrollük',['Parsel tutanakları'],D,false,['envanter','altyapi_tamam'],'parsel_dogrulama'],
 ['G4','Kesin kabul','Fen işleri','Kabul komisyonu',['Kesin kabul tutanağı'],D,false,['gecici_kabul'],'kesin_kabul'],
 ['G5','Hazır kararı','Şirket YK','Yönetim kurulu',['Hazır kararı'],'Kanun m.15, m.18',false,['ilkeler_kabul','parsel_dogrulama','kesin_kabul'],'hazir_karar'],
-['G7','Parsel e-açık artırma','Satış','Yönetim şirketi',['Açık artırma ilanı ve şartnamesi','Açık artırma sonuç tutanağı'],'ZRU-604 m.25',false,['hazir_karar'],'acik_artirma'],
+['G7','Parsel e-açık artırma','Satış','Yönetim şirketi',['Açık artırma ilanı ve şartnamesi','Açık artırma sonuç tutanağı'],'ZRU-604 m.25',false,['hazir_karar','tanitim_plani'],'acik_artirma'],
 ['G8','Yatırım anlaşması ve katılımcı kaydı','Hukuk','Yönetim şirketi, katılımcı',['Yatırım anlaşması (sonuçtan 3 iş günü içinde)','Katılımcı sicil kaydı bildirimi'],'ZRU-604 m.28 (son fıkra), m.29, m.34',false,['acik_artirma'],'katilimci_kaydi'],
 ['G9','Katılımcı teşvikleri: gümrük ve KDV','Mali','Gümrük, vergi',['Gümrük muafiyeti başvurusu','KDV ithalat erteleme belgesi'],'ZRU-604 m.37-39; uygulama usulü okunmadı',true,['katilimci_kaydi'],'tesvik'],
 ['G11','İşletim kadrosu ve birimleri','İK','Şirket YK',['İşletim teşkilat şeması (birimler ve görevler)','Kadro planı ve iş tanımları','İşe alım ve görevlendirme kararları'],'Öneri. Yönetim şirketi organları: ZRU-604 m.25; işletim birimlerini sayan madde bulunamadı',false,['organlar'],'isletim_kadro'],
 ['G12','Tek pencere ofisinin kurulması','Hukuk','Yönetim şirketi, yetkili devlet organı',['Tek pencere hizmet listesi ve iş akışı','Ofis görevlendirme kararı'],'ZRU-604 m.25 (izin ve ruhsatlar tek pencere ilkesiyle); ofisin iç düzenini sayan madde bulunamadı',false,['isletim_kadro','bina'],'tek_pencere'],
 ['G13','Hizmet bedeli ve aidat tarifesi','Mali','Şirket YK',['Hizmet bedeli ve aidat tarifesi','Abone, sayaç ve fatura kuralları'],'Öneri. Kamu hizmeti ve enerji tek sözleşmeyle: ZRU-604 m.25; tarife usulünü sayan madde bulunamadı',false,['ilkeler_kabul','baglanti_anlasma'],'tarife'],
 ['G14','İşletim belgeleri paketi','Fen işleri','Yükleniciler, kontrol firması',['Yapıldığı gibi (as-built) projeler','Garanti belgeleri ve bakım planı','Varlık, şebeke ve sayaç listesi','İSG ve acil durum planı'],'Öneri. Kabul belgeleri: Şehircilik Kanunu m.32; paketi sayan madde bulunamadı',false,['gecici_kabul','enerji_su'],'isletim_paket'],
-['G6','İşletime devir','Devir','İşletim birimleri, bölge müdürlüğü',['Modül bazında devir listesi','Envanter aktarım tutanağı'],D,false,['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket'],'devir',{ozel:'devir'}],
+['G6','İşletime devir','Devir','İşletim birimleri, bölge müdürlüğü',['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi','Park içi geliştirme ve işletme kuralları'],D,false,['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket'],'devir',{ozel:'devir'}],
 ['G10','Yıllık zorunlu bağımsız denetim','Mali','Bağımsız denetçi, yetkili devlet organı',['Bağımsız denetim raporu','Yetkili organa sunum yazısı'],'ZRU-604 m.25',false,['devir'],'denetim_sunuldu']
 ].map(a=>Object.assign({id:a[0],hat:a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
 const SAYACLAR=[
@@ -145,7 +147,7 @@ const BLOKLAR=[
  {id:'i',ad:'İmar ve projeler',ik:'layout',adimlar:['D8','D9','D16','D10','D11','D12','D13','D14']},
  {id:'kr',ad:'Kredi ve finansman',ik:'bank',adimlar:['E3','E4','E5']},
  {id:'yp',ad:'Yapım',ik:'helmet',adimlar:['F1','F2','F3','F4','F5','F6','F7']},
- {id:'sd',ad:'Satış ve devir',ik:'truck',adimlar:['G1','E6','G2','G3','G4','G5','G7','G8','G9','G11','G12','G13','G14','G6','G10']}
+ {id:'sd',ad:'Satış ve devir',ik:'truck',adimlar:['G15','G1','E6','G2','G3','G4','G5','G7','G8','G9','G11','G12','G13','G14','G6','G10']}
 ];
 const ARAZI_SECENEK={
  mulkiyet:{ad:'Mülkiyet şart',not:'Tapu, talepten önce kurucuya geçer (YSY m.6/1-c). Resmî metinden teyit edilemedi.'},
@@ -171,7 +173,7 @@ const PROFILLER={
     B2:{ad:'Arazi ve kullanıcı tespiti',muhatap:'Kadastro',belgeler:['Kadastro kayıt örnekleri','Arazi kullanıcıları tablosu'],dayanak:'ZRU-604 m.21 (arazi kullanıcıları listesi)',teyit:false},
     A9:{ad:'Yönetim şirketi organları ve bölge müdürlüğü',muhatap:'Yetkili devlet organı',belgeler:['Yönetim kurulu kararı','Yetkili organa bildirim','Bölge müdürü ataması'],dayanak:'ZRU-604 m.25 (yetkili organ koordine ve denetler); MChJ-K m.42 (direktör); AJ-K m.14 (tescilden en çok 3 ay içinde organ yönetmelikleri)',teyit:false},
     G2:{ad:'Parsel envanteri',muhatap:'Kadastro',belgeler:['Parsel listesi'],dayanak:'Öneri',teyit:false},
-    C7:{ad:'Devlet ekologik ekspertizası',muhatap:'Ekologiya, atrof-muhitni muhofaza qilish va iqlim o‘zgarishi vazirligi',belgeler:['Ekologik ekspertiza başvurusu','Ekspertiza sonucu'],dayanak:'O‘RQ-1036 (24.02.2025) m.6, 8, 11, 12, 15: yer seçimi materyalleri için zorunlu; 25 iş günü (en çok 3 ay uzar), bedeli yatırımcıdan',teyit:false},
+    C7:{ad:'Devlet ekologik ekspertizası',muhatap:'Ekologiya, atrof-muhitni muhofaza qilish va iqlim o‘zgarishi vazirligi',belgeler:['Ekologik ekspertiza başvurusu','Ekspertiza sonucu','Çevresel ve sosyal yönetim planı','Şikâyet mekanizması'],dayanak:'O‘RQ-1036 (24.02.2025) m.6, 8, 11, 12, 15: yer seçimi materyalleri için zorunlu; 25 iş günü (en çok 3 ay uzar), bedeli yatırımcıdan',teyit:false},
     D13:{muhatap:'Akredite ekspertiz kuruluşu, şebeke işletmecisi',dayanak:'Şehircilik Kanunu (O‘RQ-676) m.23: deprem ve yangın ekspertizi zorunlu; doğrudan yatırımda keşif kısmı hariç',teyit:false},
     D14:{muhatap:'Hududiy elektr tarmoqlari AJ, gaz ta’minoti ve suv quvurlari tashkilotlari',dayanak:'VMQ-256 (31.03.2018): bağlantı yalnız Davlat xizmatlari markazi veya YIDXP üzerinden (gaz 2-ilova, ısı 3-ilova, su 4-ilova); güncel elektrik reglamenti bulunamadı (teyit)',teyit:true},
     F7:{muhatap:'Hududiy elektr tarmoqlari AJ, gaz ta’minoti ve suv quvurlari tashkilotlari',dayanak:'VMQ-256; ZRU-604 m.25 (ortak sayaç, tek sözleşme); PF-41 m.18',teyit:false},

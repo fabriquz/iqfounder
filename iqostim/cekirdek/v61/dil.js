@@ -252,6 +252,28 @@ const DIL = {
 'Kesik çizgiden kesin. Sırt etiketi klasörün sırtına, ayraç etiketleri bölüm ayraçlarına yapışır.':['Uzuq chiziq bo‘yicha qirqing. Orqa yorliq papka orqasiga, ajratkich yorliqlari bo‘lim ajratkichlariga yopishtiriladi.','Вырежьте по пунктиру. Корешковая этикетка — на корешок папки, этикетки разделителей — на разделители разделов.','Cut along the dashed line. The spine label goes on the binder spine, divider labels on the section dividers.'],
 'Etiketler':['Yorliqlar','Этикетки','Labels'],'Teslim':['Topshirish','Передача','Handover'],'Arşiv hazırlandı: ZIP indiriliyor.':['Arxiv tayyor: ZIP yuklab olinmoqda.','Архив готов: ZIP загружается.','Archive ready: ZIP is downloading.'],
 'G6 Devir tamamlanınca açılır':['G6 Topshirish yakunlangach ochiladi','Откроется после G6 «Передача»','Opens after G6 Handover'],'Kayıtla aynı':['Yozuv bilan bir xil','Совпадает с записью','Matches the record'],'Sonradan değişiklik var':['Keyin o‘zgarish bo‘lgan','Есть последующие изменения','Changed since'],
+// UNIDO önerileri (2026-12-17): yeni evrak, kapı, adım ve risk kaydı
+'Aday alan karşılaştırma matrisi':['Nomzod maydonlarni taqqoslash matritsasi','Матрица сравнения альтернативных площадок','Candidate site comparison matrix'],
+'Pazar ve talep etüdü':['Bozor va talab tadqiqoti','Исследование рынка и спроса','Market and demand study'],
+'Atık ve enerji planı':['Chiqindilar va energiya rejasi','План по отходам и энергии','Waste and energy plan'],
+'Ekonomik etki etüdü':['Iqtisodiy ta’sir tadqiqoti','Исследование экономического эффекта','Economic impact study'],
+'Rol ve hizmet sunum modeli':['Rollar va xizmat ko‘rsatish modeli','Модель ролей и предоставления услуг','Roles and service delivery model'],
+'Çevresel ve sosyal yönetim planı':['Ekologik va ijtimoiy boshqaruv rejasi','План экологического и социального управления','Environmental and social management plan'],
+'Şikâyet mekanizması':['Shikoyatlarni ko‘rib chiqish mexanizmi','Механизм рассмотрения жалоб','Grievance mechanism'],
+'İnşaat yönetim planı':['Qurilishni boshqarish rejasi','План управления строительством','Construction management plan'],
+'İşletmeci sözleşmesi':['Operator bilan shartnoma','Договор с оператором','Operator agreement'],
+'Park içi geliştirme ve işletme kuralları':['Zona ichida qurilish va foydalanish qoidalari','Внутренние правила застройки и эксплуатации','Internal development and operating rules'],
+'Hedef sektör ve tanıtım planı':['Maqsadli tarmoqlar va targ‘ibot rejasi','План целевых отраслей и продвижения','Target sector and promotion plan'],
+'Hedef sektör ve çapa yatırımcı listesi':['Maqsadli tarmoqlar va yetakchi investorlar ro‘yxati','Список целевых отраслей и якорных инвесторов','Target sectors and anchor investor list'],
+'Tanıtım planı ve takvimi':['Targ‘ibot rejasi va jadvali','План и график продвижения','Promotion plan and schedule'],
+'Devam kararı':['Davom ettirish qarori','Решение о продолжении','Go decision'],
+'Devam / dur kararı':['Davom ettirish yoki to‘xtatish qarori','Решение «продолжать или остановить»','Go / no-go decision'],
+'Risk kaydı':['Xavflar reyestri','Реестр рисков','Risk register'],
+'Olasılık':['Ehtimollik','Вероятность','Likelihood'],'Etki':['Ta’sir','Влияние','Impact'],
+'Düşük':['Past','Низкий','Low'],'Orta':['O‘rta','Средний','Medium'],'Yüksek':['Yuqori','Высокий','High'],'Değerlendirilmedi':['Baholanmagan','Не оценён','Not assessed'],
+'İzleniyor':['Kuzatilmoqda','Под наблюдением','Monitored'],'Kapandı':['Yopildi','Закрыт','Closed'],'Seçin':['Tanlang','Выберите','Select'],
+'Risk ekle':['Xavf qo‘shish','Добавить риск','Add risk'],'Risk':['Xavf','Риск','Risk'],'İlgili adım':['Tegishli qadam','Связанный шаг','Related step'],'Önlem':['Chora','Мера','Measure'],'Ekle':['Qo‘shish','Добавить','Add'],'Sil':['O‘chirish','Удалить','Delete'],
+'Geliştirme':['Qurish','Освоение','Development'],'Finansal':['Moliyaviy','Финансовый','Financial'],'Pazar':['Bozor','Рынок','Market'],'İşletme':['Foydalanish','Эксплуатация','Operation'],'Stratejik':['Strategik','Стратегический','Strategic'],
 };
 // Kalıplar: [düzenli ifade, [Özbekçe, Rusça, İngilizce]]; $n grupları da çevrilir.
 const KALIP = [

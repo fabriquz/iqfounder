@@ -74,6 +74,7 @@ const SIMV = {
   G11:[2,0.6,[['Kadroyu yapım bitmeden kur','Birimler devirde hazır','Erken maaş yükü',1,1,1],['Devirden sonra işe al','Maliyet geç başlar','İlk aylar boşluk',.6,.7,5]]],
   G12:[1,0.4,[['Ofisi bölge müdürlüğünde aç','Katılımcı tek yerde işini görür','Kurum yazışması gerekir',1,1,1],['Yalnız çevrim içi başvuru','Hızlı kurulur','Yüz yüze destek yok',.6,.7,4]]],
   G13:[0.5,0.2,[['Maliyete dayalı tarife','Gelir gideri karşılar','Hesap ister',1,1,1],['Benzer bölgeden kopyala','Hızlı','Maliyetle uyuşmayabilir',.4,.6,5]]],
+  G15:[1,0.3,[['Sektör ve çapa yatırımcıyı fizibiliteden sonra belirle','Tanıtım açık artırmadan önce hazır','Danışman maliyeti',1,1,1],['Açık artırmayla birlikte başla','Erken maliyet yok','Doluluk gecikir',.6,.7,6]]],
   G14:[1,0.4,[['Paketi kabulde yükleniciden al','Eksik çizim kalmaz','Kabul uzar',1,1,1],['Sonradan topla','Kabul hızlı','Belge kaybı riski',.7,.8,6]]],
   G6:[1.5,1,[['Modül bazında devir','Her birim hazır başlar','Devir süresi uzun',1,1,1],['Toplu tutanakla devir','Hızlı','Eksik görünmez',.6,.9,4],['Üçüncü taraf işletmeci','Yük hafifler','Kontrol azalır',1.2,1,3]]]
 };

@@ -4,6 +4,8 @@
    t(Türkiye karşılığı, içerik, bağlı olduğu madde veya not) -> önerilen tasarım */
 const EVK=(function(){
 const m=(day,ic)=>({k:'M',day,ic}), t=(tr,ic,day)=>({k:'T',tr,ic,day:day||''});
+// UNIDO Sanayi Parkları Rehberi (2019) iyi uygulamasından gelen evrak: u(içerik, rehber sayfası)
+const u=(ic,s)=>({k:'T',u:'s.'+s,ic,day:'Öneri'});
 const TEY='Özbekistan’da bu evrakı zorunlu kılan madde bulunamadı';
 const D={
 A1:[t('Kurucu kurul kararı / niyet mektubu','Taraflar; amaç ve bölge türü; her tarafın rolü ve payı; teklifi verecek kamu önericisi; imzalar','ZRU-604 m.20 (teklifi kamu önericisi verir) adımına bağlı'),
@@ -21,20 +23,25 @@ D0:[t('Tahsis ve fiyat ilkeleri','Kimlere ve hangi usulle tahsis; fiyat ve kira 
 D1:[t('Ön talep formu (Türkiye OSB uygulaması)','Firma; istihdam; elektrik, su, gaz ihtiyacı; ihtiyaç duyulan alan; yatırım tutarı','Talep ölçüsü için; zorunluluk kaynağı yok'),
     t('Ön tahsis niyet mektubu','Firma; alan; bağlayıcı olmadığı beyanı; geçerlilik süresi','Öneri')],
 D2:[t('Tür ve alan kararı','Bölge türü (ZRU-604 m.9); alan; gerekçe','ZRU-604 m.9, m.14 adımına bağlı')],
-D3:[t('Ön fizibilite raporu','Talep; yer; maliyet aralığı; gelir; risk ve ilk karar önerisi','ZRU-604 m.21 iş planının ön çalışması')],
+D3:[t('Ön fizibilite raporu','Talep; yer; maliyet aralığı; gelir; risk ve ilk karar önerisi','ZRU-604 m.21 iş planının ön çalışması'),
+    u('Bölge ve ülke talebi; hedef sektörler; rakip bölgelerle kıyaslama (fiyat, hizmet, konum); doluluk tahmini ve varsayımlar','38–39')],
 B1:[t('Pafta','Aday alanın sınırı; çevre; yol ve altyapı','Öneri'),
     t('İmar durumu yazısı','Alanın mevcut plandaki kullanımı; yapılaşma şartı','Şehircilik Kanunu (ZRU-676) kapsamı; evrak adı teyit bekliyor'),
-    t('Ön değerlendirme notu','Alan uygunluğu; tarım dışı arazi kontrolü; engeller','ZRU-604 m.7 (tarım dışı arazi) kontrolüne bağlı')],
+    t('Ön değerlendirme notu','Alan uygunluğu; tarım dışı arazi kontrolü; engeller','ZRU-604 m.7 (tarım dışı arazi) kontrolüne bağlı'),
+    u('En az iki aday alan; ölçütler (pazara ve hammaddeye yakınlık, ulaşım, enerji ve su, arazi durumu, iş gücü, çevre); her ölçütün ağırlığı ve puanı; seçilen alan ve gerekçe','40–44, Tablo 2 (s.42)')],
 B2:[t('Kadastro kayıt örnekleri','Parsel numarası; alan; kullanıcı; hak türü','ZRU-604 m.21 (kadastro planı) adımına bağlı'),
     m('ZRU-604 m.21','Arazi kullanıcıları, malikler ve kiracılar listesi')],
 D4:[t('Halihazır harita','Mevcut yapılar; kotlar; yol ve hatlar; ölçüm tarihi','Öneri'),
     t('Pafta','Parsel sınırları ve numaraları','Öneri')],
 D5:[t('Altyapı ihtiyaç raporu','Elektrik, su, gaz, kanal ihtiyacı; şebeke noktaları; ön maliyet','ZRU-604 m.6 (mühendislik ve yol altyapısı) adımına bağlı'),
-    t('Kurum ön görüş yazıları','İlgili şebeke işletmecisi; bağlantı noktası; kapasite beyanı','Öneri')],
+    t('Kurum ön görüş yazıları','İlgili şebeke işletmecisi; bağlantı noktası; kapasite beyanı','Öneri'),
+    u('Katı, sıvı ve tehlikeli atık türleri ve miktarları; toplama, arıtma ve bertaraf yolu (merkezi veya ortak arıtma); enerji ihtiyacı ve verimlilik önlemleri; yenilenebilir enerji imkânı','56–58')],
 D6:[t('Kaba yerleşim paftası','Parsel, yol, yeşil ve hizmet alanı dağılımı','ZRU-604 m.21 gelişim programının ön çalışması'),
     t('Açıklama notu','Yerleşim ilkeleri; alan dağılım oranları','Öneri')],
 D7:[t('Fizibilite raporu','Talep; yatırım; gelir-gider; finansman; risk','ZRU-604 m.21 (iş planı: ekonomik analiz ve mali gerekçe) ile uyumlu'),
-    t('Nakit akışı tablosu','Yıllara göre gelir ve gider; finansman ihtiyacı','Öneri')],
+    t('Nakit akışı tablosu','Yıllara göre gelir ve gider; finansman ihtiyacı','Öneri'),
+    u('Beklenen yatırım; istihdam; vergi geliri; net ihracat; yerel tedarik; vazgeçilen gelirler ve teşvik maliyeti','41, 45'),
+    u('Rollerin ayrımı: düzenleyici, arazi sahibi, geliştirici, işletmeci; her rolü kim üstlenir; kamu ve özel payı; sözleşme bağları','45, Şekil 2')],
 E1:[t('Maliyet tablosu','Kalem; miktar; birim fiyat; toplam','Öneri'),
     t('Kaynak planı','Özkaynak; kredi; devlet altyapı payı (ZRU-604 m.6); takvim','ZRU-604 m.6 (finansman kaynakları) adımına bağlı')],
 E2:[t('Sermaye artırım kararı','Tutar; ortak payları; ödeme takvimi','Öneri'),
@@ -50,7 +57,9 @@ C3:[m('ZRU-604 m.20','Bakanlar Kurulu’nun teklifi 30 gün içinde incelemesi v
     m('ZRU-604 m.20','Uygun bulunan teklifin Cumhurbaşkanlığı İdaresi’ne sunulması')],
 C6:[t('Jeolojik etüt raporu (Türkiye OSB uygulaması)','Zemin; fay ve taşkın; yapılaşmaya uygunluk sonucu','Okunmadı: Özbekistan jeoloji mevzuatı bulunamadı')],
 C7:[t('Çevre etki değerlendirmesi başvuru dosyası (Türkiye ÇED uygulaması)','Proje tanımı; çevresel etkiler; önlemler','Okunmadı: Özbekistan ekoloji uzmanlığı (KK-949) okunmadı'),
-    t('Ekoloji uzmanlık kararı','Sonuç; şartlar; geçerlilik','Okunmadı: Özbekistan ekoloji uzmanlığı (KK-949) okunmadı')],
+    t('Ekoloji uzmanlık kararı','Sonuç; şartlar; geçerlilik','Okunmadı: Özbekistan ekoloji uzmanlığı (KK-949) okunmadı'),
+    u('Etki azaltma önlemleri; sorumlu; takvim; bütçe; izleme göstergeleri ve raporlama','59–61'),
+    u('Başvuru kanalı (şikâyet kutusu, telefon, çevrimiçi); kayıt; yanıt süresi; sorumlu birim; komşu topluluk ve çalışanlar için','59–61')],
 C10:[m('ZRU-604 m.20','Cumhurbaşkanı kararı (en çok 30 yıl)'),
      m('ZRU-604 m.20','Bakanlar Kurulu işletme kararı')],
 B6:[m('ZRU-604 m.21','Kadastro planı ve sınırlar (sınır paftaları)'),
@@ -84,7 +93,8 @@ E4:[t('Kredi sözleşmesi','Tutar; faiz; vade; ödeme planı','Öneri'),
 E5:[t('Uygunluk yazısı','Bakanlık; teşvik veya kredi uygunluğu; şartlar','ZRU-604 m.37-39 (teşvikler) adımına bağlı; evrakın adı teyit bekliyor')],
 F1:[t('İhale dokümanı','Kapsam; teknik şartname; değerlendirme ölçütü','Öneri'),
     t('Teklifler','Teklif sahibi; fiyat; süre','Öneri'),
-    t('Yapım sözleşmesi','Taraflar; bedel; süre; ceza; teminat','Öneri')],
+    t('Yapım sözleşmesi','Taraflar; bedel; süre; ceza; teminat','Öneri'),
+    u('İnşaat riskleri ve önlemleri; iş sağlığı ve güvenliği; toz, gürültü, trafik ve atık kontrolü; komşu toplulukla iletişim','62')],
 F2:[t('Yer teslim tutanağı','Taraflar; tarih; sınır; kot','Öneri')],
 F3:[t('Kontrol hizmet sözleşmesi','Kontrol firması; görev; bedel','Öneri')],
 F4:[t('İş programı','İş kalemleri; süre; kilometre taşları','Öneri'),
@@ -115,7 +125,11 @@ G14:[t('Yapıldığı gibi (as-built) projeler','Yol, su, kanal, elektrik, gaz, 
     t('Varlık, şebeke ve sayaç listesi','Varlık; konum; sayaç numarası; bağlı parsel','Öneri'),
     t('İSG ve acil durum planı','Riskler; sorumlular; tahliye ve müdahale; tatbikat takvimi','Öneri; Özbekistan’da bu planı sayan madde okunmadı')],
 G6:[t('Modül bazında devir listesi','İşletim modülü; onu hazırlayan kurulum adımı; devredilen kayıt ve evrak; teslim eden ve alan','Öneri'),
-    t('Envanter aktarım tutanağı','Parsel ve altyapı listesi; teslim eden ve alan','Öneri')],
+    t('Envanter aktarım tutanağı','Parsel ve altyapı listesi; teslim eden ve alan','Öneri'),
+    u('İşletmecinin görev ve sorumlulukları; hizmet düzeyi; ücret ve tahsilat; performans ölçütleri; süre ve fesih','66, 72–73'),
+    u('Parsel içi yapılaşma kuralları; tasarım ve çevre şartları; ortak alan kullanımı; denetim ve yaptırım','66 (Tablo 6)')],
+G15:[u('Öncelikli sektörler ve gerekçesi; sektörde lider (çapa) yatırımcı adayları; hedef ülkeler','94–95'),
+    u('Tanıtım araçları; hedef kitle; takvim (altyapı hazır olmadan önce başlar); bütçe; sorumlu','95–96')],
 A11:[m('MChJ-K m.11 (kuruluş kararı), AJ-K m.10, m.12','Kuruluşta kurucuların toplantı kararı: kuruluş, firma nomi, yer, ustav fondu miktarı, ustavın onayı, yürütme organlarının seçimi. Ustav ve ayni katkı değeri oybirliğiyle'),
     m('MChJ-K m.12-14; AJ-K m.13','Kuruluş sözleşmesi (ta’sis shartnomasi): ortaklar, ustav fondu ve paylar, katkı usulü, kâr-zarar paylaşımı, organlar. Ustav: firma adı, faaliyet, adres, organlar, ustav fondu, payların nominal değeri. Tek kurucuda yalnız ustav')],
 A10:[t('Yönetim şirketi teklifi','Teklif sahibi; altyapı kurma taahhüdü; yatırım yükümlülükleri; yönetim ölçütleri','PF-41 m.8(a): rekabetle özel yönetim; altyapıyı kurma ve yatırım yükümlülüğü şartı'),
@@ -149,7 +163,8 @@ const K={
 'Ö9':t('Kredi sözleşmesi','Tutar; faiz; vade','Öneri'),
 'Ö10':t('Proje onay yazıları','Proje; onaylayan; tarih','ZRU-676 m.23 (ekspertiz)'),
 'Ö11':t('Bağlantı ve kabul tutanakları','Hizmet; tarih; sonuç','ZRU-676 m.32'),
-'Ö12':t('Yönetim kurulu hazır kararı','Altyapı kabulü; satışa açılış','Öneri')
+'Ö12':t('Yönetim kurulu hazır kararı','Altyapı kabulü; satışa açılış','Öneri'),
+'Ö13':u('Fizibilite sonucu; devam veya dur kararı ve gerekçesi; devam şartları; karar veren organ ve imzalar','46')
 };
 const EX={
 'G1:1':{ad:'Yatırım başvurusu formu (Investitsiya buyurtmanomasi), KK-134 2-ilova',url:'https://lex.uz/uz/docs/4758585',
@@ -168,7 +183,9 @@ const UZD={
 A2:[m('VMQ-66 p.9, p.12-13','Başvuru (so‘rovnoma) internetten doldurulur; ekler davlat dilinde ta’sis hujjatlari; iki ve daha fazla kurucuda her kurucunun rızası (Face-ID veya ERI); yabancı kurucuda başvuru ERI ile imzalanır'),
     m('VMQ-66 p.3, p.17-18','Tadbirkorlik subyekti davlat ro‘yxatidan o‘tkazilganligi to‘g‘risidagi guvohnoma: ERI ve QR kodlu elektronik belge; tescil süresi en çok 30 dakika (3-ilova)')],
 C7:[m('O‘RQ-1036 m.6, m.8, m.11','Yer seçimi materyalleri devlet ekologik ekspertizasına zorunlu sunulur; bedeli yatırımcıdan'),
-    m('O‘RQ-1036 m.12, m.15','Ekspertiza süresi 25 iş günü, en çok 3 ay uzatılır; sonuç yetkili organca verilir')]
+    m('O‘RQ-1036 m.12, m.15','Ekspertiza süresi 25 iş günü, en çok 3 ay uzatılır; sonuç yetkili organca verilir'),
+    u('Etki azaltma önlemleri; sorumlu; takvim; bütçe; izleme göstergeleri ve raporlama','59–61'),
+    u('Başvuru kanalı (şikâyet kutusu, telefon, çevrimiçi); kayıt; yanıt süresi; sorumlu birim; komşu topluluk ve çalışanlar için','59–61')]
 };
 const gerek=(id,i)=>{const u=(typeof SABLON!=='undefined'&&SABLON.pid==='UZ')?UZD[id]:null; const x=u||D[id]; return x&&x[i]||null;};
 return {D,K,TEY,EX,get:gerek,
