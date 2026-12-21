@@ -925,6 +925,99 @@ main{gap:10px}
 .box.hatl .bkpr .bkx.on{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
 .box.hatl .bkpl .bkx.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}.box.hatl .bkpl .bkx.on .bkg button.on{background:var(--accent)}
 .box.hatl .bkpl .bkc{background:#fffaf5;border-color:#f2d2b6;border-left:3px solid var(--accent)}
+
+/* Durum renkleri (2026-12-21): tamam yeşil, onay bekliyor mor, sürüyor mavi, başlanabilir mavi çerçeve, kilitli gri. Kart zemini (özel turuncu / bakanlık yeşil) aynı kalır; durum sol şerit, ikon kutusu ve rozetle okunur. */
+:root{--apr:#7c3aed;--apr-soft:#f1eafe;--tey:#b7791f;--tey-soft:#fff3cd}
+.pill.onayda,.pill.onay_bekliyor{background:var(--apr-soft);color:var(--apr)}
+.tag.teyit{background:var(--tey-soft);border:1px solid #e9b949;color:#7a4f06;font-weight:600}
+.tag.teyit::before{content:"!";display:inline-grid;place-items:center;width:12px;height:12px;margin-right:4px;border-radius:50%;background:#e9a21b;color:#fff;font-size:9px;font-weight:800;line-height:1}
+.tag.teyit.sm{font-size:10.5px;padding:1px 6px 1px 4px;vertical-align:1px;white-space:nowrap}
+/* Hat sayfası: rozet büyük ve dolu */
+.box.hatl .row .pill{font-size:12px;font-weight:700;padding:4px 10px;min-width:92px;justify-content:center}
+.box.hatl .row .pill.tamam,.box.hatl .row .pill.gecildi{background:var(--ok);color:#fff}
+.box.hatl .row .pill.onayda,.box.hatl .row .pill.onay_bekliyor{background:var(--apr);color:#fff}
+.box.hatl .row .pill.devam{background:var(--run);color:#fff}
+.box.hatl .row .pill.acik,.box.hatl .row .pill.hazir{background:#fff;color:var(--run);box-shadow:inset 0 0 0 1.5px var(--run)}
+.box.hatl .row .pill.kilitli,.box.hatl .row .pill.kapali,.box.hatl .row .pill.plan{background:#e8ecea;color:#6f7b76}
+.box.hatl .row .pill.atlandi{background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+.box.hatl .row .pill.late{min-width:0;background:var(--late);color:#fff}
+/* Sol şerit: 5px durum rengi */
+.box.hatl .bkpl .row{border-left-width:5px;box-shadow:none}
+.box.hatl .bkpl .row.d-tamam,.box.hatl .bkpl .row.kapi.d-gecildi{border-left-color:var(--ok)}
+.box.hatl .bkpl .row.d-onayda,.box.hatl .bkpl .row.kapi.d-onay_bekliyor{border-left-color:var(--apr)}
+.box.hatl .bkpl .row.d-devam{border-left-color:var(--run)}
+.box.hatl .bkpl .row.d-acik,.box.hatl .bkpl .row.kapi.d-hazir{border-left-color:#6b9be0}
+.box.hatl .bkpl .row.d-kilitli,.box.hatl .bkpl .row.d-plan,.box.hatl .bkpl .row.kapi.d-kapali{border-left-color:#c9d1cd}
+.box.hatl .bkpl .row.d-atlandi{border-left-color:#c9d1cd;border-left-style:dashed}
+.box.hatl .bkpl .row.open{border-top-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}
+/* İkon kutusu durum renginde */
+.box.hatl .d-tamam .code.ik,.box.hatl .row.kapi.d-gecildi .code.ik{background:var(--ok);color:#fff;border:0}
+.box.hatl .d-onayda .code.ik,.box.hatl .row.kapi.d-onay_bekliyor .code.ik{background:var(--apr);color:#fff;border:0}
+.box.hatl .d-devam .code.ik{background:var(--run);color:#fff;box-shadow:0 0 0 3px var(--run-soft)}
+.box.hatl .d-acik .code.ik,.box.hatl .row.kapi.d-hazir .code.ik{background:#fff;color:var(--run);border:1.5px solid var(--run)}
+.box.hatl .d-kilitli .code.ik,.box.hatl .d-plan .code.ik,.box.hatl .row.kapi.d-kapali .code.ik{background:#eef1ef;color:#9aa5a0;border:0}
+.box.hatl .row.kapi .code.ik{border-radius:50%}
+.box.hatl .d-tamam .nm{color:var(--ink)}
+/* Kartlar arası bağlantı çizgisi: üstteki adım bittiyse yeşil */
+.box.hatl .bkp{align-items:stretch}
+.box.hatl .bkpl{display:flex;flex-direction:column}
+.box.hatl .bkpl>.row{flex:none}
+.box.hatl .bkpr{align-self:start}
+.box.hatl .bkp[class*=" s-"]:has(+.bkp[class*=" s-"])>.bkpl::after{content:"";flex:1 0 10px;width:3px;margin:0 0 -10px 31px;background:#d3dad6}
+.box.hatl .bkp.s-tamam:has(+.bkp[class*=" s-"])>.bkpl::after{background:var(--ok)}
+/* Kapalı satır sade: yalnız ad + durum */
+.box.hatl .row-h{min-height:50px;padding:5px 10px}
+.box.hatl .row .nm{font-size:13.5px;font-weight:600;line-height:1.3}
+.box.hatl .row.d-kilitli .nm,.box.hatl .row.d-plan .nm,.box.hatl .row.kapi.d-kapali .nm{font-weight:500}
+.box.hatl .row .nm small{margin-top:2px;font-weight:400}
+/* Bakanlık kartı açılır-kapanır */
+.bkc{display:block;padding:0}
+.bkch{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px 6px 7px;min-height:50px;text-align:left;background:transparent;border:0;font:inherit;color:inherit;cursor:pointer;border-radius:11px}
+.bkch:hover{background:rgba(28,135,87,.05)}
+.bkch .bkn{flex:1;min-width:0;align-items:center;font-size:13.5px}
+.bkch .chev{flex:none;color:var(--faint);display:grid;place-items:center}.bkch .chev svg.i{width:16px;height:16px;transition:transform .15s}
+.bkc.op .bkch .chev svg.i{transform:rotate(90deg)}
+.bkd{padding:0 12px 10px 54px}
+.box.hatl .bkpr .bkc.op{border-color:var(--ok)}
+/* Akış şeridi + renk açıklaması */
+.serit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:2px 0 12px;display:flex;flex-direction:column;gap:9px}
+.sgs{display:flex;gap:3px;flex-wrap:wrap}
+.sg{flex:1 1 0;min-width:44px;display:flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 4px;border-radius:7px;font:inherit;font-family:var(--mono);font-size:11px;font-weight:700;border:0;cursor:pointer;position:relative}
+.sg svg.i{width:13px;height:13px;stroke-width:2.2}
+.sg:first-child{border-radius:9px 4px 4px 9px}.sg:last-child{border-radius:4px 9px 9px 4px}
+.sg.s-tamam{background:var(--ok);color:#fff}
+.sg.s-onay{background:var(--apr);color:#fff}
+.sg.s-devam{background:var(--run);color:#fff}
+.sg.s-acik{background:#fff;color:var(--run);box-shadow:inset 0 0 0 1.5px var(--run)}
+.sg.s-kilit{background:#eef1ef;color:#93a09a}
+.sg.s-gerekmez{background:repeating-linear-gradient(135deg,#f3f5f4 0 5px,#e7ebe9 5px 10px);color:var(--faint)}
+.sg.kp{flex:0 0 auto;min-width:40px;border-radius:999px;margin:0 3px}
+.sg:hover{filter:brightness(.95);transform:translateY(-1px)}
+.sg.on{outline:2px solid var(--accent);outline-offset:2px}
+.lej{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);align-items:center}
+.lj{display:inline-flex;align-items:center;gap:6px}
+.lj i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center}.lj i svg.i{width:11px;height:11px;stroke-width:2.4}
+.lj b{color:var(--ink);font-weight:700}
+.lj.s-tamam i{background:var(--ok);color:#fff}.lj.s-onay i{background:var(--apr);color:#fff}.lj.s-devam i{background:var(--run);color:#fff}
+.lj.s-acik i{background:#fff;color:var(--run);box-shadow:inset 0 0 0 1.5px var(--run)}.lj.s-kilit i{background:#eef1ef;color:#93a09a}
+.lj.s-gerekmez i{background:#e7ebe9;color:var(--faint)}
+.lj.tey{margin-left:auto}
+/* Sol menü: saydam, küçük, kompakt */
+.shell{grid-template-columns:172px minmax(0,1fr);gap:18px}
+.side{gap:0}
+.side h4,.side2 h4{margin:9px 8px 2px;font-size:9.5px;letter-spacing:.1em;color:#a3ada9}
+.nav{padding:3px 8px;min-height:27px;font-size:12.5px;gap:7px;border-radius:7px;color:#7d8a85;background:transparent}
+.nav svg.i{width:14px;height:14px;opacity:.55}
+.nav .t{font-weight:500}
+.nav .k{width:12px;color:#7d8a85}
+.nav .c{font-size:10.5px;color:#aab3af}
+.nav .c.num,.nav .tag{font-size:10px}
+.nav:hover{background:rgba(20,32,28,.04);color:var(--ink)}.nav:hover svg.i{opacity:.9}
+.nav.on{background:rgba(229,113,31,.08);box-shadow:inset 2px 0 0 var(--accent);color:var(--ink)}
+.nav.on svg.i{opacity:1}
+.nav.on .k{color:var(--accent-ink)}
+.nav.more{font-size:12px;margin-top:4px}
+.side .sub .nav{font-size:12px}
 </style>
 
 <div id="app" lang="tr">
@@ -1180,8 +1273,8 @@ function adimSatir(a){
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
   const alt=d==='kilitli'?`${ic('lock')}${bek.join(', ')} bekleniyor`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span><span class="mk">${ic(kurumIk(a.muhatap))}${esc(a.muhatap)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}<small>${alt}</small></span>
-    ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+adimBag(a);
+    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${a.teyit?' <span class="tag teyit sm">teyit bekliyor</span>':''}${open?`<small>${alt}</small>`:''}</span>
+    ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+(open?adimBag(a):'');
   if(open){
     let kb='', btn='';
     if(!aktif) btn=`<span class="why">Bu bölüm ilk sürümde yalnız görünür.</span>`;
@@ -1213,7 +1306,7 @@ function adimSatir(a){
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code ik">${ic('gate')}<em>${k.id}</em></span><span class="nm">${esc(k.ad)}<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small></span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em>${k.id}</em></span><span class="nm">${esc(k.ad)}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
     h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${yol([yolHucre('','Kanıtı kaydeden',avatar(sor,26),`${esc(sor.rol)}<small>${esc(sor.ad)}</small>`),yolHucre(kurumIk(k.makam),'Onay makamı','',esc(k.makam),'k'),yolHucre('','Kaydı onaylayan',avatar(YON,26),esc(YON.ad)),yolHucre('gate','Kapı','',esc(k.ad),'c')])}
       <div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(k.dayanak)} ${teyit(k)}</span></div>${akis(st.d,AKIS_K)}
@@ -1320,14 +1413,25 @@ function konseptSayfa(){
       <div class="urow"><span class="ava">${ic('check')}</span><span class="nm">Hizmet alanı %6<small>en çok %10 olmalı ${teyit({teyit:true})}</small></span><span class="pill tamam">${ic('check')}uygun</span></div>
       <div class="urow"><button class="pw" data-act="evrak" data-k="Kaba yerleşim paftası" aria-label="Pafta örneği">${kagit(evrakCtx({k:'Kaba yerleşim paftası'}),.1)}</button><span class="nm">Kaba yerleşim paftası<small>Pafta · örnek görüntü</small></span><button class="link" data-act="git" data-id="D6">D6</button></div></div>`;
 }
+// Durum grupları: renk ve açıklama (özel turuncu / bakanlık yeşil kart renginden ayrı okunur)
+const DGRUP={tamam:'tamam',gecildi:'tamam',onayda:'onay',onay_bekliyor:'onay',devam:'devam',acik:'acik',hazir:'acik',kilitli:'kilit',kapali:'kilit',plan:'kilit',atlandi:'gerekmez'};
+const DLEJ=[['tamam','check','Tamam'],['onay','clock','Onay bekliyor'],['devam','play','Sürüyor'],['acik','unlock','Açık'],['kilit','lock','Kilitli'],['gerekmez','skip','Gerekmiyor']];
+function seritAkis(items){
+  const say={}; items.forEach(x=>{ const g=DGRUP[x.d]||'kilit'; say[g]=(say[g]||0)+1; }); const tey=items.filter(x=>x.tey).length;
+  const seg=items.map(x=>{ const g=DGRUP[x.d]||'kilit'; return `<button class="sg s-${g} ${x.kapi?'kp':''} ${ui.acik===x.id?'on':''}" data-act="git" data-id="${x.id}" title="${x.id} · ${esc(x.ad)} · ${AD[x.d]||''}">${ic(x.kapi?'gate':DLEJ.find(l=>l[0]===g)[1])}<span>${x.id}</span></button>`; }).join('');
+  const lej=DLEJ.filter(l=>say[l[0]]||['tamam','onay','devam','acik','kilit'].includes(l[0])).map(l=>`<span class="lj s-${l[0]}"><i>${ic(l[1])}</i>${l[2]}<b class="num">${say[l[0]]||0}</b></span>`).join('')
+    +`<span class="lj tey"><span class="tag teyit sm">teyit bekliyor</span>mevzuat dayanağı<b class="num">${tey}</b></span>`;
+  return `<div class="serit"><div class="sgs">${seg}</div><div class="lej">${lej}</div></div>`;
+}
 function hatSayfa(id){
   const h0=HAT[id], [b,n]=hatSay(id); const items=[];
-  const cift=(xid,h)=>`<div class="bkp"><div class="bkpl">${h}</div><div class="bkpr">${bkYan(xid)}</div></div>`;
-  hatAdim(id).forEach(a=>{ items.push({id:a.id,html:cift(a.id,adimSatir(a)),done:bitti(a.id)}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>items.push({id:k.id,html:cift(k.id,kapiSatir(k)),done:bitti(k.id)})); });
+  const cift=(xid,h,d)=>`<div class="bkp s-${DGRUP[d]||d}"><div class="bkpl">${h}</div><div class="bkpr">${bkYan(xid)}</div></div>`;
+  const dA=a=>HAT[a.hat].aktif||bitti(a.id)?S.adim[a.id].d:'plan';
+  hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:cift(a.id,adimSatir(a),dA(a)),done:bitti(a.id)}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>items.push({id:k.id,d:S.kapi[k.id].d,ad:k.ad,tey:k.teyit,kapi:1,html:cift(k.id,kapiSatir(k),S.kapi[k.id].d),done:bitti(k.id)})); });
   let rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
   rows+=bkEk(id); const sy=bkSay(id);
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div><div class="bar ph"><i style="width:${b/n*100}%"></i></div></div>
+    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}
     <div class="bkhd"><h2 class="o">${ic('building')}Özel sektör akışı <span class="num">${n} adım · ${b} tamam</span></h2><h2 class="v">${ic('flag')}Bakanlık akışı <span class="num">${sy.d} dolu · ${sy.y} gerek yok · ${sy.n} öneri</span></h2></div>
     <section class="box open pad0 hatl"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
 }
@@ -1576,7 +1680,7 @@ document.addEventListener('click',e=>{
   if(act.startsWith('an')&&anOlay(act,id)) return;
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
   if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
-  if(act==='ac'){ ui.acik=ui.acik===id?null:id; ui.fx.row=ui.acik; return ciz(),odak(); }
+  if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'){ const n=dugum(id); ui.evrak=null; ui.fx.row=id; return git(ui.sayfa==='kapilar'&&KAPI[id]?'kapilar':'hat-'+n.hat.toLowerCase(),id,true); }
   if(act==='asistan'){ ui.asistan=true; ui.sohbet=[]; ui.fx.asist=1; return ciz(); }
   if(act==='menu'||act==='kisisec'){ ui.sheet=act==='menu'?'menu':'kisi'; ui.fx.sheet=1; return ciz(); }
