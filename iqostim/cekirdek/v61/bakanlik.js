@@ -5,13 +5,15 @@ try{ BK.sec=JSON.parse(localStorage.getItem('iq61-bakanlik-sec')||'{}'); }catch(
 const BKY={}, BKEK={};   // adım/kapı id -> bakanlık yanı; hat -> yalnız bakanlıkta olan satırlar
 BKV.forEach(m=>m.rows.forEach((r,j)=>{ if(r.l.id) BKY[r.l.id]=r.r; else if(m.k!=='Ö') (BKEK[m.k]=BKEK[m.k]||[]).push(Object.assign({key:m.k+'-ek'+j},r)); }));
 const bkSec=(key,b)=>BK.sec[key]||b.sec;
-function bkKart(s,l){
-  return `<div class="bkc ${l?'l':''}"><div class="bkn"><b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
-    +(s.who&&s.who.length?`<div class="bkw">${s.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div>`:'')+`<div class="bka">${esc(s.alt)}</div></div>`;
+function bkKart(s,l){ // görsel kart: konu ikonu, kurum ikonları, süre ve dayanak ayrı
+  const ik=/^Onay makamı/.test(s.ad)?'gate':konuIk(s.ad,'flag');
+  const alt=String(s.alt||'').split(' · ').map(x=>{ const m=x.match(/^(Süre|Dayanak):\s*(.*)$/); return m?`<span>${ic(m[1]==='Süre'?'clock':'book')}<span>${m[1]}: ${esc(m[2])}</span></span>`:`<span>${esc(x)}</span>`; }).join('');
+  return `<div class="bkc ${l?'l':''}"><span class="bki">${ic(ik)}</span><div class="bkm"><div class="bkn"><b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
+    +(s.who&&s.who.length?`<div class="bkw">${s.who.map(w=>`<span class="tag">${ic(kurumIk(w))}${esc(w)}</span>`).join('')}</div>`:'')+`<div class="bka">${alt}</div></div></div>`;
 }
 function bkKutu(b,key){
   const sec=bkSec(key,b), op=!!BK.ac[key], t=b.tr, oz=sec==='yok'?b.ng:(t&&t.oner?t.oner:'Öneri henüz yazılmadı.');
-  let h=`<div class="bkx ${sec==='oner'?'on':''}"><div class="bkt"><span class="bkg"><button class="${sec==='yok'?'on':''}" data-act="bksec" data-id="${key}" data-v="yok" aria-pressed="${sec==='yok'}">Gerek yok</button><button class="${sec==='oner'?'on':''}" data-act="bksec" data-id="${key}" data-v="oner" aria-pressed="${sec==='oner'}">Adım öner</button></span>`
+  let h=`<div class="bkx ${sec==='oner'?'on':''}"><div class="bkt"><span class="bkg"><button class="${sec==='yok'?'on':''}" data-act="bksec" data-id="${key}" data-v="yok" aria-pressed="${sec==='yok'}">${ic('minus')}Gerek yok</button><button class="${sec==='oner'?'on':''}" data-act="bksec" data-id="${key}" data-v="oner" aria-pressed="${sec==='oner'}">${ic('bulb')}Adım öner</button></span>`
     +`<span class="bko">${esc(oz)}</span><button class="bkv" data-act="bkac" data-id="${key}" aria-expanded="${op}" aria-label="Kutuyu aç ya da kapat">${ic('chev')}</button></div>`;
   if(op){
     if(sec==='yok') h+=`<p>${esc(b.ng)}</p>`;

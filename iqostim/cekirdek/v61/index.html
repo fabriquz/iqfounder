@@ -860,6 +860,71 @@ main{gap:10px}
 .rk-s select{font:inherit;font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink)}
 .rk-r .pill{justify-self:start}
 @media (max-width:900px){.rk-r{grid-template-columns:1fr 1fr}.rk-n,.rk-r .refs{grid-column:1/-1}}
+
+/* Görsel adım kartları (2026-12-21): konu ikonu, kurum ikonları, iş yolu şeridi; iki akış arasında ve alt alta boşluk */
+.code.ik{width:40px;height:40px;border-radius:11px;flex-direction:column;gap:0;display:flex;align-items:center;justify-content:center;background:var(--sunk);color:var(--muted)}
+.code.ik svg.i{width:18px;height:18px;stroke-width:1.9}
+.code.ik em{font-style:normal;font-size:9.5px;font-weight:700;line-height:1;margin-top:2px;letter-spacing:.02em}
+.d-tamam .code.ik{background:var(--ok-soft);color:var(--ok)}
+.d-devam .code.ik,.d-acik .code.ik{background:var(--accent-soft);color:var(--accent-ink)}
+.d-onayda .code.ik{background:var(--wait-soft);color:var(--wait)}
+.row.kapi .code.ik{background:#fff;color:var(--accent-ink);border:1.5px dashed var(--accent)}
+.row.kapi.d-gecildi .code.ik{background:var(--ok);border:1.5px solid var(--ok);color:#fff}
+.row.kapi.d-kapali .code.ik{border-color:var(--line);color:var(--faint)}
+.row .nm small .mk{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.row .nm small .mk svg.i{width:12px;height:12px;color:var(--faint)}
+.row-b{padding-left:64px}
+.bag{padding-left:64px}
+.yol{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}
+.yh{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:9px 10px;border-radius:11px;background:var(--sunk);border:1px solid var(--hair)}
+.yi{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#fff;color:var(--muted);box-shadow:0 0 0 1px var(--line)}
+.yi svg.i{width:16px;height:16px}.yi .av{box-shadow:none}
+.yh.g .yi{color:var(--run);background:var(--run-soft);box-shadow:none}
+.yh.k .yi{color:var(--accent-ink);background:var(--accent-soft);box-shadow:none}
+.yh.c .yi{color:var(--ok);background:var(--ok-soft);box-shadow:none}
+.yt{min-width:0;display:flex;flex-direction:column;font-size:12.5px;line-height:1.3}
+.yt>small{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:1px}
+.yt b{font-weight:600;overflow-wrap:break-word;hyphens:auto}.yt b small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ya{flex:none;align-self:center;color:var(--faint)}.ya svg.i{width:14px;height:14px}
+.yalt{display:flex;flex-wrap:wrap;gap:6px}
+.yc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px 4px 6px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.yc svg.i{width:14px;height:14px;color:var(--muted)}
+.yc small{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+/* Bakanlık kartı */
+.bkc{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px}
+.bkc .bki{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok)}
+.bkc .bki svg.i{width:18px;height:18px}
+.bkc.l .bki{background:var(--accent-soft);color:var(--accent-ink)}
+.bkc .bkm{flex:1;min-width:0}
+.bkw .tag{display:inline-flex;align-items:center;gap:4px}
+.bkw .tag svg.i{width:12px;height:12px;color:var(--ok)}
+.bka{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.bka span{display:inline-flex;align-items:flex-start;gap:5px;min-width:0}
+.bka svg.i{width:13px;height:13px;margin-top:2px;color:var(--faint)}
+.bkg button{display:inline-flex;align-items:center;gap:4px}
+.bkg button svg.i{width:12px;height:12px;stroke-width:2.2}
+/* Boşluklar: iki akış arası ve alt alta */
+.bkhd,.bkp{column-gap:18px}
+.box.hatl{background:transparent;border:0;box-shadow:none}
+.box.hatl>.box-b{padding:0;background:transparent}
+.box.hatl .rows{gap:10px;margin:0}
+.box.hatl .bkp{border-top:0}
+.box.hatl .rows .row{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.box.hatl .rows .row.kapi{background:#fffaf5}
+.box.hatl .rows .row.open{background:#fffdfb}
+.box.hatl .bkpr{padding:0}
+.box.hatl .bkpl>.bkx{margin:0}
+.box.hatl .bkx{border-radius:12px;padding:8px 10px}
+/* Renkle ayrım: özel sektör turuncu, bakanlık yeşil */
+.box.hatl .bkpl .row{border-color:#efc5a2;background:#fff6ee}
+.box.hatl .bkpl .row.kapi{background:#ffefe0}
+.box.hatl .bkpl .row.open{background:#fff8f2;border-color:var(--accent)}
+.box.hatl .bkpl .bkx{border-color:#efbf98;background:#fff6ee}
+.box.hatl .bkpr .bkc{background:#eef8f2;border-color:#acd8bf;border-left:3px solid var(--ok)}
+.box.hatl .bkpr .bkx{border-color:#8fc8a8;background:#f1f9f4}
+.box.hatl .bkpr .bkx.on{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.box.hatl .bkpl .bkx.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}.box.hatl .bkpl .bkx.on .bkg button.on{background:var(--accent)}
+.box.hatl .bkpl .bkc{background:#fffaf5;border-color:#f2d2b6;border-left:3px solid var(--accent)}
 </style>
 
 <div id="app" lang="tr">
@@ -1466,7 +1531,7 @@ const DIL = {
 'Yalnız okur, kayıt değiştirmez':['Faqat o‘qiydi, yozuvni o‘zgartirmaydi','Только читает, записи не меняет','Read-only, changes no records'],'Aşağıdan bir soru seçin.':['Pastdan savol tanlang.','Выберите вопрос ниже.','Pick a question below.'],
 'Bu adımda ne yapılır?':['Bu qadamda nima qilinadi?','Что делают на этом шаге?','What happens in this step?'],'Hangi belgeler gerekli?':['Qaysi hujjatlar kerak?','Какие документы нужны?','Which documents are needed?'],
 'Hangi kuruma gidilir?':['Qaysi idoraga boriladi?','В какой орган обращаться?','Which authority is involved?'],'Dayanağı ne?':['Asosi nima?','На чём основано?','What is the legal basis?'],'Beni ne tutuyor?':['Meni nima ushlab turibdi?','Что меня держит?','What is holding me?'],
-'Yürüten':['Ijrochi','Исполнитель','Run by'],'Gerekli':['Kerak','Нужны','Required'],'Eksik':['Yetishmaydi','Не хватает','Missing'],'Hepsi yüklü':['Hammasi yuklangan','Все загружены','All uploaded'],
+'Yürüten':['Ijrochi','Исполнитель','Run by'],'İster':['Talab qiladi','Требует','Needs'],'Üretir':['Natija','Результат','Produces'],'Önkoşul yok':['Old shart yo‘q','Без предусловий','No prerequisite'],'Bağlantılar':['Bog‘lanishlar','Связи','Links'],'önkoşul, bitince açılır':['old shart, tugagach ochiladi','предусловие, что откроется','prerequisite, unlocks next'],'Gerekli':['Kerak','Нужны','Required'],'Eksik':['Yetishmaydi','Не хватает','Missing'],'Hepsi yüklü':['Hammasi yuklangan','Все загружены','All uploaded'],
 'Platform kuruma kendisi başvurmaz; başvuruyu birim yapar.':['Platforma idoraga o‘zi murojaat qilmaydi; arizani bo‘lim beradi.','Платформа сама в орган не обращается; заявку подаёт отдел.','The platform does not apply to the authority itself; the unit does.'],
 'Platform karar vermez; gelen yazıyı siz kaydedersiniz.':['Platforma qaror bermaydi; kelgan xatni siz kiritasiz.','Платформа не принимает решений; полученное письмо вносите вы.','The platform makes no decision; you record the letter received.'],
 'Bu kural teyit bekliyor, kesin kabul etmeyin.':['Bu qoida tasdiqlanmagan, qat’iy deb qabul qilmang.','Это правило требует проверки, не считайте его окончательным.','This rule is unverified; do not treat it as final.'],
@@ -1735,6 +1800,26 @@ KALIP.push(
 /* ---------- Simge seti ---------- */
 const IC={print:'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',home:'M3 11l9-8 9 8M5 10v10h14V10',building:'M4 21V5l8-3v19M12 9h8v12M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01M3 21h18',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',layout:'M3 5h18v14H3zM3 10h18M9 10v9',wallet:'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7zM3 7l2-3h12l2 3M16 13.5h2',helmet:'M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8.5V5h4v3.5',key:'M14 9a4 4 0 11-8 0 4 4 0 018 0zM13 12l7 7M17 16l2-2',gate:'M4 21V8l8-5 8 5v13M9 21v-7h6v7',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',check:'M5 12l5 5 9-10',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',file:'M7 3h7l5 5v13H7zM14 3v5h5',upload:'M12 16V5M7 10l5-5 5 5M5 20h14',chat:'M4 5h16v11H9l-5 4z',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',chev:'M9 6l6 6-6 6',x:'M6 6l12 12M18 6L6 18',reset:'M4 12a8 8 0 101.5-4.7M4 4v4h4',alert:'M12 4l9 16H3zM12 10v4M12 17v.01',users:'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M15.5 4.2a3.5 3.5 0 010 6.6',user:'M19 20v-1a5 5 0 00-5-5h-4a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8z',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5',play:'M7 5l12 7-12 7z',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',unlock:'M6 11h12v9H6zM9 11V8a3 3 0 015.8-1',brief:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',menu:'M4 7h16M4 12h16M4 17h16',flag:'M5 21V4M5 4h12l-2 4 2 4H5',skip:'M5 5l8 7-8 7zM17 5v14',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',rotate:'M20 12a8 8 0 11-2.3-5.6M20 4v4h-4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',bank:'M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18',in:'M12 5v14M6 13l6 6 6-6',out:'M12 19V5M6 11l6-6 6 6',plus:'M12 5v14M5 12h14',idcard:'M3 6h18v12H3zM8 13a2 2 0 100-4 2 2 0 000 4zM5.500 16c.5-1.500 4.500-1.500 5 0M14 10h4M14 14h4'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+/* ---------- Konu ikonları (adım ve bakanlık kartları) ---------- */
+Object.assign(IC,{pen:'M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3',hands:'M2 11l4-5h4l2 2 2-2h4l4 5-8 8-2-2-2 2zM9 11l3 3M11 9l3 3',gavel:'M13.5 3.5l7 7M11 6l7 7M12.2 4.8l-5.4 5.4 7 7 5.4-5.4M9.5 13.5L3 20M12 21h9',stamp:'M9 3h6v5l2 4H7l2-4zM4 15h16v3H4zM6 21h12',coin:'M12 21a9 9 0 100-18 9 9 0 000 18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11',chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01',ruler:'M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',ban:'M12 21a9 9 0 100-18 9 9 0 000 18zM5.6 5.6l12.8 12.8',pin:'M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',zap:'M13 2L4 14h7l-1 8 9-12h-7z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',layers:'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5',leaf:'M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l8-8',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',badge:'M12 3l2.5 1.8 3 .1.9 2.9 2.4 1.8-1 2.9 1 2.9-2.4 1.8-.9 2.9-3 .1L12 21l-2.5-1.8-3-.1-.9-2.9-2.4-1.8 1-2.9-1-2.9 2.4-1.8.9-2.9 3-.1zM8.5 12l2.5 2.5 4.5-5',mega:'M3 10v4h4l8 5V5L7 10zM18 9a4 4 0 010 6',window:'M3 5h18v14H3zM3 9h18M6.5 7h.01M9.5 7h.01',book:'M4 19.5V5a2 2 0 012-2h13v15H6a2 2 0 00-2 2 2 2 0 002 2h13M8 7h7',folder:'M3 6h6l2 2h10v11H3z',minus:'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12h8',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z',scale:'M12 4v17M7 21h10M4 7h16M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0z',crane:'M6 21V4h2v17M4 21h8M8 5h12l-3 3M8 5l6 6M17 8v4M15.5 12h3v2h-3z',arrow:'M5 12h14M13 6l6 6-6 6'});
+const IKKURAL=[ // ilk eşleşen kazanır; metin küçük harfle aranır
+ ['imza','pen'],['ihale','gavel'],['toplantı','users'],['ustav','users'],['tescil','stamp'],['kayd','stamp'],['sicil','stamp'],
+ ['bakanlar kurulu','bank'],['cumhurbaşkan','bank'],['hükümet','bank'],['komisyon','bank'],['kengash','bank'],
+ ['anlaşma','hands'],['sözleşme','hands'],['muvafakat','hands'],['uzlaş','hands'],['devir','hands'],['devri','hands'],
+ ['yasak','ban'],['fizibilite','chart'],['bütçe','wallet'],['maliyet','wallet'],['sermaye','coin'],['vergi','coin'],['banka','coin'],['kredi','coin'],['gelir','coin'],['bedel','coin'],['teşvik','coin'],['gümrük','truck'],['kira','coin'],
+ ['tanıtım','mega'],['hedef sektör','mega'],['açık artırma','tag'],['tahsis','tag'],['ön talep','tag'],['fiyat','tag'],['satış','tag'],
+ ['yetkili','key'],['tür ve büyüklük','ruler'],['kol seçimi','ruler'],['jeolojik','layers'],['ekolog','leaf'],
+ ['parsel','grid'],['harita','pin'],['kadastro','pin'],['sınır','pin'],['arazi','map'],['aday alan','map'],
+ ['bağlantı','zap'],['enerji','zap'],['şebeke','zap'],['altyapı','zap'],['konsept','cube'],['plan','layout'],
+ ['görüş','chat'],['teklif','folder'],['dosya','folder'],['tek pencere','window'],['yer teslimi','flag'],
+ ['kontrol','search'],['doğrula','search'],['denet','search'],['ekspertiz','search'],['incele','search'],['envanter','list'],
+ ['kabul','badge'],['bina','crane'],['yapım','crane'],['hakediş','crane'],['kadro','users'],['organ','users'],['direksiya','users'],['heyet','users'],
+ ['belge','file'],['işletim','gear'],['hazır','flag'],['statü','building'],['şirket','building'],['kural','book'],['karar','gavel'],['katılımcı','idcard']];
+function konuIk(t,yedek){ const s=String(t||'').toLocaleLowerCase('tr'); for(const [k,v] of IKKURAL) if(s.includes(k)&&IC[v]) return v; return yedek||'file'; }
+function kurumIk(w){ const s=String(w||'').toLocaleLowerCase('tr');
+  return /adliya|adalet|noter|tapu/.test(s)?'scale':/bakanlar|hükümet|cumhurbaşkan|vazirlar|prezident|komisyon|komissiya|kengash/.test(s)?'bank':/hokim|vilayet/.test(s)?'building':/kadastro/.test(s)?'pin':/banka|maliye|soliq|vergi/.test(s)?'coin':/bakanlı|vazirlig|miit|ajans|agentlig/.test(s)?'flag':/direksiya|yönetim/.test(s)?'users':/enerj|dağıtım|elektr/.test(s)?'zap':'building'; }
+const yolHucre=(ik,lab,ic2,v,cls)=>`<div class="yh ${cls||''}"><span class="yi">${ic2||ic(ik)}</span><span class="yt"><small>${lab}</small><b>${v}</b></span></div>`;
+function yol(h){ return `<div class="yol">${h.join(`<span class="ya">${ic('arrow')}</span>`)}</div>`; }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 
@@ -2132,9 +2217,9 @@ function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işlet
 function adimSatir(a){
   const st=S.adim[a.id], aktif=HAT[a.hat].aktif, d=aktif||bitti(a.id)?st.d:'plan', open=ui.acik===a.id, u=ben(), yr=yurutur(u,a), sor=birimKisi(a.birim);
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
-  const alt=d==='kilitli'?`${ic('lock')}${bek.join(', ')} bekleniyor`:`${avatar(sor,15)}${esc(a.birim)} · ${esc(a.muhatap)}`;
+  const alt=d==='kilitli'?`${ic('lock')}${bek.join(', ')} bekleniyor`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span><span class="mk">${ic(kurumIk(a.muhatap))}${esc(a.muhatap)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
-    <span class="code">${a.id}</span><span class="nm">${esc(a.ad)}<small>${alt}</small></span>
+    <span class="code ik">${ic(konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}<small>${alt}</small></span>
     ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+adimBag(a);
   if(open){
     let kb='', btn='';
@@ -2145,13 +2230,14 @@ function adimSatir(a){
     else if(st.d==='onayda'){ if(onaylar(u)) btn=`<button class="btn pri" data-act="onay" data-id="${a.id}">${ic('check')}Onayla</button><button class="btn" data-act="geri" data-id="${a.id}">${ic('undo')}Geri gönder</button>`; else kb=rolKilit(YON,'Onayı kurucu yöneticisi verir; yürüten onaylayamaz.'); }
     else if(st.d==='tamam') btn=`<span class="why">${tarih(st.bit)} tarihinde tamamlandı.</span>`;
     else if(st.d==='atlandi') btn=`<span class="why">Bu kurulumda gerekmiyor (${a.kosul==='ihtisas'?'karma OSB':'varyant'}).</span>`;
-    const ayr=`<dl class="meta">
-      <div><dt>${ic('user')}Sorumlu</dt><dd class="pp">${avatar(sor,18)}${esc(a.birim)} · ${esc(sor.ad)}</dd></div><div><dt>${ic('building')}Muhatap</dt><dd>${esc(a.muhatap)}</dd></div>
-      <div><dt>${ic('check')}Onaylayan</dt><dd class="pp">${avatar(YON,18)}${esc(YON.ad)}</dd></div><div><dt>${ic('file')}Dayanak</dt><dd>${esc(a.dayanak)} ${teyit(a)}</dd></div>
-      <div><dt>${ic('in')}İster</dt><dd>${a.girdi.length?a.girdi.map(x=>esc(MOTOR.ART[x]||x)).join(', '):'Önkoşul yok'}</dd></div><div><dt>${ic('out')}Üretir</dt><dd>${esc(MOTOR.ART[a.cikti]||a.cikti)}</dd></div></dl>`
-      +(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
+    const gorsel=yol([yolHucre('in','İster','',a.girdi.length?a.girdi.map(x=>esc(MOTOR.ART[x]||x)).join(', '):'Önkoşul yok','g'),
+        yolHucre('','Sorumlu',avatar(sor,26),`${esc(a.birim)}<small>${esc(sor.ad)}</small>`),
+        yolHucre(kurumIk(a.muhatap),'Muhatap','',esc(a.muhatap),'k'),
+        yolHucre('out','Üretir','',esc(MOTOR.ART[a.cikti]||a.cikti),'c')])
+      +`<div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(a.dayanak)} ${teyit(a)}</span><span class="yc">${avatar(YON,18)}<small>Onaylayan</small>${esc(YON.ad)}</span></div>`;
+    const ayr=(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
-    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
+    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${gorsel}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,`<div class="docs">${a.belgeler.map((b,i)=>{const v=st.bel[i];
       return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
@@ -2159,17 +2245,17 @@ function adimSatir(a){
       h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">Parseller</button></div>`;}
     h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir();
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
-    h+=kutu('a-detay2','list','Ayrıntılar','sorumlu, dayanak, bağlantılar',ayr,false,'in')+'</div>';
+    h+=(ayr?kutu('a-detay2','list','Bağlantılar','önkoşul, bitince açılır',ayr,false,'in'):'')+'</div>';
   }
   return h+'</div>';
 }
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code">${k.id}</span><span class="nm">${esc(k.ad)}<small>${ic('gate')}Kapı · ${esc(k.makam)}</small></span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic('gate')}<em>${k.id}</em></span><span class="nm">${esc(k.ad)}<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small></span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
-    h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${akis(st.d,AKIS_K)}<dl class="meta"><div><dt>${ic('building')}Onay makamı</dt><dd>${esc(k.makam)}</dd></div><div><dt>${ic('user')}Kanıtı kaydeden</dt><dd>${esc(sor.rol)} · ${esc(sor.ad)}</dd></div>
-      <div><dt>${ic('check')}Kaydı onaylayan</dt><dd class="pp">${avatar(YON,18)}${esc(YON.ad)}</dd></div><div><dt>${ic('file')}Dayanak</dt><dd>${esc(k.dayanak)} ${teyit(k)}</dd></div></dl>
+    h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${yol([yolHucre('','Kanıtı kaydeden',avatar(sor,26),`${esc(sor.rol)}<small>${esc(sor.ad)}</small>`),yolHucre(kurumIk(k.makam),'Onay makamı','',esc(k.makam),'k'),yolHucre('','Kaydı onaylayan',avatar(YON,26),esc(YON.ad)),yolHucre('gate','Kapı','',esc(k.ad),'c')])}
+      <div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(k.dayanak)} ${teyit(k)}</span></div>${akis(st.d,AKIS_K)}
       <div><div class="lab">Kanıt belgesi</div><div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div></div>`;
     if(st.d==='kapali') h+=`<div class="lockbox">${ic('lock')}<div><b>Kapalı.</b> Önkoşul:<div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div>${tt.liste.filter(x=>!k.onkosul.includes(x)).length?`<div style="margin-top:7px">Şu an tutan:</div><div class="refs">${tt.liste.filter(x=>!k.onkosul.includes(x)).map(x=>ref(x)).join('')}</div>`:''}</div></div>`;
     else h+=`<div><div class="lab">Önkoşul</div><div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div></div>`;
@@ -2282,7 +2368,7 @@ function hatSayfa(id){
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div><div class="bar ph"><i style="width:${b/n*100}%"></i></div></div>
     <div class="bkhd"><h2 class="o">${ic('building')}Özel sektör akışı <span class="num">${n} adım · ${b} tamam</span></h2><h2 class="v">${ic('flag')}Bakanlık akışı <span class="num">${sy.d} dolu · ${sy.y} gerek yok · ${sy.n} öneri</span></h2></div>
-    <section class="box open pad0"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
+    <section class="box open pad0 hatl"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
   return `<div class="page-h"><span class="ico">${ic('gate')}</span><div><h1>Kapılar</h1><p>Makam kararı gelince kaydedilir, ${YONETICI.toLowerCase()} onaylar.</p></div></div>${ray()}${kutu('k-list','list','Tüm kapılar',12,`<div class="rows">${SABLON.kapilar.map(kapiSatir).join('')}</div>`,true)}`;
@@ -3281,13 +3367,15 @@ try{ BK.sec=JSON.parse(localStorage.getItem('iq61-bakanlik-sec')||'{}'); }catch(
 const BKY={}, BKEK={};   // adım/kapı id -> bakanlık yanı; hat -> yalnız bakanlıkta olan satırlar
 BKV.forEach(m=>m.rows.forEach((r,j)=>{ if(r.l.id) BKY[r.l.id]=r.r; else if(m.k!=='Ö') (BKEK[m.k]=BKEK[m.k]||[]).push(Object.assign({key:m.k+'-ek'+j},r)); }));
 const bkSec=(key,b)=>BK.sec[key]||b.sec;
-function bkKart(s,l){
-  return `<div class="bkc ${l?'l':''}"><div class="bkn"><b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
-    +(s.who&&s.who.length?`<div class="bkw">${s.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div>`:'')+`<div class="bka">${esc(s.alt)}</div></div>`;
+function bkKart(s,l){ // görsel kart: konu ikonu, kurum ikonları, süre ve dayanak ayrı
+  const ik=/^Onay makamı/.test(s.ad)?'gate':konuIk(s.ad,'flag');
+  const alt=String(s.alt||'').split(' · ').map(x=>{ const m=x.match(/^(Süre|Dayanak):\s*(.*)$/); return m?`<span>${ic(m[1]==='Süre'?'clock':'book')}<span>${m[1]}: ${esc(m[2])}</span></span>`:`<span>${esc(x)}</span>`; }).join('');
+  return `<div class="bkc ${l?'l':''}"><span class="bki">${ic(ik)}</span><div class="bkm"><div class="bkn"><b>${esc(s.ad)}</b>${s.tey?'<span class="tag teyit">teyit bekliyor</span>':''}</div>`
+    +(s.who&&s.who.length?`<div class="bkw">${s.who.map(w=>`<span class="tag">${ic(kurumIk(w))}${esc(w)}</span>`).join('')}</div>`:'')+`<div class="bka">${alt}</div></div></div>`;
 }
 function bkKutu(b,key){
   const sec=bkSec(key,b), op=!!BK.ac[key], t=b.tr, oz=sec==='yok'?b.ng:(t&&t.oner?t.oner:'Öneri henüz yazılmadı.');
-  let h=`<div class="bkx ${sec==='oner'?'on':''}"><div class="bkt"><span class="bkg"><button class="${sec==='yok'?'on':''}" data-act="bksec" data-id="${key}" data-v="yok" aria-pressed="${sec==='yok'}">Gerek yok</button><button class="${sec==='oner'?'on':''}" data-act="bksec" data-id="${key}" data-v="oner" aria-pressed="${sec==='oner'}">Adım öner</button></span>`
+  let h=`<div class="bkx ${sec==='oner'?'on':''}"><div class="bkt"><span class="bkg"><button class="${sec==='yok'?'on':''}" data-act="bksec" data-id="${key}" data-v="yok" aria-pressed="${sec==='yok'}">${ic('minus')}Gerek yok</button><button class="${sec==='oner'?'on':''}" data-act="bksec" data-id="${key}" data-v="oner" aria-pressed="${sec==='oner'}">${ic('bulb')}Adım öner</button></span>`
     +`<span class="bko">${esc(oz)}</span><button class="bkv" data-act="bkac" data-id="${key}" aria-expanded="${op}" aria-label="Kutuyu aç ya da kapat">${ic('chev')}</button></div>`;
   if(op){
     if(sec==='yok') h+=`<p>${esc(b.ng)}</p>`;
