@@ -70,3 +70,33 @@ const ORNEK = {
 };
 // Tutarlar önce TL ölçeğinde yazılmıştı; USD ölçeğine çevrilir (proje maliyeti ≈150 mn USD).
 ORNEK.butce.forEach(b=>{b[2]=+(b[2]/15).toFixed(3);}); ORNEK.hareketler.forEach(h=>{h.tutar=+(h.tutar/15).toFixed(3);});
+// Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; kol: sanayi zonu. Kurgusal.
+if(SABLON.pid==='UZD'){
+  ORNEK.kurucu='Sanayi bölgesi direksiyası';
+  ORNEK.varyant=Object.assign({},ORNEK.varyant,{sez:false,szona:true});
+  const K=id=>ORNEK.kisiler.find(k=>k.id===id);
+  Object.assign(K('yk'),{rol:'Kurucu heyet',birimler:['Kurucu heyet'],gorev:'Kurucu heyet üyesi (hokimlik temsilcisi)'});
+  Object.assign(K('ka'),{gorev:'Direksiya direktörü'});
+  Object.assign(K('so'),{gorev:'MIIT temsilcisi'});
+  K('ar').gorev='Arazi ve kadastro uzmanı';
+  ORNEK.hesaplar=[
+    { id:'h1', ad:'İşletme hesabı', tur:'Direksiya bütçesi', iban:'UZ•• •••• •••• 4821' },
+    { id:'h2', ad:'Altyapı bütçesi hesabı', tur:'Bütçe tahsisi', iban:'UZ•• •••• •••• 7305' },
+    { id:'h3', ad:'Bölge altyapı fonu', tur:'Arazi geliri, açık artırmadan sonra açılacak (G7)', iban:'henüz yok', pasif:true }];
+  const BA={A:'Kurucu yapı ve direksiya',B:'Arazi ve kadastro',E:'Bütçe ve fon giderleri'}; ORNEK.butce.forEach(b=>{ if(BA[b[0]]) b[1]=BA[b[0]]; });
+  const HA={'Ortak sermaye, 1. taksit':['Bütçe tahsisi, 1. dilim','E'],'Ortak sermaye, 2. taksit':['Bütçe tahsisi, 2. dilim','E'],'Sicil tescil ve noter masrafı':['Heyet çalışma giderleri','A','A1'],'İmza sirküleri ve vekalet':['Kol seçimi notu, danışman','A','A12'],'Tapu kayıtları ve harçlar':['Kadastro kayıtları ve harçlar','B','B2']};
+  ORNEK.hareketler.forEach(h=>{ const y=HA[h.ad]; if(y){ h.ad=y[0]; h.kalem=y[1]; h.adim=y[2]; } });
+  ORNEK.senaryo=[
+    ['2026-06-16','bas','A1'],['2026-06-22','bel','A1',0],['2026-06-24','bel','A1',1],['2026-06-24','gonder','A1'],['2026-06-25','onay','A1'],
+    ['2026-06-26','bas','A12'],['2026-07-03','bel','A12',0],['2026-07-03','gonder','A12'],['2026-07-06','onay','A12'],
+    ['2026-07-07','kanit','Ö1'],['2026-07-08','gec','Ö1'],
+    ['2026-07-09','bas','D2'],['2026-07-14','bel','D2',0],['2026-07-14','gonder','D2'],['2026-07-15','onay','D2'],
+    ['2026-07-16','bas','D15'],['2026-07-20','bel','D15',0],['2026-07-20','gonder','D15'],['2026-07-21','onay','D15'],
+    ['2026-07-16','bas','D0'],['2026-07-24','bel','D0',0],['2026-07-24','gonder','D0'],['2026-07-27','onay','D0'],
+    ['2026-07-16','bas','B1'],['2026-07-22','bel','B1',0],['2026-07-28','bel','B1',1],['2026-08-03','bel','B1',2],['2026-08-05','bel','B1',3],['2026-08-05','gonder','B1'],['2026-08-07','onay','B1'],
+    ['2026-07-16','bas','D3'],['2026-08-10','bel','D3',0],['2026-08-12','bel','D3',1],['2026-08-12','gonder','D3'],['2026-08-14','onay','D3'],
+    ['2026-08-10','bas','B2'],['2026-08-18','bel','B2',0],['2026-08-24','bel','B2',1],['2026-08-24','gonder','B2'],['2026-08-26','onay','B2'],
+    ['2026-08-17','bas','E1'],['2026-08-28','bel','E1',0],['2026-09-02','bel','E1',1],['2026-09-02','gonder','E1'],['2026-09-04','onay','E1'],
+    ['2026-08-27','bas','B7'],['2026-09-10','bel','B7',0]
+  ];
+}

@@ -8,6 +8,7 @@ const ANK={
  kg:{ad:'Xalq deputatlari Kengashi',k:'Kengash',g:'d'},
  hok:{ad:'Hokimlik va direksiya',k:'Hokimlik',g:'d'},
  miit:{ad:'Investitsiyalar, sanoat va savdo vazirligi',k:'MIIT',g:'d'},
+ mol:{ad:'Iqtisodiyot va moliya vazirligi',k:'Moliya vazirligi',g:'d'},
  dab:{ad:'Davlat aktivlarini boshqarish agentligi',k:'Davlat aktivlari',g:'d'},
  kad:{ad:'Kadastr agentligi',k:'Kadastr',g:'d'},
  adl:{ad:'Adliya vazirligi',k:'Adliya',g:'d'},
@@ -35,5 +36,5 @@ const ANK={
 const ANE={ A10:['hk','miit'],A11:['dxm'],C11:['hk','miit'],B8:['hok','kad'],D15:['miit'],D16:['qur','hok'],G7:['kat','dxm'],G8:['kat','dxm'],G9:['kat'],G10:['miit'],A1:['hok','miit'],A2:['adl','dxm'],A3:['sol','ban'],A4:['not'],D1:['kat'],D3:['dan'],B1:['hok','kad'],B2:['kad','mah'],D4:['har','kad'],
  D5:['gaz','su','ene'],D6:['pro'],D7:['dan','ban'],E2:['ban'],B7:['mah','hok','kad','dab'],C1:['hok','miit'],C2:['hok'],C3:['vm','pre'],C6:['eks'],C7:['eko'],
  C10:['pre','vm'],B6:['kad'],A6:['miit','hk'],A7:['hk','miit'],A8:['hk','miit'],A9:['miit','adl'],D8:['pro'],D9:['qur','eko','ene','gaz','su'],D10:['hok'],
- D11:['pro','kad'],D12:['pro'],D13:['qur','eks'],D14:['ene','gaz','su'],E3:['ban'],E4:['ban','sig'],E5:['miit'],F1:['yuk'],F2:['yuk'],F3:['den'],F4:['yuk','den'],
+ D11:['pro','kad'],D12:['pro'],D13:['qur','eks'],D14:['ene','gaz','su'],E3:['ban'],E4:['ban','sig'],E5:['mol','hok'],E7:['ene','mol'],A12:['miit'],A13:['vm','hok','adl'],C12:['kg','miit'],G16:['dab','kat'],G17:['miit'],F1:['yuk'],F2:['yuk'],F3:['den'],F4:['yuk','den'],
  F5:['ins'],F6:['kab','ins'],F7:['ene','gaz','su'],G1:['kat','dab','dxm'],E6:['kat'],G2:['kad'],G3:['den'],G4:['kab'],G14:['yuk','den'],G6:['kat'],G15:['dan','kat'] };

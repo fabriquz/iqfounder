@@ -6,7 +6,7 @@ const RISKV=[
  {id:'r2',alan:'Planlama',ad:'Arazi kullanım uyumsuzluğu: master plan, ekosistem, komşu yerleşim',adim:['C7','D16'],birim:'Planlama',onlem:'Çevresel ve sosyal yönetim planı; master plan uzlaşması erken alınır',kay:'UNIDO s.103'},
  {id:'r3',alan:'Planlama',ad:'Yerel altyapı kapasitesi ve trafik yükü yetersiz',adim:['D5','D14'],birim:'Planlama',onlem:'Altyapı ihtiyaç raporu ve bağlantı anlaşmaları fizibiliteden önce',kay:'UNIDO s.103'},
  {id:'r4',alan:'Geliştirme',ad:'İnşaat süresi ve maliyet aşımı',adim:['F1','F4'],birim:'Fen işleri',onlem:'İnşaat yönetim planı; aşamalı yapım; hakediş takibi',kay:'UNIDO s.103'},
- {id:'r5',alan:'Finansal',ad:'Kur ve faiz dalgalanması, finansmana erişim',adim:['E3','E4'],birim:'Mali',onlem:'Kaynak planında yedek kaynak; kur riskini paylaşan kredi yapısı',kay:'UNIDO s.103'},
+ {id:'r5',alan:'Finansal',ad:'Kur ve faiz dalgalanması, finansmana erişim',adim:['E3','E4','E5'],birim:'Mali',onlem:'Kaynak planında yedek kaynak; kur riskini paylaşan kredi yapısı',kay:'UNIDO s.103'},
  {id:'r6',alan:'Pazar',ad:'Talep tahmininin tutmaması, düşük doluluk',adim:['D3','G15'],birim:'Satış',onlem:'Pazar ve talep etüdü; çapa yatırımcı; ihtiyatlı aşamalandırma',kay:'UNIDO s.103'},
  {id:'r7',alan:'Mevzuat',ad:'Bir yıl içinde katılımcı bulunamazsa bölgenin tasfiyesi',adim:['G7'],birim:'Satış',onlem:'Tanıtım planı açık artırmadan önce başlar; ön talep formları canlı tutulur',kay:'ZRU-604 m.22'},
  {id:'r8',alan:'Mevzuat',ad:'Katılımcı yatırıma süresinde başlamazsa kira feshi',adim:['G8'],birim:'Satış',onlem:'Yatırım anlaşmasında takvim; katılımcı süre takibi',kay:'ZRU-604 m.22'},

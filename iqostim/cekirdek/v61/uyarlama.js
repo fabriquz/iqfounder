@@ -16,7 +16,7 @@ function uyarlamaSayfa(){
   const T=UY.t, E=MOTOR.etkin(SABLON.pid,T), hata=uyHata(), kirli=JSON.stringify(T)!==UY.ilk, P=MOTOR.PROFILLER;
   const hm={}; hata.forEach(h=>(hm[h.id]=hm[h.id]||[]).push(h));
   const acik=MOTOR.kur(SABLON.pid,T).adimlar.length;
-  const prof=Object.keys(P).map(k=>`<button class="chip on-${k===SABLON.pid?1:0} ${k===SABLON.pid?'on':''}" data-act="uyprofil" data-id="${k}" data-noc>${k==='TR'?'Türkiye (referans, gizli)':esc(P[k].ad)}</button>`).join('');
+  const prof=Object.keys(P).filter(k=>GORUNEN_PROFIL.includes(k)).map(k=>`<button class="chip on-${k===SABLON.pid?1:0} ${k===SABLON.pid?'on':''}" data-act="uyprofil" data-id="${k}" data-noc>${k==='TR'?'Türkiye (referans, gizli)':esc(P[k].ad)}</button>`).join('');
   const araziSec=SABLON.pid==='TR'?['mulkiyet','vaat']:['devlet'];
   const arazi=`<div class="uyseg">${araziSec.map(k=>`<button class="${T.ayar.arazi===k?'on':''}" data-act="uyarazi" data-id="${k}">${esc(MOTOR.ARAZI_SECENEK[k].ad)}</button>`).join('')}</div>
     <p class="uynot">${esc(MOTOR.ARAZI_SECENEK[T.ayar.arazi].not)} ${SABLON.pid==='TR'?'<span class="tag teyit">teyit bekliyor</span>':''}</p>`;
@@ -30,7 +30,7 @@ function uyarlamaSayfa(){
       return `<div class="uys ${kp?'kapali':''} ${er?'bad':''}"><div class="uys0"><button class="uysw ${kp?'':'on'}" data-act="uyadim" data-id="${id}" role="switch" aria-checked="${!kp}" aria-label="${id} aç/kapat"><i></i></button>
         <span class="uyc">${id}</span><span class="uyd">${esc(uyAd(id))}</span>
         <button class="btn sm uyup" data-act="uyayu" data-id="${id}" data-b="${bid}" ${j===0?'disabled':''} aria-label="Yukarı">${ic('chev')}</button><button class="btn sm uydn" data-act="uyaas" data-id="${id}" data-b="${bid}" ${j===ids.length-1?'disabled':''} aria-label="Aşağı">${ic('chev')}</button></div>
-        ${kp?'':`<div class="uyio"><span>${ic('in')}${MOTOR.ADIM[id]&&MOTOR.girdiOf(a,E,MOTOR.ayarGirdi(E.ayar)).length?MOTOR.girdiOf(a,E,MOTOR.ayarGirdi(E.ayar)).map(x=>esc(MOTOR.ART[x]||x)).join(', '):'önkoşul yok'}</span><span>${ic('out')}${esc(MOTOR.ART[a.cikti])}</span></div>
+        ${kp?'':`<div class="uyio"><span>${ic('in')}${MOTOR.ADIM[id]&&MOTOR.girdiOf(a,E,MOTOR.ayarGirdi(E.ayar)).length?MOTOR.girdiOf(a,E,MOTOR.ayarGirdi(E.ayar)).map(x=>esc(MOTOR.ART[x]||x)).join(', '):'önkoşul yok'}</span><span>${ic('out')}${esc(MOTOR.ART[(E.duzelt[id]||{}).cikti||a.cikti])}</span></div>
         ${er?hm[id].map(x=>`<div class="uyh">${esc(x.mesaj)}</div>`).join(''):''}`}</div>`; }).join('')}</div>`;
     return h+'</div>'; }).join('');
   const kap=MOTOR.kapiOf(E).map(k=>{ const o=MOTOR.MAKAM_SECENEK.includes(k.makam)?MOTOR.MAKAM_SECENEK:MOTOR.MAKAM_SECENEK.concat([k.makam]);
