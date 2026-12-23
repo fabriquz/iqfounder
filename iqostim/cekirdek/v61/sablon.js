@@ -17,6 +17,7 @@ altyapi_proje:'Altyapı uygulama projeleri',proje_onay_adim:'Proje onay dosyalar
 kredi_basvuru:'Kredi başvurusu',kredi_sozlesme:'Kredi sözleşmesi ve teminat',finansman_kapandi:'Finansman kapandı',kredi_uygunluk:'Bakanlık kredi uygunluğu',satis_takip:'Satış geliri takibi',
 ihale:'İhale ve yapım sözleşmesi',yer_teslim:'Yer teslimi',kontrol:'Kontrollük',yapim:'Yapım ve hakediş',bina:'Bölge müdürlüğü binası',gecici_kabul:'Geçici kabul',enerji_su:'Enerji, su, gaz devrede',altyapi_tamam:'Altyapı tamam',
 ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi seçildi',ta_sis_belgeleri:'Kuruluş sözleşmesi ve ustav',komisyon_uygun:'Hükümet Komisyonu uygun görüşü',yasak_kontrol:'Yasak faaliyet kontrolü',arazi_kategori:'Arazi kategorisi (tarım dışı)',plan_uzlasma:'Master plan uzlaşması',acik_artirma:'Parsel e-açık artırma sonucu',katilimci_kaydi:'Katılımcı kaydı ve yatırım anlaşması',tesvik:'Gümrük ve KDV teşviki',denetim_sunuldu:'Yıllık bağımsız denetim sunuldu',envanter:'Parsel envanteri',parsel_dogrulama:'Parsel altyapı doğrulaması',kesin_kabul:'Kesin kabul',hazir_karar:'Hazır kararı',hazir:'Hazır, satışa açık',devir:'İşletime devir',isletim_kadro:'İşletim kadrosu ve birimleri',tek_pencere:'Tek pencere ofisi çalışıyor',tarife:'Hizmet bedeli ve aidat tarifesi',isletim_paket:'İşletim belgeleri paketi',devam_karari:'Devam kararı',tanitim_plani:'Hedef sektör ve tanıtım planı'
+,heyet_karari:'Kurucu heyet kararı',kol_secimi:'Kol seçimi: SEZ veya sanayi zonu',oneri_yazisi:'Önerici teklif yazısı',vm_uygun:'Bakanlar Kurulu uygun görüşü',kengash_karari:'Kengash kararı ve sınır',direksiya_tescil:'Direksiya tescili ve direktör ataması',butce_ayrildi:'Altyapı bütçesi ayrıldı',sebeke_sinirda:'Şebekeler bölge sınırında',kira_sozlesme:'Üç taraflı kira sözleşmesi',izleme:'Katılımcı ve süre izleme tablosu'
 };
 const HATLAR=[
  {id:'A',ad:'Kurucu yapı ve tüzel kişilik',kisa:'Kurucu',ikon:'building'},{id:'B',ad:'Arazi',kisa:'Arazi',ikon:'map'},{id:'C',ad:'Yer ve çevre izinleri',kisa:'İzinler',ikon:'shield'},
@@ -121,7 +122,14 @@ const ADIM_KAT=[
 ['G13','Hizmet bedeli ve aidat tarifesi','Mali','Şirket YK',['Hizmet bedeli ve aidat tarifesi','Abone, sayaç ve fatura kuralları'],'Öneri. Kamu hizmeti ve enerji tek sözleşmeyle: ZRU-604 m.25; tarife usulünü sayan madde bulunamadı',false,['ilkeler_kabul','baglanti_anlasma'],'tarife'],
 ['G14','İşletim belgeleri paketi','Fen işleri','Yükleniciler, kontrol firması',['Yapıldığı gibi (as-built) projeler','Garanti belgeleri ve bakım planı','Varlık, şebeke ve sayaç listesi','İSG ve acil durum planı'],'Öneri. Kabul belgeleri: Şehircilik Kanunu m.32; paketi sayan madde bulunamadı',false,['gecici_kabul','enerji_su'],'isletim_paket'],
 ['G6','İşletime devir','Devir','İşletim birimleri, bölge müdürlüğü',['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi','Park içi geliştirme ve işletme kuralları'],D,false,['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket'],'devir',{ozel:'devir'}],
-['G10','Yıllık zorunlu bağımsız denetim','Mali','Bağımsız denetçi, yetkili devlet organı',['Bağımsız denetim raporu','Yetkili organa sunum yazısı'],'ZRU-604 m.25',false,['devir'],'denetim_sunuldu']
+['G10','Yıllık zorunlu bağımsız denetim','Mali','Bağımsız denetçi, yetkili devlet organı',['Bağımsız denetim raporu','Yetkili organa sunum yazısı'],'ZRU-604 m.25',false,['devir'],'denetim_sunuldu'],
+// ---- Yalnız devlet akışında (UZD) açılan adımlar. Kaynak: kaynaklar/mevzuat-uz/10-eksik-adimlar-oneri.md §2, 11-teyit-kapatma.md ----
+['A12','Kol seçimi: SEZ mi, sanayi zonu mu','Kurucu heyet','MIIT',['Kol seçimi notu (kuran makam, yetkili organ, arazi usulü)'],'PF-41 m.2 (yeni zon yalnız SEZ veya sanayi zonu olarak kurulur); m.4, m.6, m.7 (kuran makam ve yetkili organ)',false,['heyet_karari'],'kol_secimi'],
+['A13','Direksiya kuruluşu: ustav, direktör, tescil','Hukuk','SEZ: Bakanlar Kurulu · sanayi zonu: hokimlik · Adliya vazirligi',['Direksiya ustavının onayı','Direktör atama kararı','Adliya vazirligi tescil belgesi'],'O‘RQ-604 m.4, m.24; VMQ-134 m.9; PF-153 m.1, m.6; PF-41 Yol haritası m.9',false,['yer_kesin'],'direksiya_tescil'],
+['C12','Kuruluş kararı: Kengash kararı ve sınır (sanayi zonu)','Planlama','Xalq deputatlari Kengashi, MIIT',['Kengash kararı','Sınır kararı ve koordinatlar','Bakanlıkla uzlaşı yazısı'],'PF-41 m.4(b); VMQ-134 m.4',false,['talep_iletildi','jeoloji','ced'],'kengash_karari',{kosul:'szona'}],
+['E7','Mühendislik şebekelerinin bölge sınırına getirilmesi','Fen işleri','Energetika vazirligi, Iqtisodiyot va moliya vazirligi',['Şebeke getirme programı','Bütçe tahsis yazısı'],'VMQ-134 m.13; PF-41 m.18, m.19',false,['butce_ayrildi','altyapi_ihtiyac'],'sebeke_sinirda'],
+['G16','Üç taraflı arazi kira sözleşmesi','Hukuk','Direksiya, Davlat aktivlarini boshqarish agentligi, kazanan',['Üç taraflı kira sözleşmesi'],'PF-41 m.3(j)',false,['acik_artirma'],'kira_sozlesme'],
+['G17','Katılımcı ve süre izleme','Satış','MIIT',['Katılımcı listesi','Yatırıma başlama takip tablosu'],'O‘RQ-604 m.22 (1 yılda katılımcı yoksa ya da 6 ayda yatırım başlamazsa tasfiye riski); PF-41 m.5(d)',false,['katilimci_kaydi'],'izleme']
 ].map(a=>Object.assign({id:a[0],hat:a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
 const SAYACLAR=[
  {id:'S1',ad:'Görüş yazısı bekleme süresi',tetik:'C2',olay:'basladi',gun:30,bagli:'C2',yalniz:['TR']},
@@ -129,9 +137,9 @@ const SAYACLAR=[
  {id:'S3',ad:'Kurum görüşleri süresi',tetik:'C4',olay:'tamam',gun:30,bagli:'C5',teyit:true},
  {id:'S4',ad:'Yer seçimi çalışması süresi',tetik:'Ö3',olay:'gecildi',gun:365,bagli:'C9',teyit:true},
  {id:'S5',ad:'İmar askı, itiraz ve onay süresi',tetik:'D10',olay:'basladi',gun:29,bagli:'D10',yalniz:['TR']},
- {id:'S7',ad:'Yatırıma başlama süresi (kira feshi riski)',tetik:'G7',olay:'tamam',gun:180,bagli:'G8',yalniz:['UZ']},
- {id:'S8',ad:'Katılımcı bulma süresi (tasfiye riski)',tetik:'Ö4',olay:'gecildi',gun:365,bagli:'G7',yalniz:['UZ']},
- {id:'S6',ad:'Bakanlar Kurulu inceleme süresi',tetik:'C3',olay:'basladi',gun:30,bagli:'C3',yalniz:['UZ']}
+ {id:'S7',ad:'Yatırıma başlama süresi (kira feshi riski)',tetik:'G7',olay:'tamam',gun:180,bagli:'G8',yalniz:['UZ','UZD']},
+ {id:'S8',ad:'Katılımcı bulma süresi (tasfiye riski)',tetik:'Ö4',olay:'gecildi',gun:365,bagli:'G7',yalniz:['UZ','UZD']},
+ {id:'S6',ad:'Bakanlar Kurulu inceleme süresi',tetik:'C3',olay:'basladi',gun:30,bagli:'C3',yalniz:['UZ','UZD']}
 ];
 // ---- Bölümler (ülke uyarlamasında taşınan birimler). Sıra = kurulum sırası. ----
 const BLOKLAR=[
@@ -197,6 +205,69 @@ const PROFILLER={
      'Ö5':{ad:'Yönetim şirketi statüsü kazanıldı',makam:'Yönetim şirketi, MIIT',kanit:'Statü yazısı',dayanak:'ZRU-604 m.25; statü verme usulü teyit bekliyor',teyit:true}
     }}}
 };
+// ---- Devlet akışı (UZD): bölgeyi devlet kurar (SEZ veya sanayi zonu). Platformun varsayılan ve tek görünen profili.
+//      Özel sektör akışı (UZ) ve Türkiye (TR) platformda gösterilmez; özel akışın devir paketi proje dosyalarında (iqostim/devir-paketi-ozel-sektor/).
+//      Dayanaklar: kaynaklar/mevzuat-uz/10-eksik-adimlar-oneri.md §2-3 ve 11-teyit-kapatma.md. Okunamayan satır "teyit" kalır.
+(function(){
+ const SIRA={k:['A1','A12'],t:['D2','D15','D0','D3'],o:['B1','B2','D4','D5','D6','D7'],f:['E1'],v:['B7','B8'],
+  y:['C1','C11','C2','C6','C7','C3','C10','C12'],s:['B6'],h:['A13'],i:['D8','D9','D16','D10','D11','D12','D13','D14'],kr:['E5','E7'],
+  yp:['F1','F2','F3','F4','F5','F6','F7'],sd:['G15','G1','E6','G2','G3','G4','G7','G16','G8','G9','G17','G11','G12','G13','G14','G6']};
+ const acik=new Set(Object.values(SIRA).flat());
+ const dz=JSON.parse(JSON.stringify(PROFILLER.UZ.duzelt));
+ const ek={
+  A1:{ad:'Kurucu heyet kararı (hokimlik ve MIIT temsilcileri)',birim:'Kurucu heyet',muhatap:'Viloyat hokimligi, MIIT',belgeler:['Kurucu heyet kararı','Görev dağılımı'],dayanak:'Öneri. Teklifi kamu önericisi (hokimlik veya bakanlık) verir: O‘RQ-604 m.20',teyit:false,cikti:'heyet_karari'},
+  D2:{muhatap:'MIIT',girdi:['kol_secimi'],dayanak:'PF-41 m.2 (yeni zon yalnız SEZ veya sanayi zonu); O‘RQ-604 m.9; PF-41 m.5(b) (tarım dışı, altyapılı arazi)',teyit:false},
+  D15:{muhatap:'MIIT, direksiya'},
+  D0:{birim:'Kurucu heyet',muhatap:'Kurucu heyet',girdi:['tur_alan'],dayanak:'PF-41 m.4(d)(e): sanayi zonunda en az 10 yıl kira, başlangıç bedeli arazi vergisinden az olamaz; m.3(g): SEZ’de piyasa değerine katsayı; m.5(g): 49 yıla kadar',teyit:false},
+  D3:{dayanak:'Şehircilik Kanunu (O‘RQ-676) m.59: proje öncesi belge fizibilite veya hesaptır',teyit:false},
+  B1:{muhatap:'Hokimlik',dayanak:'Sanayi zonunda yalnız mühendislik şebekesi olan tarım dışı arazi: VMQ-134 m.3; PF-41 m.5(b)',teyit:false},
+  D4:{muhatap:'Kadastr agentligi'},
+  D7:{ad:'Fizibilite ve iş planı',dayanak:'O‘RQ-604 m.21 (iş planı ve mali-ekonomik gerekçe); PF-41 m.5(b) (finansal verimliliği hesaplanmış iş planı)',teyit:false},
+  E1:{ad:'Gelişim programı ve finansman kaynakları',muhatap:'Hokimlik, MIIT',belgeler:['Gelişim programı taslağı (tedbirler, sorumlular, finansman kaynakları)','Maliyet tablosu'],dayanak:'O‘RQ-604 m.21 (teklife gelişim programı taslağı eklenir)',teyit:false,girdi:['on_fizibilite','ilke_taslagi']},
+  B7:{girdi:['parsel_tablo']},
+  B8:{muhatap:'Viloyat hokimligi, Qishloq xo‘jaligi vazirligi, Kadastr agentligi',dayanak:'Yer kodeksi m.9 (tarım dışı kategoriler arası geçiş: viloyat hokimi); tarım arazisinde Bakanlar Kurulu kararı; usul VMQ-246 (2026)',teyit:false},
+  C1:{girdi:['kurucu_hazir','devam_karari','kaynak_plani']},
+  C2:{ad:'Teklifin sunulması (önerici yazısı)',muhatap:'SEZ: MIIT → Bakanlar Kurulu · sanayi zonu: hokimlik → Kengash',belgeler:['Önerici yazısı','Teklif dosyasının teslim kaydı'],dayanak:'O‘RQ-604 m.20 (teklifi kamu önericisi verir); PF-41 m.4(b)',teyit:false,cikti:'oneri_yazisi'},
+  C6:{muhatap:'Lisanslı etüt firması',dayanak:'Şehircilik Kanunu m.45, m.11: plan belgeleri mühendislik etüdüne dayanır; ayrı izin yok',teyit:false},
+  C7:{kosul:''},
+  C3:{ad:'Bakanlar Kurulu incelemesi (30 gün, SEZ)',muhatap:'Bakanlar Kurulu',belgeler:['Bakanlar Kurulu uygun görüşü','Cumhurbaşkanlığı İdaresi’ne iletim yazısı'],girdi:['talep_iletildi'],cikti:'vm_uygun',kosul:'sez'},
+  C10:{ad:'Kuruluş kararı: Cumhurbaşkanı kararı (SEZ)',girdi:['vm_uygun','jeoloji','ced'],kosul:'sez'},
+  D10:{muhatap:'Hokimlik',dayanak:'O‘RQ-604 m.1 (genel planı viloyat hokimi onaylar); sanayi zonunda ilçe hokimi: PF-153 m.7',teyit:false},
+  D11:{muhatap:'Direksiya, Qurilish bosh boshqarmasi',dayanak:'Şehircilik Kanunu m.57 (detaylı planlama projesi: parsel sınırları), m.58; m.45 (uzlaşma en çok 1 ay)',teyit:false},
+  D12:{dayanak:'Şehircilik Kanunu m.60 (proje belgeleri); başlangıç belgesi: VMQ-200 3-ilova',teyit:false},
+  D13:{muhatap:'Shaharsozlik hujjatlarini ekspertiza qilish respublika markazi, akredite kuruluş',dayanak:'Şehircilik Kanunu m.23 (deprem ve yangın ekspertizi zorunlu); VMQ-579 m.34 (15 veya 30 gün)',teyit:false},
+  D14:{dayanak:'VMQ-555 (elektrik bağlantısı); VMQ-256 (gaz, ısı, su). Başvuru Davlat xizmatlari markazi veya YIDXP üzerinden',teyit:false},
+  E5:{ad:'Altyapı için devlet bütçesi',muhatap:'Iqtisodiyot va moliya vazirligi, hokimlik',belgeler:['Bütçe başvurusu (gelişim programıyla)','Bütçe tahsis kararı'],dayanak:'O‘RQ-604 m.6 (mühendislik ve yol altyapısına kaynak); PF-41 m.19 (2025-2027 bütçesinden ek kaynak)',teyit:false,girdi:['kaynak_plani','tuzel_kisilik'],cikti:'butce_ayrildi'},
+  F1:{muhatap:'Yükleniciler',dayanak:'O‘RQ-684 m.19: bütçe parasıyla yapımda ihale zorunlu',teyit:false},
+  F3:{dayanak:'Şehircilik Kanunu m.28 (teknik denetim), m.29 (müellif denetimi)',teyit:false},
+  F5:{dayanak:'Şehircilik Kanunu m.31 ve VMQ-200 5-ilova (yapım izni); m.32 (işletme izni)',teyit:false},
+  F6:{ad:'Altyapı kabulü: devlet kabul komisyonu',muhatap:'Davlat qabul komissiyasi',belgeler:['Devlet kabul komisyonu aktı','Eksik iş listesi'],dayanak:'PF-153 m.4¹ (devlet sanayi zonunda altyapı devlet kabul komisyonundan geçer); Şehircilik Kanunu m.32. Komisyon üyeleri bulunamadı',teyit:true},
+  F7:{girdi:['gecici_kabul','baglanti_anlasma','sebeke_sinirda']},
+  G1:{ad:'Arazi tahsis ilkeleri (e-açık artırma ve kira)',muhatap:'Direksiya, MIIT',dayanak:'PF-41 m.4(d)(e) (sanayi zonu: en az 10 yıl kira, online açık artırma); m.3(v) (SEZ: Hükümet Komisyonu’nun seçtiği teklife doğrudan kira); O‘RQ-604 m.25',teyit:false},
+  E6:{ad:'Arazi gelirinin bölge altyapı fonuna aktarılması',muhatap:'Davlat aktivlari jamg‘armasi',belgeler:['Tahsilat dökümü','Fon aktarım yazısı'],dayanak:'PF-41 m.3(j), m.4(j)',teyit:false},
+  G4:{dayanak:'Şehircilik Kanunu m.32 (teslim-kabul aktı); VMQ-200 6-ilova (işletme izni)',teyit:false},
+  G7:{ad:'Arazi tahsisi: e-açık artırma veya doğrudan kira',muhatap:'Direksiya; SEZ’de Hükümet Komisyonu',dayanak:'Sanayi zonu: en az 10 yıl, online açık artırma, PF-41 m.4(d)(g); SEZ: seçilen teklife doğrudan kira, PF-41 m.3(v); usul VMQ-71',teyit:false,girdi:['hazir','tanitim_plani']},
+  G8:{ad:'Yatırımcı başvurusu ve katılımcı kaydı',muhatap:'Direksiya, hokimlik',belgeler:['Yatırım başvurusu','Hokim onayı','Katılımcı sicil kaydı'],dayanak:'PF-153 m.4 (direksiya 10 iş günü, hokim onayı 5 gün); O‘RQ-604 m.26-29, m.34 (kayıt 2 iş günü); VMQ-452',teyit:false,girdi:['kira_sozlesme']},
+  G11:{girdi:['tuzel_kisilik']},
+  gate:{
+   'Ö1':{ad:'Kurucu heyet hazır',makam:'Viloyat hokimligi',kanit:'Heyet kararı ve kol seçimi notu',dayanak:'Öneri',teyit:false,girdi:['kol_secimi']},
+   'Ö2':{makam:'Hokimlik, Kadastr agentligi'},
+   'Ö3':{ad:'Teklif sunuldu',makam:'SEZ: Bakanlar Kurulu · sanayi zonu: Kengash',kanit:'Önerici yazısı ve teslim kaydı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['oneri_yazisi']},
+   'Ö4':{ad:'Kuruluş kararı çıktı',makam:'Cumhurbaşkanı (SEZ) · Kengash (sanayi zonu)',kanit:'Kuruluş kararı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['bolge_karari','kengash_karari']},
+   'Ö5':{ad:'Direksiya kuruldu',makam:'Adliya vazirligi',kanit:'Tescil belgesi ve direktör atama kararı',dayanak:'O‘RQ-604 m.24; VMQ-134 m.9',teyit:false,girdi:['direksiya_tescil']},
+   'Ö8':{makam:'Qurilish bosh boshqarmasi',kanit:'Onaylı detaylı planlama projesi',dayanak:'Şehircilik Kanunu m.57, m.45',teyit:false},
+   'Ö9':{ad:'Altyapı bütçesi ayrıldı',makam:'Iqtisodiyot va moliya vazirligi',kanit:'Bütçe tahsis kararı',dayanak:'O‘RQ-604 m.6; PF-41 m.19',teyit:false,girdi:['butce_ayrildi']},
+   'Ö10':{makam:'Ekspertiz merkezi, şebeke işletmecisi',dayanak:'Şehircilik Kanunu m.23; VMQ-579 m.34',teyit:false},
+   'Ö11':{makam:'Davlat qabul komissiyasi',kanit:'Devlet kabul aktı ve bağlantı tutanakları',dayanak:'PF-153 m.4¹. Komisyon üyeleri bulunamadı',teyit:true},
+   'Ö12':{ad:'Arazi açık artırmaya hazır',makam:'Direksiya',kanit:'Devlet kabul aktı ve parsel listesi',dayanak:'PF-153 m.4¹ (altyapı kabulünden sonra arazi açık artırmaya çıkar)',teyit:false,girdi:['ilkeler_kabul','parsel_dogrulama','kesin_kabul']},
+   'Ö13':{makam:'Kurucu heyet',kanit:'Devam / dur kararı'}
+  }};
+ Object.keys(ek).forEach(id=>{ if(id==='gate') Object.keys(ek.gate).forEach(g=>{ dz.gate[g]=Object.assign({},dz.gate[g]||{},ek.gate[g]); }); else dz[id]=Object.assign({},dz[id]||{},ek[id]); });
+ PROFILLER.UZD={id:'UZD',ad:'Özbekistan',tur:'Devlet eliyle kuruluş: SEZ veya sanayi zonu (PF-41 m.2)',surum:'UZD 0.1',ayar:{arazi:'devlet'},
+  kapali:ADIM_KAT.map(a=>a.id).filter(id=>!acik.has(id)),bloklar:Object.keys(SIRA),adimSira:SIRA,duzelt:dz,
+  birimMap:{'Şirket YK':'Kurucu heyet','Kurucu ortaklar':'Kurucu heyet'},
+  adlar:[[/Yönetim şirketi/g,'Direksiya'],[/yönetim şirketi/g,'direksiya'],[/Şirket YK/g,'Kurucu heyet'],[/OSB yönetim kurulu|Yönetim kurulu/g,'Kurucu heyet']]};
+})();
 // ---- Arazi şartına göre türetilen ek girdiler ----
 function ayarGirdi(ay){
  const g={};
@@ -211,7 +282,7 @@ function etkin(pid,ed){
   ayar:Object.assign({},p.ayar,d.ayar),
   kapali:(d.kapali||p.kapali).slice(),
   bloklar:(d.bloklar||p.bloklar).slice(),
-  adimSira:Object.assign({},d.adimSira),
+  adimSira:Object.assign({},p.adimSira,d.adimSira),birimMap:p.birimMap||{},adlar:p.adlar||[],
   makam:Object.assign({},d.makam)};
 }
 function blokAdimlari(e,bid){ const b=BLOKLAR.find(x=>x.id===bid); return (e.adimSira[bid]||b.adimlar).slice(); }
@@ -226,11 +297,13 @@ function girdiOf(a,e,ag){
  (ag[a.id]||[]).forEach(x=>{ if(!g.includes(x)) g.push(x); });
  return g;
 }
+const ciktiOf=(id,e)=>((e.duzelt[id]||{}).cikti)||ADIM[id].cikti;
+const adUyar=(e,t)=>e.adlar.reduce((x,[r,y])=>x.replace(r,y),String(t||''));
 function kapiOf(e){ return KAPI_KAT.map(k=>Object.assign({},k,(e.duzelt.gate||{})[k.id]||{},e.makam[k.id]?{makam:e.makam[k.id]}:{})); }
 // ---- Doğrulama: her girdinin üreticisi açık mı, önce mi geliyor? ----
 function dogrula(e){
  const {flat,ag}=sirala(e), hata=[], pos={}, ureticiAdim={};
- flat.forEach((x,i)=>{ pos[x.id]=i; ureticiAdim[ADIM[x.id].cikti]=x.id; });
+ flat.forEach((x,i)=>{ pos[x.id]=i; ureticiAdim[ciktiOf(x.id,e)]=x.id; });
  const kapilar=kapiOf(e), kapiUret={}, kapiPos={};
  kapilar.forEach(k=>{ kapiUret[k.cikti]=k; const ps=k.girdi.map(a=>pos[ureticiAdim[a]]).filter(v=>v!==undefined); kapiPos[k.id]=ps.length===k.girdi.length?Math.max(...ps)+.5:null; });
  const kimUretir=key=>{ const a=ADIM_KAT.find(z=>z.cikti===key); return a?a.id:(KAPI_KAT.find(z=>z.cikti===key)||{}).id; };
@@ -252,12 +325,12 @@ function trMaske(pid,n,dz){ if(pid==='TR'||(dz&&dz.dayanak)) return; if(TR_DAYAN
 // ---- Şablon üretimi (uygulamanın okuduğu biçim) ----
 function kur(pid,ed){
  const e=etkin(pid,ed), {flat,ag}=sirala(e);
- const ureticiAdim={}; flat.forEach(x=>{ ureticiAdim[ADIM[x.id].cikti]=x.id; });
+ const ureticiAdim={}; flat.forEach(x=>{ ureticiAdim[ciktiOf(x.id,e)]=x.id; });
  const kapiler=kapiOf(e), kapiUret={}; kapiler.forEach(k=>{ kapiUret[k.cikti]=k.id; });
  const uretici=key=>ureticiAdim[key]||kapiUret[key];
  const adimlar=flat.map(x=>{ const a=ADIM[x.id], n=Object.assign({},a,e.duzelt[a.id]||{});
-   n.girdi=girdiOf(a,e,ag); trMaske(pid,n,e.duzelt[a.id]); n.onkosul=n.girdi.map(uretici).filter(Boolean); n.blok=x.blok; n.oneri=(a.oneri||[]).filter(o=>!e.kapali.includes(o)); return n; });
- const kapilar=kapiler.map(k=>{ const n=Object.assign({},k); trMaske(pid,n,(e.duzelt.gate||{})[k.id]); n.onkosul=k.girdi.map(a=>ureticiAdim[a]).filter(Boolean); return n; });
+   n.girdi=girdiOf(a,e,ag); trMaske(pid,n,e.duzelt[a.id]); n.birim=e.birimMap[n.birim]||n.birim; n.muhatap=adUyar(e,n.muhatap); n.onkosul=n.girdi.map(uretici).filter(Boolean); n.blok=x.blok; n.oneri=(a.oneri||[]).filter(o=>!e.kapali.includes(o)); return n; });
+ const kapilar=kapiler.map(k=>{ const n=Object.assign({},k); trMaske(pid,n,(e.duzelt.gate||{})[k.id]); n.makam=adUyar(e,n.makam); n.onkosul=k.girdi.map(a=>ureticiAdim[a]).filter(Boolean); return n; });
  const aktif=new Set(adimlar.map(a=>a.id)), kid=new Set(kapilar.map(k=>k.id));
  const sayaclar=SAYACLAR.filter(s=>(!s.yalniz||s.yalniz.includes(pid))&&aktif.has(s.bagli)&&(aktif.has(s.tetik)||kid.has(s.tetik)));
  return {profil:e.ad,pid,tur:e.tur,surum:e.surum,hatlar:HATLAR.map(h=>Object.assign({},h)),kapilar,adimlar,sayaclar,sira:flat.map(x=>x.id),etkin:e,hatalar:dogrula(e)};
@@ -265,7 +338,9 @@ function kur(pid,ed){
 return {ART,HATLAR,BLOKLAR,PROFILLER,ADIM,ADIM_KAT,KAPI_KAT,ARAZI_SECENEK,MAKAM_SECENEK,etkin,kur,dogrula,blokAdimlari,ayarGirdi,girdiOf,kapiOf};
 })();
 // Etkin profil ve yönetici düzenlemesi
-let _PID='UZ', _ED=null;
-try{ const p=localStorage.getItem('iq60-profil'); if(p&&MOTOR.PROFILLER[p]) _PID=p; _ED=JSON.parse(localStorage.getItem('iq60-uyarlama-'+_PID)||'null'); }catch(e){}
+// Platformda görünen profiller: yalnız devlet akışı
+const GORUNEN_PROFIL=['UZD'];
+let _PID='UZD', _ED=null;
+try{ const p=localStorage.getItem('iq60-profil'); if(p&&GORUNEN_PROFIL.includes(p)) _PID=p; _ED=JSON.parse(localStorage.getItem('iq60-uyarlama-'+_PID)||'null'); }catch(e){}
 let SABLON=MOTOR.kur(_PID,_ED);
 if(SABLON.hatalar.length){ _ED=null; SABLON=MOTOR.kur(_PID,null); }
