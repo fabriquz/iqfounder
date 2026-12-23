@@ -1,0 +1,13 @@
+{
+  "name": "iqfounder",
+  "private": true,
+  "description": "IQFounder: tanıtım sitesi, platform kapısı ve IQState bağlantısı (Vercel işlevleri)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "pg": "^8.23.1"
+  }
+}

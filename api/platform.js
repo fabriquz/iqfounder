@@ -100,3 +100,5 @@ module.exports = async (req, res) => {
   if (c && esit(c, jeton())) { res.statusCode = 200; return res.end(platform()); }
   res.statusCode = 200; return res.end(girisSayfasi(false));
 };
+// Diğer sunucu işleri (api/iqstate.js) aynı giriş çerezini denetler.
+module.exports.girisVar = (req) => { const c = cerezOku(req); return !!c && esit(c, jeton()); };

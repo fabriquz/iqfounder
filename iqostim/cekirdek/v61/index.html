@@ -437,7 +437,8 @@ button.urow:hover{background:var(--sunk)}
 .isl-r{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(120px,.9fr) minmax(0,1.6fr) 118px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .isl-r:first-child{border-top:0}.isl-n small,.isl-k small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
 .isl-k{min-width:0}.isl-k .ks{margin-bottom:2px}.isl-r .pill{justify-self:end}
-.timer.ok{background:var(--ok-soft);color:var(--ok)}.isl-a i{font-style:normal}
+.timer.ok{background:var(--ok-soft);color:var(--ok)}
+.iqs-st{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.iqs-n{width:96px;font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:right}.isl-a i{font-style:normal}
 @media (max-width:900px){.isl-r{grid-template-columns:1fr auto}.isl-k,.isl-r .refs{grid-column:1/-1}}
 .evb{margin:0;padding:0 14px 14px;display:grid;gap:6px;font-size:12.5px;max-width:340px}
 .evf{margin-top:2px;font-size:12px}.evf summary{cursor:pointer;font-weight:700;font-size:11.5px;color:var(--muted)}.evf .fh{font-weight:700;margin:6px 0 4px}.evf .fs{color:var(--muted);margin:3px 0}.evf .fb{margin-top:6px}.evf ol{margin:3px 0 0;padding-left:18px}.evf li{margin:2px 0;line-height:1.35}
@@ -2050,7 +2051,7 @@ const yurutur=(u,a)=>u.birimler.includes(a.birim)||(u.atanan||[]).includes(a.id)
 const onaylar=u=>u.rol===YONETICI;                                               // onay yetkisi ayrı: yürüten onaylayamaz
 const bas2=u=>u.ad.split(' ').map(x=>x[0]).join('');
 const kimAd=u=>`${u.ad} · ${u.rol}`;
-const izinli=(sy,u)=>u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama')?onaylar(u):true;
+const izinli=(sy,u)=>u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama'||sy==='iqstate')?onaylar(u):true;
 
 /* ---------- Süreç motoru ---------- */
 let S;
@@ -2083,7 +2084,7 @@ function degerlendir(t){
 function eksik(id){ // adımın tamamlanma koşulu
   const a=ADIM[id], st=S.adim[id], e=[];
   const n=a.belgeler.filter((_,i)=>!st.bel[i]).length; if(n) e.push(`${n} belge eksik`);
-  if(a.ozel==='devir'){ const m=islEksik().length; if(m) e.push(`${m} işletim modülü hazır değil`); }
+  if(a.ozel==='devir'){ const m=islEksik().length; if(m) e.push(`${m} işletim modülü hazır değil`); if(!Number.isInteger(S.devirParsel)) e.push('Devredilen parsel sayısı yazılmadı'); }
   if(a.ozel==='vaat'){ const p=S.parsel.filter(x=>x.d==='pazarlik').length; if(p) e.push(DEVLET()?`${p} kullanıcıdan muvafakat alınmadı`:`${p} parselde satış vaadi yok`); }
   return e;
 }
@@ -2453,7 +2454,7 @@ function adimSatir(a){
       return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
     if(a.ozel==='vaat'){const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
       h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">Parseller</button></div>`;}
-    h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir();
+    h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
     h+=(ayr?kutu('a-detay2','list','Bağlantılar','önkoşul, bitince açılır',ayr,false,'in'):'')+'</div>';
   }
@@ -2744,14 +2745,14 @@ function menuHtml(){
   const nav=(id,ik,t,c='')=>`<button class="nav ${sy===id?'on':''}" data-act="sayfa" data-id="${id}">${ic(ik)}<span class="t">${t}</span>${c}</button>`;
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
-  const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
+  const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama','iqstate'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
   return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{ if(sy==='anim'&&AN.ev) return anMenuHat(h,nav);
       const [b,m]=hatSay(h.id);
       return nav('hat-'+h.id.toLowerCase(),h.ikon,`<span class="k">${h.id}</span> ${esc(h.kisa)}`,h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>');}).join('')
     +'<h4>Takip</h4>'+nav('kapilar','gate','Kapılar',`<span class="c num">${SABLON.kapilar.filter(k=>bitti(k.id)).length}/${SABLON.kapilar.length}</span>`)+nav('riskler','alert','Risk kaydı',`<span class="c num">${rkAcik()}</span>`)+nav('anim','play','Canlı akış','<span class="tag">film</span>')+nav('isletim','gear','İşletime hazırlık',`<span class="c num">${ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0)}/${ISL.reduce((t,g)=>t+g.m.length,0)}</span>`)+nav('dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="c">${ic('lock')}</span>`)
     +`<button class="nav more" data-act="kutu" data-id="m-diger" data-v="${dAc?1:0}" aria-expanded="${dAc}">${ic('menu')}<span class="t">Diğer</span><span class="chev">${ic('chev')}</span></button>`
     +(dAc?'<div class="sub">'+nav('arazi','map','Parseller')+nav('evrak','file','Evrak')+nav('konsept','cube','Konsept proje 3B')+nav('kayit','list','Kayıt')+nav('sim','play','Simülasyon','<span class="tag">demo</span>')+nav('butce','wallet','Bütçe ve harcamalar')+nav('kasa','bank','Banka ve hareketler')+nav('ik','idcard','İnsan kaynakları')+nav('araclar','truck','Araçlar')
-    +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
+    +(onaylar(u)?nav('kullanicilar','users','Kullanıcılar ve roller')+nav('uyarlama','flag','Ülke uyarlaması',`<span class="tag">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`)+nav('iqstate','send','IQState bağlantısı'):'')+'</div>':'')+'<div class="surum">Sürüm V101</div>';
 }
 /* ---------- Simülasyon (eğitim): örnek kurulumu adım adım yaşatır; gerçek verilere dokunmaz ---------- */
 const SIRA=SABLON.sira.slice(); // sıra profilden okunur
@@ -4134,6 +4135,110 @@ function dsTik(act,id){
     kayit(bugun(),kimAd(ben()),`Kurulum dosyası sürüm ${S.arsiv.length} mühürlendi (iz ${D.iz.slice(0,12)})`,'DS'); sakla(); return toast(`Kurulum dosyası sürüm ${S.arsiv.length} mühürlendi.`); }
 }
 
+/* ---------- IQState bağlantısı (iq-core 0.2.0) ----------
+   Kurulum kaydı, geçilen kapılar ve devir sunucuya yazılır (api/iqstate.js); olayları IQState'e sunucu gönderir.
+   Tarayıcı olay göndermez: örnek senaryo her tarayıcıda baştan oynadığı için sunucu her kapıyı bir kez sayar.
+   Kurulumlar devlet kurulumu olarak gider. Şimdilik tek örnek kayıt var, olaylar yalnız IQState deneme adresine gider. */
+const IQS_ID='IQF-ORNEK-1', IQS_API='/api/iqstate';
+const IQS={d:null,hata:null,ilk:false,mesgul:false};
+const IQS_VIL=[['qq','Karakalpakistan'],['xo','Harezm'],['na','Navoi'],['bu','Buhara'],['sa','Semerkant'],['qa','Kaşkaderya'],['su','Surhanderya'],['ji','Cizzah'],['si','Sirderya'],['tv','Taşkent bölgesi'],['ts','Taşkent şehri'],['nm','Namangan'],['an','Andican'],['fa','Fergana']];
+const IQS_OLAY={'founding.started':'Kuruluş başladı','founding.gate_passed':'Kapı geçildi','founding.handed_over':'Bölge devredildi'};
+const iqsOpt=(l,v)=>l.map(x=>`<option value="${x[0]}" ${v===x[0]?'selected':''}>${esc(x[1])}</option>`).join('');
+// Tarih Taşkent saatiyle gösterilir (UTC+5)
+const iqsTarih=t=>{ const d=new Date(new Date(t).getTime()+5*36e5).toISOString().slice(0,10).split('-'); return `${d[2]}.${d[1]}.${d[0]}`; };
+const IQS_DUR={gonderildi:['tamam','Gönderildi'],bekliyor:['hazir','Bekliyor'],hata:['late','Hata, yeniden denenecek'],reddedildi:['late','IQState kabul etmedi']};
+async function iqsIstek(g){
+  IQS.mesgul=true;
+  try{
+    const r=await fetch(g?IQS_API:IQS_API+'?kurulum='+IQS_ID,g?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({id:IQS_ID},g)),credentials:'same-origin'}:{credentials:'same-origin'});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){ IQS.d=j; IQS.hata=null; }
+    else IQS.hata=j.db===false?'db':(j.hata||'Sunucu hatası');
+    return r.ok;
+  }catch(e){ IQS.hata='sunucu'; return false; }
+  finally{ IQS.mesgul=false; IQS.ilk=true; if(ui.sayfa==='iqstate') ciz(); }
+}
+function iqsDevir(){ const st=S.adim.G6; return st&&st.d==='tamam'&&Number.isInteger(S.devirParsel)?{parcels:S.devirParsel,at:st.bit}:null; }
+// Geçilen kapıları ve devri sunucuya yazar. Kurulum kaydı yoksa sunucu bir şey yapmaz.
+function iqsEsitle(){
+  if(!IQS.d||!IQS.d.kurulum) return;
+  const kapilar=SABLON.kapilar.filter(k=>S.kapi[k.id].d==='gecildi'&&S.kapi[k.id].t).map(k=>({gate:k.id,at:S.kapi[k.id].t}));
+  const devir=iqsDevir();
+  return iqsIstek(Object.assign({is:'esitle',kapilar},devir?{devir}:{}));
+}
+async function iqsBasla(){ if(await iqsIstek(null)) iqsEsitle(); }
+function iqsSayac(){ const c={gonderildi:0,bekliyor:0,hata:0}; ((IQS.d&&IQS.d.olaylar)||[]).forEach(o=>{ c[o.durum==='reddedildi'?'hata':o.durum]++; }); return c; }
+function iqsSatir(o){
+  const ad=o.type==='founding.gate_passed'?`${o.data.gate} · ${KAPI[o.data.gate]?KAPI[o.data.gate].ad:''}`:o.type==='founding.handed_over'?`Bölge devredildi · ${o.data.parcels} parsel`:o.data.areaHa?`Kuruluş başladı · ${o.data.areaHa} ha`:'Kuruluş başladı';
+  const [cls,t]=IQS_DUR[o.durum]||['plan',o.durum];
+  return `<div class="urow"><span class="ava">${ic(o.type==='founding.gate_passed'?'gate':o.type==='founding.handed_over'?'key':'flag')}</span><span class="nm">${esc(ad)}<small><span data-noc>${esc(o.type)}</span> · ${iqsTarih(o.at)}${o.son_hata&&o.durum!=='gonderildi'?' · '+esc(o.son_hata):''}</small></span><span class="pill ${cls}">${t}</span></div>`;
+}
+function iqstateSayfa(){
+  if(!IQS.ilk&&!IQS.mesgul) iqsBasla();
+  const d=IQS.d, k=d&&d.kurulum, F=ui.frm, c=iqsSayac();
+  const v=(f,b)=>F[f]!==undefined?F[f]:b;
+  const bag=IQS.hata==='sunucu'?['late','Sunucuya ulaşılamadı']:IQS.hata==='db'?['late','Veritabanı bağlı değil']:!d?['plan','Bağlanıyor']:['tamam','Veritabanı bağlı'];
+  const adr=!d?null:d.ayar.adres&&d.ayar.anahtar?['tamam','IQState deneme adresi tanımlı']:['hazir','IQState deneme adresi ve anahtarı bekleniyor'];
+  const serit=`<div class="iqs-st"><span class="pill ${bag[0]}">${bag[1]}</span>${adr?`<span class="pill ${adr[0]}">${adr[1]}</span>`:''}${d&&k?`<span class="pill plan num">${c.gonderildi} gönderildi · ${c.bekliyor} bekliyor · ${c.hata} hata</span>`:''}</div>`;
+  const hata=IQS.hata&&!['sunucu','db'].includes(IQS.hata)?`<div class="timer late">${ic('alert')}<span>${esc(IQS.hata)}</span></div>`:'';
+  const form=`<div class="frm"><label>Vilayet<select data-f="iq_region"><option value="">Seçin</option>${iqsOpt(IQS_VIL,v('iq_region',k?k.region:''))}</select></label>
+    <label>Alan (ha)<input data-f="iq_alan" inputmode="decimal" value="${esc(v('iq_alan',k?(k.areaHa==null?'':k.areaHa):ORNEK.kurulum.alan))}"></label>
+    <label>Bölge kodu<input data-f="iq_zone" value="${esc(v('iq_zone',k&&k.zone||''))}" placeholder="Kod gelince yazılır"></label></div>
+    <div class="acts" style="margin-top:8px"><button class="btn pri" data-act="iqs-kaydet" ${d?'':'disabled'}>${ic('check')}${k?'Kaydet':'Kurulumu kaydet'}</button></div>`;
+  const ol=d&&k?d.olaylar:[];
+  const liste=ol.length?`<div class="tbl">${ol.map(iqsSatir).join('')}</div><div class="acts" style="margin-top:8px"><button class="btn" data-act="iqs-gonder" ${c.bekliyor+c.hata&&d.ayar.adres?'':'disabled'}>${ic('send')}Yeniden dene</button></div>`
+    :`<div class="note">${k?'Henüz olay yok.':'Kurulum kaydedilince ilk olay yazılır.'}</div>`;
+  const dv=S.adim.G6&&S.adim.G6.d==='tamam'&&k&&!k.zone?`<div class="timer">${ic('clock')}<span>Devir olayı bölge kodunu bekliyor.</span></div>`:'';
+  return `<div class="page-h"><span class="ico">${ic('send')}</span><div><h1>IQState bağlantısı</h1><p>Kuruluşun aşamaları IQState'e gider. Ad, kişi, belge ve tutar gitmez.</p></div></div>
+    ${serit}${hata}
+    ${kutu('iqs-k','building','Kurulum kaydı',k?(IQS_VIL.find(x=>x[0]===k.region)||['',''])[1]:'kaydedilmedi',form,true)}
+    ${kutu('iqs-o','list','Olaylar',d&&k?`${ol.length}`:'',dv+liste,true)}
+    <div class="note">Örnek kayıt. Olaylar yalnız IQState deneme adresine gider.</div>`;
+}
+function iqsTik(act){
+  if(act==='iqs-kaydet'){ const F=ui.frm, k=IQS.d&&IQS.d.kurulum;
+    const region=F.iq_region!==undefined?F.iq_region:k?k.region:'';
+    if(!region) return toast('Vilayet seçilmeli.');
+    const alan=String(F.iq_alan!==undefined?F.iq_alan:k?(k.areaHa==null?'':k.areaHa):ORNEK.kurulum.alan).replace(',','.').trim();
+    const zone=String(F.iq_zone!==undefined?F.iq_zone:k&&k.zone||'').trim();
+    iqsIstek({is:'kurulum',region,tenancy:'state',areaHa:alan===''?null:Number(alan),zone:zone||null,acilis:ORNEK.kurulum.baslangic})
+      .then(ok=>{ if(ok){ ['iq_region','iq_alan','iq_zone'].forEach(f=>delete ui.frm[f]); iqsEsitle(); toast('Kurulum kaydedildi.'); } });
+    return true; }
+  if(act==='iqs-gonder'){ iqsIstek({is:'gonder'}).then(ok=>{ if(ok) toast('Yeniden denendi.'); }); return true; }
+  return false;
+}
+// G6 İşletime devir: devredilen parsel sayısı (G2 parsel envanterinden). Devir olayı bu sayıyla gider.
+function iqsDevirSatir(a){
+  const st=S.adim[a.id], n=S.devirParsel, yaz=st.d==='devam'||st.d==='acik';
+  return `<div class="timer ${Number.isInteger(n)?'ok':''}">${ic('map')}<span>Devredilen parsel sayısı</span><span style="flex:1"></span>${yaz?`<input class="iqs-n num" type="number" min="0" step="1" data-iqp value="${Number.isInteger(n)?n:''}" placeholder="G2 envanteri" aria-label="Devredilen parsel sayısı">`:`<b class="num">${Number.isInteger(n)?n:'—'}</b>`}</div>`;
+}
+document.addEventListener('change',e=>{ const t=e.target; if(!t.matches||!t.matches('[data-iqp]')) return;
+  const v=t.value.trim(), n=v===''?null:Number(v); if(n!==null&&!(Number.isInteger(n)&&n>=0)) return toast('Parsel sayısı tam sayı olmalı.');
+  S.devirParsel=n; sakla(); ciz(); });
+Object.assign(DIL,{
+'IQState bağlantısı':['IQState bilan bog‘lanish','Связь с IQState','IQState connection'],
+"Kuruluşun aşamaları IQState'e gider. Ad, kişi, belge ve tutar gitmez.":['Tashkil etish bosqichlari IQState’ga yuboriladi. Ism, shaxs, hujjat va summa yuborilmaydi.','Этапы создания передаются в IQState. Имена, лица, документы и суммы не передаются.','Founding stages go to IQState. Names, people, documents and amounts are not sent.'],
+'Kurulum kaydı':['O‘rnatish yozuvi','Запись о создании','Setup record'],'kaydedilmedi':['saqlanmagan','не сохранено','not saved'],
+'Olaylar':['Hodisalar','События','Events'],'Vilayet':['Viloyat','Область','Region'],'Seçin':['Tanlang','Выберите','Select'],
+'Alan (ha)':['Maydon (ga)','Площадь (га)','Area (ha)'],'Bölge kodu':['Hudud kodi','Код зоны','Zone code'],'Kod gelince yazılır':['Kod berilgach yoziladi','Указывается после присвоения кода','Filled in when the code is issued'],
+'Kaydet':['Saqlash','Сохранить','Save'],'Kurulumu kaydet':['O‘rnatishni saqlash','Сохранить запись','Save setup'],'Yeniden dene':['Qayta urinish','Повторить','Retry'],
+'Veritabanı bağlı':['Ma’lumotlar bazasi ulangan','База данных подключена','Database connected'],'Veritabanı bağlı değil':['Ma’lumotlar bazasi ulanmagan','База данных не подключена','Database not connected'],
+'Sunucuya ulaşılamadı':['Serverga ulanib bo‘lmadi','Сервер недоступен','Server unreachable'],'Bağlanıyor':['Ulanmoqda','Подключение','Connecting'],
+'IQState deneme adresi tanımlı':['IQState sinov manzili belgilangan','Тестовый адрес IQState задан','IQState test address set'],
+'IQState deneme adresi ve anahtarı bekleniyor':['IQState sinov manzili va kaliti kutilmoqda','Ожидаются тестовый адрес и ключ IQState','Waiting for IQState test address and key'],
+'Henüz olay yok.':['Hozircha hodisa yo‘q.','Событий пока нет.','No events yet.'],'Kurulum kaydedilince ilk olay yazılır.':['O‘rnatish saqlangach birinchi hodisa yoziladi.','Первое событие появится после сохранения записи.','The first event is written once the setup is saved.'],
+'Devir olayı bölge kodunu bekliyor.':['Topshirish hodisasi hudud kodini kutmoqda.','Событие передачи ждёт код зоны.','The handover event is waiting for the zone code.'],
+'Örnek kayıt. Olaylar yalnız IQState deneme adresine gider.':['Namunaviy yozuv. Hodisalar faqat IQState sinov manziliga yuboriladi.','Пример записи. События уходят только на тестовый адрес IQState.','Sample record. Events go only to the IQState test address.'],
+'Kuruluş başladı':['Tashkil etish boshlandi','Создание начато','Founding started'],'Bölge devredildi':['Hudud topshirildi','Зона передана','Zone handed over'],
+'Gönderildi':['Yuborildi','Отправлено','Sent'],'Bekliyor':['Kutilmoqda','Ожидает','Pending'],'Hata, yeniden denenecek':['Xato, qayta uriniladi','Ошибка, будет повтор','Error, will retry'],'IQState kabul etmedi':['IQState qabul qilmadi','IQState не принял','Rejected by IQState'],
+'Kurulum kaydedildi.':['O‘rnatish saqlandi.','Запись сохранена.','Setup saved.'],'Yeniden denendi.':['Qayta urinildi.','Повтор выполнен.','Retried.'],'Vilayet seçilmeli.':['Viloyatni tanlang.','Выберите область.','Select a region.'],
+'Devredilen parsel sayısı':['Topshiriladigan uchastkalar soni','Число передаваемых участков','Parcels handed over'],'G2 envanteri':['G2 ro‘yxati','Реестр G2','G2 inventory'],
+'Devredilen parsel sayısı yazılmadı':['Topshiriladigan uchastkalar soni yozilmagan','Не указано число передаваемых участков','Number of parcels handed over is missing'],
+'Parsel sayısı tam sayı olmalı.':['Uchastkalar soni butun son bo‘lishi kerak.','Число участков должно быть целым.','Parcel count must be a whole number.'],
+'Karakalpakistan':['Qoraqalpog‘iston','Каракалпакстан','Karakalpakstan'],'Harezm':['Xorazm','Хорезм','Khorezm'],'Navoi':['Navoiy','Навои','Navoi'],'Buhara':['Buxoro','Бухара','Bukhara'],'Semerkant':['Samarqand','Самарканд','Samarkand'],'Kaşkaderya':['Qashqadaryo','Кашкадарья','Kashkadarya'],'Surhanderya':['Surxondaryo','Сурхандарья','Surkhandarya'],'Cizzah':['Jizzax','Джизак','Jizzakh'],'Sirderya':['Sirdaryo','Сырдарья','Syrdarya'],'Taşkent bölgesi':['Toshkent viloyati','Ташкентская область','Tashkent region'],'Taşkent şehri':['Toshkent shahri','город Ташкент','Tashkent city'],'Namangan':['Namangan','Наманган','Namangan'],'Andican':['Andijon','Андижан','Andijan'],'Fergana':['Farg‘ona','Фергана','Fergana']
+});
+KALIP.push([/^Bölge devredildi · (\d+) parsel$/,['Hudud topshirildi · $1 uchastka','Зона передана · $1 участков','Zone handed over · $1 parcels']],[/^Kuruluş başladı · (.+) ha$/,['Tashkil etish boshlandi · $1 ga','Создание начато · $1 га','Founding started · $1 ha']],[/^(\d+) gönderildi$/,['$1 yuborildi','$1 отправлено','$1 sent']],[/^(\d+) bekliyor$/,['$1 kutilmoqda','$1 ожидает','$1 pending']],[/^(\d+) hata$/,['$1 xato','$1 ошибок','$1 errors']]);
+
 function katman(){
   let h='';
   if(ui.sheet==='simlist') h+=simListe();
@@ -4182,8 +4287,8 @@ function ciz(){
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['anim','isletim','dosya','kapilar','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','butce','kasa','ik','araclar'].includes(sy));
-  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['anim','isletim','dosya','kapilar','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
+  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
@@ -4234,6 +4339,7 @@ document.addEventListener('click',e=>{
   if(act.startsWith('bk')) return bkTik(act,id,b);
   if(act.startsWith('ds')) return dsTik(act,id,b);
   if(act.startsWith('uy')) return uyTik(act,id,b);
+  if(act.startsWith('iqs')) return iqsTik(act);
   let m=''; ui.yeni=[];
   if(act==='bas'){ M.bas(id,t); m=`${id} başlatıldı.`; }
   else if(act==='bel'){ return dsYukleSec(id,+b.dataset.i); }
@@ -4245,6 +4351,7 @@ document.addEventListener('click',e=>{
   else if(act==='vaat'){ M.vaat(+b.dataset.i,t); m='Satış vaadi kaydedildi.'; }
   else return;
   sakla(); toast(m); odak();
+  if(act==='gec'||(act==='onay'&&id==='G6')) iqsEsitle();
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
@@ -4252,8 +4359,9 @@ window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 const h0=location.hash.slice(1);
-if(/^(genel|sim|hat-[a-g]|anim|isletim|kapilar|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+if(/^(genel|sim|hat-[a-g]|anim|isletim|kapilar|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else { const a0=SABLON.adimlar.find(a=>HAT[a.hat].aktif&&['devam','onayda','acik'].includes(S.adim[a.id].d)); if(a0) git('hat-'+a0.hat.toLowerCase(),a0.id,true); else git('genel',null); }
+iqsBasla();
 window.__iq={get S(){return S;},get SABLON(){return SABLON;},ADIM,sakla:()=>sakla(),dsKaydet,M,tutan,degerlendir,ui,MISS,ciz};
 })();
 </script>

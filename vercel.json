@@ -5,6 +5,9 @@
   "functions": {
     "api/platform.js": {
       "includeFiles": "iqostim/cekirdek/v61/index.html"
+    },
+    "api/iqstate.js": {
+      "includeFiles": "lib/**"
     }
   },
   "rewrites": [
