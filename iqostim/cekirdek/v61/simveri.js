@@ -8,6 +8,8 @@ const SIMV = {
   C12:[2,0.4,[['Kengash gündemine tam dosyayla gir','Tek oturumda karar','Hazırlığı uzun',1,1,2],['Önce bakanlıkla uzlaş','Ret riski düşer','Süre uzar',1.3,1,1]]],
   E7:[6,1.2,[['Şebekeleri yapımla paralel getir','Devreye alma gecikmez','Koordinasyon yükü',1,1,2],['Yapım bitince getir','Basit takvim','Bölge boş bekler',1.4,1,5]]],
   G16:[0.3,0.1,[['Sözleşme taslağı açık artırmadan önce hazır','Kazananla hemen imza','Taslak erken yazılır',1,1,1],['Sonradan hazırla','Esnek','İmza gecikir',1.6,1,3]]],
+  C13:[1,0.4,[['İş planı ve master planı tek dosyada sun','Komisyon tek oturumda görür','Dosya hazırlığı uzun',1,1,2],['Önce bakanlıkla ön görüşme yap','Ret riski düşer','Süre uzar',1.3,1,1]]],
+  G18:[1,0.3,[['Direksiya işletsin','Hızlı geçiş','Kamu kadrosu gerekir',1,1,2],['Özel işletmeciyi rekabetle seç','Uzman işletim','Seçim süresi uzar',1.6,1,1]]],
   G17:[1,0.2,[['Aylık izleme tablosu','Tasfiye riski erken görülür','Düzenli iş yükü',1,1,1],['Yılda bir bakış','Az iş','Süre kaçar',.4,.6,7]]],
   A10:[1.5,0.4,[['Hükümet Komisyonu’na tam teklif','Karar netleşir','Hazırlığı uzun',1,1,2],['Önce MIIT ön görüşmesi','Beklentiler baştan bilinir','Randevu bekletir',1.1,1,2],['Kısa teklif','Hızlı','Eksik şart geri döner',.6,.8,6]]],
   A11:[0.5,0.2,[['Tüm kurucular toplantıda','Oybirliği tek seferde alınır','Takvim ayarlamak gerekir',1,1,2],['Vekil aracılığıyla','Kurucu uzakta olabilir','Vekaletname gerekir',.8,1.1,3]]],
