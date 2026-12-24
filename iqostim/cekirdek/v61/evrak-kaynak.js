@@ -6,6 +6,8 @@ const EVK=(function(){
 const m=(day,ic)=>({k:'M',day,ic}), t=(tr,ic,day)=>({k:'T',tr,ic,day:day||''});
 // UNIDO Sanayi Parkları Rehberi (2019) iyi uygulamasından gelen evrak: u(içerik, rehber sayfası)
 const u=(ic,s)=>({k:'T',u:'s.'+s,ic,day:'Öneri'});
+// Devlet akışının kendi tasarım evrakı (Türkiye karşılığı yok): o(içerik, bağlı olduğu madde veya not)
+const o=(ic,day)=>({k:'T',o:1,ic,day:day||'Öneri'});
 const TEY='Özbekistan’da bu evrakı zorunlu kılan madde bulunamadı';
 const D={
 A1:[t('Kurucu kurul kararı / niyet mektubu','Taraflar; amaç ve bölge türü; her tarafın rolü ve payı; teklifi verecek kamu önericisi; imzalar','ZRU-604 m.20 (teklifi kamu önericisi verir) adımına bağlı'),
@@ -187,8 +189,74 @@ C7:[m('O‘RQ-1036 m.6, m.8, m.11','Yer seçimi materyalleri devlet ekologik eks
     u('Etki azaltma önlemleri; sorumlu; takvim; bütçe; izleme göstergeleri ve raporlama','59–61'),
     u('Başvuru kanalı (şikâyet kutusu, telefon, çevrimiçi); kayıt; yanıt süresi; sorumlu birim; komşu topluluk ve çalışanlar için','59–61')]
 };
-const gerek=(id,i)=>{const u=(typeof SABLON!=='undefined'&&SABLON.pid==='UZ')?UZD[id]:null; const x=u||D[id]; return x&&x[i]||null;};
+// Devlet akışı (UZD) için adımın belgeler sırasıyla eşleşen kaynaklar. Gözden geçirme 2026-12-24, lex.uz metinleriyle (kaynaklar/mevzuat-uz/metin-2026-12/).
+const DV={
+A1:[o('Taraflar (hokimlik ve MIIT temsilcileri); amaç ve bölge türü; teklifi verecek kamu önericisi; imzalar','O‘RQ-604 m.20 (teklifi kamu önericisi verir) adımına bağlı'),
+    o('Heyet üyeleri; her üyenin görevi ve sorumlu olduğu adımlar; karar usulü')],
+A12:[o('Seçilen kol (SEZ veya sanayi bölgesi); kuran makam; yetkili organ; arazi tahsis usulü; gerekçe','PF-41 m.2, m.4, m.6, m.7')],
+B1:[D.B1[0],D.B1[2],D.B1[3]],
+E1:[m('O‘RQ-604 m.21','Gelişim programı taslağı: somut tedbirler, sorumlu kişi ve kuruluşlar, finansman kaynakları'),D.E1[0]],
+C1:[m('O‘RQ-604 m.21; PF-41 m.4(b)','SEZ: Cumhurbaşkanı kararı taslağı (ad, süre, amaç, tür, özel rejim, uzmanlaşma, alan ve sınır, tedbirler). Sanayi bölgesi: halk temsilcileri meclisi kararı taslağı (master plana göre)'),
+    D.C1[1],D.C1[2],D.C1[3],
+    m('O‘RQ-604 m.21','Direksiya devlet kurumu olarak kurulacaksa ustav taslağı')],
+C13:[m('PF-41 m.5(b)','İş planı ve master plan: altyapı var mı ya da sağlanması ekonomik olarak gerekçeli mi; arazi tarıma ayrılmamış olmalı'),
+    m('PF-41 m.5(b)','Finansal verimlilik hesabı'),
+    o('Komisyon kararı; tarih; kapsam; şartlar','PF-41 m.5(b)')],
+C2:[D.C2[0],o('Teslim tarihi; teslim alan makam; dosya listesi')],
+C6:[o('Zemin; yer altı suyu; deprem ve taşkın riski; yapılaşmaya uygunluk sonucu','Şehircilik Kanunu m.11, m.45 (plan belgeleri mühendislik etüdüne dayanır)')],
+C12:[m('PF-41 m.4(b); VMQ-134 m.4','Halk temsilcileri meclisinin kuruluş kararı: master plana göre, bakanlıkla uzlaşılarak'),
+    m('VMQ-134 m.4','Sınırların onayı; karar kadastro ve arazi düzenleme belgelerine ve genel planın hazırlanmasına dayanak olur'),
+    o('Bakanlık; uzlaşılan kuruluş ve sınır; tarih','VMQ-134 m.4 (kararlar bakanlıkla uzlaşılarak alınır)')],
+A13:[m('O‘RQ-604 m.4, m.24; VMQ-134 m.9','Direksiya ustavı: SEZ’de Vazirlar Mahkamasi, sanayi bölgesinde hokimlik onaylar'),
+    m('O‘RQ-604 m.24','Direktör ataması: SEZ’de Vazirlar Mahkamasi, hokimin yetkili bakanlıkla uzlaşılmış önerisiyle atar. Sanayi bölgesinde atama usulünü veren VMQ-134 m.9 metni kaldırılmış idari konseye atıf yapar (PF-153 m.2)'),
+    o('Tüzel kişi; kayıt numarası; tarih','Yeni direksiyanın tescil makamını sayan madde bulunamadı')],
+D6:[m('PF-41 m.4(b), m.5(b)','Master plan taslağı: parsel, yol, yeşil ve hizmet alanı dağılımı'),D.D6[1]],
+D8:[m('O‘RQ-604 m.1, m.7','Genel plan taslağı: arazi kullanımı, yol ağı, altyapı koridorları'),o('Planlama ilkeleri; alan dağılım oranları')],
+D14:[o('Güç; bağlantı noktası; bedel; süre','VMQ-555 (elektrik bağlantısı) adımına bağlı'),
+    m('VMQ-256 Ek-2, Ek-3, Ek-4','Gaz, ısı, su ve kanalizasyon için teknik şartlar, proje uzlaşması, sayaç ve sözleşme; başvuru Davlat xizmatlari markazi veya YIDXP üzerinden')],
+E5:[o('Altyapı kalemleri; tutar; gelişim programına bağ; takvim','O‘RQ-604 m.6; PF-41 m.19'),
+    m('PF-41 m.19','Ekonomi ve Maliye Bakanlığı 2025-2027 cumhuriyet bütçesinden bölge altyapısına ek kaynak ayırır')],
+E7:[m('VMQ-134 m.13','Enerji Bakanlığı ve İnşaat Bakanlığı, hokimlikle birlikte, bölge sınırına kadar mühendislik şebekelerini yapar'),
+    o('Kaynak; tutar; şebeke; takvim','PF-41 m.19')],
+F3:[o('Teknik denetim kuruluşu; görev; bedel','Şehircilik Kanunu m.28, m.29')],
+F6:[m('O‘RQ-604 m.7; PF-153 m.4¹','Altyapı bitince devlet kabul komisyonu kabul eder; arazi bundan sonra açık artırmaya çıkar. Komisyon üyeleri bulunamadı'),D.F6[1]],
+G1:[o('Açık artırma usulü; kira süresi (sanayi bölgesinde en az 10 yıl); yatırım yükümlülükleri; özelleştirme veya süre uzatma şartı','PF-41 m.4(d)'),
+    m('PF-41 m.4(e)','Başlangıç kira bedelini hokimlik belirler; arazi vergisinden az olamaz')],
+G4:[m('Şehircilik Kanunu m.32','Teslim-kabul aktı: iş sahibi, yüklenici, teknik ve müellif denetçileri imzalar'),
+    m('Şehircilik Kanunu m.32; VMQ-200 Ek-6','İşletme iznini hududiy inspeksiya verir; izin tarihi işletmeye alma tarihidir')],
+G19:[m('O‘RQ-604 m.26; küçük sanayi bölgesi formu VMQ-134 Ek-2','Yatırım başvurusu direksiyaya verilir; ekleri: ustav örneği, iş planı veya fizibilite, yatırım anlaşması taslağı; başlangıç fiyatı ve yıllık kira önerisi içerebilir'),
+    m('O‘RQ-604 m.27, m.28','Direksiya 10 iş günü içinde inceler; karar tutanakla alınır, direktör onaylar; tutanak arazinin açık artırmaya çıkmasına dayanaktır'),
+    m('O‘RQ-604 m.7','Arazi, hokim kararıyla onaylanan başvuruda gösterilen büyüklükte açık artırmaya çıkar')],
+G7:[o('Parsel; başlangıç bedeli; kira süresi; şartlar; yatırım yükümlülükleri','PF-41 m.4(v) (sanayi bölgesi: direksiya açık artırmaya çıkarır); O‘RQ-604 m.24, m.28 (SEZ)'),
+    o('Parsel; kazanan; bedel; tarih','VMQ-71 (açık artırma usulü)')],
+G16:[m('PF-41 m.3(j), m.4(j)','Direksiya, Devlet Varlıkları Yönetim Ajansı ve kiracı (açık artırma kazananı) arasında üç taraflı sözleşme')],
+E6:[o('Kiracı; tutar; tarih; kalan'),
+    m('PF-41 m.3(j), m.4(j)','Arazi bedeli, açık artırma giderleri düşülerek Devlet Varlıkları Yönetimi, Dönüşüm ve Özelleştirme Fonu’na aktarılır')],
+G8:[m('O‘RQ-604 m.34','Yatırım anlaşması açık artırma sonucundan 3 iş günü içinde imzalanır'),
+    m('O‘RQ-604 m.29','Kazanan 5 iş günü içinde tüzel kişi tescili veya yeniden tescil için başvurur'),
+    m('O‘RQ-604 m.29','Sicile kayıt 2 iş günü içinde; katılımcı belgesi verilir; vergi, gümrük ve istatistik kurumlarına 1 iş günü içinde bildirim')],
+G17:[o('Katılımcı; anlaşma tarihi; yatırım yükümlülüğü; durum','O‘RQ-604 m.22'),
+    o('Katılımcı; yatırıma başlama tarihi; 6 aylık sınır; uyarı','PF-41 m.5(d) (6 ayda yatırım başlamazsa kira sözleşmesi feshedilir)')],
+G18:[o('Seçilen model; gerekçe; karar makamı','PF-41 m.8'),
+    m('PF-41 m.8(a)','Özel yatırımcı yönetime rekabetle, gerekli altyapıyı yapma ve yatırım yükümlülüğü şartıyla alınır'),
+    m('PF-41 m.8(b)','Devir ve arazi tahsisi hokimlik, bakanlık veya kurum teklifiyle, Hükümet Komisyonu uzlaşısıyla, anlaşmayla yapılır')]
+};
+const KV={
+'Ö1':o('Heyet kararı; seçilen kol; tarih'),
+'Ö3':m('O‘RQ-604 m.20; PF-41 m.4(b)','Önerici yazısı ve teslim kaydı: SEZ’de Vazirlar Mahkamasi’na, sanayi bölgesinde halk temsilcileri meclisine'),
+'Ö4':m('O‘RQ-604 m.20; PF-41 m.4(b)','Kuruluş kararı: SEZ’de Cumhurbaşkanı kararı, sanayi bölgesinde meclis kararı'),
+'Ö5':m('O‘RQ-604 m.4, m.24; VMQ-134 m.9','Ustav onayı ve direktör atama kararı'),
+'Ö8':o('Onaylayan makam; plan; tarih','Şehircilik Kanunu m.45, m.57'),
+'Ö9':o('Bütçe; tutar; kalemler; tarih','O‘RQ-604 m.6; PF-41 m.19'),
+'Ö11':m('O‘RQ-604 m.7; PF-153 m.4¹','Devlet kabul komisyonu aktı ve bağlantı tutanakları'),
+'Ö12':m('O‘RQ-604 m.7; PF-153 m.4¹','Altyapı kabul edildi; arazi parsel listesiyle açık artırmaya çıkabilir')
+};
+// Gerçek form örnekleri devlet akışında başvuru ve kayıt adımına bağlanır
+const EXV={'G19:0':'G1:1','G8:2':'G1:2'};
+const pidOf=()=>typeof SABLON!=='undefined'?SABLON.pid:'';
+const gerek=(id,i)=>{const p=pidOf(); const x=(p==='UZD'&&DV[id])||((p==='UZ'||p==='UZD')&&UZD[id])||D[id]; return x&&x[i]||null;};
 return {D,K,TEY,EX,get:gerek,
-  kapi:id=>K[id]||null,
+  ex:k=>pidOf()==='UZD'?(EXV[k]?EX[EXV[k]]:(/^G1:/.test(k)?null:EX[k]||null)):EX[k]||null,
+  kapi:id=>(pidOf()==='UZD'&&KV[id])||K[id]||null,
   etiket:e=>!e?'':e.k==='M'?'Mevzuat':'Önerilen tasarım'};
 })();

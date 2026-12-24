@@ -70,7 +70,7 @@ const ORNEK = {
 };
 // Tutarlar önce TL ölçeğinde yazılmıştı; USD ölçeğine çevrilir (proje maliyeti ≈150 mn USD).
 ORNEK.butce.forEach(b=>{b[2]=+(b[2]/15).toFixed(3);}); ORNEK.hareketler.forEach(h=>{h.tutar=+(h.tutar/15).toFixed(3);});
-// Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; kol: sanayi zonu. Kurgusal.
+// Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; kol: sanayi bölgesi. Kurgusal.
 if(SABLON.pid==='UZD'){
   ORNEK.kurucu='Sanayi bölgesi direksiyası';
   ORNEK.varyant=Object.assign({},ORNEK.varyant,{sez:false,szona:true});
@@ -93,7 +93,7 @@ if(SABLON.pid==='UZD'){
     ['2026-07-09','bas','D2'],['2026-07-14','bel','D2',0],['2026-07-14','gonder','D2'],['2026-07-15','onay','D2'],
     ['2026-07-16','bas','D15'],['2026-07-20','bel','D15',0],['2026-07-20','gonder','D15'],['2026-07-21','onay','D15'],
     ['2026-07-16','bas','D0'],['2026-07-24','bel','D0',0],['2026-07-24','gonder','D0'],['2026-07-27','onay','D0'],
-    ['2026-07-16','bas','B1'],['2026-07-22','bel','B1',0],['2026-07-28','bel','B1',1],['2026-08-03','bel','B1',2],['2026-08-05','bel','B1',3],['2026-08-05','gonder','B1'],['2026-08-07','onay','B1'],
+    ['2026-07-16','bas','B1'],['2026-07-22','bel','B1',0],['2026-07-28','bel','B1',1],['2026-08-05','bel','B1',2],['2026-08-05','gonder','B1'],['2026-08-07','onay','B1'],
     ['2026-07-16','bas','D3'],['2026-08-10','bel','D3',0],['2026-08-12','bel','D3',1],['2026-08-12','gonder','D3'],['2026-08-14','onay','D3'],
     ['2026-08-10','bas','B2'],['2026-08-18','bel','B2',0],['2026-08-24','bel','B2',1],['2026-08-24','gonder','B2'],['2026-08-26','onay','B2'],
     ['2026-08-17','bas','E1'],['2026-08-28','bel','E1',0],['2026-09-02','bel','E1',1],['2026-09-02','gonder','E1'],['2026-09-04','onay','E1'],

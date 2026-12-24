@@ -17,7 +17,7 @@ altyapi_proje:'Altyapı uygulama projeleri',proje_onay_adim:'Proje onay dosyalar
 kredi_basvuru:'Kredi başvurusu',kredi_sozlesme:'Kredi sözleşmesi ve teminat',finansman_kapandi:'Finansman kapandı',kredi_uygunluk:'Bakanlık kredi uygunluğu',satis_takip:'Satış geliri takibi',
 ihale:'İhale ve yapım sözleşmesi',yer_teslim:'Yer teslimi',kontrol:'Kontrollük',yapim:'Yapım ve hakediş',bina:'Bölge müdürlüğü binası',gecici_kabul:'Geçici kabul',enerji_su:'Enerji, su, gaz devrede',altyapi_tamam:'Altyapı tamam',
 ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi seçildi',ta_sis_belgeleri:'Kuruluş sözleşmesi ve ustav',komisyon_uygun:'Hükümet Komisyonu uygun görüşü',yasak_kontrol:'Yasak faaliyet kontrolü',arazi_kategori:'Arazi kategorisi (tarım dışı)',plan_uzlasma:'Master plan uzlaşması',acik_artirma:'Parsel e-açık artırma sonucu',katilimci_kaydi:'Katılımcı kaydı ve yatırım anlaşması',tesvik:'Gümrük ve KDV teşviki',denetim_sunuldu:'Yıllık bağımsız denetim sunuldu',envanter:'Parsel envanteri',parsel_dogrulama:'Parsel altyapı doğrulaması',kesin_kabul:'Kesin kabul',hazir_karar:'Hazır kararı',hazir:'Hazır, satışa açık',devir:'İşletime devir',isletim_kadro:'İşletim kadrosu ve birimleri',tek_pencere:'Tek pencere ofisi çalışıyor',tarife:'Hizmet bedeli ve aidat tarifesi',isletim_paket:'İşletim belgeleri paketi',devam_karari:'Devam kararı',tanitim_plani:'Hedef sektör ve tanıtım planı'
-,heyet_karari:'Kurucu heyet kararı',kol_secimi:'Kol seçimi: SEZ veya sanayi zonu',oneri_yazisi:'Önerici teklif yazısı',vm_uygun:'Bakanlar Kurulu uygun görüşü',kengash_karari:'Kengash kararı ve sınır',direksiya_tescil:'Direksiya tescili ve direktör ataması',butce_ayrildi:'Altyapı bütçesi ayrıldı',sebeke_sinirda:'Şebekeler bölge sınırında',kira_sozlesme:'Üç taraflı kira sözleşmesi',izleme:'Katılımcı ve süre izleme tablosu',komisyon_uzlasi:'Hükümet Komisyonu uzlaşısı',isletmeci:'İşletmeci kararı'
+,heyet_karari:'Kurucu heyet kararı',kol_secimi:'Kol seçimi: SEZ veya sanayi bölgesi',oneri_yazisi:'Önerici teklif yazısı',vm_uygun:'Bakanlar Kurulu uygun görüşü',kengash_karari:'Meclis kararı ve sınır',direksiya_tescil:'Direksiya tescili ve direktör ataması',butce_ayrildi:'Altyapı bütçesi ayrıldı',sebeke_sinirda:'Şebekeler bölge sınırında',kira_sozlesme:'Üç taraflı kira sözleşmesi',izleme:'Katılımcı ve süre izleme tablosu',komisyon_uzlasi:'Hükümet Komisyonu uzlaşısı',isletmeci:'İşletmeci kararı',yatirim_basvuru:'Onaylı yatırım başvurusu'
 };
 const HATLAR=[
  {id:'A',ad:'Kurucu yapı ve tüzel kişilik',kisa:'Kurucu',ikon:'building'},{id:'B',ad:'Arazi',kisa:'Arazi',ikon:'map'},{id:'C',ad:'Yer ve çevre izinleri',kisa:'İzinler',ikon:'shield'},
@@ -124,14 +124,15 @@ const ADIM_KAT=[
 ['G6','İşletime devir','Devir','İşletim birimleri, bölge müdürlüğü',['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi','Park içi geliştirme ve işletme kuralları'],D,false,['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket'],'devir',{ozel:'devir'}],
 ['G10','Yıllık zorunlu bağımsız denetim','Mali','Bağımsız denetçi, yetkili devlet organı',['Bağımsız denetim raporu','Yetkili organa sunum yazısı'],'ZRU-604 m.25',false,['devir'],'denetim_sunuldu'],
 // ---- Yalnız devlet akışında (UZD) açılan adımlar. Kaynak: kaynaklar/mevzuat-uz/10-eksik-adimlar-oneri.md §2, 11-teyit-kapatma.md ----
-['A12','Kol seçimi: SEZ mi, sanayi zonu mu','Kurucu heyet','MIIT',['Kol seçimi notu (kuran makam, yetkili organ, arazi usulü)'],'PF-41 m.2 (yeni zon yalnız SEZ veya sanayi zonu olarak kurulur); m.4, m.6, m.7 (kuran makam ve yetkili organ)',false,['heyet_karari'],'kol_secimi'],
-['A13','Direksiya kuruluşu: ustav, direktör, tescil','Hukuk','SEZ: Bakanlar Kurulu · sanayi zonu: hokimlik · Adliya vazirligi',['Direksiya ustavının onayı','Direktör atama kararı','Adliya vazirligi tescil belgesi'],'O‘RQ-604 m.4, m.24; VMQ-134 m.9; PF-153 m.1, m.6; PF-41 Yol haritası m.9',false,['yer_kesin'],'direksiya_tescil'],
-['C12','Kuruluş kararı: Kengash kararı ve sınır (sanayi zonu)','Planlama','Xalq deputatlari Kengashi, MIIT',['Kengash kararı','Sınır kararı ve koordinatlar','Bakanlıkla uzlaşı yazısı'],'PF-41 m.4(b); VMQ-134 m.4',false,['talep_iletildi','jeoloji','ced'],'kengash_karari',{kosul:'szona'}],
+['A12','Kol seçimi: SEZ mi, sanayi bölgesi mi','Kurucu heyet','MIIT',['Kol seçimi notu (kuran makam, yetkili organ, arazi usulü)'],'PF-41 m.2 (yeni bölge yalnız SEZ veya sanayi bölgesi olarak kurulur); m.4, m.6, m.7 (kuran makam ve yetkili organ)',false,['heyet_karari'],'kol_secimi'],
+['A13','Direksiya kuruluşu: ustav, direktör, tescil','Hukuk','SEZ: Vazirlar Mahkamasi · sanayi bölgesi: Viloyat hokimligi',['Direksiya ustavının onayı','Direktör atama kararı','Tüzel kişi tescil belgesi'],'O‘RQ-604 m.4, m.24 (SEZ: ustavı Vazirlar Mahkamasi onaylar, direktörü hokimin bakanlıkla uzlaşılmış önerisiyle atar); VMQ-134 m.9 (sanayi bölgesi: hokimlik yanında devlet kurumu, ustavı hokimlik onaylar); PF-153 m.1, m.6. Yeni direksiyanın tescil makamını sayan madde bulunamadı (PF-41 Yol haritası m.9 yalnız mevcut direksiyaların yeniden tescilini öngörür)',true,['yer_kesin'],'direksiya_tescil'],
+['C12','Kuruluş kararı: meclis kararı ve sınır (sanayi bölgesi)','Planlama','Xalq deputatlari viloyat Kengashi, MIIT',['Meclis kuruluş kararı','Sınır kararı ve koordinatlar','Bakanlıkla uzlaşı yazısı'],'PF-41 m.4(b) (sanayi bölgesi master plana göre halk temsilcileri meclisi kararıyla kurulur); VMQ-134 m.4 (kuruluş ve sınır kararı bakanlıkla uzlaşılarak alınır)',false,['talep_iletildi','jeoloji','ced'],'kengash_karari',{kosul:'szona'}],
 ['E7','Mühendislik şebekelerinin bölge sınırına getirilmesi','Fen işleri','Energetika vazirligi, Iqtisodiyot va moliya vazirligi',['Şebeke getirme programı','Bütçe tahsis yazısı'],'VMQ-134 m.13; PF-41 m.18, m.19',false,['butce_ayrildi','altyapi_ihtiyac'],'sebeke_sinirda'],
 ['G16','Üç taraflı arazi kira sözleşmesi','Hukuk','Direksiya, Davlat aktivlarini boshqarish agentligi, kazanan',['Üç taraflı kira sözleşmesi'],'PF-41 m.3(j)',false,['acik_artirma'],'kira_sozlesme'],
 ['C13','Hükümet Komisyonu uzlaşısı','Planlama','Hukumat komissiyasi, MIIT',['İş planı ve master plan özeti','Finansal verimlilik hesabı','Hükümet Komisyonu uzlaşı yazısı'],'PF-41 m.5(b) (yeni bölge ve tarım dışı arazi için iş planı, master plan ve finansal verimlilik hesabıyla Hükümet Komisyonu uzlaşısı)',false,['talep_dosyasi'],'komisyon_uzlasi'],
-['G18','İşletmecinin belirlenmesi: direksiya mı, rekabetle seçilen özel işletmeci mi','Devir','Hokimlik veya MIIT, Hukumat komissiyasi',['İşletme modeli kararı','Rekabet sonucu ve Hükümet Komisyonu uzlaşısı (özel işletmeci seçilirse)'],'PF-41 m.8(a)(b) (bölgenin işletimi rekabetle seçilen özel şirkete devredilebilir, Hükümet Komisyonu uzlaşır). Seçim usulü yönetmeliği bulunamadı',true,['kesin_kabul'],'isletmeci'],
-['G17','Katılımcı ve süre izleme','Satış','MIIT',['Katılımcı listesi','Yatırıma başlama takip tablosu'],'O‘RQ-604 m.22 (1 yılda katılımcı yoksa ya da 6 ayda yatırım başlamazsa tasfiye riski); PF-41 m.5(d)',false,['katilimci_kaydi'],'izleme']
+['G18','İşletmecinin belirlenmesi: direksiya mı, rekabetle seçilen özel işletmeci mi','Devir','Viloyat hokimligi veya MIIT, Hukumat komissiyasi',['İşletme modeli kararı (direksiya mı, özel işletmeci mi)','Rekabet şartları: altyapı yapma ve yatırım yükümlülüğü (özel işletmeci seçilirse)','Hükümet Komisyonu uzlaşısı ve işletme anlaşması (özel işletmeci seçilirse)'],'PF-41 m.8(a) (özel yatırımcı yönetime rekabetle, gerekli altyapıyı yapma ve yatırım yükümlülüğü şartıyla alınır), m.8(b) (hokimlik, bakanlık veya kurum teklifiyle, Hükümet Komisyonu uzlaşısıyla, anlaşmayla devredilir); sanayi bölgesinde direksiya güvenilir yönetim sözleşmesiyle özel yönetim kuruluşuna verilebilir: VMQ-134 m.9. m.8(v) (alt kira izni) PF-68 m.4 (24.04.2026) ile yürürlükten kalktı. Rekabetin nasıl yapılacağını düzenleyen yönetmelik lex.uz’da bulunamadı',true,['kesin_kabul'],'isletmeci'],
+['G17','Katılımcı ve süre izleme','Satış','MIIT',['Katılımcı listesi','Yatırıma başlama takip tablosu'],'O‘RQ-604 m.22 (1 yılda katılımcı yoksa ya da 6 ayda yatırım başlamazsa tasfiye riski); PF-41 m.5(d)',false,['katilimci_kaydi'],'izleme'],
+['G19','Yatırım başvurularının incelenmesi','Satış','Direksiya, Viloyat hokimligi',['Yatırım başvurusu (iş planı ve yatırım anlaşması taslağıyla)','Direksiya inceleme tutanağı','Hokim onayı (SEZ)'],'SEZ: O‘RQ-604 m.26-28 (başvuru direksiyaya verilir, 10 iş günü içinde incelenir, karar tutanağı arazinin e-açık artırmaya çıkmasına dayanaktır), m.7 (arazi hokim kararıyla onaylanan başvuruya göre açık artırmaya çıkar); sanayi bölgesi: PF-153 m.4 (yerleşim kararı direksiyada 10 iş günü)',false,['ilkeler_kabul','tanitim_plani'],'yatirim_basvuru']
 ].map(a=>Object.assign({id:a[0],hat:a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
 const SAYACLAR=[
  {id:'S1',ad:'Görüş yazısı bekleme süresi',tetik:'C2',olay:'basladi',gun:30,bagli:'C2',yalniz:['TR']},
@@ -207,69 +208,86 @@ const PROFILLER={
      'Ö5':{ad:'Yönetim şirketi statüsü kazanıldı',makam:'Yönetim şirketi, MIIT',kanit:'Statü yazısı',dayanak:'ZRU-604 m.25; statü verme usulü teyit bekliyor',teyit:true}
     }}}
 };
-// ---- Devlet akışı (UZD): bölgeyi devlet kurar (SEZ veya sanayi zonu). Platformun varsayılan ve tek görünen profili.
+// ---- Devlet akışı (UZD): bölgeyi devlet kurar (SEZ veya sanayi bölgesi). Platformun varsayılan ve tek görünen profili.
 //      Özel sektör akışı (UZ) ve Türkiye (TR) platformda gösterilmez; özel akışın devir paketi proje dosyalarında (iqostim/devir-paketi-ozel-sektor/).
 //      Dayanaklar: kaynaklar/mevzuat-uz/10-eksik-adimlar-oneri.md §2-3 ve 11-teyit-kapatma.md. Okunamayan satır "teyit" kalır.
 (function(){
  const SIRA={k:['A1','A12'],t:['D2','D15','D0','D3'],o:['B1','B2','D4','D5','D6','D7'],f:['E1'],v:['B7','B8'],
-  y:['C1','C13','C11','C2','C6','C7','C3','C10','C12'],s:['B6'],h:['A13'],i:['D8','D9','D16','D10','D11','D12','D13','D14'],kr:['E5','E7'],
-  yp:['F1','F2','F3','F4','F5','F6','F7'],sd:['G15','G1','E6','G2','G3','G4','G7','G16','G8','G9','G17','G18','G11','G12','G13','G14','G6']};
+  y:['C1','C13','C2','C6','C7','C3','C10','C12'],s:['B6'],h:['A13'],i:['D8','D9','D16','D10','D11','D12','D13','D14'],kr:['E5','E7'],
+  yp:['F1','F2','F3','F4','F5','F6','F7'],sd:['G15','G1','G2','G3','G4','G19','G7','G16','E6','G8','G9','G17','G18','G11','G12','G13','G14','G6']};
  const acik=new Set(Object.values(SIRA).flat());
  const dz=JSON.parse(JSON.stringify(PROFILLER.UZ.duzelt));
  const ek={
   A1:{ad:'Kurucu heyet kararı (hokimlik ve MIIT temsilcileri)',birim:'Kurucu heyet',muhatap:'Viloyat hokimligi, MIIT',belgeler:['Kurucu heyet kararı','Görev dağılımı'],dayanak:'Öneri. Teklifi kamu önericisi (hokimlik veya bakanlık) verir: O‘RQ-604 m.20',teyit:false,cikti:'heyet_karari'},
-  D2:{muhatap:'MIIT',girdi:['kol_secimi'],dayanak:'PF-41 m.2 (yeni zon yalnız SEZ veya sanayi zonu); O‘RQ-604 m.9; PF-41 m.5(b) (tarım dışı, altyapılı arazi)',teyit:false},
-  D15:{muhatap:'MIIT, direksiya'},
-  D0:{birim:'Kurucu heyet',muhatap:'Kurucu heyet',girdi:['tur_alan'],dayanak:'PF-41 m.4(d)(e): sanayi zonunda en az 10 yıl kira, başlangıç bedeli arazi vergisinden az olamaz; m.3(g): SEZ’de piyasa değerine katsayı; m.5(g): 49 yıla kadar',teyit:false},
+  D2:{muhatap:'MIIT',girdi:['kol_secimi'],dayanak:'PF-41 m.2 (yeni bölge yalnız SEZ veya sanayi bölgesi); O‘RQ-604 m.9 (SEZ türleri); PF-41 m.5(b) (tarım dışı, altyapılı arazi)',teyit:false},
+  D15:{muhatap:'MIIT, direksiya',dayanak:'O‘RQ-604 m.19 (SEZ’de yasak faaliyetler)'},
+  D0:{birim:'Kurucu heyet',muhatap:'Kurucu heyet',girdi:['tur_alan'],dayanak:'PF-41 m.4(d)(e): sanayi bölgesinde en az 10 yıl kira, başlangıç bedeli arazi vergisinden az olamaz; m.3(g): SEZ’de piyasa değerine katsayı; m.5(g): 49 yıla kadar',teyit:false},
   D3:{dayanak:'Şehircilik Kanunu (O‘RQ-676) m.59: proje öncesi belge fizibilite veya hesaptır',teyit:false},
-  B1:{muhatap:'Hokimlik',dayanak:'Sanayi zonunda yalnız mühendislik şebekesi olan tarım dışı arazi: VMQ-134 m.3; PF-41 m.5(b)',teyit:false},
+  B1:{muhatap:'Viloyat hokimligi',belgeler:['Aday alan paftaları','Ön değerlendirme notu','Aday alan karşılaştırma matrisi'],dayanak:'Sanayi bölgesinde yalnız mühendislik şebekesi olan tarım dışı arazi: VMQ-134 m.3; PF-41 m.5(b)',teyit:false},
   D4:{muhatap:'Kadastr agentligi'},
   D7:{ad:'Fizibilite ve iş planı',dayanak:'O‘RQ-604 m.21 (iş planı ve mali-ekonomik gerekçe); PF-41 m.5(b) (finansal verimliliği hesaplanmış iş planı)',teyit:false},
-  E1:{ad:'Gelişim programı ve finansman kaynakları',muhatap:'Hokimlik, MIIT',belgeler:['Gelişim programı taslağı (tedbirler, sorumlular, finansman kaynakları)','Maliyet tablosu'],dayanak:'O‘RQ-604 m.21 (teklife gelişim programı taslağı eklenir)',teyit:false,girdi:['on_fizibilite','ilke_taslagi']},
-  B7:{girdi:['parsel_tablo']},
-  B8:{muhatap:'Viloyat hokimligi, Qishloq xo‘jaligi vazirligi, Kadastr agentligi',dayanak:'Yer kodeksi m.9 (tarım dışı kategoriler arası geçiş: viloyat hokimi); tarım arazisinde Bakanlar Kurulu kararı; usul VMQ-246 (2026)',teyit:false},
-  C1:{girdi:['kurucu_hazir','devam_karari','kaynak_plani']},
-  C2:{ad:'Teklifin sunulması (önerici yazısı)',muhatap:'SEZ: MIIT → Bakanlar Kurulu · sanayi zonu: hokimlik → Kengash',belgeler:['Önerici yazısı','Teklif dosyasının teslim kaydı'],dayanak:'O‘RQ-604 m.20 (teklifi kamu önericisi verir); PF-41 m.4(b)',teyit:false,cikti:'oneri_yazisi',girdi:['talep_dosyasi','komisyon_uzlasi']},
-  G6:{girdi:['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket','isletmeci']},
-  C6:{muhatap:'Lisanslı etüt firması',dayanak:'Şehircilik Kanunu m.45, m.11: plan belgeleri mühendislik etüdüne dayanır; ayrı izin yok',teyit:false},
+  E1:{ad:'Gelişim programı ve finansman kaynakları',muhatap:'Viloyat hokimligi, MIIT',belgeler:['Gelişim programı taslağı (tedbirler, sorumlular, finansman kaynakları)','Maliyet tablosu'],dayanak:'O‘RQ-604 m.21 (teklife gelişim programı taslağı eklenir)',teyit:false,girdi:['on_fizibilite','ilke_taslagi']},
+  B7:{girdi:['parsel_tablo'],muhatap:'Viloyat hokimligi, Kadastr agentligi',dayanak:'O‘RQ-604 m.21 (arazi kullanıcılarının yazılı muvafakati), m.7 (tarım dışı arazi; tarım arazisinde kategori değişikliği şart)'},
+  B8:{muhatap:'Viloyat hokimligi, Qishloq xo‘jaligi vazirligi, Kadastr agentligi',dayanak:'Arazi Kanunu m.9 (tarım dışı kategoriler arası geçiş: viloyat hokimi); tarım arazisinde Bakanlar Kurulu kararı; usul VMQ-246 (2026)',teyit:false},
+  C1:{girdi:['kurucu_hazir','devam_karari','kaynak_plani'],muhatap:'Viloyat hokimligi, MIIT',belgeler:['Kuruluş kararı taslağı (SEZ: Cumhurbaşkanı kararı · sanayi bölgesi: meclis kararı)','Gelişim programı ve iş planı','Kadastro planı ve sınırlar','Arazi kullanıcıları listesi ve yazılı muvafakatler','Direksiya ustavı taslağı (SEZ)'],dayanak:'SEZ: O‘RQ-604 m.21 (teklif ekleri); sanayi bölgesi: VMQ-134 m.6 (gerekçe, sınır ve alan, altyapı ve finansman bilgisi), PF-41 m.4(b) (master plan esas)',teyit:false},
+  C2:{ad:'Teklifin sunulması (önerici yazısı)',muhatap:'SEZ: MIIT veya Viloyat hokimligi → Vazirlar Mahkamasi · sanayi bölgesi: Xalq deputatlari viloyat Kengashi, MIIT',belgeler:['Önerici yazısı','Teklif dosyasının teslim kaydı'],dayanak:'SEZ: O‘RQ-604 m.20 (bakanlık veya hokimlik teklifi Vazirlar Mahkamasi’na verir); sanayi bölgesi: VMQ-134 m.4, m.6 (teklif bakanlığa ve halk temsilcileri meclisine sunulur), PF-41 m.4(b)',teyit:false,cikti:'oneri_yazisi',girdi:['talep_dosyasi','komisyon_uzlasi']},
+  G6:{muhatap:'Direksiya, işletim birimleri',belgeler:['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi (özel işletmeci seçildiyse)','Bölge içi geliştirme ve işletme kuralları'],girdi:['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket','isletmeci']},
+  C6:{ad:'Mühendislik ve jeolojik etüt',muhatap:'Lisanslı etüt firması',belgeler:['Mühendislik ve jeolojik etüt raporu'],dayanak:'Şehircilik Kanunu m.45, m.11: plan belgeleri mühendislik etüdüne dayanır; ayrı izin yok',teyit:false},
   C7:{kosul:''},
-  C3:{ad:'Bakanlar Kurulu incelemesi (30 gün, SEZ)',muhatap:'Bakanlar Kurulu',belgeler:['Bakanlar Kurulu uygun görüşü','Cumhurbaşkanlığı İdaresi’ne iletim yazısı'],girdi:['talep_iletildi'],cikti:'vm_uygun',kosul:'sez'},
-  C10:{ad:'Kuruluş kararı: Cumhurbaşkanı kararı (SEZ)',girdi:['vm_uygun','jeoloji','ced'],kosul:'sez'},
-  D10:{muhatap:'Hokimlik',dayanak:'O‘RQ-604 m.1 (genel planı viloyat hokimi onaylar); sanayi zonunda ilçe hokimi: PF-153 m.7',teyit:false},
+  C3:{ad:'Bakanlar Kurulu incelemesi (30 gün, SEZ)',muhatap:'Vazirlar Mahkamasi',belgeler:['Bakanlar Kurulu uygun görüşü','Cumhurbaşkanlığı İdaresi’ne iletim yazısı'],girdi:['talep_iletildi'],cikti:'vm_uygun',kosul:'sez'},
+  C10:{ad:'Kuruluş kararı: Cumhurbaşkanı kararı (SEZ)',muhatap:'Oʻzbekiston Respublikasi Prezidenti, Vazirlar Mahkamasi',girdi:['vm_uygun','jeoloji','ced'],kosul:'sez'},
+  D10:{muhatap:'Viloyat hokimligi (sanayi bölgesinde tuman hokimligi)',dayanak:'O‘RQ-604 m.1 (genel planı viloyat hokimi onaylar); sanayi bölgesinde ilçe hokimi: PF-153 m.7',teyit:false},
   D11:{muhatap:'Direksiya, Qurilish bosh boshqarmasi',dayanak:'Şehircilik Kanunu m.57 (detaylı planlama projesi: parsel sınırları), m.58; m.45 (uzlaşma en çok 1 ay)',teyit:false},
-  D12:{dayanak:'Şehircilik Kanunu m.60 (proje belgeleri); başlangıç belgesi: VMQ-200 3-ilova',teyit:false},
+  D12:{dayanak:'Şehircilik Kanunu m.60 (proje belgeleri); başlangıç belgesi: VMQ-200 Ek-3',teyit:false},
   D13:{muhatap:'Shaharsozlik hujjatlarini ekspertiza qilish respublika markazi, akredite kuruluş',dayanak:'Şehircilik Kanunu m.23 (deprem ve yangın ekspertizi zorunlu); VMQ-579 m.34 (15 veya 30 gün)',teyit:false},
-  D14:{dayanak:'VMQ-555 (elektrik bağlantısı); VMQ-256 (gaz, ısı, su). Başvuru Davlat xizmatlari markazi veya YIDXP üzerinden',teyit:false},
-  E5:{ad:'Altyapı için devlet bütçesi',muhatap:'Iqtisodiyot va moliya vazirligi, hokimlik',belgeler:['Bütçe başvurusu (gelişim programıyla)','Bütçe tahsis kararı'],dayanak:'O‘RQ-604 m.6 (mühendislik ve yol altyapısına kaynak); PF-41 m.19 (2025-2027 bütçesinden ek kaynak)',teyit:false,girdi:['kaynak_plani','tuzel_kisilik'],cikti:'butce_ayrildi'},
+  D14:{belgeler:['Elektrik bağlantı anlaşması','Gaz, su ve ısı teknik şartları ve bağlantı sözleşmeleri'],dayanak:'VMQ-555 (elektrik bağlantısı); VMQ-256 (gaz, ısı, su). Başvuru Davlat xizmatlari markazi veya YIDXP üzerinden',teyit:false},
+  E5:{ad:'Altyapı için devlet bütçesi',muhatap:'Iqtisodiyot va moliya vazirligi, Viloyat hokimligi',belgeler:['Bütçe başvurusu (gelişim programıyla)','Bütçe tahsis kararı'],dayanak:'O‘RQ-604 m.6 (mühendislik ve yol altyapısına kaynak); PF-41 m.19 (2025-2027 bütçesinden ek kaynak)',teyit:false,girdi:['kaynak_plani','tuzel_kisilik'],cikti:'butce_ayrildi'},
   F1:{muhatap:'Yükleniciler',dayanak:'O‘RQ-684 m.19: bütçe parasıyla yapımda ihale zorunlu',teyit:false},
-  F3:{dayanak:'Şehircilik Kanunu m.28 (teknik denetim), m.29 (müellif denetimi)',teyit:false},
-  F5:{dayanak:'Şehircilik Kanunu m.31 ve VMQ-200 5-ilova (yapım izni); m.32 (işletme izni)',teyit:false},
-  F6:{ad:'Altyapı kabulü: devlet kabul komisyonu',muhatap:'Davlat qabul komissiyasi',belgeler:['Devlet kabul komisyonu aktı','Eksik iş listesi'],dayanak:'PF-153 m.4¹ (devlet sanayi zonunda altyapı devlet kabul komisyonundan geçer); Şehircilik Kanunu m.32. Komisyon üyeleri bulunamadı',teyit:true},
+  F3:{ad:'Teknik ve müellif denetimi',muhatap:'Teknik denetim kuruluşu',belgeler:['Teknik denetim sözleşmesi'],dayanak:'Şehircilik Kanunu m.28 (teknik denetim), m.29 (müellif denetimi)',teyit:false},
+  F5:{ad:'Direksiya binası',muhatap:'Qurilish va uy-joy kommunal xoʻjaligi sohasida nazorat qilish hududiy inspeksiyasi',dayanak:'Şehircilik Kanunu m.31 ve VMQ-200 Ek-5 (yapım izni); m.32 (işletme izni)',teyit:false},
+  F6:{ad:'Altyapı kabulü: devlet kabul komisyonu',muhatap:'Davlat qabul komissiyasi',belgeler:['Devlet kabul komisyonu aktı','Eksik iş listesi'],dayanak:'Altyapı devlet kabul komisyonundan geçer: O‘RQ-604 m.7 (SEZ), PF-153 m.4¹ (sanayi bölgesi); Şehircilik Kanunu m.32. Komisyon üyeleri bulunamadı',teyit:true},
   F7:{girdi:['gecici_kabul','baglanti_anlasma','sebeke_sinirda']},
-  G1:{ad:'Arazi tahsis ilkeleri (e-açık artırma ve kira)',muhatap:'Direksiya, MIIT',dayanak:'PF-41 m.4(d)(e) (sanayi zonu: en az 10 yıl kira, online açık artırma); m.3(v) (SEZ: Hükümet Komisyonu’nun seçtiği teklife doğrudan kira); O‘RQ-604 m.25',teyit:false},
-  E6:{ad:'Arazi gelirinin bölge altyapı fonuna aktarılması',muhatap:'Davlat aktivlari jamg‘armasi',belgeler:['Tahsilat dökümü','Fon aktarım yazısı'],dayanak:'PF-41 m.3(j), m.4(j)',teyit:false},
-  G4:{dayanak:'Şehircilik Kanunu m.32 (teslim-kabul aktı); VMQ-200 6-ilova (işletme izni)',teyit:false},
-  G7:{ad:'Arazi tahsisi: e-açık artırma veya doğrudan kira',muhatap:'Direksiya; SEZ’de Hükümet Komisyonu',dayanak:'Sanayi zonu: en az 10 yıl, online açık artırma, PF-41 m.4(d)(g); SEZ: seçilen teklife doğrudan kira, PF-41 m.3(v); usul VMQ-71',teyit:false,girdi:['hazir','tanitim_plani']},
-  G8:{ad:'Yatırımcı başvurusu ve katılımcı kaydı',muhatap:'Direksiya, hokimlik',belgeler:['Yatırım başvurusu','Hokim onayı','Katılımcı sicil kaydı'],dayanak:'PF-153 m.4 (direksiya 10 iş günü, hokim onayı 5 gün); O‘RQ-604 m.26-29, m.34 (kayıt 2 iş günü); VMQ-452',teyit:false,girdi:['kira_sozlesme']},
-  G11:{girdi:['tuzel_kisilik']},
+  G1:{ad:'Arazi tahsis ilkeleri (e-açık artırma ve kira)',muhatap:'Direksiya, Viloyat hokimligi, MIIT',belgeler:['İlke kararı (açık artırma, kira süresi, yatırım yükümlülüğü)','Başlangıç kira bedeli kararı'],dayanak:'Sanayi bölgesi: PF-41 m.4(d) (en az 10 yıl kira, online açık artırma), m.4(e) (başlangıç kira bedelini hokimlik belirler, arazi vergisinden az olamaz); SEZ: O‘RQ-604 m.7 (onaylı başvuruya göre e-açık artırma), PF-41 m.3(v) (Hükümet Komisyonu’nun seçtiği teklife doğrudan kira), m.3(g) (kira hakkı bedeli piyasa değerine katsayıyla)',teyit:false},
+  E6:{ad:'Arazi gelirinin Fon’a aktarılması',muhatap:'Davlat aktivlarini boshqarish, transformatsiya va xususiylashtirish jamgʻarmasi',belgeler:['Tahsilat dökümü','Fon aktarım yazısı'],dayanak:'PF-41 m.3(j), m.4(j): arazi bedeli, açık artırma giderleri düşülerek Fon’a aktarılır; sanayi bölgesinde bu para genel plan, altyapı, bakım ve direksiya personeli için bölge geliştirme fonlarına yönlenir',teyit:false,girdi:['kira_sozlesme']},
+  G4:{ad:'İşletme izni ve teslim-kabul',muhatap:'Qurilish va uy-joy kommunal xoʻjaligi sohasida nazorat qilish hududiy inspeksiyasi, iş sahibi',belgeler:['Teslim-kabul aktı','İşletme izni'],dayanak:'Şehircilik Kanunu m.32 (teslim-kabul aktı; işletme iznini hududiy inspeksiya verir); VMQ-200 Ek-6 (işletme izni)',teyit:false},
+  G7:{ad:'Arazi tahsisi: e-açık artırma veya doğrudan kira',muhatap:'Direksiya; SEZ’de Hükümet Komisyonu',dayanak:'Sanayi bölgesi: en az 10 yıl, online açık artırma, PF-41 m.4(v)(d)(g); SEZ: onaylı başvuruya göre e-açık artırma, O‘RQ-604 m.7, m.28, veya Hükümet Komisyonu’nun seçtiği teklife doğrudan kira, PF-41 m.3(v); usul VMQ-71',teyit:false,girdi:['hazir','tanitim_plani','yatirim_basvuru']},
+  G8:{ad:'Yatırım anlaşması ve katılımcı kaydı',muhatap:'Direksiya',belgeler:['Yatırım anlaşması (3 iş günü)','Tüzel kişi tescil başvurusu (5 iş günü)','Katılımcı sicil kaydı ve katılımcı belgesi (2 iş günü)'],dayanak:'O‘RQ-604 m.34 (anlaşma açık artırma sonucundan 3 iş günü içinde), m.29 (tescil başvurusu 5 iş günü, sicile kayıt 2 iş günü, vergi, gümrük ve istatistiğe 1 iş günü içinde bildirim); VMQ-452',teyit:false,girdi:['kira_sozlesme']},
+  G11:{girdi:['tuzel_kisilik'],dayanak:'Öneri. Direksiyanın görevleri: O‘RQ-604 m.24; direksiya başkanı yapıyı değiştirebilir ve her proje için proje yöneticisi atanır: PF-153 m.6. İşletim birimlerini sayan madde bulunamadı'},
+  B2:{muhatap:'Kadastr agentligi'},
+  D5:{muhatap:'Hududiy elektr tarmoqlari AJ, gaz ta’minoti ve suv quvurlari tashkilotlari'},
+  B6:{muhatap:'Kadastr agentligi'},
+  D6:{ad:'Konsept proje ve master plan taslağı',belgeler:['Master plan taslağı (kaba yerleşim)','Açıklama notu'],dayanak:'Yeni bölge iş planı ve master plana dayanır: PF-41 m.5(b); sanayi bölgesi master plana göre kurulur: PF-41 m.4(b)',teyit:false},
+  D8:{ad:'Genel plan hazırlama (master plana göre)',belgeler:['Genel plan taslağı','Plan açıklama notu']},
+  G14:{muhatap:'Yükleniciler, teknik denetim kuruluşu'},
+  D16:{muhatap:'Qurilish va uy-joy kommunal xoʻjaligi vazirligi, Viloyat hokimligi'},
+  G2:{muhatap:'Kadastr agentligi'},
+  G3:{muhatap:'Teknik denetim kuruluşu'},
+  G16:{dayanak:'PF-41 m.3(j) (SEZ: direksiya, ajans ve kiracı), m.4(j) (sanayi bölgesi: direksiya, ajans ve açık artırma kazananı)'},
+  G9:{muhatap:'Bojxona qoʻmitasi, Soliq qoʻmitasi',dayanak:'O‘RQ-604 m.37-39; uygulama usulü okunmadı'},
+  G12:{dayanak:'O‘RQ-604 m.24 (direksiya yatırım başvurularını ve şebeke bağlantı izinlerini tek pencere ilkesiyle düzenler); ofisin iç düzenini sayan madde bulunamadı'},
+  G13:{dayanak:'Öneri. Tarife usulünü sayan madde bulunamadı'},
   gate:{
    'Ö1':{ad:'Kurucu heyet hazır',makam:'Viloyat hokimligi',kanit:'Heyet kararı ve kol seçimi notu',dayanak:'Öneri',teyit:false,girdi:['kol_secimi']},
-   'Ö2':{makam:'Hokimlik, Kadastr agentligi'},
-   'Ö3':{ad:'Teklif sunuldu',makam:'SEZ: Bakanlar Kurulu · sanayi zonu: Kengash',kanit:'Önerici yazısı ve teslim kaydı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['oneri_yazisi']},
-   'Ö4':{ad:'Kuruluş kararı çıktı',makam:'Cumhurbaşkanı (SEZ) · Kengash (sanayi zonu)',kanit:'Kuruluş kararı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['bolge_karari','kengash_karari']},
-   'Ö5':{ad:'Direksiya kuruldu',makam:'Adliya vazirligi',kanit:'Tescil belgesi ve direktör atama kararı',dayanak:'O‘RQ-604 m.24; VMQ-134 m.9',teyit:false,girdi:['direksiya_tescil']},
+   'Ö2':{makam:'Viloyat hokimligi, Kadastr agentligi'},
+   'Ö3':{ad:'Teklif sunuldu',makam:'SEZ: Vazirlar Mahkamasi · sanayi bölgesi: Xalq deputatlari viloyat Kengashi',kanit:'Önerici yazısı ve teslim kaydı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['oneri_yazisi']},
+   'Ö4':{ad:'Kuruluş kararı çıktı',makam:'SEZ: Oʻzbekiston Respublikasi Prezidenti · sanayi bölgesi: Xalq deputatlari viloyat Kengashi',kanit:'Kuruluş kararı',dayanak:'O‘RQ-604 m.20; PF-41 m.4(b)',teyit:false,girdi:['bolge_karari','kengash_karari']},
+   'Ö5':{ad:'Direksiya kuruldu',makam:'SEZ: Vazirlar Mahkamasi · sanayi bölgesi: Viloyat hokimligi',kanit:'Ustav onayı ve direktör atama kararı',dayanak:'O‘RQ-604 m.4, m.24; VMQ-134 m.9',teyit:false,girdi:['direksiya_tescil']},
    'Ö8':{makam:'Qurilish bosh boshqarmasi',kanit:'Onaylı detaylı planlama projesi',dayanak:'Şehircilik Kanunu m.57, m.45',teyit:false},
    'Ö9':{ad:'Altyapı bütçesi ayrıldı',makam:'Iqtisodiyot va moliya vazirligi',kanit:'Bütçe tahsis kararı',dayanak:'O‘RQ-604 m.6; PF-41 m.19',teyit:false,girdi:['butce_ayrildi']},
-   'Ö10':{makam:'Ekspertiz merkezi, şebeke işletmecisi',dayanak:'Şehircilik Kanunu m.23; VMQ-579 m.34',teyit:false},
-   'Ö11':{makam:'Davlat qabul komissiyasi',kanit:'Devlet kabul aktı ve bağlantı tutanakları',dayanak:'PF-153 m.4¹. Komisyon üyeleri bulunamadı',teyit:true},
-   'Ö12':{ad:'Arazi açık artırmaya hazır',makam:'Direksiya',kanit:'Devlet kabul aktı ve parsel listesi',dayanak:'PF-153 m.4¹ (altyapı kabulünden sonra arazi açık artırmaya çıkar)',teyit:false,girdi:['ilkeler_kabul','parsel_dogrulama','kesin_kabul']},
+   'Ö10':{makam:'Shaharsozlik hujjatlarini ekspertiza qilish respublika markazi, şebeke işletmecisi',dayanak:'Şehircilik Kanunu m.23; VMQ-579 m.34',teyit:false},
+   'Ö11':{makam:'Davlat qabul komissiyasi',kanit:'Devlet kabul aktı ve bağlantı tutanakları',dayanak:'O‘RQ-604 m.7 (SEZ); PF-153 m.4¹ (sanayi bölgesi). Komisyon üyeleri bulunamadı',teyit:true},
+   'Ö12':{ad:'Arazi açık artırmaya hazır',makam:'Direksiya',kanit:'Devlet kabul aktı ve parsel listesi',dayanak:'Altyapı devlet kabulünden sonra arazi açık artırmaya çıkar: O‘RQ-604 m.7 (SEZ), PF-153 m.4¹ (sanayi bölgesi)',teyit:false,girdi:['ilkeler_kabul','parsel_dogrulama','kesin_kabul']},
+   'Ö6':{makam:'Kadastr agentligi, Viloyat hokimligi'},
+   'Ö7':{makam:'Viloyat hokimligi'},
    'Ö13':{makam:'Kurucu heyet',kanit:'Devam / dur kararı'}
   }};
  Object.keys(ek).forEach(id=>{ if(id==='gate') Object.keys(ek.gate).forEach(g=>{ dz.gate[g]=Object.assign({},dz.gate[g]||{},ek.gate[g]); }); else dz[id]=Object.assign({},dz[id]||{},ek[id]); });
- PROFILLER.UZD={id:'UZD',ad:'Özbekistan',tur:'Devlet eliyle kuruluş: SEZ veya sanayi zonu (PF-41 m.2)',surum:'UZD 0.1',ayar:{arazi:'devlet'},
+ PROFILLER.UZD={id:'UZD',ad:'Özbekistan',tur:'Devlet eliyle kuruluş: SEZ veya sanayi bölgesi (PF-41 m.2)',surum:'UZD 0.1',ayar:{arazi:'devlet'},
   kapali:ADIM_KAT.map(a=>a.id).filter(id=>!acik.has(id)),bloklar:Object.keys(SIRA),adimSira:SIRA,duzelt:dz,
   birimMap:{'Şirket YK':'Kurucu heyet','Kurucu ortaklar':'Kurucu heyet'},
-  adlar:[[/Yönetim şirketi/g,'Direksiya'],[/yönetim şirketi/g,'direksiya'],[/Şirket YK/g,'Kurucu heyet'],[/OSB yönetim kurulu|Yönetim kurulu/g,'Kurucu heyet']]};
+  adlar:[[/Yönetim şirketi/g,'Direksiya'],[/yönetim şirketi/g,'direksiya'],[/Şirket YK/g,'Kurucu heyet'],[/OSB yönetim kurulu|Yönetim kurulu/g,'Kurucu heyet']],
+  yazim:[[/ZRU-(\d+)/g,'O‘RQ-$1'],[/(\d+)-ilova/g,'Ek-$1'],[/Yer kodeksi/g,'Arazi Kanunu']],
+  art:{kontrol:'Teknik ve müellif denetimi',kesin_kabul:'İşletme izni',bina:'Direksiya binası',satis_takip:'Arazi geliri Fon’a aktarıldı',jeoloji:'Mühendislik ve jeolojik etüt',gecici_kabul:'Devlet kabul aktı',ced:'Ekologik ekspertiza sonucu'}};
 })();
 // ---- Arazi şartına göre türetilen ek girdiler ----
 function ayarGirdi(ay){
@@ -285,7 +303,7 @@ function etkin(pid,ed){
   ayar:Object.assign({},p.ayar,d.ayar),
   kapali:(d.kapali||p.kapali).slice(),
   bloklar:(d.bloklar||p.bloklar).slice(),
-  adimSira:Object.assign({},p.adimSira,d.adimSira),birimMap:p.birimMap||{},adlar:p.adlar||[],
+  adimSira:Object.assign({},p.adimSira,d.adimSira),birimMap:p.birimMap||{},adlar:p.adlar||[],yazim:p.yazim||[],
   makam:Object.assign({},d.makam)};
 }
 function blokAdimlari(e,bid){ const b=BLOKLAR.find(x=>x.id===bid); return (e.adimSira[bid]||b.adimlar).slice(); }
@@ -302,6 +320,7 @@ function girdiOf(a,e,ag){
 }
 const ciktiOf=(id,e)=>((e.duzelt[id]||{}).cikti)||ADIM[id].cikti;
 const adUyar=(e,t)=>e.adlar.reduce((x,[r,y])=>x.replace(r,y),String(t||''));
+const yazUyar=(e,t)=>e.yazim.reduce((x,[r,y])=>x.replace(r,y),String(t||''));
 function kapiOf(e){ return KAPI_KAT.map(k=>Object.assign({},k,(e.duzelt.gate||{})[k.id]||{},e.makam[k.id]?{makam:e.makam[k.id]}:{})); }
 // ---- Doğrulama: her girdinin üreticisi açık mı, önce mi geliyor? ----
 function dogrula(e){
@@ -332,8 +351,8 @@ function kur(pid,ed){
  const kapiler=kapiOf(e), kapiUret={}; kapiler.forEach(k=>{ kapiUret[k.cikti]=k.id; });
  const uretici=key=>ureticiAdim[key]||kapiUret[key];
  const adimlar=flat.map(x=>{ const a=ADIM[x.id], n=Object.assign({},a,e.duzelt[a.id]||{});
-   n.girdi=girdiOf(a,e,ag); trMaske(pid,n,e.duzelt[a.id]); n.birim=e.birimMap[n.birim]||n.birim; n.muhatap=adUyar(e,n.muhatap); n.onkosul=n.girdi.map(uretici).filter(Boolean); n.blok=x.blok; n.oneri=(a.oneri||[]).filter(o=>!e.kapali.includes(o)); return n; });
- const kapilar=kapiler.map(k=>{ const n=Object.assign({},k); trMaske(pid,n,(e.duzelt.gate||{})[k.id]); n.makam=adUyar(e,n.makam); n.onkosul=k.girdi.map(a=>ureticiAdim[a]).filter(Boolean); return n; });
+   n.girdi=girdiOf(a,e,ag); trMaske(pid,n,e.duzelt[a.id]); n.birim=e.birimMap[n.birim]||n.birim; n.muhatap=adUyar(e,n.muhatap); n.dayanak=yazUyar(e,n.dayanak); n.belgeler=n.belgeler.map(b=>yazUyar(e,b)); n.onkosul=n.girdi.map(uretici).filter(Boolean); n.blok=x.blok; n.oneri=(a.oneri||[]).filter(o=>!e.kapali.includes(o)); return n; });
+ const kapilar=kapiler.map(k=>{ const n=Object.assign({},k); trMaske(pid,n,(e.duzelt.gate||{})[k.id]); n.makam=adUyar(e,n.makam); n.dayanak=yazUyar(e,n.dayanak); n.onkosul=k.girdi.map(a=>ureticiAdim[a]).filter(Boolean); return n; });
  const aktif=new Set(adimlar.map(a=>a.id)), kid=new Set(kapilar.map(k=>k.id));
  const sayaclar=SAYACLAR.filter(s=>(!s.yalniz||s.yalniz.includes(pid))&&aktif.has(s.bagli)&&(aktif.has(s.tetik)||kid.has(s.tetik)));
  return {profil:e.ad,pid,tur:e.tur,surum:e.surum,hatlar:HATLAR.map(h=>Object.assign({},h)),kapilar,adimlar,sayaclar,sira:flat.map(x=>x.id),etkin:e,hatalar:dogrula(e)};
@@ -345,5 +364,6 @@ return {ART,HATLAR,BLOKLAR,PROFILLER,ADIM,ADIM_KAT,KAPI_KAT,ARAZI_SECENEK,MAKAM_
 const GORUNEN_PROFIL=['UZD'];
 let _PID='UZD', _ED=null;
 try{ const p=localStorage.getItem('iq60-profil'); if(p&&GORUNEN_PROFIL.includes(p)) _PID=p; _ED=JSON.parse(localStorage.getItem('iq60-uyarlama-'+_PID)||'null'); }catch(e){}
+if(MOTOR.PROFILLER[_PID].art) Object.assign(MOTOR.ART,MOTOR.PROFILLER[_PID].art);
 let SABLON=MOTOR.kur(_PID,_ED);
 if(SABLON.hatalar.length){ _ED=null; SABLON=MOTOR.kur(_PID,null); }

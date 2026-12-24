@@ -5,11 +5,12 @@ const SIMV = {
   // Devlet akışı (UZD) adımları, kurgusal
   A12:[0.5,0.1,[['Kolu bölge türü ve araziye göre seç','Kuran makam baştan netleşir','Kısa bir analiz gerekir',1,1,1],['Kolu sonradan netleştir','Hızlı başlanır','Teklif yanlış makama gider',.5,.8,6]]],
   A13:[1,0.3,[['Ustav ve atamayı karar çıkar çıkmaz hazırla','Direksiya hemen işe başlar','Taslak erken yazılır',1,1,1],['Karardan sonra başla','İş yükü yayılır','Planlama gecikir',1.5,1,3]]],
-  C12:[2,0.4,[['Kengash gündemine tam dosyayla gir','Tek oturumda karar','Hazırlığı uzun',1,1,2],['Önce bakanlıkla uzlaş','Ret riski düşer','Süre uzar',1.3,1,1]]],
+  C12:[2,0.4,[['Meclis gündemine tam dosyayla gir','Tek oturumda karar','Hazırlığı uzun',1,1,2],['Önce bakanlıkla uzlaş','Ret riski düşer','Süre uzar',1.3,1,1]]],
   E7:[6,1.2,[['Şebekeleri yapımla paralel getir','Devreye alma gecikmez','Koordinasyon yükü',1,1,2],['Yapım bitince getir','Basit takvim','Bölge boş bekler',1.4,1,5]]],
   G16:[0.3,0.1,[['Sözleşme taslağı açık artırmadan önce hazır','Kazananla hemen imza','Taslak erken yazılır',1,1,1],['Sonradan hazırla','Esnek','İmza gecikir',1.6,1,3]]],
   C13:[1,0.4,[['İş planı ve master planı tek dosyada sun','Komisyon tek oturumda görür','Dosya hazırlığı uzun',1,1,2],['Önce bakanlıkla ön görüşme yap','Ret riski düşer','Süre uzar',1.3,1,1]]],
   G18:[1,0.3,[['Direksiya işletsin','Hızlı geçiş','Kamu kadrosu gerekir',1,1,2],['Özel işletmeciyi rekabetle seç','Uzman işletim','Seçim süresi uzar',1.6,1,1]]],
+  G19:[0.5,0.2,[['Başvuruları ilanla topla, 10 iş gününde incele','Seçim şeffaf, süre belli','İlan hazırlığı gerekir',1,1,1],['Gelen başvuruyu tek tek incele','Hızlı başlanır','Rekabet zayıf kalır',.8,1,4]]],
   G17:[1,0.2,[['Aylık izleme tablosu','Tasfiye riski erken görülür','Düzenli iş yükü',1,1,1],['Yılda bir bakış','Az iş','Süre kaçar',.4,.6,7]]],
   A10:[1.5,0.4,[['Hükümet Komisyonu’na tam teklif','Karar netleşir','Hazırlığı uzun',1,1,2],['Önce MIIT ön görüşmesi','Beklentiler baştan bilinir','Randevu bekletir',1.1,1,2],['Kısa teklif','Hızlı','Eksik şart geri döner',.6,.8,6]]],
   A11:[0.5,0.2,[['Tüm kurucular toplantıda','Oybirliği tek seferde alınır','Takvim ayarlamak gerekir',1,1,2],['Vekil aracılığıyla','Kurucu uzakta olabilir','Vekaletname gerekir',.8,1.1,3]]],

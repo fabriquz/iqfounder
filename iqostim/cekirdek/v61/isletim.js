@@ -20,7 +20,7 @@ const ISL=[
  {id:'fh',ad:'Firmalar ve hizmetler',ik:'users',m:[
   ['Tek Durak Ofis masası','',['G12'],'M','ZRU-604 m.25: tek pencere'],
   ['Firmalar','',['G8'],'M','ZRU-604 m.29: katılımcı sicili'],
-  ['Bölge türü modülü','',['A12','C10','C12','A8'],'M','PF-41 m.2: SEZ veya sanayi zonu; O‘RQ-604 m.20: tür kuruluş kararıyla belirlenir'],
+  ['Bölge türü modülü','',['A12','C10','C12','A8'],'M','PF-41 m.2: SEZ veya sanayi bölgesi; O‘RQ-604 m.20: tür kuruluş kararıyla belirlenir'],
   ['Üyeler ve tesisler','',['G8'],'M','ZRU-604 m.29: katılımcı sicili'],
   ['Bölge içi teknopark','',['D16'],'T','Master planda yer ayrılır'],
   ['Firma talepleri','',['G12'],'T','Tek pencere iş akışından çıkar'],

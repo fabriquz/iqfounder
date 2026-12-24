@@ -11,7 +11,7 @@ const ULKELER=[
 ],
 [
 "Kurulum nasıl yürüyor",
-"Bölgeyi Cumhurbaşkanı kararı kurar, devlet bölge yönetimini yürütür, arazi devlette kalır, parseller e-açık artırmayla kiralanır. 1 Tem 2026: 34 SEZ, 400 küçük zon, 163 gençlik zonu, 27 teknopark. 2024-26'da özel işletmeci ve ortak girişime açılıyor (Ara 2025: %49 ortaklık kararı). SEZ arazisinin yaklaşık yarısı boş. Başvuru kararı 10 iş günü. Dijital: e-açık artırma."
+"Bölgeyi Cumhurbaşkanı kararı kurar, devlet bölge yönetimini yürütür, arazi devlette kalır, parseller e-açık artırmayla kiralanır. 1 Tem 2026: 34 SEZ, 400 küçük sanayi bölgesi, 163 gençlik sanayi bölgesi, 27 teknopark. 2024-26'da özel işletmeci ve ortak girişime açılıyor (Ara 2025: %49 ortaklık kararı). SEZ arazisinin yaklaşık yarısı boş. Başvuru kararı 10 iş günü. Dijital: e-açık artırma."
 ],
 [
 "Risk",
