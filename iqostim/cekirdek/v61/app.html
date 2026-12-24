@@ -1028,9 +1028,32 @@ main{gap:10px}
 /* ---------- Akış: ortada sanayi bölgesi arazisi, sağda-solda aşamalar ---------- */
 .ak-rz{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border-radius:20px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:12.5px;padding:7px 12px}.ak-rz svg.i{width:13px;height:13px}
 .ak-cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start;margin-top:10px}
-.ak-hal{position:relative;aspect-ratio:1;max-width:700px;width:100%;justify-self:center}
+.ak-hal{position:relative;aspect-ratio:1;max-width:min(700px,calc(100vh - 250px));width:100%;justify-self:center}
 .ak-yy{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ak-ya{fill:none;stroke:#d6dedb;stroke-width:1.6;stroke-linecap:round}.ak-ya.s-tamam{stroke:var(--ok)}.ak-ya.s-devam{stroke:var(--accent);stroke-dasharray:2 1.6}.ak-ya.s-acik{stroke:#9cc0ef}
+.ak-dl{fill:none;stroke-width:.9;stroke-linecap:round;opacity:.55}
+.ak-dk{stroke:#cfd7d3;stroke-width:.75;stroke-linecap:round;cursor:pointer;transition:stroke-width .12s}.ak-dk.kp{stroke-width:1.5}
+.ak-dk.t-y{stroke:#1f9d55}.ak-dk.t-s{stroke:#f2b200}.ak-dk.t-k{stroke:#e0473c;opacity:.38}.ak-dk.s-acik{opacity:.75}.ak-dk.s-gerekmez{stroke:#cfd7d3;opacity:1}
+.ak-dk:hover{stroke-width:1.6;opacity:1}.ak-dk.kp:hover{stroke-width:2.2}.ak-dk.on{stroke-width:2.1;opacity:1;filter:drop-shadow(0 0 .8px rgba(20,32,28,.6))}
+.ak-sn{fill:#f2b200;stroke:#fff;stroke-width:.4;animation:aksn 1.4s ease-in-out infinite}
+@keyframes aksn{50%{opacity:.35}}
+.ak-ib{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;filter:drop-shadow(0 1px 1.5px rgba(20,32,28,.35))}
+.ak-ib g{transform-box:view-box;transform-origin:50px 50px}
+.ak-yel,.ak-akr{transition:transform .55s cubic-bezier(.34,1.45,.55,1)}
+.ak-yelk{stroke:var(--accent);stroke-width:1.1;stroke-linecap:round}.ak-yu{fill:var(--accent)}.ak-akrep{stroke:#14201c;stroke-width:1.9;stroke-linecap:round}.ak-mrk{fill:#14201c}
+.ak-snl{stroke:#e0473c;stroke-width:.35;stroke-linecap:round}.ak-sny{animation:aksny 60s steps(60) infinite}
+@keyframes aksny{to{transform:rotate(360deg)}}
+.ak-bal{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:7px;max-width:44%;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 4px 14px rgba(20,32,28,.16);font-size:12.5px;pointer-events:none}
+.ak-bal em{font-style:normal;font-weight:700;color:var(--ink)}.ak-bal span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-bal.fx{animation:akbal .35s cubic-bezier(.34,1.5,.55,1) both}
+@keyframes akbal{from{opacity:0;transform:translateX(-50%) scale(.8)}}
+.ak-tl{display:inline-flex;gap:2px;background:#1d2724;border-radius:999px;padding:2.5px 4px;flex:none}
+.ak-tl i{width:6px;height:6px;border-radius:50%;background:#3b4542}
+.ak-tl.t-k .r{background:#ff5247;box-shadow:0 0 5px #ff5247}.ak-tl.t-s .s{background:#ffc400;box-shadow:0 0 5px #ffc400}.ak-tl.t-y .g{background:#2fd16b;box-shadow:0 0 5px #2fd16b}
+.ak-tl.b{padding:4px 6px;gap:3px}
+.ak-tlw{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;margin-left:6px}.ak-tlw small{font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}.ak-tl.b i{width:10px;height:10px}
+.ak-sb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:-2px 0 10px}
+.ak-sb .btn svg{width:14px;height:14px}
+.ak-lj{display:flex;gap:12px;margin-left:8px;font-size:12px;color:var(--mut)}.ak-lj>span{display:flex;align-items:center;gap:5px}
 .ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
 .ak-kure{width:100%;height:100%;display:block;overflow:visible}
 .ak-kt1{font-size:16px;font-weight:700;fill:#14201c}
@@ -1772,7 +1795,7 @@ document.addEventListener('click',e=>{
   const act=b.dataset.act, id=b.dataset.id, t=bugun();
   if(act.startsWith('an')&&anOlay(act,id)) return;
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
-  if(/^ak(git|sec|gor|ileri|geri)$/.test(act)) return void akTik(act,id,b);
+  if(/^ak(git|sec|gor|ileri|geri|dk|oyna|bas|simdi)$/.test(act)) return void akTik(act,id,b);
   if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'){ const n=dugum(id); ui.evrak=null; ui.fx.row=id; return git(ui.sayfa==='kapilar'&&KAPI[id]?'kapilar':'hat-'+n.hat.toLowerCase(),id,true); }
