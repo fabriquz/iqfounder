@@ -1028,7 +1028,7 @@ main{gap:10px}
 /* ---------- Akış: ortada sanayi bölgesi arazisi, sağda-solda aşamalar ---------- */
 .ak-rz{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border-radius:20px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:12.5px;padding:7px 12px}.ak-rz svg.i{width:13px;height:13px}
 .ak-cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start;margin-top:10px}
-.ak-hal{position:relative;aspect-ratio:1;max-width:min(700px,calc(100vh - 250px));width:100%;justify-self:center}
+.ak-hal{position:relative;aspect-ratio:1;max-width:700px;width:100%;justify-self:center}
 .ak-yy{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ak-dl{fill:none;stroke-width:.9;stroke-linecap:round;opacity:.55}
 .ak-dk{stroke:#cfd7d3;stroke-width:.75;stroke-linecap:round;cursor:pointer;transition:stroke-width .12s}.ak-dk.kp{stroke-width:1.5}
@@ -1051,7 +1051,12 @@ main{gap:10px}
 .ak-tl.t-k .r{background:#ff5247;box-shadow:0 0 5px #ff5247}.ak-tl.t-s .s{background:#ffc400;box-shadow:0 0 5px #ffc400}.ak-tl.t-y .g{background:#2fd16b;box-shadow:0 0 5px #2fd16b}
 .ak-tl.b{padding:4px 6px;gap:3px}
 .ak-tlw{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;margin-left:6px}.ak-tlw small{font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}.ak-tl.b i{width:10px;height:10px}
-.ak-sb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:-2px 0 10px}
+.ak-sb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.ak-kure .ak-kt.plan{opacity:.5;filter:grayscale(1) brightness(1.15)}.ak-kure .ak-kt.plan *{stroke-dasharray:5 4}
+.ak-kure .ak-kt.par{opacity:1;filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);animation:akpar 1.3s ease-in-out infinite}
+@keyframes akpar{50%{filter:drop-shadow(0 0 14px #ffc400) drop-shadow(0 0 3px #ffc400)}}
+.ak-k.kay{animation:akkay .45s cubic-bezier(.2,.9,.3,1.1) both}@keyframes akkay{from{opacity:0;transform:translateX(40px)}}
+.ak-ad.dg{animation:akdg .3s ease both}@keyframes akdg{from{opacity:.3;transform:translateY(5px)}}
 .ak-sb .btn svg{width:14px;height:14px}
 .ak-lj{display:flex;gap:12px;margin-left:8px;font-size:12px;color:var(--mut)}.ak-lj>span{display:flex;align-items:center;gap:5px}
 .ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
@@ -1133,6 +1138,23 @@ main{gap:10px}
 .ak-ld{font-size:11px;color:var(--muted)}.ak-li.s-kilit .ak-ln{color:var(--muted)}
 /* Sol menü yok: ekranlar üstteki Menü düğmesinden açılır */
 .side{display:none!important}.shell{grid-template-columns:minmax(0,1fr)!important}
+
+/* Akış: kompakt, saydam çizgi ikonlar */
+.ak-hi{width:46px;height:46px;background:rgba(255,255,255,.78);backdrop-filter:blur(4px);border-width:2px;box-shadow:0 2px 8px rgba(20,32,28,.12)}
+.ak-hi>svg.i{width:21px;height:21px;stroke-width:1.7}
+.ak-hi em{width:18px;height:18px;top:-5px;right:-5px;font-size:10px}
+.ak-hn.s-tamam .ak-hi{background:color-mix(in srgb,var(--ok) 14%,rgba(255,255,255,.8));color:var(--ok)}
+.ak-hn.on .ak-hi{transform:scale(1.1);background:color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.85));color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.ak-hl{padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.85);box-shadow:none}.ak-hl b{font-size:11.5px}.ak-hl small{font-size:10.5px}
+.ak-k{gap:10px;padding:14px 16px 12px}
+.ak-ik{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent)}.ak-ik svg.i{width:22px;height:22px;stroke-width:1.6}
+.ak-ai{width:34px;height:34px;border:0;background:color-mix(in srgb,var(--c) 8%,transparent)}.ak-ai svg.i{width:19px;height:19px;stroke-width:1.6}.ak-ai.s-tamam{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.ak-ls{padding-top:6px;gap:0}.ak-sg .ak-k .ak-ls{max-height:none}
+.ak-lh{margin-bottom:2px}
+.ak-li{grid-template-columns:18px 30px minmax(0,1fr) auto;gap:6px;padding:3px 6px;border-radius:7px}
+.ak-lk,.ak-li .ak-lk{width:18px;height:18px;background:none!important;border-radius:0}.ak-lk svg.i{width:15px;height:15px;stroke-width:1.7}
+.ak-lk.t-y{color:#1f9d55!important}.ak-lk.t-s{color:#d99a00!important}.ak-lk.t-k{color:#e0473c!important;opacity:.7}
+.ak-ln{font-size:12px}.ak-li em{font-size:10.5px}.ak-ld{font-size:10.5px}
 </style>
 
 <div id="app" lang="tr">
