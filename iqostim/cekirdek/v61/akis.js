@@ -47,38 +47,114 @@ function akAdim(x){
     <div><small>${ic('file')}Belgeler <em class="num">${yk}/${a.belgeler.length}</em></small><span>${a.belgeler.length?esc(a.belgeler.slice(0,2).join(', '))+(a.belgeler.length>2?` +${a.belgeler.length-2}`:''):'Belge istenmiyor'}</span></div>
     <div><small>${ic(d==='kilitli'?'lock':'book')}${d==='kilitli'?'Bekliyor':'Dayanak'}</small><span>${d==='kilitli'?esc(bek.map(z=>z+' '+dugum(z).ad).join(', ')||'Önceki adımlar'):esc(a.dayanak)+' '+akTey(a)}</span></div></div>`;
 }
-function akKart(as,n,top){
-  const dr=akDurum(as), sec=akSecili(as), x=as.it[sec], bit=as.it.filter(z=>bitti(z.id)).length, sim=dr==='devam'||dr==='acik';
+function akKart(as,n,top,et){
+  const dr=akDurum(as), sec=akSecili(as), x=as.it[sec], bit=as.it.filter(z=>bitti(z.id)).length;
   const dots=as.it.map((z,i)=>{ const g=DGRUP[akD(z)]||'kilit'; return `<button class="ak-dt s-${g} ${z.k?'kp':''} ${i===sec?'on':''}" data-act="akgit" data-id="${as.id}" data-i="${i}" title="${z.id} · ${esc((z.a||z.k).ad)}">${z.k?ic('gate'):''}<span>${z.id}</span></button>`; }).join('');
-  return `<article class="ak-k d-${dr} ${n%2?'ak-l':'ak-r'} ${ui.fx.ak===as.id?'fx':''}" id="ak-${as.id}" style="--c:${as.c};grid-row:${n}/span 2">
-    <header><span class="ak-ik">${ic(as.ik)}</span><div class="ak-t"><small>Aşama ${n} / ${top}</small><h3>${esc(as.ad)}</h3>
+  return `<article class="ak-k d-${dr} ${ui.fx.ak===as.id?'fx':''}" id="ak-${as.id}" style="--c:${as.c}">
+    <header><span class="ak-ik">${ic(as.ik)}</span><div class="ak-t"><small>${et?esc(et):`Aşama ${n} / ${top}`}</small><h3>${esc(as.ad)}</h3>
       <p class="num">${as.adim.length} adım${as.it.length>as.adim.length?` · ${as.it.length-as.adim.length} kapı`:''}</p></div>
-      <div class="ak-pr"><span class="ak-st s-${dr}">${ic(AKDL[dr][0])}${sim&&dr==='devam'?'Şimdi burada':AKDL[dr][1]}</span><span class="ak-bar"><i style="width:${Math.round(bit/as.it.length*100)}%"></i></span><b class="num">${bit}/${as.it.length}</b></div></header>
+      <div class="ak-pr"><span class="ak-st s-${dr}">${ic(AKDL[dr][0])}${dr==='devam'?'Şimdi burada':AKDL[dr][1]}</span><span class="ak-bar"><i style="width:${Math.round(bit/as.it.length*100)}%"></i></span><b class="num">${bit}/${as.it.length}</b></div></header>
     <div class="ak-dts">${dots}</div>
-    <div class="ak-ad" ${ui.fx.ak===as.id?'data-fx':''}>${akAdim(x)}</div>
-    <footer><button class="btn sm" data-act="akgeri" data-id="${as.id}" ${n===1&&sec===0?'disabled':''}>${ic('undo')}Geri</button>
+    <div class="ak-ad" ${ui.fx.ak?'data-fx':''}>${akAdim(x)}</div>
+    <footer><button class="btn sm" data-act="akgeri" data-id="${as.id}" ${n===1&&sec===0?'disabled':''}>${ic('undo')}${sec===0&&n>1?(et?'Önceki başlık':'Önceki aşama'):'Geri'}</button>
       <span class="ak-say num">${sec+1} / ${as.it.length}</span>
       <button class="link" data-act="git" data-id="${x.id}">${x.k?'Kapıyı aç':'Adımı aç'}</button>
-      <button class="btn sm ${dr==='devam'?'pri':''}" data-act="akileri" data-id="${as.id}" ${n===top&&sec===as.it.length-1?'disabled':''}>${sec===as.it.length-1&&n<top?'Sonraki aşama':'İleri'}${ic('chev')}</button></footer>
+      <button class="btn sm pri" data-act="akileri" data-id="${as.id}" ${n===top&&sec===as.it.length-1?'disabled':''}>${sec===as.it.length-1&&n<top?(et?'Sonraki başlık':'Sonraki aşama'):'İleri'}${ic('chev')}</button></footer>
+    <div class="ak-ls"><div class="ak-lh">${et?'Bu başlıktaki adımlar':'Bu aşamadaki adımlar'}</div>${as.it.map((z,i)=>{ const d=akD(z), g=DGRUP[d]||'kilit'; return `<button class="ak-li s-${g} ${i===sec?'on':''}" data-act="akgit" data-id="${as.id}" data-i="${i}"><span class="ak-lk">${ic(g==='tamam'?'check':z.k?'gate':(DLEJ.find(l=>l[0]===g)||[0,'lock'])[1])}</span><em class="num">${z.id}</em><span class="ak-ln">${esc((z.a||z.k).ad)}</span><span class="ak-ld">${AD[d]||''}</span></button>`; }).join('')}</div>
   </article>`;
 }
+// Ortada sanayi bölgesi arazisi: her aşama araziye bir katman ekler; seçilen aşamaya kadar olan katmanlar çizilir.
+// Biten aşamanın katmanı dolu, bitmemiş olanınki taslak (soluk, kesikli). Çizim şematiktir, gerçek bölge değildir.
+const AKZ='230,118 520,92 612,188 592,380 420,432 252,402 200,250';
+const AKZN=[[230,118],[520,92],[612,188],[592,380],[420,432],[252,402],[200,250]];
+const AKMK={k:[118,452],t:[300,70],o:[566,128],f:[352,458],v:[300,330],y:[540,340],s:[200,250],h:[470,392],i:[330,196],kr:[700,176],yp:[512,214],sd:[282,150]};
+function akParsel(){ const c=[]; for(let y=104;y<430;y+=46) for(let x=206;x<612;x+=58){ if(y+40>254&&y<270) continue; if(x+52>402&&x<418) continue; c.push([x,y]); } return c; }
+const AKP=akParsel();
+const akFab=(x,y,r)=>`<g transform="translate(${x} ${y})"><rect x="6" y="12" width="40" height="22" rx="2" fill="${r}"/><path d="M6 12l8-8v8l8-8v8l8-8v8l8-8v8z" fill="${r}"/><rect x="38" y="0" width="5" height="12" fill="#5b6a64"/></g>`;
+function akArazi(L,ds,si){
+  const ix=Object.fromEntries(L.map((a,i)=>[a.id,i]));
+  const kat=(id,html)=>{ const i=ix[id]; if(i===undefined||i>si) return ''; if((id==='t'||id==='o')&&ix.y!==undefined&&ix.y<=si) return ''; return `<g class="ak-kt ${ds[i]==='tamam'?'ok':(L.simdi!=null&&si>L.simdi?'gel':'tas')} ${i===si?'yeni':''}">${html}</g>`; };
+  const zemin=`<rect width="800" height="520" fill="#dfe8d6"/>
+    <g opacity=".95"><path d="M0 0H260L200 90 0 110Z" fill="#d3e0c8"/><path d="M640 0H800V130L700 110Z" fill="#e6e0c8"/><path d="M0 300L150 330 120 520H0Z" fill="#d8e3cc"/><path d="M640 300L800 260V520H620Z" fill="#e3dcc4"/>
+    <path d="M300 0H460L440 60 300 70Z" fill="#e8e1c9"/><path d="M640 400L800 380V520H600Z" fill="#d6e2c9"/></g>
+    <g stroke="#cbd8bf" stroke-width="1.5" fill="none" opacity=".8"><path d="M0 160L180 150M0 220L170 230M620 60L800 70M630 240L800 210M660 330L800 320"/></g>
+    <path d="M0 40C80 60 120 30 180 70S240 120 300 40" fill="none" stroke="#b5d3ea" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 482H800" stroke="#b9c0bc" stroke-width="18"/><path d="M0 482H800" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 12"/>
+    <g fill="#c9b9a2">${[[40,410],[64,430],[30,445],[720,445],[744,430],[760,452],[700,30],[728,48]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="11" rx="1.5"/>`).join('')}</g>
+    <g fill="#a9c49e">${[[180,30],[620,140],[650,290],[140,280],[690,400],[90,350],[260,470],[560,470]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/><circle cx="${x+10}" cy="${y+3}" r="6"/>`).join('')}</g>`;
+  const P=AKP;
+  const h=[
+   kat('k',`<g transform="translate(96 418)"><path d="M0 30L22 6 44 30Z" fill="#e5711f"/><rect x="18" y="18" width="8" height="12" fill="#fff"/><path d="M22 6V-8h14l-4 4 4 4H22" fill="#e5711f" stroke="#b4530f" stroke-width="1.5"/></g>`),
+   kat('t',`<ellipse cx="410" cy="262" rx="250" ry="200" fill="none" stroke="#2467c9" stroke-width="2.5" stroke-dasharray="10 8"/><text x="410" y="88" class="ak-tx" fill="#2467c9">Aranan büyüklük ve tür</text>`),
+   kat('o',`<polygon points="${AKZ}" fill="rgba(15,143,126,.08)" stroke="#0f8f7e" stroke-width="3" stroke-dasharray="12 8"/>${[[260,170],[560,140],[470,400]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0l-7-14a8 8 0 1114 0z" fill="#0f8f7e"/><circle cy="-15" r="3" fill="#fff"/></g>`).join('')}`),
+   kat('f',`<g transform="translate(330 432)"><rect x="0" y="0" width="44" height="26" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/><path d="M8 20v-6M16 20v-10M24 20v-4M32 20v-12" stroke="#7c3aed" stroke-width="3"/><path d="M14 26v12M30 26v12" stroke="#7c3aed" stroke-width="2"/></g>`),
+   kat('v',`<g fill="rgba(28,135,87,.12)" stroke="#1c8757" stroke-width="2" stroke-dasharray="6 4"><path d="M240 290L330 280 345 350 260 370Z"/><path d="M450 300L560 290 570 360 470 372Z"/><path d="M300 120L380 112 386 170 310 178Z"/></g>${[[300,330],[510,334],[344,148]].map(([x,y])=>`<g transform="translate(${x-9} ${y-9})"><circle cx="9" cy="9" r="10" fill="#1c8757"/><path d="M4 9l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/></g>`).join('')}`),
+   kat('y',`<polygon points="${AKZ}" fill="rgba(229,113,31,.06)" stroke="#c0392b" stroke-width="4"/><g transform="translate(540 300)"><circle r="24" fill="#fff" stroke="#c0392b" stroke-width="3"/><circle r="17" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M-8 0l5 5 11-11" stroke="#c0392b" stroke-width="3" fill="none"/></g>`),
+   kat('s',AKZN.map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#b7791f" stroke="#fff" stroke-width="2" transform="rotate(45 ${x} ${y})"/>`).join('')),
+   kat('h',`<g transform="translate(432 356)"><rect x="0" y="10" width="56" height="30" rx="2" fill="#0e7490"/><rect x="14" y="0" width="28" height="12" fill="#0e7490"/><g fill="#cdeef5">${[6,18,30,42].map(x=>`<rect x="${x}" y="17" width="7" height="7"/><rect x="${x}" y="28" width="7" height="7"/>`).join('')}</g><path d="M28 0v-12h12l-3 3 3 3H28" fill="#e5711f"/></g>`),
+   kat('i',`<g clip-path="url(#akzc)"><g fill="none" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="4 3">${P.map(([x,y])=>`<rect x="${x}" y="${y}" width="52" height="40"/>`).join('')}</g><path d="M190 261H620M410 80V440" stroke="#4f46e5" stroke-width="10" stroke-dasharray="14 8" opacity=".55"/></g>`),
+   kat('kr',`<path d="M800 150L612 196" stroke="#be185d" stroke-width="2.5"/>${[[760,160],[712,172],[664,184]].map(([x,y])=>`<g><path d="M${x} ${y+16}V${y-12}M${x-8} ${y-8}H${x+8}" stroke="#7a1d47" stroke-width="2.5"/></g>`).join('')}<rect x="598" y="180" width="26" height="22" rx="3" fill="#be185d"/><path d="M613 184l-5 8h6l-4 7" stroke="#fff" stroke-width="2" fill="none"/>
+     <path d="M180 66C200 90 214 104 232 122" stroke="#2f80c9" stroke-width="5" stroke-dasharray="8 5" fill="none"/><path d="M420 482V432" stroke="#8a6410" stroke-width="5" stroke-dasharray="6 4"/>`),
+   kat('yp',`<g clip-path="url(#akzc)"><path d="M190 261H620M410 80V440" stroke="#7d8783" stroke-width="12"/><path d="M190 261H620M410 80V440" stroke="#fff" stroke-width="1.2" stroke-dasharray="10 8"/><g fill="none" stroke="#fff" stroke-width="2.5">${P.map(([x,y])=>`<rect x="${x}" y="${y}" width="52" height="40" rx="2"/>`).join('')}</g></g><path d="M420 432V474" stroke="#7d8783" stroke-width="12"/>
+     <g transform="translate(500 170)"><path d="M6 60V0M6 4H60M6 4l18 14M50 4v18" stroke="#a16207" stroke-width="3" fill="none"/><rect x="45" y="22" width="10" height="7" fill="#a16207"/><rect x="0" y="58" width="16" height="5" fill="#a16207"/></g>`),
+   kat('sd',`<g clip-path="url(#akzc)">${P.map(([x,y],j)=>j%3===1?'':`<rect x="${x+1}" y="${y+1}" width="50" height="38" rx="2" fill="${j%3===0?'#f6c89f':'#bfe3cc'}"/>`).join('')}${P.map(([x,y],j)=>j%3===0?akFab(x+2,y+3,'#8a5a3b'):'').join('')}</g>`)
+  ].join('');
+  if(L.kure) return zemin+h;
+  return `<div class="ak-ar"><svg viewBox="0 0 800 520" aria-hidden="true"><defs><clipPath id="akzc"><polygon points="${AKZ}"/></clipPath></defs>${zemin}${h}</svg>
+    <div class="ak-arb"><b>Sanayi bölgesi arazisi</b><span>${ds.filter(d=>d==='tamam').length}/${L.length} aşama kuruldu · şematik</span></div>
+    <div class="ak-arl"><span class="ok"><i></i>Yapıldı</span><span class="tas"><i></i>Yapılıyor</span></div></div>`;
+}
+// Menüdeki başlıklar (A–G) yuvarlağın etrafında: A en tepede, saat yönünde sağdan aşağı, soldan yukarı döner.
+const AKH={A:'#e5711f',B:'#1c8757',C:'#c0392b',D:'#4f46e5',E:'#be185d',F:'#a16207',G:'#0e7490'};
+const akHatlar=()=>SABLON.hatlar.map(h=>{ const adim=hatAdim(h.id), it=[];
+  adim.forEach(a=>{ it.push({id:a.id,a}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>it.push({id:k.id,k})); });
+  return {id:h.id,ad:h.ad,kisa:h.kisa,ik:h.ikon,c:AKH[h.id]||'#5b6a64',it,adim}; }).filter(x=>x.it.length);
+// Küre: arazi çizimi kürenin ön yüzüne oturur; enlem-boylam çizgileri, ışık ve gölge ile dünya görünümü.
+function akKure(S12,d12,si){
+  const sm=d12.indexOf('devam')>=0?d12.indexOf('devam'):d12.findIndex(d=>d!=='tamam'), L=Object.assign(S12.slice(),{kure:1,simdi:sm<0?S12.length-1:sm}), ic2=akArazi(L,d12,si), r=300;
+  const enlem=[-200,-120,-40,40,120,200].map(y=>{ const w=Math.sqrt(r*r-y*y); return `<ellipse cx="300" cy="${300+y}" rx="${w}" ry="${w*.18}"/>`; }).join('');
+  const boylam=[60,130,200].map(w=>`<ellipse cx="300" cy="300" rx="${w}" ry="${r}"/>`).join('');
+  const kur=d12.filter(d=>d==='tamam').length;
+  return `<svg class="ak-kure" viewBox="-20 -20 640 640" aria-hidden="true"><defs>
+    <clipPath id="akkc"><circle cx="300" cy="300" r="${r}"/></clipPath><clipPath id="akzc"><polygon points="${AKZ}"/></clipPath>
+    <radialGradient id="akkg" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#0b3b2a" stop-opacity=".18"/><stop offset="1" stop-color="#062418" stop-opacity=".55"/></radialGradient>
+    <radialGradient id="akka" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#7fc7e8" stop-opacity="0"/><stop offset=".94" stop-color="#7fc7e8" stop-opacity=".45"/><stop offset="1" stop-color="#7fc7e8" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="300" cy="300" r="${r+20}" fill="url(#akka)"/>
+    <g clip-path="url(#akkc)"><rect x="0" y="0" width="600" height="600" fill="#cfdfc4"/><path d="M0 470C120 430 220 520 330 500S520 430 600 470V600H0Z" fill="#9fcbe3"/><path d="M0 90C90 120 140 60 220 80S330 40 360 0H0Z" fill="#a9d0e6"/>
+      <g transform="translate(-60 40) scale(.9)">${ic2}</g>
+      <g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.6">${enlem}${boylam}</g>
+      <circle cx="300" cy="300" r="${r}" fill="url(#akkg)"/></g>
+    <circle cx="300" cy="300" r="${r}" fill="none" stroke="#fff" stroke-width="6"/>
+    <g transform="translate(300 54)"><rect x="-92" y="-17" width="184" height="34" rx="17" fill="rgba(255,255,255,.94)"/><text y="5" text-anchor="middle" class="ak-kt1">Sanayi bölgesi · ${kur}/${S12.length} aşama kuruldu</text></g></svg>`;
+}
 function akisSayfa(){
-  const L=akAsamalar(), top=L.length, ad=SABLON.adimlar.length, bt=SABLON.adimlar.filter(a=>bitti(a.id)).length, kp=SABLON.kapilar.filter(k=>bitti(k.id)).length;
-  const ds=L.map(akDurum), sonT=ds.reduce((m,d,i)=>d==='tamam'&&i===m+1?i:m,-1);
-  const ust=L.map((as,i)=>`<button class="ak-u s-${ds[i]}" data-act="akkart" data-id="${as.id}" style="--c:${as.c}" title="${esc(as.ad)}"><b class="num">${ds[i]==='tamam'?ic('check'):i+1}</b><span>${esc(as.ad)}</span></button>`).join('');
-  const nums=L.map((as,i)=>`<span class="ak-no s-${ds[i]}" style="--c:${as.c};grid-row:${i+1}">${ds[i]==='tamam'?ic('check'):i+1}</span>`).join('');
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Akış</h1><p class="num">${top} aşama · ${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div></div>
-    <div class="ak-ust">${ust}</div>
-    <div class="ak-zz" style="grid-template-rows:repeat(${top+1},minmax(120px,auto))"><span class="ak-sp" style="grid-row:1/${top+2}"><i style="height:${sonT<0?0:Math.round((sonT+1)/top*100)}%"></i></span>${nums}${L.map((as,i)=>akKart(as,i+1,top)).join('')}</div>`;
+  const S12=akAsamalar(), d12=S12.map(akDurum), simdi=d12.indexOf('devam')>=0?d12.indexOf('devam'):d12.findIndex(d=>d!=='tamam');
+  const H=akHatlar(), top=H.length, dh=H.map(akDurum), ad=SABLON.adimlar.length, bt=SABLON.adimlar.filter(a=>bitti(a.id)).length, kp=SABLON.kapilar.filter(k=>bitti(k.id)).length;
+  const hs=dh.indexOf('devam')>=0?dh.indexOf('devam'):dh.findIndex(d=>d!=='tamam');
+  let si=H.findIndex(x=>x.id===ui.akSec); if(si<0) si=hs<0?0:hs;
+  const gor=ui.akGor!=null&&ui.akGor<S12.length?ui.akGor:(simdi<0?S12.length-1:simdi);
+  const R=41, nod=H.map((h,i)=>{ const t=-Math.PI/2+i*2*Math.PI/top, x=50+R*Math.cos(t), y=50+R*Math.sin(t), d=dh[i], bit=h.it.filter(z=>bitti(z.id)).length;
+    return `<button class="ak-hn s-${d} ${i===si?'on':''}" data-act="aksec" data-id="${h.id}" style="--c:${h.c};left:${x}%;top:${y}%" aria-label="${h.id} ${esc(h.kisa)}">
+      <span class="ak-hi">${ic(h.ik)}<em>${d==='tamam'?ic('check'):h.id}</em></span><span class="ak-hl"><b>${h.id} · ${esc(h.kisa)}</b><small class="num">${bit}/${h.it.length}${d==='devam'?' · sürüyor':''}</small></span></button>`; }).join('');
+  const yay=H.map((h,i)=>{ const a0=-90+i*360/top, a1=-90+(i+1)*360/top, r=R, p=a=>[50+r*Math.cos(a*Math.PI/180),50+r*Math.sin(a*Math.PI/180)], [x0,y0]=p(a0), [x1,y1]=p(a1);
+    return `<path d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}" class="ak-ya s-${dh[i]}"/>`; }).join('');
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Akış</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
+      ${simdi>=0?`<span class="ak-rz">${ic('play')}Şimdi: ${esc(S12[simdi].ad)}</span>`:''}</div>
+    <div class="ak-cv"><div class="ak-sl"><div class="ak-hal"><svg class="ak-yy" viewBox="0 0 100 100" aria-hidden="true">${yay}</svg>
+      <div class="ak-yuv">${akKure(S12,d12,gor)}</div>${nod}</div>
+      <div class="ak-gor"><button class="btn sm" data-act="akgor" data-id="${gor-1}" ${gor<=0?'disabled':''} aria-label="Önceki aşama">${ic('undo')}</button>
+        <div class="ak-gt"><b>${gor+1}. aşama: ${esc(S12[gor].ad)}</b><small>${gor===simdi?'Bugünkü durum':gor>simdi?'Bu aşama bitince bölge böyle görünecek':'Bu aşamada bölge böyleydi'}</small>
+        <span class="ak-gs">${S12.map((x,i)=>`<button class="s-${d12[i]} ${i<=gor?'ic':''} ${i===gor?'on':''}" data-act="akgor" data-id="${i}" title="${i+1}. ${esc(x.ad)}"></button>`).join('')}</span></div>
+        <button class="btn sm" data-act="akgor" data-id="${gor+1}" ${gor>=S12.length-1?'disabled':''} aria-label="Sonraki aşama">${ic('chev')}</button>
+        ${gor!==simdi&&simdi>=0?`<button class="link" data-act="akgor" data-id="${simdi}">Bugüne dön</button>`:''}</div></div>
+      <div class="ak-sg">${akKart(H[si],si+1,top,`Başlık ${H[si].id} · ${si+1} / ${top}`)}</div></div>`;
 }
 function akTik(act,id,b){
-  const L=akAsamalar(), j=L.findIndex(x=>x.id===id); if(j<0) return true;
+  if(act==='akgor'){ ui.akGor=Math.max(0,+id); return ciz(),true; }
+  const L=akHatlar(), j=L.findIndex(x=>x.id===id); if(j<0) return true;
   ui.akis=ui.akis||{}; const as=L[j], s=akSecili(as); let hedef=as.id;
   if(act==='akgit') ui.akis[as.id]=+b.dataset.i;
-  else if(act==='akkart'){ ui.fx.ak=as.id; ciz(); const el=document.getElementById('ak-'+as.id); if(el) el.scrollIntoView({block:'center',behavior:'smooth'}); return true; }
   else if(act==='akileri'){ if(s<as.it.length-1) ui.akis[as.id]=s+1; else if(L[j+1]){ hedef=L[j+1].id; ui.akis[hedef]=0; } }
   else if(act==='akgeri'){ if(s>0) ui.akis[as.id]=s-1; else if(L[j-1]){ hedef=L[j-1].id; ui.akis[hedef]=L[j-1].it.length-1; } }
-  ui.fx.ak=hedef; ciz();
-  if(hedef!==as.id){ const el=document.getElementById('ak-'+hedef); if(el) el.scrollIntoView({block:'center',behavior:'smooth'}); }
-  return true;
+  ui.akSec=hedef; ui.fx.ak=hedef; ciz(); return true;
 }
