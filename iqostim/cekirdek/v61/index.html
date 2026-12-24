@@ -1183,6 +1183,11 @@ main{gap:10px}
 
 .ak-bl .btn.xs{height:24px;min-height:0;padding:0 8px;font-size:11.5px}
 .ak-sg .ak-k .ak-ls{max-height:300px}
+/* Akış kartı saatle aynı boyda (700px): kart uzamaz, fazla içerik kartın içinde kayar */
+.ak-sg .ak-k{height:700px;box-sizing:border-box;overflow:hidden}
+.ak-sg .ak-k>header,.ak-sg .ak-k>footer{flex:none}
+.ak-sg .ak-k .ak-ad{flex:0 1 auto;min-height:160px;overflow:auto}
+.ak-sg .ak-k .ak-ls{flex:1 1 0;min-height:96px;max-height:none;overflow:auto}
 </style>
 
 <div id="app" lang="tr">
