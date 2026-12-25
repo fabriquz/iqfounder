@@ -45,7 +45,7 @@ function gorunumSayfa(){
       <div class="gr-tx"><h2>${ic(id==='saat'?'clock':'steps')}${bas}</h2><p>${alt}</p><ul>${mad.map(m=>`<li>${ic('check')}${m}</li>`).join('')}</ul></div>
       <button class="btn pri gr-bt" data-act="gorsec" data-id="${id}">${id==='saat'?'Saat görünümüyle başla':'Adım adım başla'}${ic('chev')}</button></article>`;
   return `<div class="gr-pg"><div class="gr-h"><h1>Kurulumu nasıl izlemek istersiniz?</h1>
-      <p>İki görünüm aynı kurulumu gösterir. Birini seçin, istediğiniz an üstteki anahtarla diğerine geçin.</p>
+      <p>İki görünüm aynı kurulumu gösterir. Birini seçin, istediğiniz an üstteki düğmeyle diğerine geçin.</p>
       <div class="gr-now">${akIsik(DGRUP[akD(x.z)]||'kilit')}<span>Şimdi:</span><b>${x.z.id} · ${esc((x.z.a||x.z.k).ad)}</b><em class="num">${bt}/${ad} adım tamam</em></div></div>
     <div class="gr-ks">
       ${kart('saat','Saat görünümü','Bütün kurulum tek ekranda. Her adım bir dakika; yelkovan şimdiki adımı gösterir, adım kartı yanında açılır.',['60 adımı bir bakışta görürsünüz','Hangi başlıkta olduğunuz hemen anlaşılır','Bölgenin aşama aşama kuruluşu ortada görünür'],`<div class="gr-rs">${gorMiniSaat()}<div class="gr-rk"><span></span><span></span><span class="k"></span><span></span></div></div>`)}
@@ -64,7 +64,7 @@ function adimSayfa(){
     return `<button class="gr-nb ${yon}" data-act="gorgit" data-id="${y.z.id}">${yon==='geri'?ic('undo'):''}<span><small>${yon==='geri'?'Önceki':'Sonraki'}${y.h.id!==x.h.id?' başlık':''}</small><b>${y.z.id} · ${esc((y.z.a||y.z.k).ad)}</b></span>${yon==='ileri'?ic('chev'):''}</button>`; };
   const lst=x.h.it.map(z=>{ const d=akD(z), g=DGRUP[d]||'kilit'; return `<button class="ak-li s-${g} ${z.id===x.z.id?'on':''}" data-act="gorgit" data-id="${z.id}"><span class="ak-lk t-${AKTR[g]||'k'}">${ic(z.k?'gate':konuIk(z.a.ad,HAT[z.a.hat].ikon))}</span><em class="num">${z.id}</em><span class="ak-ln">${esc((z.a||z.k).ad)}</span><span class="ak-ld">${AD[d]||''}</span></button>`; }).join('');
   return `<div class="page-h"><span class="ico">${ic('steps')}</span><div><h1>Adım adım</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
-      <span class="gr-sp"></span>${i!==sm?`<button class="btn sm" data-act="gorgit" data-id="${L[sm].z.id}">${ic('flag')}Şimdiki adıma git</button>`:''}${gorAnahtar('adim')}</div>
+      <span class="gr-sp"></span>${i!==sm?`<button class="btn sm" data-act="gorgit" data-id="${L[sm].z.id}">${ic('flag')}Şimdiki adıma git</button>`:''}</div>
     <div class="gr-ser">${ser}</div>
     <div class="gr-ag">
       <article class="gr-ak ${ui.fx.adim?'fx':''}" style="--c:${x.h.c}">
@@ -75,7 +75,17 @@ function adimSayfa(){
       <aside class="gr-yan" style="--c:${x.h.c}"><div class="ak-lh">${x.h.id} · ${esc(x.h.kisa)} başlığındaki adımlar</div><div class="ak-ls">${lst}</div></aside>
     </div>`;
 }
+// Üst çubukta tek düğme: saatteyken Adım adıma, adım adımdayken Saate geçer; bulunduğun adım korunur.
+function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; const sy=ui.sayfa;
+  if(sy==='gorunum'){ t.hidden=true; return; } t.hidden=false;
+  const hedef=sy==='adim'?'saat':sy==='akis'?'adim':gorTercih();
+  t.innerHTML=ic(hedef==='saat'?'clock':'steps')+`<span class="tx">${hedef==='saat'?'Saat görünümüne geç':'Adım adıma geç'}</span>`;
+  t.title=hedef==='saat'?'Saat görünümüne geç':'Adım adım görünüme geç'; t.dataset.id=hedef; }
+function gorSaatAdim(){ const H=akHatlar(); let h=H.find(x=>x.id===ui.akSec); if(!h){ const L=gorSira(); return L[gorSimdi(L)].z.id; } return h.it[akSecili(h)].id; }
 function gorTik(act,id){
+  if(act==='gorcevir'){ const hedef=id||'saat';
+    if(hedef==='adim'){ if(ui.sayfa==='akis') ui.adimId=gorSaatAdim(); gorSakla('adim'); ui.gorSon='adim'; akDur(); if(!ui.adimId){ const L=gorSira(); ui.adimId=L[gorSimdi(L)].z.id; } ui.fx.adim=1; return git('adim',null); }
+    gorSakla('saat'); ui.gorSon='saat'; if(ui.sayfa==='adim'&&ui.adimId) return gorAdimaGit(ui.adimId); return git('akis',null); }
   if(act==='gorsec'){ gorSakla(id); ui.gorSon=id; if(id==='adim'){ if(!ui.adimId){ const L=gorSira(); ui.adimId=L[gorSimdi(L)].z.id; } ui.fx.adim=1; return git('adim',null); } return git('akis',null); }
   if(act==='gorgit'){ ui.adimId=id; ui.fx.adim=1; return git('adim',null); }
   if(act==='gorhat') return gorHataGit(id);

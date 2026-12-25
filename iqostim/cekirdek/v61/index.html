@@ -1232,6 +1232,7 @@ main{gap:10px}
 .gr-sw button svg.i{width:15px;height:15px}.gr-sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,32,28,.12)}
 .gr-sp{flex:1}
 .page-h .gr-sw{margin-left:10px}
+.top .gr-tb{gap:7px;font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent-ink);background:var(--accent-soft)}.top .gr-tb:hover{background:color-mix(in srgb,var(--accent) 16%,#fff)}.top .gr-tb[hidden]{display:none}
 /* adım adım: başlık şeridi */
 .gr-ser{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .gr-sh{min-width:0;display:flex;flex-direction:column;gap:6px;padding:4px 6px 6px;border-radius:10px}
@@ -1277,7 +1278,7 @@ main{gap:10px}
     <div class="logo" data-act="sayfa" data-id="gorunum" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
     <span class="sp"></span>
-    <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
+    <span class="vtag" title="Platform sürümü">V101</span><button class="btn gr-tb" data-act="gorcevir" id="btn-gor"></button><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
@@ -4823,7 +4824,7 @@ function akisSayfa(){
     <span class="ak-lj"><span>${akIsik('kilit')}Başlamadı</span><span>${akIsik('devam')}Sürüyor</span><span>${akIsik('tamam')}Bitti</span></span></div>`;
   if(ilk&&simK>=0) setTimeout(()=>akOyna(0,simK),700);
   return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Saat görünümü</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
-      ${saatBar}${gorAnahtar('saat')}</div>
+      ${saatBar}</div>
     <div class="ak-cv"><div class="ak-sl"><div class="ak-hal"><svg class="ak-yy" viewBox="0 0 100 100">${yay}</svg>
       <div class="ak-yuv ${D[secK<0?0:secK]&&(D[secK<0?0:secK].z.id==='G6'||bitti('G6'))?'isik':''}">${(()=>{ const bl=D[secK<0?0:secK]?akBlok(D[secK<0?0:secK].z):''; return akKure(S12,d12,gor).replace(new RegExp(`(class="ak-kt[^"]*)(" data-k="${bl}")`),'$1 par$2'); })()}</div>${ibreler}${nod}</div>
       <div class="ak-gor"><button class="btn sm" data-act="akgor" data-id="${gor-1}" ${gor<=0?'disabled':''} aria-label="Önceki aşama">${ic('undo')}</button>
@@ -4895,7 +4896,7 @@ function gorunumSayfa(){
       <div class="gr-tx"><h2>${ic(id==='saat'?'clock':'steps')}${bas}</h2><p>${alt}</p><ul>${mad.map(m=>`<li>${ic('check')}${m}</li>`).join('')}</ul></div>
       <button class="btn pri gr-bt" data-act="gorsec" data-id="${id}">${id==='saat'?'Saat görünümüyle başla':'Adım adım başla'}${ic('chev')}</button></article>`;
   return `<div class="gr-pg"><div class="gr-h"><h1>Kurulumu nasıl izlemek istersiniz?</h1>
-      <p>İki görünüm aynı kurulumu gösterir. Birini seçin, istediğiniz an üstteki anahtarla diğerine geçin.</p>
+      <p>İki görünüm aynı kurulumu gösterir. Birini seçin, istediğiniz an üstteki düğmeyle diğerine geçin.</p>
       <div class="gr-now">${akIsik(DGRUP[akD(x.z)]||'kilit')}<span>Şimdi:</span><b>${x.z.id} · ${esc((x.z.a||x.z.k).ad)}</b><em class="num">${bt}/${ad} adım tamam</em></div></div>
     <div class="gr-ks">
       ${kart('saat','Saat görünümü','Bütün kurulum tek ekranda. Her adım bir dakika; yelkovan şimdiki adımı gösterir, adım kartı yanında açılır.',['60 adımı bir bakışta görürsünüz','Hangi başlıkta olduğunuz hemen anlaşılır','Bölgenin aşama aşama kuruluşu ortada görünür'],`<div class="gr-rs">${gorMiniSaat()}<div class="gr-rk"><span></span><span></span><span class="k"></span><span></span></div></div>`)}
@@ -4914,7 +4915,7 @@ function adimSayfa(){
     return `<button class="gr-nb ${yon}" data-act="gorgit" data-id="${y.z.id}">${yon==='geri'?ic('undo'):''}<span><small>${yon==='geri'?'Önceki':'Sonraki'}${y.h.id!==x.h.id?' başlık':''}</small><b>${y.z.id} · ${esc((y.z.a||y.z.k).ad)}</b></span>${yon==='ileri'?ic('chev'):''}</button>`; };
   const lst=x.h.it.map(z=>{ const d=akD(z), g=DGRUP[d]||'kilit'; return `<button class="ak-li s-${g} ${z.id===x.z.id?'on':''}" data-act="gorgit" data-id="${z.id}"><span class="ak-lk t-${AKTR[g]||'k'}">${ic(z.k?'gate':konuIk(z.a.ad,HAT[z.a.hat].ikon))}</span><em class="num">${z.id}</em><span class="ak-ln">${esc((z.a||z.k).ad)}</span><span class="ak-ld">${AD[d]||''}</span></button>`; }).join('');
   return `<div class="page-h"><span class="ico">${ic('steps')}</span><div><h1>Adım adım</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
-      <span class="gr-sp"></span>${i!==sm?`<button class="btn sm" data-act="gorgit" data-id="${L[sm].z.id}">${ic('flag')}Şimdiki adıma git</button>`:''}${gorAnahtar('adim')}</div>
+      <span class="gr-sp"></span>${i!==sm?`<button class="btn sm" data-act="gorgit" data-id="${L[sm].z.id}">${ic('flag')}Şimdiki adıma git</button>`:''}</div>
     <div class="gr-ser">${ser}</div>
     <div class="gr-ag">
       <article class="gr-ak ${ui.fx.adim?'fx':''}" style="--c:${x.h.c}">
@@ -4925,7 +4926,17 @@ function adimSayfa(){
       <aside class="gr-yan" style="--c:${x.h.c}"><div class="ak-lh">${x.h.id} · ${esc(x.h.kisa)} başlığındaki adımlar</div><div class="ak-ls">${lst}</div></aside>
     </div>`;
 }
+// Üst çubukta tek düğme: saatteyken Adım adıma, adım adımdayken Saate geçer; bulunduğun adım korunur.
+function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; const sy=ui.sayfa;
+  if(sy==='gorunum'){ t.hidden=true; return; } t.hidden=false;
+  const hedef=sy==='adim'?'saat':sy==='akis'?'adim':gorTercih();
+  t.innerHTML=ic(hedef==='saat'?'clock':'steps')+`<span class="tx">${hedef==='saat'?'Saat görünümüne geç':'Adım adıma geç'}</span>`;
+  t.title=hedef==='saat'?'Saat görünümüne geç':'Adım adım görünüme geç'; t.dataset.id=hedef; }
+function gorSaatAdim(){ const H=akHatlar(); let h=H.find(x=>x.id===ui.akSec); if(!h){ const L=gorSira(); return L[gorSimdi(L)].z.id; } return h.it[akSecili(h)].id; }
 function gorTik(act,id){
+  if(act==='gorcevir'){ const hedef=id||'saat';
+    if(hedef==='adim'){ if(ui.sayfa==='akis') ui.adimId=gorSaatAdim(); gorSakla('adim'); ui.gorSon='adim'; akDur(); if(!ui.adimId){ const L=gorSira(); ui.adimId=L[gorSimdi(L)].z.id; } ui.fx.adim=1; return git('adim',null); }
+    gorSakla('saat'); ui.gorSon='saat'; if(ui.sayfa==='adim'&&ui.adimId) return gorAdimaGit(ui.adimId); return git('akis',null); }
   if(act==='gorsec'){ gorSakla(id); ui.gorSon=id; if(id==='adim'){ if(!ui.adimId){ const L=gorSira(); ui.adimId=L[gorSimdi(L)].z.id; } ui.fx.adim=1; return git('adim',null); } return git('akis',null); }
   if(act==='gorgit'){ ui.adimId=id; ui.fx.adim=1; return git('adim',null); }
   if(act==='gorhat') return gorHataGit(id);
@@ -4981,7 +4992,7 @@ function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toast
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
   $('#crumb').innerHTML='';
-  $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
+  $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; gorTusu(); $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
@@ -5014,7 +5025,7 @@ document.addEventListener('click',e=>{
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
   if(/^ak(git|sec|gor|ileri|geri|dk|oyna|bas|simdi)$/.test(act)) return void akTik(act,id,b);
   if(act==='akgit'&&ui.sayfa==='adim'){ const h=akHatlar().find(x=>x.id===id), z=h&&h.it[+b.dataset.i]; if(z) return void gorTik('gorgit',z.id); }
-  if(/^(gorsec|gorgit|gorhat|hatgit)$/.test(act)) return void gorTik(act,id);
+  if(/^(gorsec|gorgit|gorhat|hatgit|gorcevir)$/.test(act)) return void gorTik(act,id);
   if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'&&!ui.sayfa.startsWith('hat-')&&!(ui.sayfa==='kapilar'&&KAPI[id])){ ui.evrak=null; return gorAdimaGit(id); }

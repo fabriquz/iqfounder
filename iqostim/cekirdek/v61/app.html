@@ -1232,6 +1232,7 @@ main{gap:10px}
 .gr-sw button svg.i{width:15px;height:15px}.gr-sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,32,28,.12)}
 .gr-sp{flex:1}
 .page-h .gr-sw{margin-left:10px}
+.top .gr-tb{gap:7px;font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent-ink);background:var(--accent-soft)}.top .gr-tb:hover{background:color-mix(in srgb,var(--accent) 16%,#fff)}.top .gr-tb[hidden]{display:none}
 /* adım adım: başlık şeridi */
 .gr-ser{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .gr-sh{min-width:0;display:flex;flex-direction:column;gap:6px;padding:4px 6px 6px;border-radius:10px}
@@ -1277,7 +1278,7 @@ main{gap:10px}
     <div class="logo" data-act="sayfa" data-id="gorunum" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
     <span class="sp"></span>
-    <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
+    <span class="vtag" title="Platform sürümü">V101</span><button class="btn gr-tb" data-act="gorcevir" id="btn-gor"></button><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
@@ -1904,7 +1905,7 @@ function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toast
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
   $('#crumb').innerHTML='';
-  $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
+  $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; gorTusu(); $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
@@ -1937,7 +1938,7 @@ document.addEventListener('click',e=>{
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
   if(/^ak(git|sec|gor|ileri|geri|dk|oyna|bas|simdi)$/.test(act)) return void akTik(act,id,b);
   if(act==='akgit'&&ui.sayfa==='adim'){ const h=akHatlar().find(x=>x.id===id), z=h&&h.it[+b.dataset.i]; if(z) return void gorTik('gorgit',z.id); }
-  if(/^(gorsec|gorgit|gorhat|hatgit)$/.test(act)) return void gorTik(act,id);
+  if(/^(gorsec|gorgit|gorhat|hatgit|gorcevir)$/.test(act)) return void gorTik(act,id);
   if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'&&!ui.sayfa.startsWith('hat-')&&!(ui.sayfa==='kapilar'&&KAPI[id])){ ui.evrak=null; return gorAdimaGit(id); }
