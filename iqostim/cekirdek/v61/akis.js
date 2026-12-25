@@ -239,8 +239,8 @@ function akisSayfa(){
   const saatBar=`<div class="ak-sb"><button class="btn sm pri" data-act="akoyna">${ic('play')}Oynat</button><button class="btn sm" data-act="akbas">${ic('rotate')}Baştan</button>${simK>=0?`<button class="btn sm" data-act="aksimdi">${ic('flag')}Şimdiye git</button>`:''}
     <span class="ak-lj"><span>${akIsik('kilit')}Başlamadı</span><span>${akIsik('devam')}Sürüyor</span><span>${akIsik('tamam')}Bitti</span></span></div>`;
   if(ilk&&simK>=0) setTimeout(()=>akOyna(0,simK),700);
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Akış</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
-      ${saatBar}</div>
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Saat görünümü</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
+      ${saatBar}${gorAnahtar('saat')}</div>
     <div class="ak-cv"><div class="ak-sl"><div class="ak-hal"><svg class="ak-yy" viewBox="0 0 100 100">${yay}</svg>
       <div class="ak-yuv ${D[secK<0?0:secK]&&(D[secK<0?0:secK].z.id==='G6'||bitti('G6'))?'isik':''}">${(()=>{ const bl=D[secK<0?0:secK]?akBlok(D[secK<0?0:secK].z):''; return akKure(S12,d12,gor).replace(new RegExp(`(class="ak-kt[^"]*)(" data-k="${bl}")`),'$1 par$2'); })()}</div>${ibreler}${nod}</div>
       <div class="ak-gor"><button class="btn sm" data-act="akgor" data-id="${gor-1}" ${gor<=0?'disabled':''} aria-label="Önceki aşama">${ic('undo')}</button>
