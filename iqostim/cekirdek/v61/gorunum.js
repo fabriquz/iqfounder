@@ -1,5 +1,5 @@
 /* ---------- Görünüm seçimi: Saat görünümü ve Adım adım görünüm ---------- */
-// Platform açılınca iki görünüm yan yana gösterilir; kullanıcı hangisini seçerse oradan ilerler.
+// Menüdeki "Görünüm seç" iki görünümü yan yana gösterir; ana sayfadan da doğrudan seçilir (ana.js).
 // Seçim hatırlanır (iq50-gor); menüdeki A–G ve başka sayfalardan adıma gitme seçili görünüme yönlenir.
 IC.grid='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z';
 IC.steps='M4 5h16v14H4zM4 9h16M8 13h8M8 16h5';
@@ -77,7 +77,7 @@ function adimSayfa(){
 }
 // Üst çubukta tek düğme: saatteyken Adım adıma, adım adımdayken Saate geçer; bulunduğun adım korunur.
 function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; const sy=ui.sayfa;
-  if(sy==='gorunum'){ t.hidden=true; return; } t.hidden=false;
+  if(sy==='gorunum'||sy==='ana'){ t.hidden=true; return; } t.hidden=false;
   const hedef=sy==='adim'?'saat':sy==='akis'?'adim':gorTercih();
   t.innerHTML=ic(hedef==='saat'?'clock':'steps')+`<span class="tx">${hedef==='saat'?'Saat görünümüne geç':'Adım adıma geç'}</span>`;
   t.title=hedef==='saat'?'Saat görünümüne geç':'Adım adım görünüme geç'; t.dataset.id=hedef; }

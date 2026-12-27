@@ -1,6 +1,6 @@
 <title>IQFounder Süreç Motoru</title><!-- v61 -->
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Düzen: üstte web sitesi tarzı başlık + kapı hattı (12 kapı tek ray), solda hatlar, sağda adımlar. Tek tema: açık. */
 :root{
@@ -1271,11 +1271,111 @@ main{gap:10px}
 .gr-say{font-size:13px;color:var(--muted)}.gr-say b{color:var(--ink);font-size:15px}
 .gr-yan{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px}
 .gr-yan .ak-ls{border-top:0;padding-top:0;max-height:520px}
+/* ---------- Ana sayfa: koyu maket ekranı ---------- */
+#app.ana-on{background:#04132a}
+#app.ana-on .shell{max-width:none;padding:0;display:block}
+#app.ana-on .top{position:absolute;inset:0 0 auto;background:none;border:0}
+#app.ana-on .top-in{max-width:none;height:auto;padding:34px 44px 0;gap:10px}
+#app.ana-on .top .logo{display:none}
+#app.ana-on .top .btn{background:rgba(16,42,70,.72);border-color:rgba(140,185,225,.28);color:#eaf3fb}
+#app.ana-on .top .btn:hover{background:rgba(30,64,100,.9);border-color:rgba(160,205,240,.5)}
+#app.ana-on .top .vtag{background:rgba(255,154,86,.16);color:#ffb27d}
+.an5{--tr:#ff9a56;--mv:#4db5f5;position:relative;min-height:max(100vh,660px);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) clamp(290px,22vw,380px);column-gap:28px;padding:40px 58px 38px;overflow:hidden;color:#eaf3fb;
+  background:radial-gradient(60% 62% at 45% 60%,#43434c 0,#2b3444 38%,rgba(10,32,60,.0) 100%),linear-gradient(160deg,#04132a,#07203f 45%,#020b1c)}
+.an5-yz0{position:absolute;inset:0;background:radial-gradient(circle,rgba(150,190,230,.13) 1px,transparent 1.4px) 0 0/44px 44px}
+.an5-yz0 i{position:absolute;width:5px;height:5px;border-radius:50%;background:#4db5f5;box-shadow:0 0 8px 2px rgba(77,181,245,.5);opacity:.35;animation:an5yn 6s ease-in-out infinite}.an5-yz0 i.t{background:#ff9a56;box-shadow:0 0 8px 2px rgba(255,154,86,.5)}
+@keyframes an5yn{50%{opacity:.08;transform:translateY(-10px)}}
+.an5-ks{position:absolute;width:44px;height:44px;border:solid #b0714c;border-width:0;pointer-events:none}
+.an5-ks.a{left:16px;top:16px;border-width:2px 0 0 2px}.an5-ks.b{right:16px;top:16px;border-width:2px 2px 0 0}.an5-ks.c{left:16px;bottom:16px;border-width:0 0 2px 2px}.an5-ks.d{right:16px;bottom:16px;border-width:0 2px 2px 0}
+.an5-b{position:relative;grid-column:1;justify-self:start;pointer-events:none}
+.an5-b h1{font:800 clamp(34px,3.1vw,54px)/1 'Archivo',var(--display);font-stretch:112%;letter-spacing:-.01em;color:#fff}.an5-b h1 b{color:var(--mv);font-weight:inherit}
+.an5-b p{margin:9px 0 0;font-size:clamp(16px,1.5vw,24px);color:#9cc4e4}
+.an5-b::after{content:"";display:block;width:112px;height:3px;background:var(--tr);margin-top:14px}
+.an5-mk{grid-column:1;grid-row:2;position:relative;min-height:0;display:grid;place-items:center;margin:-34px 0 6px}
+.an5-sv{width:100%;height:100%;max-height:calc(100vh - 210px);overflow:visible}
+.an5-sv [data-act]{cursor:pointer}
+/* Zemin ve sınır */
+.an5-zm{fill:#12263d}.an5-iz path{stroke:#4db5f5;stroke-opacity:.13;stroke-width:1.2;fill:none}
+.an5-sp{fill:none;stroke:var(--tr);stroke-width:2;stroke-opacity:.45;stroke-dasharray:7 8}
+.an5-sn{fill:none;stroke:var(--tr);stroke-width:3;stroke-dasharray:100 100;stroke-dashoffset:0}
+/* Parsel, yol, bina, yeşil alan */
+.an5-pr{fill:#2d6d94;fill-opacity:.24;stroke:#4db5f5;stroke-width:2.4;stroke-opacity:.85}
+.an5-yp{stroke:#ffe79a;stroke-opacity:.4;stroke-width:2;stroke-dasharray:7 9;fill:none}
+.an5-yh{stroke:#fff0a8;stroke-opacity:.2;stroke-width:30;fill:none;stroke-dasharray:100 100}.an5-yl{stroke:#fff6b0;stroke-width:7;fill:none;stroke-dasharray:100 100}
+.an5-nk{fill:#fff;filter:drop-shadow(0 0 6px #ffe9a0)}
+.an5-ys circle{fill:#4ff0d3}.an5-ys circle.h{fill:url(#an5g)}
+.an5-tb{fill:none;stroke-width:1.5;stroke-opacity:.45}
+.an5-f1,.an5-f2{stroke-width:2;stroke-opacity:.8;vector-effect:non-scaling-stroke}
+.an5-ct{fill-opacity:.93;stroke:#e9f3fb;stroke-opacity:.75;stroke-width:2}
+.an5-yz rect{transform-box:fill-box;transform-origin:50% 100%}
+.r-t{stroke:#ff9a56}.r-m{stroke:#4db5f5}.r-s{stroke:#f3c063}
+.r-t .an5-ct{fill:url(#an5ct)}.r-m .an5-ct{fill:url(#an5cm)}.r-s .an5-ct{fill:url(#an5cs)}
+.r-t .an5-f1{fill:url(#an5yt)}.r-m .an5-f1{fill:url(#an5ym)}.r-s .an5-f1{fill:url(#an5ys)}
+.r-t .an5-f2{fill:url(#an5zt)}.r-m .an5-f2{fill:url(#an5zm)}.r-s .an5-f2{fill:url(#an5zs)}
+.an5-pn{stroke:none;fill:#ffd08a}.an5-pn .b{fill:#a9e6ff}
+.an5-sv *{transition:opacity .9s ease,fill-opacity .9s ease,stroke-opacity .9s ease,stroke-dashoffset 1.1s ease}
+/* Bugün: yapılan dolu, plan soluk */
+.an5.bugun .an5-sn{stroke-dashoffset:calc(100px*(1 - var(--o1)))}
+.an5.bugun .an5-yh,.an5.bugun .an5-yl{stroke-dashoffset:calc(100px*(1 - var(--o3)))}
+.an5.bugun .an5-pr:not(.v){fill-opacity:.07;stroke-opacity:.34}
+.an5.bugun .an5-bn:not(.v) .an5-ct{fill-opacity:.28;stroke-opacity:.5}
+.an5.bugun .an5-bn:not(.v) :is(.an5-f1,.an5-f2){fill-opacity:.26;stroke-opacity:.45}
+.an5.bugun .an5-bn:not(.v) .an5-tb{stroke-opacity:.2}
+.an5.bugun .an5-bn:not(.acik) .an5-pn,.an5.bugun .an5-ns:not(.v){opacity:0}
+.an5.bugun .an5-ys:not(.v){opacity:.28}
+/* Seçili durağın maketteki karşılığı öne çıkar */
+.an5.bugun.sec-1 .an5-sp{stroke-opacity:1;stroke-width:3}
+.an5.bugun.sec-2 .an5-pr:not(.v){stroke-opacity:.95;fill-opacity:.2}
+.an5.bugun.sec-3 .an5-yp{stroke-opacity:1;stroke-width:4}
+.an5.bugun.sec-4 .an5-bn:not(.v) .an5-ct{fill-opacity:.42;stroke-opacity:.9}.an5.bugun.sec-4 .an5-bn:not(.v) :is(.an5-f1,.an5-f2){fill-opacity:.38;stroke-opacity:.8}
+.an5.bugun.sec-5 .an5-ys:not(.v){opacity:.9}.an5.bugun.sec-5 .an5-bn:not(.acik) .an5-pn{opacity:.55}
+/* Kuruluş filmi */
+.an5.film .an5-sv *{transition:none}
+.an5.film .an5-sn{animation:an5cz 1.1s ease-out var(--t0) both}
+.an5.film :is(.an5-yh,.an5-yl){animation:an5cz .9s ease-out calc(1400ms + var(--t0)) both}
+.an5.film :is(.an5-pr,.an5-ys){animation:an5gr .5s ease calc(var(--d) + var(--t0)) both}
+.an5.film .an5-ns{animation:an5gr .5s ease calc(2300ms + var(--t0)) both}
+.an5.film .an5-bn{animation:an5gr .3s ease calc(var(--d) + var(--t0)) both}
+.an5.film .an5-ct{animation:an5ct .7s cubic-bezier(.2,.8,.3,1) calc(var(--d) + var(--t0)) both}
+.an5.film .an5-yz rect{animation:an5yz .7s cubic-bezier(.2,.8,.3,1) calc(var(--d) + var(--t0)) both}
+.an5.film .an5-pn{animation:an5gr .4s ease calc(var(--d) + 750ms + var(--t0)) both}
+@keyframes an5cz{from{stroke-dashoffset:100px}}@keyframes an5gr{from{opacity:0}}@keyframes an5ct{from{transform:translateY(var(--h))}}@keyframes an5yz{from{transform:scaleY(0)}}
+/* Beş durak */
+.an5-p{grid-column:2;grid-row:1/3;align-self:center;position:relative;margin-top:44px;border:1.5px solid rgba(255,154,86,.5);border-radius:20px;background:linear-gradient(200deg,rgba(24,62,98,.88),rgba(9,28,58,.92));padding:22px 22px 14px}
+.an5-p ol{list-style:none;margin:0;padding:0}
+.an5-d{position:relative;padding-bottom:20px}
+.an5-d:not(:last-child)::before{content:"";position:absolute;left:18.5px;top:40px;bottom:0;width:3px;border-radius:2px;background:rgba(150,190,225,.3)}.an5-d.tam:not(:last-child)::before{background:#ffe2cb;box-shadow:0 0 8px rgba(255,190,140,.6)}
+.an5-db{display:flex;align-items:center;gap:16px;width:100%;color:#c3d8ea}
+.an5-h{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#12304f 84%,transparent 86%),conic-gradient(var(--tr) calc(var(--p)*1%),rgba(150,190,225,.42) 0)}
+.an5-d.tam .an5-h{background:var(--tr);box-shadow:0 0 0 6px rgba(255,154,86,.18),0 0 18px rgba(255,154,86,.5);color:#fff}.an5-h svg.i{width:23px;height:23px;stroke-width:3}
+.an5-d.simdi .an5-h{box-shadow:0 0 0 5px rgba(255,154,86,.16),0 0 16px rgba(255,154,86,.4)}.an5-d.simdi .an5-h::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--tr);animation:an5nb 1.8s ease-in-out infinite}
+@keyframes an5nb{50%{transform:scale(.6);opacity:.6}}
+.an5-dn{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.an5-dn b{font-size:clamp(20px,1.65vw,25px);font-weight:600;line-height:1.15}.an5-dn small{font-size:12.5px;font-weight:600;color:#ffb27d}
+#app[lang=ru] .an5-dn b,#app[lang=en] .an5-dn b,#app[lang=uz] .an5-dn b{font-size:20px}
+.an5-d.tam .an5-dn b,.an5-d.simdi .an5-dn b,.an5-d.on .an5-dn b{color:#fff}
+.an5-db em,.an5-al em{font-style:normal;color:#9cc4e4;font-size:14px}.an5-db:hover b{color:#fff}
+.an5-al{margin:8px 0 0 48px;display:flex;flex-direction:column}
+.an5-al button{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.3;color:#d5e5f3}.an5-al button:hover{background:rgba(120,180,230,.16)}
+.an5-al span{flex:1;min-width:0}.an5-al em{font-size:12.5px}
+.an5-al i{width:9px;height:9px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px #86a5c0}.an5-al .s-tamam i,.an5-al .s-gerekmez i{background:var(--tr);box-shadow:none}.an5-al :is(.s-devam,.s-onay,.s-acik) i{box-shadow:inset 0 0 0 2.5px var(--tr)}
+.an5-p footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(150,190,225,.22);padding-top:12px;font-size:13px;color:#a9c8e2}.an5-p footer b{color:#fff;font-weight:600}
+/* Alt çubuk */
+.an5-alt{grid-column:1/3;position:relative;display:flex;align-items:center;gap:10px}
+.an5-dv{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;border-radius:14px;background:var(--tr);color:#1d1109;max-width:430px;min-width:0}.an5-dv:hover{background:#ffab72}
+.an5-dv>span{min-width:0}.an5-dv small{display:block;font-size:12px;line-height:1.3}.an5-dv b{display:block;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an5-bt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;color:#eaf3fb;background:rgba(16,42,70,.72);border:1px solid rgba(140,185,225,.28)}.an5-bt:hover{background:rgba(30,64,100,.9)}
+.an5-bt em{font-style:normal;font-size:12px;background:var(--tr);color:#1d1109;border-radius:999px;padding:1px 7px}.an5-bt.k{padding:0 12px}
+.an5-bs{flex:1}
+.an5-sg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:rgba(8,24,46,.8);border:1px solid rgba(140,185,225,.28)}
+.an5-sg button{min-height:36px;padding:0 13px;border-radius:9px;font-size:13.5px;font-weight:600;white-space:nowrap;color:#a9c8e2}.an5-sg button[aria-pressed=true]{background:#e9f3fb;color:#0a2240}
+@media (max-height:780px) and (min-width:861px){.an5-d{padding-bottom:11px}.an5-d:not(:last-child)::before{top:38px}.an5-p{padding:16px 20px 10px;margin-top:36px}.an5-h{width:36px;height:36px}.an5-d:not(:last-child)::before{left:16.5px}.an5-al{margin-top:3px}.an5-al button{padding:3px 8px;font-size:13px}}
+@media (max-width:1180px){.an5{padding:36px 40px 34px}.an5-alt{flex-wrap:wrap}}
+@media (max-width:860px){.an5{display:flex;flex-direction:column;gap:18px;padding:84px 24px 110px}.an5-mk{margin:0}.an5-p{align-self:stretch;margin:0}.an5-sv{height:auto}.an5-bs{display:none}.an5-dv{max-width:100%;flex-basis:100%}#app.ana-on .top-in{padding:28px 24px 0}}
 </style>
 
 <div id="app" lang="tr">
   <header class="top"><div class="top-in">
-    <div class="logo" data-act="sayfa" data-id="gorunum" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
+    <div class="logo" data-act="sayfa" data-id="ana" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
     <span class="sp"></span>
     <span class="vtag" title="Platform sürümü">V101</span><button class="btn gr-tb" data-act="gorcevir" id="btn-gor"></button><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
@@ -2277,6 +2377,20 @@ KALIP.push(
 [/^(\d+) mevzuat dayanaklı$/,['$1 qonunchilikka asoslangan','$1 с опорой на закон','$1 backed by law']],
 [/^(\d+) işletim modülü hazır değil$/,['$1 foydalanish moduli tayyor emas','$1 модулей не готовы','$1 operations modules not ready']]
 );
+
+// Ana sayfa (ana.js), görünüm menüsü ve devlet akışının aşama, adım ve kapı adları
+Object.assign(DIL,{
+'Yapılacaklar':['Vazifalar','Задачи','To do'],'Görünüm':['Ko‘rinish','Вид','View'],'Görünüm seç':['Ko‘rinishni tanlash','Выбрать вид','Choose view'],'Saat görünümü':['Soat ko‘rinishi','Вид «Часы»','Clock view'],'Adım adım':['Qadamma-qadam','Шаг за шагом','Step by step'],'Kurucu':['Ta’sischi','Учредитель','Founder'],
+'Sanayi bölgesi adım adım kurulur':['Sanoat zonasi qadamma-qadam barpo etiladi','Промышленная зона создаётся шаг за шагом','An industrial zone, built step by step'],'Şimdi burada':['Hozir shu yerda','Сейчас здесь','You are here'],'Kaldığınız adım':['To‘xtagan qadamingiz','Текущий шаг','Where you left off'],'Kurulum tamamlandı':['Barpo etish yakunlandi','Создание завершено','Setup complete'],
+'Bugün':['Bugun','Сегодня','Today'],'Kurulmuş hâli':['Tayyor holati','Готовая зона','When built'],'Kuruluşu izle':['Qurilishini ko‘rish','Показать создание','Watch it being built'],'Maket':['Maket','Макет','Model'],
+'İzin':['Ruxsat','Разрешения','Permits'],'Altyapı':['Infratuzilma','Инфраструктура','Infrastructure'],'Açılış':['Ochilish','Открытие','Opening'],
+'Kurucu heyet':['Ta’sischilar hay’ati','Учредительная группа','Founding committee'],'Bölge türü ve tahsis ilkeleri':['Zona turi va ajratish tamoyillari','Тип зоны и принципы выделения','Zone type and allocation principles'],'Aday alan ve ön proje':['Nomzod hudud va dastlabki loyiha','Участок-кандидат и предпроект','Candidate site and pre-design'],'Gelişim programı':['Rivojlantirish dasturi','Программа развития','Development programme'],'Arazi kullanım hakkı':['Yerdan foydalanish huquqi','Право пользования землёй','Land use right'],'Teklif ve kuruluş kararı':['Taklif va tashkil etish qarori','Предложение и решение о создании','Proposal and founding decision'],'Sınır ve kadastro kaydı':['Chegara va kadastr qaydi','Границы и кадастровый учёт','Boundary and cadastral record'],'Direksiya kuruluşu':['Direksiyani tashkil etish','Создание дирекции','Setting up the directorate'],'Altyapı bütçesi ve şebeke':['Infratuzilma budjeti va tarmoqlar','Бюджет инфраструктуры и сети','Infrastructure budget and networks'],'Arazi tahsisi ve işletime devir':['Yer ajratish va foydalanishga topshirish','Выделение земли и передача в эксплуатацию','Land allocation and handover to operations'],
+'Kurucu heyet kararı (hokimlik ve MIIT temsilcileri)':['Ta’sischilar hay’ati qarori (hokimlik va MIIT vakillari)','Решение учредительной группы (представители хокимията и МИИТ)','Founding committee decision (hokimiyat and MIIT representatives)'],'Kol seçimi: SEZ mi, sanayi bölgesi mi':['Yo‘nalishni tanlash: EIZmi yoki sanoat zonasimi','Выбор пути: СЭЗ или промышленная зона','Choosing the route: SEZ or industrial zone'],'Faaliyet yasak listesi kontrolü':['Taqiqlangan faoliyat ro‘yxatini tekshirish','Проверка по перечню запрещённых видов деятельности','Prohibited activities check'],'Tahsis ve fiyat ilkeleri taslağı':['Ajratish va narx tamoyillari loyihasi','Проект принципов выделения и цены','Draft allocation and pricing principles'],'Arazi ve kullanıcı tespiti':['Yer va foydalanuvchilarni aniqlash','Установление земель и пользователей','Identifying land and its users'],'Konsept proje ve master plan taslağı':['Konsept loyiha va master-reja loyihasi','Концепция и проект мастер-плана','Concept design and draft master plan'],'Fizibilite ve iş planı':['Texnik-iqtisodiy asoslash va biznes-reja','ТЭО и бизнес-план','Feasibility study and business plan'],'Gelişim programı ve finansman kaynakları':['Rivojlantirish dasturi va moliyalashtirish manbalari','Программа развития и источники финансирования','Development programme and funding sources'],
+'Arazi kullanıcı muvafakati ve devlet arazisi':['Yerdan foydalanuvchi roziligi va davlat yeri','Согласие землепользователя и государственная земля','Land user consent and state land'],'Tarım dışı arazi ve kategori değişikliği':['Noqishloq xo‘jaligi yeri va toifani o‘zgartirish','Несельскохозяйственная земля и смена категории','Non-agricultural land and category change'],'Bölge teklif dosyası (m.21 paketi)':['Zona taklifi hujjatlari (21-modda to‘plami)','Пакет предложения о зоне (ст.21)','Zone proposal file (art.21 package)'],'Hükümet Komisyonu uzlaşısı':['Hukumat komissiyasi kelishuvi','Согласование Правительственной комиссии','Government Commission approval'],'Teklifin sunulması (önerici yazısı)':['Taklifni kiritish (tashabbuskor xati)','Внесение предложения (письмо инициатора)','Submitting the proposal (initiator’s letter)'],'Mühendislik ve jeolojik etüt':['Muhandislik va geologik qidiruv','Инженерно-геологические изыскания','Engineering and geological survey'],'Devlet ekologik ekspertizası':['Davlat ekologik ekspertizasi','Государственная экологическая экспертиза','State environmental review'],'Bakanlar Kurulu incelemesi (30 gün, SEZ)':['Vazirlar Mahkamasi ko‘rib chiqishi (30 kun, EIZ)','Рассмотрение Кабинетом Министров (30 дней, СЭЗ)','Cabinet of Ministers review (30 days, SEZ)'],'Kuruluş kararı: Cumhurbaşkanı kararı (SEZ)':['Tashkil etish qarori: Prezident qarori (EIZ)','Решение о создании: постановление Президента (СЭЗ)','Founding decision: Presidential decree (SEZ)'],'Kuruluş kararı: meclis kararı ve sınır (sanayi bölgesi)':['Tashkil etish qarori: Kengash qarori va chegara (sanoat zonasi)','Решение о создании: решение Кенгаша и границы (промышленная зона)','Founding decision: council resolution and boundary (industrial zone)'],
+'Direksiya kuruluşu: ustav, direktör, tescil':['Direksiyani tashkil etish: ustav, direktor, ro‘yxatdan o‘tkazish','Создание дирекции: устав, директор, регистрация','Setting up the directorate: charter, director, registration'],'Genel plan hazırlama (master plana göre)':['Bosh rejani tayyorlash (master-rejaga muvofiq)','Подготовка генплана (по мастер-плану)','Preparing the general plan (from the master plan)'],'Master plan uzlaşması ve Mimari-Şehircilik Kurulu':['Master-reja kelishuvi va Arxitektura-shaharsozlik kengashi','Согласование мастер-плана и Архитектурно-градостроительный совет','Master plan approval and Architecture and Urban Planning Council'],'Genel plan onayı':['Bosh rejani tasdiqlash','Утверждение генплана','General plan approval'],'Altyapı için devlet bütçesi':['Infratuzilma uchun davlat budjeti','Госбюджет на инфраструктуру','State budget for infrastructure'],'Mühendislik şebekelerinin bölge sınırına getirilmesi':['Muhandislik tarmoqlarini zona chegarasiga yetkazish','Подведение инженерных сетей к границе зоны','Bringing utility networks to the zone boundary'],'Teknik ve müellif denetimi':['Texnik va mualliflik nazorati','Технический и авторский надзор','Technical and designer’s supervision'],'Direksiya binası':['Direksiya binosi','Здание дирекции','Directorate building'],'Altyapı kabulü: devlet kabul komisyonu':['Infratuzilmani qabul qilish: davlat qabul komissiyasi','Приёмка инфраструктуры: госкомиссия','Infrastructure acceptance: state acceptance commission'],
+'Arazi tahsis ilkeleri (e-açık artırma ve kira)':['Yer ajratish tamoyillari (e-auksion va ijara)','Принципы выделения земли (э-аукцион и аренда)','Land allocation principles (e-auction and lease)'],'İşletme izni ve teslim-kabul':['Foydalanish ruxsati va topshirish-qabul qilish','Разрешение на эксплуатацию и приёмка-передача','Operating permit and handover'],'Yatırım başvurularının incelenmesi':['Investitsiya arizalarini ko‘rib chiqish','Рассмотрение инвестиционных заявок','Reviewing investment applications'],'Arazi tahsisi: e-açık artırma veya doğrudan kira':['Yer ajratish: e-auksion yoki to‘g‘ridan-to‘g‘ri ijara','Выделение земли: э-аукцион или прямая аренда','Land allocation: e-auction or direct lease'],'Üç taraflı arazi kira sözleşmesi':['Uch tomonlama yer ijarasi shartnomasi','Трёхсторонний договор аренды земли','Three-party land lease'],'Arazi gelirinin Fon’a aktarılması':['Yer daromadini Jamg‘armaga o‘tkazish','Перечисление дохода от земли в Фонд','Transferring land income to the Fund'],'Yatırım anlaşması ve katılımcı kaydı':['Investitsiya shartnomasi va ishtirokchini ro‘yxatga olish','Инвестиционный договор и регистрация участника','Investment agreement and participant registration'],'Katılımcı teşvikleri: gümrük ve KDV':['Ishtirokchi imtiyozlari: bojxona va QQS','Льготы участника: таможня и НДС','Participant incentives: customs and VAT'],'Katılımcı ve süre izleme':['Ishtirokchi va muddatlar nazorati','Контроль участников и сроков','Tracking participants and deadlines'],'İşletmecinin belirlenmesi: direksiya mı, rekabetle seçilen özel işletmeci mi':['Operatorni belgilash: direksiyami yoki tanlov asosidagi xususiy operatormi','Определение оператора: дирекция или частный оператор по конкурсу','Choosing the operator: directorate or a competitively selected private operator'],
+'Kurucu heyet hazır':['Ta’sischilar hay’ati tayyor','Учредительная группа готова','Founding committee ready'],'Arazi kullanım hakkı güvende':['Yerdan foydalanish huquqi ta’minlandi','Право пользования землёй обеспечено','Land use right secured'],'Teklif sunuldu':['Taklif kiritildi','Предложение внесено','Proposal submitted'],'Kuruluş kararı çıktı':['Tashkil etish qarori qabul qilindi','Решение о создании принято','Founding decision issued'],'Direksiya kuruldu':['Direksiya tashkil etildi','Дирекция создана','Directorate set up'],'Arazi bölge sınırında kayıtlı':['Yer zona chegarasida qayd etilgan','Земля учтена в границах зоны','Land registered within the zone boundary'],'Genel plan onaylı':['Bosh reja tasdiqlangan','Генплан утверждён','General plan approved'],'Altyapı bütçesi ayrıldı':['Infratuzilma budjeti ajratildi','Бюджет инфраструктуры выделен','Infrastructure budget allocated'],'Arazi açık artırmaya hazır':['Yer auksionga tayyor','Земля готова к аукциону','Land ready for auction']
+});
 </script>
 <script>
 (function(){
@@ -2856,7 +2970,7 @@ function genel(){
   sirada.filter(a=>S.adim[a.id].d==='devam'&&eksik(a.id).length).forEach(a=>eks.push(sat(a,'',esc(eksik(a.id).join(' · ')))));
   hazirK.forEach(k=>eks.push(sat(k,'',S.kapi[k.id].d==='hazir'?'Kanıt belgesi kaydedilmedi':'Yönetici onayı bekliyor')));
   sinir.forEach(k=>{ const t=tutan(k.id).liste; eks.push(sat(k,'',t.length?`Tutan: ${t.join(', ')}`:'Önkoşul bekliyor')); });
-  return `<section class="hero"><div class="hero-t"><h1>Ana sayfa</h1><p>Devlet eliyle sanayi bölgesi kurulumu</p></div>
+  return `<section class="hero"><div class="hero-t"><h1>Yapılacaklar</h1><p>Devlet eliyle sanayi bölgesi kurulumu</p></div>
     <div class="stats num">${st.map(x=>`<div class="stat"><span class="si">${ic(x[0])}</span><div><b>${x[1]}</b><span class="sl">${x[2]}</span></div></div>`).join('')}</div></section>
     <div class="ana">${sutun('ac-now','play','Şimdi sizin yapmanız gereken',benim.length||'',simdi,'Bekleyen işiniz yok',4)}${sutun('','clock','Bekleyen adımlar',bek.length,bek,'Bekleyen adım yok',4)}${sutun('','alert','Eksikler',eks.length,eks,'Eksik yok',4)}</div>
     ${ray()}
@@ -3087,7 +3201,7 @@ function menuHtml(){
   const is=nav('islerim','brief','İşlerim',n?`<span class="pill hazir num">${n}</span>`:'');
   if(u.rol==='Danışman') return is;
   const dg=['arazi','evrak','konsept','kayit','sim','butce','kasa','ik','araclar','kullanicilar','uyarlama','iqstate'], dAc=ui.kutu['m-diger']!==undefined?ui.kutu['m-diger']:dg.includes(sy);
-  return nav('genel','home','Ana sayfa',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Görünüm</h4>'+nav('gorunum','grid','Görünüm seç')+nav('akis','clock','Saat görünümü',`<span class="c num">${SABLON.adimlar.filter(a=>bitti(a.id)).length}/${SABLON.adimlar.length}</span>`)+nav('adim','steps','Adım adım',ui.gor==='adim'?'<span class="tag">seçili</span>':'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{ if(sy==='anim'&&AN.ev) return anMenuHat(h,nav);
+  return nav('ana','home','Ana sayfa')+nav('genel','brief','Yapılacaklar',n?`<span class="pill hazir num">${n}</span>`:'')+'<h4>Görünüm</h4>'+nav('gorunum','grid','Görünüm seç')+nav('akis','clock','Saat görünümü',`<span class="c num">${SABLON.adimlar.filter(a=>bitti(a.id)).length}/${SABLON.adimlar.length}</span>`)+nav('adim','steps','Adım adım',ui.gor==='adim'?'<span class="tag">seçili</span>':'')+'<h4>Kurulum</h4>'+SABLON.hatlar.map(h=>{ if(sy==='anim'&&AN.ev) return anMenuHat(h,nav);
       const [b,m]=hatSay(h.id);
       const hon=sy==='hat-'+h.id.toLowerCase()||(sy==='adim'&&ui.adimId&&(dugum(ui.adimId)||{}).hat===h.id);
       return `<button class="nav ${hon?'on':''}" data-act="hatgit" data-id="${h.id}">${ic(h.ikon)}<span class="t"><span class="k">${h.id}</span> ${esc(h.kisa)}</span>${h.aktif?`<span class="c num">${b}/${m}</span>`:'<span class="tag">sonra</span>'}</button>`;}).join('')
@@ -4850,7 +4964,7 @@ function akTik(act,id,b){
 }
 
 /* ---------- Görünüm seçimi: Saat görünümü ve Adım adım görünüm ---------- */
-// Platform açılınca iki görünüm yan yana gösterilir; kullanıcı hangisini seçerse oradan ilerler.
+// Menüdeki "Görünüm seç" iki görünümü yan yana gösterir; ana sayfadan da doğrudan seçilir (ana.js).
 // Seçim hatırlanır (iq50-gor); menüdeki A–G ve başka sayfalardan adıma gitme seçili görünüme yönlenir.
 IC.grid='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z';
 IC.steps='M4 5h16v14H4zM4 9h16M8 13h8M8 16h5';
@@ -4928,7 +5042,7 @@ function adimSayfa(){
 }
 // Üst çubukta tek düğme: saatteyken Adım adıma, adım adımdayken Saate geçer; bulunduğun adım korunur.
 function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; const sy=ui.sayfa;
-  if(sy==='gorunum'){ t.hidden=true; return; } t.hidden=false;
+  if(sy==='gorunum'||sy==='ana'){ t.hidden=true; return; } t.hidden=false;
   const hedef=sy==='adim'?'saat':sy==='akis'?'adim':gorTercih();
   t.innerHTML=ic(hedef==='saat'?'clock':'steps')+`<span class="tx">${hedef==='saat'?'Saat görünümüne geç':'Adım adıma geç'}</span>`;
   t.title=hedef==='saat'?'Saat görünümüne geç':'Adım adım görünüme geç'; t.dataset.id=hedef; }
@@ -4948,6 +5062,99 @@ document.addEventListener('keydown',e=>{
   const L=gorSira(), i=L.findIndex(y=>y.z.id===ui.adimId), j=i+(e.key==='ArrowRight'?1:-1);
   if(L[j]){ e.preventDefault(); ui.adimId=L[j].z.id; ui.fx.adim=1; git('adim',null); }
 });
+
+/* ---------- Ana sayfa: bölge maketi ve beş durak ---------- */
+// Açılış ekranı. Ortada izometrik bölge, sağda beş durak. Her durak akıştaki aşamaların (AKS blokları) toplamıdır;
+// maketin ne kadarının dolu çizildiği o durakta biten adımların oranından gelir, kalanı plan olarak soluk durur.
+const ANA=[
+ {id:'1',ad:'Arazi',b:['k','t','o','v']},
+ {id:'2',ad:'İzin',b:['f','y','s','h']},
+ {id:'3',ad:'Altyapı',b:['i','kr']},
+ {id:'4',ad:'Yapım',b:['yp']},
+ {id:'5',ad:'Açılış',b:['sd']}
+];
+const ANA_FILM=5600; // kuruluş filmi (ms); bitince bugünkü duruma geçer
+function anaVeri(){
+  const S12=akAsamalar(), L=gorSira(), x=L[gorSimdi(L)], sb=akBlok(x.z), son=SABLON.adimlar.every(a=>bitti(a.id))&&SABLON.kapilar.every(k=>bitti(k.id));
+  const D=ANA.map(d=>{ const as=d.b.map(id=>S12.find(a=>a.id===id)).filter(Boolean), it=as.flatMap(a=>a.it), ad=as.flatMap(a=>a.adim), bt=ad.filter(a=>bitti(a.id)).length;
+    return Object.assign({as,it,n:ad.length,bt,oran:ad.length?bt/ad.length:0,tam:it.length>0&&it.every(z=>bitti(z.id)),simdi:!son&&d.b.includes(sb)},d); });
+  return {D,x,son,sec:D.find(d=>d.id===ui.anaSec)||D.find(d=>d.simdi)||D[D.length-1]};
+}
+// Arazi düzlemi: u ve v 0-1 arası; ekrana 30 derecelik izometrik izdüşüm.
+const anaP=(u,v)=>[797+(u-v)*617,258+(u+v)*356], anaN=p=>p.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ');
+const ANA_K=[.125,.35,.65,.875];
+// Parseller [sütun, satır, renk, yükseklik]; y = yeşil alan.
+const ANA_PRS=[[0,0,'t',42],[1,0,'y'],[0,1,'m',89],[2,0,'m',60],[1,1,'t',41],[0,2,'s',124],[3,0,'t',70],[2,1,'y'],[1,2,'m',89],[0,3,'t',70],[3,1,'m',60],[2,2,'t',41],[1,3,'s',124],[3,2,'y'],[2,3,'m',89],[3,3,'t',42]];
+function anaBina(cx,cy,r,h,i,cls,d){
+  const w=82, e=47.4, sr=Math.max(1,Math.floor((h-12)/25)), isik=(yz,s,k)=>(i*7+yz*5+s*3+k*11)%5>0;
+  const pen=yz=>Array.from({length:sr*3},(_,q)=>{ const s=Math.floor(q/3), k=q%3; return isik(yz,s,k)?`<rect x="${12+k*23}" y="${-h+9+s*25}" width="14" height="10" class="${(i+s+k+yz)%3?'':'b'}"/>`:''; }).join('');
+  const yuz=(yz,tr)=>`<g transform="${tr}"><g class="an5-yz"><rect x="0" y="${-h}" width="${w}" height="${h}" class="an5-f${yz}"/></g><g class="an5-pn">${pen(yz)}</g></g>`;
+  return `<g class="an5-bn r-${r} ${cls}" data-act="ysec" data-id="4" style="--d:${d}ms;--h:${h}px">
+    <polygon points="${anaN([[cx,cy-e],[cx+w,cy],[cx,cy+e],[cx-w,cy]])}" class="an5-tb"/>
+    ${yuz(1,`translate(${cx-w} ${cy}) skewY(30)`)}${yuz(2,`translate(${cx} ${cy+e}) skewY(-30)`)}
+    <polygon points="${anaN([[cx,cy-h-e],[cx+w,cy-h],[cx,cy-h+e],[cx-w,cy-h]])}" class="an5-ct"/></g>`;
+}
+function anaMaket(V){
+  const o=V.D.map(d=>d.tam?1:d.oran), say=(n,f)=>f>=1?n:Math.floor(n*f+1e-6), bina=ANA_PRS.filter(p=>p[2]!=='y').length;
+  const nP=say(16,o[1]), nB=say(bina,o[3]), nA=say(16,o[4]);
+  const cz=Array.from({length:9},(_,i)=>(i+1)/10).filter(t=>t!==.5).map(t=>{ const a=anaP(t,0),b=anaP(t,1),c=anaP(0,t),d=anaP(1,t); return `<path d="M${a}L${b}M${c}L${d}"/>`; }).join('');
+  let ib=0; const prs=[], ust=[];
+  ANA_PRS.forEach(([a,b,r,h],i)=>{ const u=ANA_K[a], v=ANA_K[b], [cx,cy]=anaP(u,v), k=.083;
+    prs.push(`<polygon points="${anaN([anaP(u-k,v-k),anaP(u+k,v-k),anaP(u+k,v+k),anaP(u-k,v+k)])}" class="an5-pr ${i<nP?'v':''}" data-act="ysec" data-id="2" style="--d:${500+i*70}ms"/>`);
+    if(r==='y'){ ust.push(`<g class="an5-ys ${i<nA?'v':''}" data-act="ysec" data-id="5" style="--d:${3300+i*60}ms">${[[0,-44],[-26,-30],[26,-30],[-52,-15],[0,-15],[52,-15],[26,0]].map(([x,y])=>`<circle cx="${cx+x}" cy="${cy+y}" r="15" class="h"/><circle cx="${cx+x}" cy="${cy+y}" r="4.6"/>`).join('')}</g>`); return; }
+    ust.push(anaBina(cx,cy,r,h,i,(ib<nB?'v ':'')+(ib<nB&&i<nA?'acik':''),1900+ib*130)); ib++; });
+  const yol=[[anaP(.5,0),anaP(.5,1)],[anaP(0,.5),anaP(1,.5)]], sin=[anaP(0,1),anaP(0,0),anaP(1,0),anaP(1,1)];
+  const nok=yol.map(([a,b],y)=>[0,1].map(j=>`<circle r="5" class="an5-nk"><animateMotion dur="${7+y}s" begin="${-j*3.5-y}s" repeatCount="indefinite" path="M${j?a:b}L${j?b:a}"/></circle>`).join('')).join('');
+  return `<svg class="an5-sv" viewBox="160 236 1274 752" aria-hidden="true" style="--o1:${o[0]};--o3:${o[2]}"><defs>
+      ${[['t','#f0935a','#c98658'],['m','#3fa3e0','#2f86c2'],['s','#efb85a','#c79a4c']].map(([k,a,b])=>`<linearGradient id="an5c${k}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="an5y${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}" stop-opacity=".72"/><stop offset="1" stop-color="#0c1d30" stop-opacity=".9"/></linearGradient><linearGradient id="an5z${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}" stop-opacity=".62"/><stop offset="1" stop-color="${b}" stop-opacity=".3"/></linearGradient>`).join('')}
+      <radialGradient id="an5g"><stop offset="0" stop-color="#3fe0c4" stop-opacity=".75"/><stop offset="1" stop-color="#3fe0c4" stop-opacity="0"/></radialGradient></defs>
+    <g class="k1" data-act="ysec" data-id="1"><polygon points="${anaN(sin)}" class="an5-zm"/><g class="an5-iz">${cz}</g><polygon points="${anaN(sin)}" class="an5-sp"/><polygon points="${anaN(sin)}" pathLength="100" class="an5-sn"/></g>
+    <g class="k2">${prs.join('')}</g>
+    <g class="k3" data-act="ysec" data-id="3">${yol.map(([a,b])=>{ const d=`M${a}L${b}`; return `<path d="${d}" class="an5-yp"/><path d="${d}" pathLength="100" class="an5-yh"/><path d="${d}" pathLength="100" class="an5-yl"/>`; }).join('')}<g class="an5-ns ${o[2]>=1?'v':''}">${nok}</g></g>
+    <g class="k4 k5">${ust.join('')}</g></svg>`;
+}
+function anaPanel(V){
+  return V.D.map((d,i)=>{ const on=d.id===V.sec.id, dr=d.tam?'tam':d.simdi?'simdi':d.bt?'kis':'bos';
+    // Tek aşamalı durakta aşama yerine sıradaki adımlar listelenir.
+    const alt=d.as.length>1?d.as.map(a=>{ const s=akDurum(a), b=a.adim.filter(z=>bitti(z.id)).length, h=a.it[akSecili({id:'',it:a.it})]; return [h.id,a.ad,`${b}/${a.adim.length}`,s]; })
+      :(()=>{ const k=d.it.filter(z=>z.a&&!bitti(z.id)); return (k.length?k:d.it.filter(z=>z.a)).slice(0,4).map(z=>[z.id,z.a.ad,z.id,DGRUP[akD(z)]||'kilit']); })();
+    return `<li class="an5-d ${dr} ${on?'on':''}"><button class="an5-db" data-act="ysec" data-id="${d.id}" aria-expanded="${on}"><span class="an5-h" style="--p:${Math.round(d.oran*100)}">${d.tam?ic('check'):''}</span>
+        <span class="an5-dn"><b>${d.ad}</b>${d.simdi?'<small>Şimdi burada</small>':''}</span><em class="num">${d.bt}/${d.n}</em></button>
+      ${on?`<div class="an5-al">${alt.map(([id,ad,n,s])=>`<button data-act="git" data-id="${id}" class="s-${s}"><i></i><span>${esc(ad)}</span><em class="num">${n}</em></button>`).join('')}</div>`:''}</li>`; }).join('');
+}
+function anaMod(){ return ui.anaT0!=null&&Date.now()-ui.anaT0<ANA_FILM?'film':ui.anaM==='plan'?'plan':'bugun'; }
+const anaSade=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function anaFilm(){ clearTimeout(window.__anaT); ui.anaM='bugun'; if(anaSade()){ ui.anaT0=null; return; } ui.anaT0=Date.now(); window.__anaT=setTimeout(()=>{ ui.anaT0=null; anaSinif(); },ANA_FILM); }
+// Sayfa yeniden çizilmeden görünüm sınıfını ve seçili düğmeyi değiştirir (geçiş yumuşak olur).
+function anaSinif(){ const e=document.querySelector('.an5'); if(!e) return; const m=anaMod(); e.classList.remove('film','plan','bugun'); e.classList.add(m);
+  e.querySelectorAll('[data-act="ymod"]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.id==='bugun')===(m==='bugun'))); }
+function anaSayfa(){
+  if(!ui.anaIlk){ ui.anaIlk=true; anaFilm(); }
+  const V=anaVeri(), m=anaMod(), n=isler(ben()).n, ad=SABLON.adimlar.length, bt=SABLON.adimlar.filter(a=>bitti(a.id)).length, kp=SABLON.kapilar.filter(k=>bitti(k.id)).length, z=V.x.z;
+  const sg=(id,t)=>`<button data-act="ymod" data-id="${id}" aria-pressed="${(id==='bugun')===(m==='bugun')}">${t}</button>`;
+  return `<section class="an5 ${m} sec-${V.sec.id}" style="--t0:${ui.anaT0!=null?ui.anaT0-Date.now():0}ms">
+    <div class="an5-yz0" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i class="${i%5?'':'t'}" style="left:${(i*37+11)%100}%;top:${(i*53+7)%100}%;animation-delay:${-(i*7%60)/10}s"></i>`).join('')}</div>
+    <span class="an5-ks a"></span><span class="an5-ks b"></span><span class="an5-ks c"></span><span class="an5-ks d"></span>
+    <header class="an5-b"><h1 data-noc><b>IQ</b>Founder</h1><p>Sanayi bölgesi adım adım kurulur</p></header>
+    <div class="an5-mk">${anaMaket(V)}</div>
+    <aside class="an5-p"><ol>${anaPanel(V)}</ol><footer class="num"><span><b>${bt}/${ad}</b> <span>adım tamam</span></span><span><b>${kp}/${SABLON.kapilar.length}</b> <span>kapı geçildi</span></span></footer></aside>
+    <div class="an5-alt">
+      ${V.son?`<button class="an5-dv" data-act="sayfa" data-id="isletim">${ic('check')}<span><small>Kurulum tamamlandı</small><b>İşletime hazırlık</b></span>${ic('chev')}</button>`:`<button class="an5-dv" data-act="git" data-id="${z.id}">${ic('play')}<span><small>Kaldığınız adım</small><b><span>${z.id}</span> · <span>${esc((z.a||z.k).ad)}</span></b></span>${ic('chev')}</button>`}
+      <button class="an5-bt" data-act="gorsec" data-id="saat">${ic('clock')}<span>Saat görünümü</span></button>
+      <button class="an5-bt" data-act="gorsec" data-id="adim">${ic('steps')}<span>Adım adım</span></button>
+      <button class="an5-bt" data-act="sayfa" data-id="genel">${ic('brief')}<span>Yapılacaklar</span>${n?`<em class="num">${n}</em>`:''}</button>
+      <span class="an5-bs"></span>
+      <div class="an5-sg" role="group" aria-label="Maket">${sg('bugun','Bugün')}${sg('plan','Kurulmuş hâli')}</div>
+      <button class="an5-bt k" data-act="yfilm" title="Kuruluşu izle" aria-label="Kuruluşu izle">${ic('play')}</button>
+    </div></section>`;
+}
+function anaTik(act,id){
+  const e=document.querySelector('.an5'); if(!e) return;
+  if(act==='ymod'){ clearTimeout(window.__anaT); ui.anaT0=null; ui.anaM=id; return anaSinif(); }
+  if(act==='yfilm'){ anaFilm(); e.style.setProperty('--t0','0ms'); e.classList.remove('film','plan','bugun'); void e.offsetWidth; return anaSinif(); }
+  if(act==='ysec'){ ui.anaSec=id; const V=anaVeri(), l=e.querySelector('.an5-p ol'), odak=document.activeElement&&l.contains(document.activeElement);
+    e.className=e.className.replace(/sec-\d/,'sec-'+V.sec.id); l.innerHTML=anaPanel(V); cevir(l); if(odak) l.querySelector(`[data-act="ysec"][data-id="${id}"]`).focus(); }
+}
 
 function katman(){
   let h='';
@@ -4991,14 +5198,14 @@ let toastT;
 function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toastT=setTimeout(()=>{ ui.toast=null; ui.yeni=[]; const e=document.querySelector('.toast'); if(e) e.remove(); },3800); }
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
-  $('#crumb').innerHTML='';
+  $('#crumb').innerHTML=''; $('#app').classList.toggle('ana-on',sy==='ana');
   $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; gorTusu(); $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
-  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','genel','home','Ana sayfa',sy==='genel'||!!hid)+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['akis','gorunum','adim','anim','isletim','dosya','kapilar','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
-  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='gorunum'?gorunumSayfa():sy==='adim'?adimSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','gorunum','adim','anim','isletim','dosya','kapilar','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
+  $('#main').innerHTML=hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='gorunum'?gorunumSayfa():sy==='adim'?adimSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
@@ -5026,6 +5233,7 @@ document.addEventListener('click',e=>{
   if(/^ak(git|sec|gor|ileri|geri|dk|oyna|bas|simdi)$/.test(act)) return void akTik(act,id,b);
   if(act==='akgit'&&ui.sayfa==='adim'){ const h=akHatlar().find(x=>x.id===id), z=h&&h.it[+b.dataset.i]; if(z) return void gorTik('gorgit',z.id); }
   if(/^(gorsec|gorgit|gorhat|hatgit|gorcevir)$/.test(act)) return void gorTik(act,id);
+  if(/^y(sec|mod|film)$/.test(act)) return void anaTik(act,id);
   if(act==='sayfa'){ ui.bagId=null; return git(id,null); }
   if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'&&!ui.sayfa.startsWith('hat-')&&!(ui.sayfa==='kapilar'&&KAPI[id])){ ui.evrak=null; return gorAdimaGit(id); }
@@ -5076,8 +5284,8 @@ if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
 try{ const g=localStorage.getItem('iq50-gor'); if(g==='saat'||g==='adim'){ ui.gor=g; ui.gorSon=g; } }catch(e){}
 const h0a=h0.match(/^adim\/(.+)$/); if(h0a){ ui.adimId=h0a[1]; h0='adim'; }
-if(/^(gorunum|adim|genel|akis|sim|hat-[a-g]|anim|isletim|kapilar|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
-else git('gorunum',null);
+if(/^(ana|gorunum|adim|genel|akis|sim|hat-[a-g]|anim|isletim|kapilar|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+else git('ana',null);
 iqsBasla();
 window.__iq={get S(){return S;},get SABLON(){return SABLON;},ADIM,sakla:()=>sakla(),dsKaydet,M,tutan,degerlendir,ui,MISS,ciz};
 })();
