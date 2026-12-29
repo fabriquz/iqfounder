@@ -72,12 +72,12 @@ function akAdim(x){
     ${acar.length&&st.d!=='tamam'?`<div class="ak-ac"><small>Bitince açılır</small>${acar.map(akRef).join('')}</div>`:''}`;
 }
 function akKart(as,n,top,et){
-  const dr=akDurum(as), sec=akSecili(as), x=as.it[sec], bit=as.it.filter(z=>bitti(z.id)).length;
+  const dr=akDurum(as), sec=akSecili(as), x=as.it[sec], bit=as.adim.filter(a=>bitti(a.id)).length; // sayı yalnız adımı sayar, kapılar ayrı
   const dots=as.it.map((z,i)=>{ const g=DGRUP[akD(z)]||'kilit'; return `<button class="ak-dt s-${g} ${z.k?'kp':''} ${i===sec?'on':''}" data-act="akgit" data-id="${as.id}" data-i="${i}" title="${z.id} · ${esc((z.a||z.k).ad)}">${z.k?ic('gate'):''}<span>${z.id}</span></button>`; }).join('');
   return `<article class="ak-k d-${dr} ${ui.fx.ak===as.id?'fx':''}" id="ak-${as.id}" style="--c:${as.c}">
     <header><span class="ak-ik">${ic(as.ik)}</span><div class="ak-t"><small>${et?esc(et):`Aşama ${n} / ${top}`}</small><h3>${esc(as.ad)}</h3>
       <p class="num">${as.adim.length} adım${as.it.length>as.adim.length?` · ${as.it.length-as.adim.length} kapı`:''}</p></div>
-      <div class="ak-pr"><span class="ak-st s-${dr}">${ic(AKDL[dr][0])}${dr==='devam'?'Şimdi burada':AKDL[dr][1]}</span><span class="ak-bar"><i style="width:${Math.round(bit/as.it.length*100)}%"></i></span><b class="num">${bit}/${as.it.length}</b></div></header>
+      <div class="ak-pr"><span class="ak-st s-${dr}">${ic(AKDL[dr][0])}${dr==='devam'?'Şimdi burada':AKDL[dr][1]}</span><span class="ak-bar"><i style="width:${Math.round(bit/Math.max(1,as.adim.length)*100)}%"></i></span><b class="num">${bit}/${as.adim.length}</b></div></header>
     <div class="ak-ad" ${ui.fx.ak?'data-fx':''}>${akAdim(x)}</div>
     <footer><button class="btn sm" data-act="akgeri" data-id="${as.id}" ${n===1&&sec===0?'disabled':''}>${ic('undo')}${sec===0&&n>1?(et?'Önceki başlık':'Önceki aşama'):'Geri'}</button>
       <span class="ak-say num">${sec+1} / ${as.it.length}</span>
@@ -215,9 +215,9 @@ function akisSayfa(){
   const V=akSaat(), {D,N,OF,bas,simK,ac}=V, pt=(a,r)=>[50+r*Math.cos(a*Math.PI/180),50+r*Math.sin(a*Math.PI/180)];
   let secK=akKbul(V,si,akSecili(H[si])); if(ui.akK!=null&&D[ui.akK]&&D[ui.akK].hi===si&&ui.akis&&ui.akis[H[si].id]===D[ui.akK].zi) secK=ui.akK;
   const ilk=!ui.akIlk; if(ilk){ ui.akIlk=true; secK=0; }
-  const R=44, nod=H.map((h,i)=>{ const a=OF+(bas[i]+V.L[i]/2)*360/N, [x,y]=pt(a,R), d=dh[i], bit=h.it.filter(z=>bitti(z.id)).length;
+  const R=44, nod=H.map((h,i)=>{ const a=OF+(bas[i]+V.L[i]/2)*360/N, [x,y]=pt(a,R), d=dh[i], bit=h.adim.filter(z=>bitti(z.id)).length;
     return `<button class="ak-hn s-${d} ${i===si?'on':''}" data-act="aksec" data-id="${h.id}" style="--c:${h.c};left:${x}%;top:${y}%" aria-label="${h.id} ${esc(h.kisa)}">
-      <span class="ak-hi">${ic(h.ik)}<em>${d==='tamam'?ic('check'):h.id}</em></span><span class="ak-hl"><b>${h.id} · ${esc(h.kisa)}</b><small class="num">${bit}/${h.it.length}${d==='devam'?' · sürüyor':''}</small></span></button>`; }).join('');
+      <span class="ak-hi">${ic(h.ik)}<em>${d==='tamam'?ic('check'):h.id}</em></span><span class="ak-hl"><b>${h.id} · ${esc(h.kisa)}</b><small class="num">${bit}/${h.adim.length}${d==='devam'?' · sürüyor':''}</small></span></button>`; }).join('');
   const dil=H.map((h,i)=>{ const a0=OF+bas[i]*360/N+.6, a1=OF+(bas[i]+V.L[i])*360/N-.6, [x0,y0]=pt(a0,37.6), [x1,y1]=pt(a1,37.6);
     return `<path d="M${x0} ${y0}A37.6 37.6 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}" class="ak-dl" style="stroke:${h.c}"/>`; }).join('');
   const cz=D.map((x,k)=>{ const a=ac(k), g=DGRUP[akD(x.z)]||'kilit', bes=(k+1)%5===0, [x0,y0]=pt(a,bes?31.6:32.6), [x1,y1]=pt(a,36);

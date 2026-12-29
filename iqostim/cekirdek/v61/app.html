@@ -1,6 +1,6 @@
 <title>IQFounder Süreç Motoru</title><!-- v61 -->
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Düzen: üstte web sitesi tarzı başlık + kapı hattı (12 kapı tek ray), solda hatlar, sağda adımlar. Tek tema: açık. */
 :root{
@@ -24,14 +24,16 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* Üst başlık */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;height:60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.logo{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
-.logo b{color:var(--accent);font-weight:700}
-.logo .dots{display:flex;gap:3px;margin-left:2px}
-.logo .dots i{width:6px;height:6px;background:var(--accent-d,var(--accent));border-radius:1px}
-.logo .dots i:nth-child(2){opacity:.7}.logo .dots i:nth-child(3){opacity:.45}.logo .dots i:nth-child(4){opacity:.22}
+/* Logo: giriş ekranı ve sitedeki logonun aynısı. "IQ" turuncu, "Founder" koyu (koyu zeminde beyaz), sonda 4 solan kare. */
+.logo{font-family:'Archivo','Arial Narrow',var(--display);font-weight:800;font-stretch:85%;font-size:24px;line-height:1;letter-spacing:-.01em;display:inline-flex;align-items:center;color:#14201c}
+.logo b{color:#e5711f;font-weight:inherit}
+.logo .dots{display:inline-flex;gap:.12em;margin-left:.2em}
+.logo .dots i{display:block;width:.17em;height:.17em;border-radius:.03em;background:#e5711f}
+.logo .dots i:nth-child(2){opacity:.72}.logo .dots i:nth-child(3){opacity:.46}.logo .dots i:nth-child(4){opacity:.24}
 .crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;min-width:0;flex:1}
 .crumb strong{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crumb span{white-space:nowrap}
+.crumb .btn.geri{max-width:300px;min-width:0;gap:6px}.crumb .btn.geri small{color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .top .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--surface)}
 .btn:hover{border-color:var(--faint)}
@@ -1209,6 +1211,7 @@ main{gap:10px}
 #app.ana-on .top{position:absolute;inset:0 0 auto;background:none;border:0}
 #app.ana-on .top-in{max-width:none;height:auto;padding:34px 44px 0;gap:10px}
 #app.ana-on .top .logo{display:none}
+#app.ana-on .top .crumb{position:absolute;left:66px;top:168px;z-index:3} /* dijital ana ekranda Geri, büyük logonun altında */
 #app.ana-on .top .btn{background:rgba(16,42,70,.72);border-color:rgba(140,185,225,.28);color:#eaf3fb}
 #app.ana-on .top .btn:hover{background:rgba(30,64,100,.9);border-color:rgba(160,205,240,.5)}
 #app.ana-on .top .vtag{background:rgba(255,154,86,.16);color:#ffb27d}
@@ -1220,7 +1223,7 @@ main{gap:10px}
 .an5-ks{position:absolute;width:44px;height:44px;border:solid #b0714c;border-width:0;pointer-events:none}
 .an5-ks.a{left:16px;top:16px;border-width:2px 0 0 2px}.an5-ks.b{right:16px;top:16px;border-width:2px 2px 0 0}.an5-ks.c{left:16px;bottom:16px;border-width:0 0 2px 2px}.an5-ks.d{right:16px;bottom:16px;border-width:0 2px 2px 0}
 .an5-b{position:relative;grid-column:1;justify-self:start;pointer-events:none}
-.an5-b h1{font:800 clamp(34px,3.1vw,54px)/1 'Archivo',var(--display);font-stretch:112%;letter-spacing:-.01em;color:#fff}.an5-b h1 b{color:var(--mv);font-weight:inherit}
+.an5-b h1{font-size:clamp(38px,3.4vw,58px)}
 .an5-b p{margin:9px 0 0;font-size:clamp(16px,1.5vw,24px);color:#9cc4e4}
 .an5-b::after{content:"";display:block;width:112px;height:3px;background:var(--tr);margin-top:14px}
 .an5-mk{grid-column:1;grid-row:2;position:relative;min-height:0;display:grid;place-items:center;margin:-34px 0 6px}
@@ -1303,6 +1306,23 @@ main{gap:10px}
 @media (max-height:780px) and (min-width:861px){.an5-d{padding-bottom:11px}.an5-d:not(:last-child)::before{top:38px}.an5-p{padding:16px 20px 10px;margin-top:36px}.an5-h{width:36px;height:36px}.an5-d:not(:last-child)::before{left:16.5px}.an5-al{margin-top:3px}.an5-al button{padding:3px 8px;font-size:13px}}
 @media (max-width:1180px){.an5{padding:36px 40px 34px}.an5-alt{flex-wrap:wrap}}
 @media (max-width:860px){.an5{display:flex;flex-direction:column;gap:18px;padding:84px 24px 110px}.an5-mk{margin:0}.an5-p{align-self:stretch;margin:0}.an5-sv{height:auto}.an5-bs{display:none}.an5-dv{max-width:100%;flex-basis:100%}#app.ana-on .top-in{padding:28px 24px 0}}
+/* A–G başlıkları (Saat görünümüyle aynı): yedi satır, harf ve başlık rengi */
+.an5-p ol .an5-d{padding-bottom:12px}.an5-p ol .an5-d:not(:last-child)::before{top:38px;left:16.5px}
+.an5-p .an5-h{width:36px;height:36px;background:radial-gradient(closest-side,#12304f 84%,transparent 86%),conic-gradient(var(--hc,var(--tr)) calc(var(--p)*1%),rgba(150,190,225,.42) 0)}
+.an5-h>i{font-style:normal;font-weight:700;font-size:14px;line-height:1;color:#dcebf8}
+.an5-d.tam .an5-h{background:var(--hc,var(--tr));box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.an5-d.simdi .an5-h::after{display:none}.an5-d.simdi .an5-h>i{color:#ffb27d}
+.an5-p .an5-dn b{font-size:clamp(17px,1.35vw,20px)}
+.an5-al{margin-left:44px}.an5-al svg.i{width:13px;height:13px;flex:none;color:#9cc4e4}.an5-al .kp.s-tamam svg.i{color:var(--tr)}
+.an5-mk{position:relative}
+.an5-kt{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(8,24,46,.8);border:1px solid rgba(140,185,225,.28);color:#c3d8ea;font-size:13px;white-space:nowrap;pointer-events:none}.an5-kt b{color:#fff;font-weight:600}
+.an5.film .an5-kt{animation:an5gr .5s ease calc(4800ms + var(--t0)) both}
+/* Makette açık adım: Saat görünümündeki kartın aynısı */
+.an5-kk{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.an5-kk .ak-k{flex:1 1 auto;min-height:0;overflow:hidden;background:rgba(5,20,42,.5);border-color:rgba(140,185,225,.24);box-shadow:none;padding:14px 16px 12px}
+.an5-kk .ak-k>header,.an5-kk .ak-k>footer{flex:none}
+.an5-kk .ak-k .ak-ad{flex:0 1 auto;min-height:150px;overflow:auto}
+.an5-kk .ak-k .ak-ls{flex:1 1 0;min-height:90px;max-height:none;overflow:auto}
 /* Makette açık adım */
 .an5.adimda{grid-template-columns:minmax(0,1fr) clamp(390px,38vw,600px)}
 .an5.adimda .an5-p{display:flex;flex-direction:column;gap:12px;padding:16px 18px;max-height:calc(100vh - 176px);min-height:0}
@@ -1322,7 +1342,7 @@ main{gap:10px}
   --kart:#10294a;--gri:rgba(120,170,220,.12);--z-tr:rgba(255,154,86,.12);--z-ok:rgba(60,200,130,.13);--k-tr:rgba(255,154,86,.38);--k-ok:rgba(60,200,130,.4);--y-sari:#ffcf6b;--y-kir:#ff8f84;--y-tr:#ffc79e;--y-gri:#b9d0e4;--cizgi:rgba(140,185,225,.3);--shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.22)}
 .dj body{background:radial-gradient(circle,rgba(150,190,230,.1) 1px,transparent 1.4px) 0 0/44px 44px,radial-gradient(70vw 60vh at 40% 55%,rgba(67,67,76,.75),transparent 75%),linear-gradient(160deg,#04132a,#07203f 45%,#020b1c);background-attachment:fixed;color:var(--ink)}
 .dj .top{background:rgba(5,20,42,.92);border-color:var(--line)}
-.dj .logo{color:#4db5f5}.dj .logo b{color:#fff}.dj .top .logo{font:800 20px/1 'Archivo',var(--display);font-stretch:112%}.dj .logo .dots{display:none}
+.dj .logo{color:#fff}
 .dj .btn{background:rgba(24,58,96,.8);border-color:rgba(140,185,225,.28);color:#eaf3fb}.dj .btn:hover{background:rgba(38,78,122,.95);border-color:rgba(160,205,240,.5)}
 .dj .btn.pri,.dj .btn.pri:hover{background:#ff9a56;border-color:#ff9a56;color:#1d1109}.dj .btn.pri:hover{background:#ffab72}
 .dj .toast{background:rgba(24,62,104,.96);border:1px solid var(--line)}
@@ -1336,7 +1356,7 @@ main{gap:10px}
 
 <div id="app" lang="tr">
   <header class="top"><div class="top-in">
-    <div class="logo" data-act="ev" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
+    <div class="logo" data-act="ev" style="cursor:pointer" aria-label="IQFounder"><span><b>IQ</b>Founder</span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
     <div class="gr-sw" id="btn-gor" role="group" aria-label="Görünüm"></div>
     <span class="sp"></span>
@@ -1967,7 +1987,7 @@ let toastT;
 function toast(m){ clearTimeout(toastT); ui.toast=m; ui.fx.toast=1; ciz(); toastT=setTimeout(()=>{ ui.toast=null; ui.yeni=[]; const e=document.querySelector('.toast'); if(e) e.remove(); },3800); }
 function ciz(){
   const sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, u=ben();
-  $('#crumb').innerHTML=''; $('#app').classList.toggle('ana-on',sy==='ana'); document.documentElement.classList.toggle('dj',gorDj());
+  geriTusu(); $('#app').classList.toggle('ana-on',sy==='ana'); document.documentElement.classList.toggle('dj',gorDj());
   $('#btn-asistan').innerHTML=ic('chat')+'<span class="tx">Asistan</span>'; gorTusu(); $('#btn-menu').innerHTML=ic('menu')+'<span class="tx">Menü</span>';
   $('#btn-dil').textContent=ui.dil.toUpperCase(); $('#app').lang=ui.dil;
   $('#who').innerHTML=avatar(u,34,true); $('#who').title=kimAd(u);
@@ -1985,11 +2005,43 @@ function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) 
 // Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,
 // yoksa görünüm düğmesine basınca sayfa önceki görünüme geri dönerdi.
 let hYaz='',hEski='';
-function adresYaz(){ const hs=ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa; try{ const su=decodeURIComponent(location.hash.slice(1)); if(su!==hs){ hEski=su; hYaz=hs; history.replaceState(null,'','#'+hs); } else hYaz=hs; }catch(e){} }
+// Geçmiş: her sayfa ve adım açılışı tarayıcı geçmişine yazılır. Tarayıcının Geri tuşu ve üst çubuktaki "Geri" düğmesi
+// bir önceki yere (sayfa, açık adım, saatte açık kart) döner; önceden Geri tuşu platformdan çıkarıyordu.
+// Adımdan adıma (kartta İleri/Geri) geçiş yeni kayıt açmaz, yerinde güncellenir.
+const SAYAD={ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',riskler:'Risk kaydı',anim:'Canlı akış',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı'};
+let gYol=[], gSon=null, gDon=false;
+const yerH=()=>ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa;
+const yerSimdi=()=>({h:yerH(),akSec:ui.akSec||null,akI:ui.akSec&&ui.akis?ui.akis[ui.akSec]:null});
+function yerAd(y){
+  const m=y.h.match(/^adim\/(.+)$/), z=id=>{ const x=gorSira().find(q=>q.z.id===id); return x?`${x.z.id} · ${(x.z.a||x.z.k).ad}`:id; };
+  if(m) return z(m[1]);
+  if(y.h==='akis'&&y.akSec){ const H=akHatlar().find(q=>q.id===y.akSec), x=H&&H.it[y.akI!=null?y.akI:akSecili(H)]; if(x) return z(x.id); }
+  return SAYAD[y.h]||(/^hat-/.test(y.h)?'Başlık '+y.h.slice(4).toUpperCase():y.h);
+}
+function geriTusu(){ const c=$('#crumb'); if(!c) return; const y=gYol[gYol.length-1];
+  c.innerHTML=y?`<button class="btn geri" data-act="geri" title="Geri: ${esc(yerAd(y))}">${ic('undo')}<span class="tx">Geri</span><small>${esc(yerAd(y))}</small></button>`:''; }
+function yereGit(y){
+  gDon=true;
+  try{ if(y.akSec){ ui.akSec=y.akSec; ui.akis=ui.akis||{}; if(y.akI!=null) ui.akis[y.akSec]=y.akI; ui.akK=null; }
+    const m=y.h.match(/^adim\/(.+)$/); if(m) gorAdimaGit(m[1]); else { if(y.h==='ana') ui.anaAd=null; git(y.h,null); } }
+  finally{ gDon=false; }
+  gSon=yerSimdi(); geriTusu();
+}
+function geriGit(){ const n=gYol.length; if(!n) return; try{ history.back(); }catch(e){}
+  // Geçmiş kullanılamıyorsa (ör. çerçeve içinde) uygulama kendi döner.
+  setTimeout(()=>{ if(gYol.length===n){ const y=gYol.pop(); yereGit(y); try{ history.replaceState({iq:1},'','#'+yerH()); }catch(e){} } },350); }
+function adresYaz(){ const hs=yerH(); try{ const su=decodeURIComponent(location.hash.slice(1));
+    if(su!==hs){ hEski=su; hYaz=hs; const yeni=!gDon&&gSon&&gSon.h!==hs&&!(/^adim\//.test(gSon.h)&&/^adim\//.test(hs));
+      if(yeni){ gYol.push(gSon); if(gYol.length>60) gYol.shift(); history.pushState({iq:1},'','#'+hs); } else history.replaceState({iq:1},'','#'+hs); }
+    else hYaz=hs; }catch(e){}
+  if(!gDon) gSon=yerSimdi(); geriTusu(); }
+window.addEventListener('popstate',()=>{ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(e){} const y=gYol[gYol.length-1];
+  if(y&&y.h===h){ gYol.pop(); yereGit(y); } });
 function git(sayfa,acik,kaydir){
   if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
   const yeniSayfa=sayfa!==ui.sayfa;
+  if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
   ui.sayfa=sayfa; ui.sheet=null; if(acik!==undefined) ui.acik=acik;
   if(sayfa==='akis') gorSakla('saat'); else if(sayfa==='ana') gorSakla('dijital');
   adresYaz();
@@ -2003,8 +2055,14 @@ document.addEventListener('click',e=>{
   const act=b.dataset.act, id=b.dataset.id, t=bugun();
   if(act.startsWith('an')&&anOlay(act,id)) return;
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
-  if(act==='akgit'&&ui.sayfa==='ana'){ const h=akHatlar().find(x=>x.id===id), z=h&&h.it[+b.dataset.i]; if(z) return void anaTik('yadim',z.id); }
+  if(/^ak(git|ileri|geri)$/.test(act)&&ui.sayfa==='ana'){ // dijitalde Saat kartı: aynı sıra, maketin yanında kalır
+    const L=akHatlar(), j=L.findIndex(x=>x.id===id), as=L[j]; if(!as) return; const s=akSecili(as); let z=null;
+    if(act==='akgit') z=as.it[+b.dataset.i];
+    else if(act==='akileri') z=s<as.it.length-1?as.it[s+1]:L[j+1]&&L[j+1].it[0];
+    else z=s>0?as.it[s-1]:L[j-1]&&L[j-1].it[L[j-1].it.length-1];
+    if(z) return void anaTik('yadim',z.id); return; }
   if(/^ak(git|sec|gor|ileri|geri|dk|oyna|bas|simdi)$/.test(act)) return void akTik(act,id,b);
+  if(act==='geri') return void geriGit();
   if(act==='gorcevir') return void gorCevir(id);
   if(act==='hatgit') return void gorHataGit(id);
   if(/^y(sec|mod|film|adim)$/.test(act)) return void anaTik(act,id);
