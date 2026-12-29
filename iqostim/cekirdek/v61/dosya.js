@@ -83,14 +83,14 @@ document.head.insertAdjacentHTML('beforeend',`<style id="ds-css">${DS_CSS}
 .ds-g .ds-kagitlar{zoom:.78;align-items:flex-start}
 .ds-yan{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px}
 .ds-yan section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px}
-.ds-yan h4{margin:4px 8px 6px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.ds-yan h4{margin:4px 8px 6px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
 .ds-yan button.r{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:8px;font-size:13px}
 .ds-yan button.r:hover{background:var(--sunk)}
 .ds-yan button.r .k{font-family:var(--display);font-weight:700;width:18px}
 .ds-yan button.r .c{margin-left:auto;font-size:12px;color:var(--muted)}
 .ds-yan .ar{padding:6px 8px;font-size:12.5px;color:var(--muted)}
 .ds-yan .ar b{display:block;color:var(--ink);font-size:13px}
-.ds-yan .ar code{font-family:var(--mono);font-size:11px}
+.ds-yan .ar code{font-family:var(--mono);font-size:12px}
 .ds-gor{display:flex;flex-direction:column;gap:6px;max-height:72vh;overflow:auto;background:#fff;padding:8px;border-radius:8px}
 .ds-gor .ds-bimg img{max-width:100%;max-height:none;border:1px solid var(--line)}.ds-gor .ds-bimg img+img{margin-top:8px}.ds-gor small{color:var(--muted);font-size:12px;word-break:break-all}
 .ds-kilit{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;max-width:860px}
