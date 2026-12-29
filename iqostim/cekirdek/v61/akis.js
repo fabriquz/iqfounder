@@ -68,7 +68,7 @@ function akAdim(x){
     <div class="ak-g"><div><small>${ic('user')}Sorumlu</small><span class="av2">${avatar(sor,16)}${esc(a.birim)}</span></div><div><small>${ic(kurumIk(a.muhatap))}Muhatap</small><span>${esc(a.muhatap)}</span></div>
     <div><small>${ic('out')}Üretir</small><span>${esc(MOTOR.ART[a.cikti]||a.cikti)}</span></div><div><small>${ic('book')}Dayanak</small><span>${esc(a.dayanak)} ${akTey(a)}</span></div></div>
     ${a.belgeler.length?`<div class="ak-bls"><div class="ak-bh">${ic('file')}Belgeler <em class="num">${yk}/${a.belgeler.length}</em></div>${bel}</div>`:''}
-    <div class="ak-is">${btn}</div>
+    <div class="ak-is">${btn}</div>${akEk(a)}
     ${acar.length&&st.d!=='tamam'?`<div class="ak-ac"><small>Bitince açılır</small>${acar.map(akRef).join('')}</div>`:''}`;
 }
 function akKart(as,n,top,et){
@@ -170,7 +170,7 @@ function akSaat(){
   // 60 dakika = 60 adım. Kapılar dakika değil, iki dakika arasında işarettir. A1 tam tepede (saat 12).
   const H=akHatlar(), D=[], K=[]; H.forEach((h,hi)=>h.it.forEach((z,zi)=>{ if(z.a) D.push({h,hi,zi,z}); else K.push({h,hi,zi,z,k:D.length-1}); }));
   const N=D.length, OF=-90-.5*360/N, bas={}, L={}; D.forEach((x,k)=>{ if(bas[x.hi]===undefined) bas[x.hi]=k; L[x.hi]=(L[x.hi]||0)+1; });
-  let simK=D.findIndex(x=>['devam','onayda'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>!bitti(x.z.id));
+  let simK=D.findIndex(x=>['devam','onayda'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>['acik','hazir','onay_bekliyor'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>!bitti(x.z.id)); // dijitaldeki gorSimdi ile aynı sıra: önce süren, sonra açık iş
   return {H,D,K,N,OF,bas,L,simK,ac:k=>OF+(k+.5)*360/N};
 }
 const akYelA=(V,k)=>V.ac(k)+90, akAkrA=(V,k)=>{ const hi=V.D[k].hi; return V.OF+(V.bas[hi]+V.L[hi]/2)*360/V.N+90; };
@@ -254,7 +254,9 @@ function akTik(act,id,b){
   if(act==='akdk'){ akDur(); akSaatGit(+id); return true; }
   if(act==='akoyna'){ if(ui.akOyn) akDur(); else { const V=akSaat(), k=ui.akK!=null?ui.akK:0; akOyna(k>=V.N-1?0:k+1,V.N-1); } return true; }
   if(act==='akbas'){ const V=akSaat(); akOyna(0,V.simK>=0?V.simK:V.N-1); return true; }
-  if(act==='aksimdi'){ akDur(); const V=akSaat(); if(V.simK>=0) akSaatGit(V.simK); return true; }
+  if(act==='aksimdi'){ akDur(); const V=akSaat(), L=gorSira(), x=L[gorSimdi(L)], k=x?V.D.findIndex(y=>y.z.id===x.z.id):-1;
+    // Sıradaki iş bir kapıysa (kapılar dakika çizgisinde değil) kapının kartı açılır; adımsa yelkovan oraya döner.
+    if(k>=0) akSaatGit(k); else if(x) gorAdimaGit(x.z.id); else if(V.simK>=0) akSaatGit(V.simK); return true; }
   akDur();
   if(act==='akgor'){ ui.akGor=Math.max(0,+id); return ciz(),true; }
   const L=akHatlar(), j=L.findIndex(x=>x.id===id); if(j<0) return true;
@@ -264,3 +266,12 @@ function akTik(act,id,b){
   else if(act==='akgeri'){ if(s>0) ui.akis[as.id]=s-1; else if(L[j-1]){ hedef=L[j-1].id; ui.akis[hedef]=L[j-1].it.length-1; } }
   ui.akSec=hedef; ui.akK=null; ui.fx.ak=hedef; ciz(); return true;
 }
+
+// Adımın özel işi (eski liste sayfasındaki satırdan): muvafakat/parseller, işletim modülleri, G6 devir, 3B konsept.
+// Bunlar olmadan B7 ve G6 gibi adımlar kartın içinden tamamlanamıyordu.
+function akEk(a){ const st=S.adim[a.id]; let h='';
+  if(a.ozel==='vaat'){ const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
+    h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">${n<12?(DEVLET()?'Muvafakatleri kaydet':'Satış vaatlerini kaydet'):'Parseller'}</button></div>`; }
+  h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
+  if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
+  return h?`<div class="ak-ek">${h}</div>`:''; }

@@ -1059,8 +1059,8 @@ main{gap:10px}
 .ak-ad.dg{animation:akdg .3s ease both}@keyframes akdg{from{opacity:.3;transform:translateY(5px)}}
 .ak-sb .btn svg{width:14px;height:14px}
 .ak-lj{display:flex;gap:12px;margin-left:8px;font-size:12px;color:var(--mut)}.ak-lj>span{display:flex;align-items:center;gap:5px}
-.ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
-.ak-kure{width:100%;height:100%;display:block;overflow:visible}
+.ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
+.ak-kure{width:100%;height:100%;display:block;overflow:visible;pointer-events:none} /* kürenin köşeleri saatin dakika çizgilerini örtmesin */
 .ak-kt1{font-size:16px;font-weight:700;fill:#14201c}
 .ak-kure .ak-kt.tas{opacity:.5}.ak-kure .ak-kt.gel{opacity:.92}
 .ak-hn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:inherit;z-index:1}
@@ -1189,7 +1189,20 @@ main{gap:10px}
 .ak-sg .ak-k .ak-ad{flex:0 1 auto;min-height:160px;overflow:auto}
 .ak-sg .ak-k .ak-ls{flex:1 1 0;min-height:96px;max-height:none;overflow:auto}
 /* Üst çubukta görünüm düğmesi */
-.top .gr-tb{gap:7px;font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent-ink);background:var(--accent-soft)}.top .gr-tb:hover{background:color-mix(in srgb,var(--accent) 16%,var(--kart,#fff))}.top .gr-tb[hidden]{display:none}
+/* Görünüm anahtarı: üst çubuğun ortasında iki seçenek, seçili olan turuncu dolu */
+.top-in{position:relative}
+.gr-sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:0;padding:3px;border-radius:999px;background:var(--sunk,#edf2ef);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 2px 10px rgba(20,32,28,.08);z-index:2}
+.gr-sw[hidden]{display:none}
+.gr-sw button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;height:34px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.gr-sw button svg{width:17px;height:17px}
+.gr-sw button:hover{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.gr-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gr-sw button.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+.dj .gr-sw,#app.ana-on .gr-sw{background:rgba(10,32,60,.85);border-color:rgba(255,154,86,.45);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.dj .gr-sw button{color:#a9c4dc}.dj .gr-sw button:hover{color:#fff;background:rgba(255,154,86,.14)}
+.dj .gr-sw button.on{background:#ff9a56;color:#1d1109}
+#app.ana-on .gr-sw{top:34px;transform:translateX(-50%)}
+@media (max-width:1100px){.gr-sw,#app.ana-on .gr-sw{position:static;transform:none;flex:none}}
 /* ---------- Ana sayfa: koyu maket ekranı ---------- */
 #app.ana-on{background:#04132a}
 #app.ana-on .shell{max-width:none;padding:0;display:block}
@@ -1325,8 +1338,9 @@ main{gap:10px}
   <header class="top"><div class="top-in">
     <div class="logo" data-act="ev" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
+    <div class="gr-sw" id="btn-gor" role="group" aria-label="Görünüm"></div>
     <span class="sp"></span>
-    <span class="vtag" title="Platform sürümü">V101</span><button class="btn gr-tb" data-act="gorcevir" id="btn-gor"></button><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
+    <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
@@ -1968,7 +1982,10 @@ function ciz(){
   init3d(); anSonCiz(); dsSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
-function adresYaz(){ const hs=ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa; try{ if(decodeURIComponent(location.hash.slice(1))!==hs) history.replaceState(null,'','#'+hs); }catch(e){} }
+// Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,
+// yoksa görünüm düğmesine basınca sayfa önceki görünüme geri dönerdi.
+let hYaz='',hEski='';
+function adresYaz(){ const hs=ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa; try{ const su=decodeURIComponent(location.hash.slice(1)); if(su!==hs){ hEski=su; hYaz=hs; history.replaceState(null,'','#'+hs); } else hYaz=hs; }catch(e){} }
 function git(sayfa,acik,kaydir){
   if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
@@ -2036,7 +2053,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
-window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(m) return void gorAdimaGit(m[1]); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(m) return void gorAdimaGit(m[1]); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}

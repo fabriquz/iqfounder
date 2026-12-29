@@ -1059,8 +1059,8 @@ main{gap:10px}
 .ak-ad.dg{animation:akdg .3s ease both}@keyframes akdg{from{opacity:.3;transform:translateY(5px)}}
 .ak-sb .btn svg{width:14px;height:14px}
 .ak-lj{display:flex;gap:12px;margin-left:8px;font-size:12px;color:var(--mut)}.ak-lj>span{display:flex;align-items:center;gap:5px}
-.ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
-.ak-kure{width:100%;height:100%;display:block;overflow:visible}
+.ak-yuv{position:absolute;left:19%;top:19%;width:62%;height:62%;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(20,32,28,.3))}
+.ak-kure{width:100%;height:100%;display:block;overflow:visible;pointer-events:none} /* kürenin köşeleri saatin dakika çizgilerini örtmesin */
 .ak-kt1{font-size:16px;font-weight:700;fill:#14201c}
 .ak-kure .ak-kt.tas{opacity:.5}.ak-kure .ak-kt.gel{opacity:.92}
 .ak-hn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font:inherit;z-index:1}
@@ -1189,7 +1189,20 @@ main{gap:10px}
 .ak-sg .ak-k .ak-ad{flex:0 1 auto;min-height:160px;overflow:auto}
 .ak-sg .ak-k .ak-ls{flex:1 1 0;min-height:96px;max-height:none;overflow:auto}
 /* Üst çubukta görünüm düğmesi */
-.top .gr-tb{gap:7px;font-weight:600;border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent-ink);background:var(--accent-soft)}.top .gr-tb:hover{background:color-mix(in srgb,var(--accent) 16%,var(--kart,#fff))}.top .gr-tb[hidden]{display:none}
+/* Görünüm anahtarı: üst çubuğun ortasında iki seçenek, seçili olan turuncu dolu */
+.top-in{position:relative}
+.gr-sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:0;padding:3px;border-radius:999px;background:var(--sunk,#edf2ef);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 2px 10px rgba(20,32,28,.08);z-index:2}
+.gr-sw[hidden]{display:none}
+.gr-sw button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;height:34px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.gr-sw button svg{width:17px;height:17px}
+.gr-sw button:hover{color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.gr-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gr-sw button.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+.dj .gr-sw,#app.ana-on .gr-sw{background:rgba(10,32,60,.85);border-color:rgba(255,154,86,.45);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.dj .gr-sw button{color:#a9c4dc}.dj .gr-sw button:hover{color:#fff;background:rgba(255,154,86,.14)}
+.dj .gr-sw button.on{background:#ff9a56;color:#1d1109}
+#app.ana-on .gr-sw{top:34px;transform:translateX(-50%)}
+@media (max-width:1100px){.gr-sw,#app.ana-on .gr-sw{position:static;transform:none;flex:none}}
 /* ---------- Ana sayfa: koyu maket ekranı ---------- */
 #app.ana-on{background:#04132a}
 #app.ana-on .shell{max-width:none;padding:0;display:block}
@@ -1325,8 +1338,9 @@ main{gap:10px}
   <header class="top"><div class="top-in">
     <div class="logo" data-act="ev" style="cursor:pointer"><span>IQ<b>Founder</b></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
     <div class="crumb" id="crumb"></div>
+    <div class="gr-sw" id="btn-gor" role="group" aria-label="Görünüm"></div>
     <span class="sp"></span>
-    <span class="vtag" title="Platform sürümü">V101</span><button class="btn gr-tb" data-act="gorcevir" id="btn-gor"></button><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
+    <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="menu" id="btn-menu" aria-label="Menü"></button><button class="btn" data-act="asistan" id="btn-asistan"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
@@ -4617,9 +4631,16 @@ function iqsDevirSatir(a){
   const st=S.adim[a.id], n=S.devirParsel, yaz=st.d==='devam'||st.d==='acik';
   return `<div class="timer ${Number.isInteger(n)?'ok':''}">${ic('map')}<span>Devredilen parsel sayısı</span><span style="flex:1"></span>${yaz?`<input class="iqs-n num" type="number" min="0" step="1" data-iqp value="${Number.isInteger(n)?n:''}" placeholder="G2 envanteri" aria-label="Devredilen parsel sayısı">`:`<b class="num">${Number.isInteger(n)?n:'—'}</b>`}</div>`;
 }
+// Yazarken kaydedilir ve "Onaya gönder" hemen açılır; sayfa yalnız kutudan çıkınca, olay bitince yeniden çizilir.
+// (Önce change içinde hemen çiziliyordu: kutudan çıkarken basılan düğme kayboluyor, ilk tıklama boşa gidiyordu.)
+const iqsParsel=v=>{ v=v.trim(); const n=v===''?null:Number(v); return n===null||(Number.isInteger(n)&&n>=0)?{n}:null; };
+document.addEventListener('input',e=>{ const t=e.target; if(!t.matches||!t.matches('[data-iqp]')) return;
+  const r=iqsParsel(t.value); if(!r) return; S.devirParsel=r.n; sakla();
+  document.querySelectorAll('[data-act="gonder"]').forEach(b=>{ const m=eksik(b.dataset.id), not=b.nextElementSibling; b.disabled=m.length>0;
+    if(not&&/^(ak-not|why)$/.test(not.className)) not.textContent=m.length?'Eksik: '+m.join(', '):''; }); });
 document.addEventListener('change',e=>{ const t=e.target; if(!t.matches||!t.matches('[data-iqp]')) return;
-  const v=t.value.trim(), n=v===''?null:Number(v); if(n!==null&&!(Number.isInteger(n)&&n>=0)) return toast('Parsel sayısı tam sayı olmalı.');
-  S.devirParsel=n; sakla(); ciz(); });
+  const r=iqsParsel(t.value); if(!r) return toast('Parsel sayısı tam sayı olmalı.');
+  S.devirParsel=r.n; sakla(); setTimeout(ciz,0); });
 Object.assign(DIL,{
 'IQState bağlantısı':['IQState bilan bog‘lanish','Связь с IQState','IQState connection'],
 "Kuruluşun aşamaları IQState'e gider. Ad, kişi, belge ve tutar gitmez.":['Tashkil etish bosqichlari IQState’ga yuboriladi. Ism, shaxs, hujjat va summa yuborilmaydi.','Этапы создания передаются в IQState. Имена, лица, документы и суммы не передаются.','Founding stages go to IQState. Names, people, documents and amounts are not sent.'],
@@ -4714,7 +4735,7 @@ function akAdim(x){
     <div class="ak-g"><div><small>${ic('user')}Sorumlu</small><span class="av2">${avatar(sor,16)}${esc(a.birim)}</span></div><div><small>${ic(kurumIk(a.muhatap))}Muhatap</small><span>${esc(a.muhatap)}</span></div>
     <div><small>${ic('out')}Üretir</small><span>${esc(MOTOR.ART[a.cikti]||a.cikti)}</span></div><div><small>${ic('book')}Dayanak</small><span>${esc(a.dayanak)} ${akTey(a)}</span></div></div>
     ${a.belgeler.length?`<div class="ak-bls"><div class="ak-bh">${ic('file')}Belgeler <em class="num">${yk}/${a.belgeler.length}</em></div>${bel}</div>`:''}
-    <div class="ak-is">${btn}</div>
+    <div class="ak-is">${btn}</div>${akEk(a)}
     ${acar.length&&st.d!=='tamam'?`<div class="ak-ac"><small>Bitince açılır</small>${acar.map(akRef).join('')}</div>`:''}`;
 }
 function akKart(as,n,top,et){
@@ -4816,7 +4837,7 @@ function akSaat(){
   // 60 dakika = 60 adım. Kapılar dakika değil, iki dakika arasında işarettir. A1 tam tepede (saat 12).
   const H=akHatlar(), D=[], K=[]; H.forEach((h,hi)=>h.it.forEach((z,zi)=>{ if(z.a) D.push({h,hi,zi,z}); else K.push({h,hi,zi,z,k:D.length-1}); }));
   const N=D.length, OF=-90-.5*360/N, bas={}, L={}; D.forEach((x,k)=>{ if(bas[x.hi]===undefined) bas[x.hi]=k; L[x.hi]=(L[x.hi]||0)+1; });
-  let simK=D.findIndex(x=>['devam','onayda'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>!bitti(x.z.id));
+  let simK=D.findIndex(x=>['devam','onayda'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>['acik','hazir','onay_bekliyor'].includes(akD(x.z))); if(simK<0) simK=D.findIndex(x=>!bitti(x.z.id)); // dijitaldeki gorSimdi ile aynı sıra: önce süren, sonra açık iş
   return {H,D,K,N,OF,bas,L,simK,ac:k=>OF+(k+.5)*360/N};
 }
 const akYelA=(V,k)=>V.ac(k)+90, akAkrA=(V,k)=>{ const hi=V.D[k].hi; return V.OF+(V.bas[hi]+V.L[hi]/2)*360/V.N+90; };
@@ -4900,7 +4921,9 @@ function akTik(act,id,b){
   if(act==='akdk'){ akDur(); akSaatGit(+id); return true; }
   if(act==='akoyna'){ if(ui.akOyn) akDur(); else { const V=akSaat(), k=ui.akK!=null?ui.akK:0; akOyna(k>=V.N-1?0:k+1,V.N-1); } return true; }
   if(act==='akbas'){ const V=akSaat(); akOyna(0,V.simK>=0?V.simK:V.N-1); return true; }
-  if(act==='aksimdi'){ akDur(); const V=akSaat(); if(V.simK>=0) akSaatGit(V.simK); return true; }
+  if(act==='aksimdi'){ akDur(); const V=akSaat(), L=gorSira(), x=L[gorSimdi(L)], k=x?V.D.findIndex(y=>y.z.id===x.z.id):-1;
+    // Sıradaki iş bir kapıysa (kapılar dakika çizgisinde değil) kapının kartı açılır; adımsa yelkovan oraya döner.
+    if(k>=0) akSaatGit(k); else if(x) gorAdimaGit(x.z.id); else if(V.simK>=0) akSaatGit(V.simK); return true; }
   akDur();
   if(act==='akgor'){ ui.akGor=Math.max(0,+id); return ciz(),true; }
   const L=akHatlar(), j=L.findIndex(x=>x.id===id); if(j<0) return true;
@@ -4910,6 +4933,15 @@ function akTik(act,id,b){
   else if(act==='akgeri'){ if(s>0) ui.akis[as.id]=s-1; else if(L[j-1]){ hedef=L[j-1].id; ui.akis[hedef]=L[j-1].it.length-1; } }
   ui.akSec=hedef; ui.akK=null; ui.fx.ak=hedef; ciz(); return true;
 }
+
+// Adımın özel işi (eski liste sayfasındaki satırdan): muvafakat/parseller, işletim modülleri, G6 devir, 3B konsept.
+// Bunlar olmadan B7 ve G6 gibi adımlar kartın içinden tamamlanamıyordu.
+function akEk(a){ const st=S.adim[a.id]; let h='';
+  if(a.ozel==='vaat'){ const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
+    h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">${n<12?(DEVLET()?'Muvafakatleri kaydet':'Satış vaatlerini kaydet'):'Parseller'}</button></div>`; }
+  h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
+  if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
+  return h?`<div class="ak-ek">${h}</div>`:''; }
 
 /* ---------- İki görünüm: Dijital (maket, ana.js) ve Saat (akis.js) ---------- */
 // Üst çubuktaki tek düğme ikisi arasında geçirir. Seçili görünüm (ui.gor) bütün sayfaların tasarımını belirler:
@@ -4926,11 +4958,13 @@ function gorAdimaGit(id){
   ui.akis=ui.akis||{}; ui.akis[x.h.id]=x.zi; ui.akSec=x.h.id; ui.akK=null; ui.akIlk=true; ui.fx.ak=x.h.id; git('akis',null);
 }
 function gorHataGit(hid){ const L=gorSira().filter(x=>x.h.id===hid), x=L.find(y=>['devam','onayda','acik','hazir','onay_bekliyor'].includes(akD(y.z)))||L.find(y=>!bitti(y.z.id))||L[0]; if(x) gorAdimaGit(x.z.id); }
-// Dijitalde "Saat görünümüne geç", saatte "Dijital görünüme geç".
-function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; t.hidden=!izinli('ana',ben()); const dj=gorDj(), ad=dj?'Saat görünümüne geç':'Dijital görünüme geç';
-  t.innerHTML=ic(dj?'clock':'cube')+`<span class="tx">${ad}</span>`; t.title=ad; t.dataset.id=dj?'saat':'dijital'; }
+// Üst çubuğun ortasındaki anahtar: "Dijital görünüm | Saat görünümü"; seçili olan turuncu.
+function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; t.hidden=!izinli('ana',ben()); const dj=gorDj();
+  t.innerHTML=[['dijital','cube','Dijital görünüm',dj],['saat','clock','Saat görünümü',!dj]].map(([id,i,ad,on])=>`<button type="button" class="${on?'on':''}" data-act="gorcevir" data-id="${id}" aria-pressed="${on}" title="${ad}">${ic(i)}<span>${ad}</span></button>`).join(''); }
 // Dijitalde açık olan adım saatte de açılır; saatte kartı açık olan adımın durağı makette seçili gelir.
 function gorCevir(id){
+  // Seçili görünüme basınca o görünümün ana ekranına döner; zaten oradaysa bir şey yapmaz.
+  if(id==='saat'&&!gorDj()&&ui.sayfa==='akis') return; if(id==='dijital'&&gorDj()&&ui.sayfa==='ana'&&!ui.anaAd) return;
   if(id==='saat'){ const a=ui.sayfa==='ana'&&ui.anaAd; gorSakla('saat'); return a?gorAdimaGit(a):git('akis',null); }
   if(ui.sayfa==='akis'){ const h=akHatlar().find(x=>x.id===ui.akSec); if(h){ const b=akBlok(h.it[akSecili(h)]), d=ANA.find(x=>x.b.includes(b)); if(d) ui.anaSec=d.id; } }
   akDur(); ui.anaAd=null; gorSakla('dijital'); git('ana',null);
@@ -5099,7 +5133,10 @@ function ciz(){
   init3d(); anSonCiz(); dsSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
-function adresYaz(){ const hs=ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa; try{ if(decodeURIComponent(location.hash.slice(1))!==hs) history.replaceState(null,'','#'+hs); }catch(e){} }
+// Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,
+// yoksa görünüm düğmesine basınca sayfa önceki görünüme geri dönerdi.
+let hYaz='',hEski='';
+function adresYaz(){ const hs=ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa; try{ const su=decodeURIComponent(location.hash.slice(1)); if(su!==hs){ hEski=su; hYaz=hs; history.replaceState(null,'','#'+hs); } else hYaz=hs; }catch(e){} }
 function git(sayfa,acik,kaydir){
   if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
@@ -5167,7 +5204,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
-window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(m) return void gorAdimaGit(m[1]); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(m) return void gorAdimaGit(m[1]); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}

@@ -75,9 +75,16 @@ function iqsDevirSatir(a){
   const st=S.adim[a.id], n=S.devirParsel, yaz=st.d==='devam'||st.d==='acik';
   return `<div class="timer ${Number.isInteger(n)?'ok':''}">${ic('map')}<span>Devredilen parsel sayısı</span><span style="flex:1"></span>${yaz?`<input class="iqs-n num" type="number" min="0" step="1" data-iqp value="${Number.isInteger(n)?n:''}" placeholder="G2 envanteri" aria-label="Devredilen parsel sayısı">`:`<b class="num">${Number.isInteger(n)?n:'—'}</b>`}</div>`;
 }
+// Yazarken kaydedilir ve "Onaya gönder" hemen açılır; sayfa yalnız kutudan çıkınca, olay bitince yeniden çizilir.
+// (Önce change içinde hemen çiziliyordu: kutudan çıkarken basılan düğme kayboluyor, ilk tıklama boşa gidiyordu.)
+const iqsParsel=v=>{ v=v.trim(); const n=v===''?null:Number(v); return n===null||(Number.isInteger(n)&&n>=0)?{n}:null; };
+document.addEventListener('input',e=>{ const t=e.target; if(!t.matches||!t.matches('[data-iqp]')) return;
+  const r=iqsParsel(t.value); if(!r) return; S.devirParsel=r.n; sakla();
+  document.querySelectorAll('[data-act="gonder"]').forEach(b=>{ const m=eksik(b.dataset.id), not=b.nextElementSibling; b.disabled=m.length>0;
+    if(not&&/^(ak-not|why)$/.test(not.className)) not.textContent=m.length?'Eksik: '+m.join(', '):''; }); });
 document.addEventListener('change',e=>{ const t=e.target; if(!t.matches||!t.matches('[data-iqp]')) return;
-  const v=t.value.trim(), n=v===''?null:Number(v); if(n!==null&&!(Number.isInteger(n)&&n>=0)) return toast('Parsel sayısı tam sayı olmalı.');
-  S.devirParsel=n; sakla(); ciz(); });
+  const r=iqsParsel(t.value); if(!r) return toast('Parsel sayısı tam sayı olmalı.');
+  S.devirParsel=r.n; sakla(); setTimeout(ciz,0); });
 Object.assign(DIL,{
 'IQState bağlantısı':['IQState bilan bog‘lanish','Связь с IQState','IQState connection'],
 "Kuruluşun aşamaları IQState'e gider. Ad, kişi, belge ve tutar gitmez.":['Tashkil etish bosqichlari IQState’ga yuboriladi. Ism, shaxs, hujjat va summa yuborilmaydi.','Этапы создания передаются в IQState. Имена, лица, документы и суммы не передаются.','Founding stages go to IQState. Names, people, documents and amounts are not sent.'],
