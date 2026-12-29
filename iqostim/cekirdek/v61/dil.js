@@ -423,7 +423,7 @@ KALIP.push(
 
 // Ana sayfa (ana.js), görünüm menüsü ve devlet akışının aşama, adım ve kapı adları
 Object.assign(DIL,{
-'Yapılacaklar':['Vazifalar','Задачи','To do'],'Görünüm':['Ko‘rinish','Вид','View'],'Görünüm seç':['Ko‘rinishni tanlash','Выбрать вид','Choose view'],'Saat görünümü':['Soat ko‘rinishi','Вид «Часы»','Clock view'],'Adım adım':['Qadamma-qadam','Шаг за шагом','Step by step'],'Kurucu':['Ta’sischi','Учредитель','Founder'],
+'Yapılacaklar':['Vazifalar','Задачи','To do'],'Görünüm':['Ko‘rinish','Вид','View'],'Önceki':['Oldingi','Назад','Previous'],'Sonraki':['Keyingi','Далее','Next'],'Dijital görünüm':['Raqamli ko‘rinish','Цифровой вид','Digital view'],'Dijital görünüme geç':['Raqamli ko‘rinishga o‘tish','К цифровому виду','Go to digital view'],'Saat görünümüne geç':['Soat ko‘rinishiga o‘tish','К виду «Часы»','Go to clock view'],'Saat görünümü':['Soat ko‘rinishi','Вид «Часы»','Clock view'],'Kurucu':['Ta’sischi','Учредитель','Founder'],
 'Sanayi bölgesi adım adım kurulur':['Sanoat zonasi qadamma-qadam barpo etiladi','Промышленная зона создаётся шаг за шагом','An industrial zone, built step by step'],'Şimdi burada':['Hozir shu yerda','Сейчас здесь','You are here'],'Kaldığınız adım':['To‘xtagan qadamingiz','Текущий шаг','Where you left off'],'Kurulum tamamlandı':['Barpo etish yakunlandi','Создание завершено','Setup complete'],
 'Bugün':['Bugun','Сегодня','Today'],'Kurulmuş hâli':['Tayyor holati','Готовая зона','When built'],'Kuruluşu izle':['Qurilishini ko‘rish','Показать создание','Watch it being built'],'Maket':['Maket','Макет','Model'],
 'İzin':['Ruxsat','Разрешения','Permits'],'Altyapı':['Infratuzilma','Инфраструктура','Infrastructure'],'Açılış':['Ochilish','Открытие','Opening'],

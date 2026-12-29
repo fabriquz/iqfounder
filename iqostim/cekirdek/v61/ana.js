@@ -1,5 +1,5 @@
 /* ---------- Ana sayfa: bölge maketi ve beş durak ---------- */
-// Açılış ekranı. Ortada izometrik bölge, sağda beş durak. Her durak akıştaki aşamaların (AKS blokları) toplamıdır;
+// Dijital görünümün ana ekranı ve açılış. Ortada izometrik bölge, sağda beş durak. Her durak akıştaki aşamaların (AKS blokları) toplamıdır;
 // maketin ne kadarının dolu çizildiği o durakta biten adımların oranından gelir, kalanı plan olarak soluk durur.
 const ANA=[
  {id:'1',ad:'Arazi',b:['k','t','o','v']},
@@ -13,7 +13,8 @@ function anaVeri(){
   const S12=akAsamalar(), L=gorSira(), x=L[gorSimdi(L)], sb=akBlok(x.z), son=SABLON.adimlar.every(a=>bitti(a.id))&&SABLON.kapilar.every(k=>bitti(k.id));
   const D=ANA.map(d=>{ const as=d.b.map(id=>S12.find(a=>a.id===id)).filter(Boolean), it=as.flatMap(a=>a.it), ad=as.flatMap(a=>a.adim), bt=ad.filter(a=>bitti(a.id)).length;
     return Object.assign({as,it,n:ad.length,bt,oran:ad.length?bt/ad.length:0,tam:it.length>0&&it.every(z=>bitti(z.id)),simdi:!son&&d.b.includes(sb)},d); });
-  return {D,x,son,sec:D.find(d=>d.id===ui.anaSec)||D.find(d=>d.simdi)||D[D.length-1]};
+  const A=D.flatMap(d=>d.it.map(z=>({d,z}))), ai=ui.anaAd?A.findIndex(y=>y.z.id===ui.anaAd):-1;
+  return {D,x,son,A,ai,sec:ai>=0?A[ai].d:D.find(d=>d.id===ui.anaSec)||D.find(d=>d.simdi)||D[D.length-1]};
 }
 // Arazi düzlemi: u ve v 0-1 arası; ekrana 30 derecelik izometrik izdüşüm.
 const anaP=(u,v)=>[797+(u-v)*617,258+(u+v)*356], anaN=p=>p.map(q=>q.map(n=>n.toFixed(1)).join(',')).join(' ');
@@ -48,7 +49,7 @@ function anaMaket(V){
     <g class="k3" data-act="ysec" data-id="3">${yol.map(([a,b])=>{ const d=`M${a}L${b}`; return `<path d="${d}" class="an5-yp"/><path d="${d}" pathLength="100" class="an5-yh"/><path d="${d}" pathLength="100" class="an5-yl"/>`; }).join('')}<g class="an5-ns ${o[2]>=1?'v':''}">${nok}</g></g>
     <g class="k4 k5">${ust.join('')}</g></svg>`;
 }
-function anaPanel(V){
+function anaDuraklar(V){
   return V.D.map((d,i)=>{ const on=d.id===V.sec.id, dr=d.tam?'tam':d.simdi?'simdi':d.bt?'kis':'bos';
     // Tek aşamalı durakta aşama yerine sıradaki adımlar listelenir.
     const alt=d.as.length>1?d.as.map(a=>{ const s=akDurum(a), b=a.adim.filter(z=>bitti(z.id)).length, h=a.it[akSecili({id:'',it:a.it})]; return [h.id,a.ad,`${b}/${a.adim.length}`,s]; })
@@ -57,6 +58,17 @@ function anaPanel(V){
         <span class="an5-dn"><b>${d.ad}</b>${d.simdi?'<small>Şimdi burada</small>':''}</span><em class="num">${d.bt}/${d.n}</em></button>
       ${on?`<div class="an5-al">${alt.map(([id,ad,n,s])=>`<button data-act="git" data-id="${id}" class="s-${s}"><i></i><span>${esc(ad)}</span><em class="num">${n}</em></button>`).join('')}</div>`:''}</li>`; }).join('');
 }
+// Açık adım maketin yanında, aynı kartla işlenir; Önceki/Sonraki durak sırasını izler.
+function anaAdimKart(V){
+  const {d,z}=V.A[V.ai], j=d.it.indexOf(z), nv=(k,ileri)=>{ const y=V.A[k]; return y?`<button class="an5-nv ${ileri?'i':''}" data-act="yadim" data-id="${y.z.id}">${ileri?'':ic('undo')}<span><small>${ileri?'Sonraki':'Önceki'}</small><b><span>${y.z.id}</span> · <span>${esc((y.z.a||y.z.k).ad)}</span></b></span>${ileri?ic('chev'):''}</button>`:'<span></span>'; };
+  return `<div class="an5-ah"><button class="an5-gr" data-act="ysec" data-id="${d.id}">${ic('undo')}<span>${d.ad}</span></button>${V.x.z===z||V.x.z.id===z.id?'<small>Şimdi burada</small>':''}<em class="num">${j+1} / ${d.it.length}</em></div>
+    <div class="an5-ac ak-ad">${akAdim(z)}</div><div class="an5-nl">${nv(V.ai-1,false)}${nv(V.ai+1,true)}</div>`;
+}
+function anaYan(V){
+  if(V.ai>=0) return anaAdimKart(V);
+  const say=(L,f)=>L.filter(f).length, ad=SABLON.adimlar, kp=SABLON.kapilar;
+  return `<ol>${anaDuraklar(V)}</ol><footer class="num"><span><b>${say(ad,a=>bitti(a.id))}/${ad.length}</b> <span>adım tamam</span></span><span><b>${say(kp,k=>bitti(k.id))}/${kp.length}</b> <span>kapı geçildi</span></span></footer>`;
+}
 function anaMod(){ return ui.anaT0!=null&&Date.now()-ui.anaT0<ANA_FILM?'film':ui.anaM==='plan'?'plan':'bugun'; }
 const anaSade=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function anaFilm(){ clearTimeout(window.__anaT); ui.anaM='bugun'; if(anaSade()){ ui.anaT0=null; return; } ui.anaT0=Date.now(); window.__anaT=setTimeout(()=>{ ui.anaT0=null; anaSinif(); },ANA_FILM); }
@@ -64,19 +76,17 @@ function anaFilm(){ clearTimeout(window.__anaT); ui.anaM='bugun'; if(anaSade()){
 function anaSinif(){ const e=document.querySelector('.an5'); if(!e) return; const m=anaMod(); e.classList.remove('film','plan','bugun'); e.classList.add(m);
   e.querySelectorAll('[data-act="ymod"]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.id==='bugun')===(m==='bugun'))); }
 function anaSayfa(){
-  if(!ui.anaIlk){ ui.anaIlk=true; anaFilm(); }
-  const V=anaVeri(), m=anaMod(), n=isler(ben()).n, ad=SABLON.adimlar.length, bt=SABLON.adimlar.filter(a=>bitti(a.id)).length, kp=SABLON.kapilar.filter(k=>bitti(k.id)).length, z=V.x.z;
+  if(!ui.anaIlk&&!ui.anaAd){ ui.anaIlk=true; anaFilm(); }
+  const V=anaVeri(), m=anaMod(), n=isler(ben()).n, z=V.x.z;
   const sg=(id,t)=>`<button data-act="ymod" data-id="${id}" aria-pressed="${(id==='bugun')===(m==='bugun')}">${t}</button>`;
-  return `<section class="an5 ${m} sec-${V.sec.id}" style="--t0:${ui.anaT0!=null?ui.anaT0-Date.now():0}ms">
+  return `<section class="an5 ${m} sec-${V.sec.id} ${V.ai>=0?'adimda':''}" style="--t0:${ui.anaT0!=null?ui.anaT0-Date.now():0}ms">
     <div class="an5-yz0" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i class="${i%5?'':'t'}" style="left:${(i*37+11)%100}%;top:${(i*53+7)%100}%;animation-delay:${-(i*7%60)/10}s"></i>`).join('')}</div>
     <span class="an5-ks a"></span><span class="an5-ks b"></span><span class="an5-ks c"></span><span class="an5-ks d"></span>
     <header class="an5-b"><h1 data-noc><b>IQ</b>Founder</h1><p>Sanayi bölgesi adım adım kurulur</p></header>
     <div class="an5-mk">${anaMaket(V)}</div>
-    <aside class="an5-p"><ol>${anaPanel(V)}</ol><footer class="num"><span><b>${bt}/${ad}</b> <span>adım tamam</span></span><span><b>${kp}/${SABLON.kapilar.length}</b> <span>kapı geçildi</span></span></footer></aside>
+    <aside class="an5-p">${anaYan(V)}</aside>
     <div class="an5-alt">
       ${V.son?`<button class="an5-dv" data-act="sayfa" data-id="isletim">${ic('check')}<span><small>Kurulum tamamlandı</small><b>İşletime hazırlık</b></span>${ic('chev')}</button>`:`<button class="an5-dv" data-act="git" data-id="${z.id}">${ic('play')}<span><small>Kaldığınız adım</small><b><span>${z.id}</span> · <span>${esc((z.a||z.k).ad)}</span></b></span>${ic('chev')}</button>`}
-      <button class="an5-bt" data-act="gorsec" data-id="saat">${ic('clock')}<span>Saat görünümü</span></button>
-      <button class="an5-bt" data-act="gorsec" data-id="adim">${ic('steps')}<span>Adım adım</span></button>
       <button class="an5-bt" data-act="sayfa" data-id="genel">${ic('brief')}<span>Yapılacaklar</span>${n?`<em class="num">${n}</em>`:''}</button>
       <span class="an5-bs"></span>
       <div class="an5-sg" role="group" aria-label="Maket">${sg('bugun','Bugün')}${sg('plan','Kurulmuş hâli')}</div>
@@ -87,6 +97,9 @@ function anaTik(act,id){
   const e=document.querySelector('.an5'); if(!e) return;
   if(act==='ymod'){ clearTimeout(window.__anaT); ui.anaT0=null; ui.anaM=id; return anaSinif(); }
   if(act==='yfilm'){ anaFilm(); e.style.setProperty('--t0','0ms'); e.classList.remove('film','plan','bugun'); void e.offsetWidth; return anaSinif(); }
-  if(act==='ysec'){ ui.anaSec=id; const V=anaVeri(), l=e.querySelector('.an5-p ol'), odak=document.activeElement&&l.contains(document.activeElement);
-    e.className=e.className.replace(/sec-\d/,'sec-'+V.sec.id); l.innerHTML=anaPanel(V); cevir(l); if(odak) l.querySelector(`[data-act="ysec"][data-id="${id}"]`).focus(); }
+  if(act==='ysec'){ ui.anaSec=id; ui.anaAd=null; } else if(act==='yadim'){ ui.anaAd=id; } else return;
+  // Yalnız yan panel yenilenir; maket yerinde kalır.
+  const V=anaVeri(), p=e.querySelector('.an5-p'), odak=p.contains(document.activeElement); ui.anaSec=V.sec.id;
+  e.className=e.className.replace(/sec-\d/,'sec-'+V.sec.id); e.classList.toggle('adimda',V.ai>=0); p.innerHTML=anaYan(V); cevir(p); adresYaz();
+  if(odak){ const o=p.querySelector(act==='ysec'?`[data-act="ysec"][data-id="${id}"]`:'.an5-nv.i')||p.querySelector('button'); if(o) o.focus(); }
 }
