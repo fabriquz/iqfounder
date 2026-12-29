@@ -49,10 +49,10 @@ function akAdim(x){
     else if(st.d==='gecildi') btn=`<span class="ak-not">${ic('check')}${tarih(st.t)} tarihinde geçildi.</span>`;
     else if(st.d==='kapali') btn=`<span class="ak-bk">${ic('lock')}Bekliyor ${k.onkosul.filter(z=>!bitti(z)).map(akRef).join('')}</span>`;
     return bas(st.d==='gecildi'?'check':'gate',`${k.id} · Kapı`,k.ad)+`
-      <div class="ak-g"><div><small>${ic(kurumIk(k.makam))}Karar makamı</small><span>${esc(k.makam)}</span></div><div><small>${ic('user')}Kanıtı kaydeden</small><span class="av2">${avatar(sor,16)}${esc(sor.rol)}</span></div>
-      <div class="w"><small>${ic('book')}Dayanak</small><span>${esc(k.dayanak)} ${akTey(k)}</span></div></div>
-      <div class="ak-bls"><div class="ak-bl ${st.kanit?'var':''}">${ic(st.kanit?'check':'file')}<button class="ak-bn" data-act="evrak" data-id="${k.id}">${esc(k.kanit)}</button><small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):'bekleniyor'}</small></div></div>
-      <div class="ak-is">${btn}</div>`; }
+      <div class="ak-is">${btn}</div>
+      <div class="ak-g"><div><small>${ic(kurumIk(k.makam))}Karar makamı</small><span>${esc(k.makam)}</span></div><div><small>${ic('user')}Kanıtı kaydeden</small><span class="av2">${avatar(sor,16)}${esc(sor.rol)}</span></div></div>
+      <div class="ak-sat" title="${esc(k.dayanak)}">${ic('book')}<span>${esc(k.dayanak)}</span>${akTey(k)}</div>
+      <div class="ak-bls"><div class="ak-bl ${st.kanit?'var':''}">${ic(st.kanit?'check':'file')}<button class="ak-bn" data-act="evrak" data-id="${k.id}">${esc(k.kanit)}</button><small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):'bekleniyor'}</small></div></div>`; }
   const a=x.a, st=S.adim[a.id], aktif=HAT[a.hat].aktif, sor=birimKisi(a.birim), yr=yurutur(u,a), yk=a.belgeler.filter((_,i)=>st.bel[i]).length;
   let btn='';
   if(!aktif) btn=`<span class="ak-not">Bu bölüm ilk sürümde yalnız görünür.</span>`;
@@ -63,21 +63,22 @@ function akAdim(x){
   else if(st.d==='tamam') btn=`<span class="ak-not">${ic('check')}${tarih(st.bit)} tarihinde tamamlandı.</span>`;
   else if(st.d==='atlandi') btn=`<span class="ak-not">Bu kurulumda gerekmiyor.</span>`;
   const bel=a.belgeler.map((b,i)=>{ const v=st.bel[i]; return `<div class="ak-bl ${v?'var':''}">${ic(v?'check':'file')}<button class="ak-bn" data-act="evrak" data-id="${a.id}" data-i="${i}">${esc(b)}</button>${v?`<small>${tarih(v.t)}</small>`:st.d==='devam'&&aktif&&yr?`<button class="btn xs" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:'<small>yüklenmedi</small>'}</div>`; }).join('');
-  const acar=(ACAR[a.id]||[]);
+  const acar=(ACAR[a.id]||[]), ur=MOTOR.ART[a.cikti]||a.cikti||'', ayni=ur.trim().toLocaleLowerCase('tr')===a.ad.trim().toLocaleLowerCase('tr');
   return bas(st.d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon),`${a.id} · ${esc(a.birim)}`,a.ad)+`
-    <div class="ak-g"><div><small>${ic('user')}Sorumlu</small><span class="av2">${avatar(sor,16)}${esc(a.birim)}</span></div><div><small>${ic(kurumIk(a.muhatap))}Muhatap</small><span>${esc(a.muhatap)}</span></div>
-    <div><small>${ic('out')}Üretir</small><span>${esc(MOTOR.ART[a.cikti]||a.cikti)}</span></div><div><small>${ic('book')}Dayanak</small><span>${esc(a.dayanak)} ${akTey(a)}</span></div></div>
+    <div class="ak-is">${btn}</div>
+    <div class="ak-g"><div><small>${ic('user')}Sorumlu</small><span class="av2">${avatar(sor,16)}${esc(a.birim)}</span></div><div><small>${ic(kurumIk(a.muhatap))}Muhatap</small><span>${esc(a.muhatap)}</span></div></div>
+    ${ur&&!ayni?`<div class="ak-sat" title="${esc(ur)}">${ic('out')}<span>Üretir: ${esc(ur)}</span></div>`:''}
+    <div class="ak-sat" title="${esc(a.dayanak)}">${ic('book')}<span>${esc(a.dayanak)}</span>${akTey(a)}</div>
     ${a.belgeler.length?`<div class="ak-bls"><div class="ak-bh">${ic('file')}Belgeler <em class="num">${yk}/${a.belgeler.length}</em></div>${bel}</div>`:''}
-    <div class="ak-is">${btn}</div>${akEk(a)}
+    ${akEk(a)}
     ${acar.length&&st.d!=='tamam'?`<div class="ak-ac"><small>Bitince açılır</small>${acar.map(akRef).join('')}</div>`:''}`;
 }
 function akKart(as,n,top,et){
   const dr=akDurum(as), sec=akSecili(as), x=as.it[sec], bit=as.adim.filter(a=>bitti(a.id)).length; // sayı yalnız adımı sayar, kapılar ayrı
   const dots=as.it.map((z,i)=>{ const g=DGRUP[akD(z)]||'kilit'; return `<button class="ak-dt s-${g} ${z.k?'kp':''} ${i===sec?'on':''}" data-act="akgit" data-id="${as.id}" data-i="${i}" title="${z.id} · ${esc((z.a||z.k).ad)}">${z.k?ic('gate'):''}<span>${z.id}</span></button>`; }).join('');
   return `<article class="ak-k d-${dr} ${ui.fx.ak===as.id?'fx':''}" id="ak-${as.id}" style="--c:${as.c}">
-    <header><span class="ak-ik">${ic(as.ik)}</span><div class="ak-t"><small>${et?esc(et):`Aşama ${n} / ${top}`}</small><h3>${esc(as.ad)}</h3>
-      <p class="num">${as.adim.length} adım${as.it.length>as.adim.length?` · ${as.it.length-as.adim.length} kapı`:''}</p></div>
-      <div class="ak-pr"><span class="ak-st s-${dr}">${ic(AKDL[dr][0])}${dr==='devam'?'Şimdi burada':AKDL[dr][1]}</span><span class="ak-bar"><i style="width:${Math.round(bit/Math.max(1,as.adim.length)*100)}%"></i></span><b class="num">${bit}/${as.adim.length}</b></div></header>
+    <header title="${et?esc(et):`Aşama ${n} / ${top}`} · ${AKDL[dr][1]}"><span class="ak-ik">${ic(as.ik)}</span><h3 class="ak-t">${et?`<em>${as.id}</em> · `:''}${esc(as.ad)}</h3>
+      <span class="ak-bar"><i style="width:${Math.round(bit/Math.max(1,as.adim.length)*100)}%"></i></span><b class="ak-bs num">${bit}/${as.adim.length}</b></header>
     <div class="ak-ad" ${ui.fx.ak?'data-fx':''}>${akAdim(x)}</div>
     <footer><button class="btn sm" data-act="akgeri" data-id="${as.id}" ${n===1&&sec===0?'disabled':''}>${ic('undo')}${sec===0&&n>1?(et?'Önceki başlık':'Önceki aşama'):'Geri'}</button>
       <span class="ak-say num">${sec+1} / ${as.it.length}</span>
@@ -110,7 +111,7 @@ function akArazi(L,ds,si){
   const P=AKP;
   const h=[
    kat('k',`<g transform="translate(96 418)"><path d="M0 30L22 6 44 30Z" fill="#e5711f"/><rect x="18" y="18" width="8" height="12" fill="#fff"/><path d="M22 6V-8h14l-4 4 4 4H22" fill="#e5711f" stroke="#b4530f" stroke-width="1.5"/></g>`),
-   kat('t',`<ellipse cx="410" cy="262" rx="250" ry="200" fill="none" stroke="#2467c9" stroke-width="2.5" stroke-dasharray="10 8"/><text x="410" y="88" class="ak-tx" fill="#2467c9">Aranan büyüklük ve tür</text>`),
+   kat('t',`<ellipse cx="410" cy="262" rx="250" ry="200" fill="none" stroke="#2467c9" stroke-width="2.5" stroke-dasharray="10 8"/>`),
    kat('o',`<polygon points="${AKZ}" fill="rgba(15,143,126,.08)" stroke="#0f8f7e" stroke-width="3" stroke-dasharray="12 8"/>${[[260,170],[560,140],[470,400]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0l-7-14a8 8 0 1114 0z" fill="#0f8f7e"/><circle cy="-15" r="3" fill="#fff"/></g>`).join('')}`),
    kat('f',`<g transform="translate(330 432)"><rect x="0" y="0" width="44" height="26" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/><path d="M8 20v-6M16 20v-10M24 20v-4M32 20v-12" stroke="#7c3aed" stroke-width="3"/><path d="M14 26v12M30 26v12" stroke="#7c3aed" stroke-width="2"/></g>`),
    kat('v',`<g fill="rgba(28,135,87,.12)" stroke="#1c8757" stroke-width="2" stroke-dasharray="6 4"><path d="M240 290L330 280 345 350 260 370Z"/><path d="M450 300L560 290 570 360 470 372Z"/><path d="M300 120L380 112 386 170 310 178Z"/></g>${[[300,330],[510,334],[344,148]].map(([x,y])=>`<g transform="translate(${x-9} ${y-9})"><circle cx="9" cy="9" r="10" fill="#1c8757"/><path d="M4 9l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/></g>`).join('')}`),
@@ -139,7 +140,6 @@ function akKure(S12,d12,si){
   const sm=d12.indexOf('devam')>=0?d12.indexOf('devam'):d12.findIndex(d=>d!=='tamam'), L=Object.assign(S12.slice(),{kure:1,simdi:sm<0?S12.length-1:sm}), ic2=akArazi(L,d12,si), r=300;
   const enlem=[-200,-120,-40,40,120,200].map(y=>{ const w=Math.sqrt(r*r-y*y); return `<ellipse cx="300" cy="${300+y}" rx="${w}" ry="${w*.18}"/>`; }).join('');
   const boylam=[60,130,200].map(w=>`<ellipse cx="300" cy="300" rx="${w}" ry="${r}"/>`).join('');
-  const kur=d12.filter(d=>d==='tamam').length;
   return `<svg class="ak-kure" viewBox="-20 -20 640 640" aria-hidden="true"><defs>
     <clipPath id="akkc"><circle cx="300" cy="300" r="${r}"/></clipPath><clipPath id="akzc"><polygon points="${AKZ}"/></clipPath>
     <radialGradient id="akkg" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#0b3b2a" stop-opacity=".18"/><stop offset="1" stop-color="#062418" stop-opacity=".55"/></radialGradient>
@@ -157,8 +157,7 @@ function akKure(S12,d12,si){
           <g class="ak-lmb">${Array.from({length:13},(_,i)=>`<circle cx="${200+i*34}" cy="261" r="3.2"/>`).join('')}${Array.from({length:12},(_,i)=>`<circle cx="410" cy="${86+i*30}" r="3.2"/>`).join('')}</g>
         </g><polygon points="${AKZ}" fill="none" stroke="#ffd36b" stroke-width="3" opacity=".9"/></g>
         <g transform="translate(300 556)"><rect x="-96" y="-16" width="192" height="32" rx="16" fill="#ffd36b"/><text y="5" text-anchor="middle" class="ak-kt1">Bölge işletimde · ışıklar yandı</text></g></g></g>
-    <circle cx="300" cy="300" r="${r}" fill="none" stroke="#fff" stroke-width="6"/>
-    <g transform="translate(300 54)"><rect x="-92" y="-17" width="184" height="34" rx="17" fill="rgba(255,255,255,.94)"/><text y="5" text-anchor="middle" class="ak-kt1">Sanayi bölgesi · ${kur}/${S12.length} aşama kuruldu</text></g></svg>`;
+    <circle cx="300" cy="300" r="${r}" fill="none" stroke="#fff" stroke-width="6"/></svg>`;
 }
 // Çalışan saat: her adım/kapı bir dakika. Yelkovan döner, geldiği dakikada o adımın kartı açılır.
 // Trafik ışığı: bitti yeşil, sürüyor/onayda sarı, başlamadı kırmızı.
@@ -176,7 +175,6 @@ function akSaat(){
 const akYelA=(V,k)=>V.ac(k)+90, akAkrA=(V,k)=>{ const hi=V.D[k].hi; return V.OF+(V.bas[hi]+V.L[hi]/2)*360/V.N+90; };
 // Karttaki seçili öğe (adım veya kapı) için yelkovanın duracağı dakika: kapıda önündeki adım.
 const akKbul=(V,hi,zi)=>{ let r=-1; V.D.forEach((x,k)=>{ if(x.hi===hi&&x.zi<=zi) r=k; }); return r<0?(V.bas[hi]||0):r; };
-function akBal(x){ const g=DGRUP[akD(x.z)]||'kilit'; return `${akIsik(g)}<em class="num">${x.z.id}</em><span>${esc((x.z.a||x.z.k).ad)}</span>`; }
 // Saati belli bir dakikaya getirir: ibreler döner, o adımın kartı açılır (sayfa yeniden çizilmeden).
 const akBlok=z=>z.a?z.a.blok:((SABLON.adimlar.find(a=>a.id===z.k.sonra)||{}).blok);
 function akSaatGit(k,oyun){
@@ -190,7 +188,6 @@ function akSaatGit(k,oyun){
   if(a){ let na=akAkrA(V,k); const ea=+a.dataset.a; while(na<ea-200) na+=360; while(na>ea+200) na-=360; a.dataset.a=na; a.style.transform=`rotate(${na}deg)`;  ui.akAA=na; }
   hal.querySelectorAll('.ak-dk.on').forEach(e=>e.classList.remove('on')); const t=hal.querySelectorAll('.ak-dk')[k]; if(t) t.classList.add('on');
   hal.querySelectorAll('.ak-hn').forEach(e=>e.classList.toggle('on',e.dataset.id===x.h.id));
-  const b=hal.querySelector('.ak-bal'); if(b){ b.innerHTML=akBal(x); b.classList.remove('fx'); void b.offsetWidth; b.classList.add('fx'); }
   if(sg&&!(sabit&&ayni)){ sg.innerHTML=akKart(x.h,x.hi+1,V.H.length,`Başlık ${x.h.id} · ${x.hi+1} / ${V.H.length}`); ui.fx={}; const yk=sg.querySelector('.ak-k'); if(yk&&!ayni) yk.classList.add('kay'); else { const ad=sg.querySelector('.ak-ad'); if(ad) ad.classList.add('dg'); } if(typeof cevir==='function') cevir(sg); }
 }
 function akOynaDugme(){ const d=document.querySelector('[data-act="akoyna"]'); if(d) d.innerHTML=ui.akOyn?ic('pause')+'Durdur':ic('play')+'Oynat'; }
@@ -207,17 +204,17 @@ function akOyna(bas,son){
 }
 function akisSayfa(){
   const S12=akAsamalar(), d12=S12.map(akDurum), simdi=d12.indexOf('devam')>=0?d12.indexOf('devam'):d12.findIndex(d=>d!=='tamam');
-  const H=akHatlar(), top=H.length, dh=H.map(akDurum), ad=SABLON.adimlar.length, bt=SABLON.adimlar.filter(a=>bitti(a.id)).length, kp=SABLON.kapilar.filter(k=>bitti(k.id)).length;
+  const H=akHatlar(), top=H.length, dh=H.map(akDurum);
   const hs=dh.indexOf('devam')>=0?dh.indexOf('devam'):dh.findIndex(d=>d!=='tamam');
   let si=H.findIndex(x=>x.id===ui.akSec); if(si<0) si=hs<0?0:hs;
-  const gor=ui.akGor!=null&&ui.akGor<S12.length?ui.akGor:(simdi<0?S12.length-1:simdi);
+  const gor=simdi<0?S12.length-1:simdi;
   // Saat: her adım ve kapı bir dakika çizgisi; A–G dilimleri saat rakamı gibi; yelkovan şimdiki adımı, akrep şimdiki başlığı gösterir.
   const V=akSaat(), {D,N,OF,bas,simK,ac}=V, pt=(a,r)=>[50+r*Math.cos(a*Math.PI/180),50+r*Math.sin(a*Math.PI/180)];
   let secK=akKbul(V,si,akSecili(H[si])); if(ui.akK!=null&&D[ui.akK]&&D[ui.akK].hi===si&&ui.akis&&ui.akis[H[si].id]===D[ui.akK].zi) secK=ui.akK;
   const ilk=!ui.akIlk; if(ilk){ ui.akIlk=true; secK=0; }
   const R=44, nod=H.map((h,i)=>{ const a=OF+(bas[i]+V.L[i]/2)*360/N, [x,y]=pt(a,R), d=dh[i], bit=h.adim.filter(z=>bitti(z.id)).length;
     return `<button class="ak-hn s-${d} ${i===si?'on':''}" data-act="aksec" data-id="${h.id}" style="--c:${h.c};left:${x}%;top:${y}%" aria-label="${h.id} ${esc(h.kisa)}">
-      <span class="ak-hi">${ic(h.ik)}<em>${d==='tamam'?ic('check'):h.id}</em></span><span class="ak-hl"><b>${h.id} · ${esc(h.kisa)}</b><small class="num">${bit}/${h.adim.length}${d==='devam'?' · sürüyor':''}</small></span></button>`; }).join('');
+      <span class="ak-hi">${ic(h.ik)}<em>${d==='tamam'?ic('check'):h.id}</em></span><span class="ak-hl"><b>${h.id}</b> ${esc(h.kisa)} <small class="num">${bit}/${h.adim.length}</small></span></button>`; }).join('');
   const dil=H.map((h,i)=>{ const a0=OF+bas[i]*360/N+.6, a1=OF+(bas[i]+V.L[i])*360/N-.6, [x0,y0]=pt(a0,37.6), [x1,y1]=pt(a1,37.6);
     return `<path d="M${x0} ${y0}A37.6 37.6 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}" class="ak-dl" style="stroke:${h.c}"/>`; }).join('');
   const cz=D.map((x,k)=>{ const a=ac(k), g=DGRUP[akD(x.z)]||'kilit', bes=(k+1)%5===0, [x0,y0]=pt(a,bes?31.6:32.6), [x1,y1]=pt(a,36);
@@ -233,21 +230,15 @@ function akisSayfa(){
   const ibreler=`<svg class="ak-ib" viewBox="0 0 100 100" aria-hidden="true">
     <g class="ak-akr" data-a="${aa}" style="transform:rotate(${aa}deg)"><line x1="50" y1="54" x2="50" y2="30" class="ak-akrep"/></g>
     <g class="ak-yel" data-a="${ya}" style="transform:rotate(${ya}deg)"><line x1="50" y1="55" x2="50" y2="17" class="ak-yelk"/><circle cx="50" cy="19.5" r="1.3" class="ak-yu"/></g>
-    <g class="ak-sny"><line x1="50" y1="57" x2="50" y2="15.5" class="ak-snl"/></g>
-    <circle cx="50" cy="50" r="2.1" class="ak-mrk"/><circle cx="50" cy="50" r=".8" fill="#fff"/></svg>
-    <div class="ak-bal fx">${D[ka]?akBal(D[ka]):''}</div>`;
-  const saatBar=`<div class="ak-sb"><button class="btn sm pri" data-act="akoyna">${ic('play')}Oynat</button><button class="btn sm" data-act="akbas">${ic('rotate')}Baştan</button>${simK>=0?`<button class="btn sm" data-act="aksimdi">${ic('flag')}Şimdiye git</button>`:''}
+    <circle cx="50" cy="50" r="2.1" class="ak-mrk"/><circle cx="50" cy="50" r=".8" fill="#fff"/></svg>`;
+  // Saatin altında tek satır: oynatma düğmeleri ve ışık açıklaması. Sayfa başlığı yok (üst çubuktaki anahtar söylüyor).
+  const saatBar=`<div class="ak-sb"><button class="btn sm pri" data-act="akoyna" title="Yelkovanı oynat">${ic('play')}Oynat</button><button class="btn sm" data-act="akbas" title="Baştan oynat">${ic('rotate')}Baştan</button>${simK>=0?`<button class="btn sm" data-act="aksimdi" title="Sıradaki işe git">${ic('flag')}Şimdi</button>`:''}
     <span class="ak-lj"><span>${akIsik('kilit')}Başlamadı</span><span>${akIsik('devam')}Sürüyor</span><span>${akIsik('tamam')}Bitti</span></span></div>`;
   if(ilk&&simK>=0) setTimeout(()=>akOyna(0,simK),700);
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Saat görünümü</h1><p class="num">${bt}/${ad} adım tamam · ${kp}/${SABLON.kapilar.length} kapı geçildi</p></div>
+  const sk=D[secK<0?0:secK];
+  return `<div class="ak-cv"><div class="ak-sl"><div class="ak-hal"><svg class="ak-yy" viewBox="0 0 100 100">${yay}</svg>
+      <div class="ak-yuv ${sk&&(sk.z.id==='G6'||bitti('G6'))?'isik':''}">${(()=>{ const bl=sk?akBlok(sk.z):''; return akKure(S12,d12,gor).replace(new RegExp(`(class="ak-kt[^"]*)(" data-k="${bl}")`),'$1 par$2'); })()}</div>${ibreler}${nod}</div>
       ${saatBar}</div>
-    <div class="ak-cv"><div class="ak-sl"><div class="ak-hal"><svg class="ak-yy" viewBox="0 0 100 100">${yay}</svg>
-      <div class="ak-yuv ${D[secK<0?0:secK]&&(D[secK<0?0:secK].z.id==='G6'||bitti('G6'))?'isik':''}">${(()=>{ const bl=D[secK<0?0:secK]?akBlok(D[secK<0?0:secK].z):''; return akKure(S12,d12,gor).replace(new RegExp(`(class="ak-kt[^"]*)(" data-k="${bl}")`),'$1 par$2'); })()}</div>${ibreler}${nod}</div>
-      <div class="ak-gor"><button class="btn sm" data-act="akgor" data-id="${gor-1}" ${gor<=0?'disabled':''} aria-label="Önceki aşama">${ic('undo')}</button>
-        <div class="ak-gt"><b>${gor+1}. aşama: ${esc(S12[gor].ad)}</b><small>${gor===simdi?'Bugünkü durum':gor>simdi?'Bu aşama bitince bölge böyle görünecek':'Bu aşamada bölge böyleydi'}</small>
-        <span class="ak-gs">${S12.map((x,i)=>`<button class="s-${d12[i]} ${i<=gor?'ic':''} ${i===gor?'on':''}" data-act="akgor" data-id="${i}" title="${i+1}. ${esc(x.ad)}"></button>`).join('')}</span></div>
-        <button class="btn sm" data-act="akgor" data-id="${gor+1}" ${gor>=S12.length-1?'disabled':''} aria-label="Sonraki aşama">${ic('chev')}</button>
-        ${gor!==simdi&&simdi>=0?`<button class="link" data-act="akgor" data-id="${simdi}">Bugüne dön</button>`:''}</div></div>
       <div class="ak-sg">${akKart(H[si],si+1,top,`Başlık ${H[si].id} · ${si+1} / ${top}`)}</div></div>`;
 }
 function akTik(act,id,b){
@@ -258,7 +249,6 @@ function akTik(act,id,b){
     // Sıradaki iş bir kapıysa (kapılar dakika çizgisinde değil) kapının kartı açılır; adımsa yelkovan oraya döner.
     if(k>=0) akSaatGit(k); else if(x) gorAdimaGit(x.z.id); else if(V.simK>=0) akSaatGit(V.simK); return true; }
   akDur();
-  if(act==='akgor'){ ui.akGor=Math.max(0,+id); return ciz(),true; }
   const L=akHatlar(), j=L.findIndex(x=>x.id===id); if(j<0) return true;
   ui.akis=ui.akis||{}; const as=L[j], s=akSecili(as); let hedef=as.id;
   if(act==='akgit') ui.akis[as.id]=+b.dataset.i;
@@ -275,3 +265,9 @@ function akEk(a){ const st=S.adim[a.id]; let h='';
   h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
   if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
   return h?`<div class="ak-ek">${h}</div>`:''; }
+
+// Klavye: ← → açık kartta önceki/sonraki adım (yazı alanındayken çalışmaz).
+document.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')) return;
+  const t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;
+  const k=document.querySelector('.ak-sg .ak-k, .an5-kk .ak-k'); if(!k) return;
+  const d=k.querySelector(`footer [data-act="${e.key==='ArrowLeft'?'akgeri':'akileri'}"]`); if(d&&!d.disabled){ e.preventDefault(); d.click(); } });
