@@ -34,24 +34,24 @@ const BAS = '<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n
 
 function girisSayfasi(hata) {
   return BAS + `<title>IQFounder · Platforma giriş</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85,800;100,700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#edf2f0;--ink:#14201c;--muted:#52615b;--accent:#e5711f;--accent-ink:#b4530f;--late:#c0392b}
+:root{--bg:#e4f0f8;--ink:#0c2a44;--muted:#46627a;--accent:#b84a08;--accent-ink:#8f3906;--late:#c0392b}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:'Inter',system-ui,sans-serif;font-size:15px;color:var(--ink);background-color:var(--bg);
- background-image:radial-gradient(rgba(20,32,28,.08) 1px,transparent 1.3px),radial-gradient(70vw 46vh at 0% 0%,rgba(229,113,31,.24),transparent 62%),radial-gradient(60vw 50vh at 100% 6%,rgba(36,103,201,.17),transparent 62%),radial-gradient(80vw 55vh at 50% 108%,rgba(28,135,87,.2),transparent 62%);background-size:16px 16px,auto,auto,auto;background-attachment:fixed}
-.kart{width:min(380px,100%);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 1px 2px rgba(20,32,28,.05),0 18px 50px rgba(20,32,28,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:26px 24px;display:flex;flex-direction:column;gap:16px}
+ background-image:radial-gradient(rgba(12,42,68,.08) 1px,transparent 1.3px),radial-gradient(70vw 46vh at 0% 0%,rgba(184,74,8,.24),transparent 62%),radial-gradient(60vw 50vh at 100% 6%,rgba(36,103,201,.17),transparent 62%),radial-gradient(80vw 55vh at 50% 108%,rgba(28,135,87,.2),transparent 62%);background-size:16px 16px,auto,auto,auto;background-attachment:fixed}
+.kart{width:min(380px,100%);background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 1px 2px rgba(12,42,68,.05),0 18px 50px rgba(12,42,68,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:26px 24px;display:flex;flex-direction:column;gap:16px}
 .lw{display:inline-flex;align-items:center;font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;font-stretch:85%;font-size:26px;line-height:1;color:var(--ink);text-decoration:none}
 .lw .lq{color:var(--accent)}
 .lw .d{display:inline-flex;gap:.12em;margin-left:.2em}
 .lw .d i{width:.17em;height:.17em;border-radius:.03em;background:var(--accent)}
 .lw .d i:nth-child(2){opacity:.72}.lw .d i:nth-child(3){opacity:.46}.lw .d i:nth-child(4){opacity:.24}
-h1{font-family:'Space Grotesk','Inter',sans-serif;font-size:22px;margin:0;letter-spacing:-.015em}
+h1{font-family:'Archivo','Inter',sans-serif;font-size:22px;margin:0;letter-spacing:-.015em}
 p{margin:0;color:var(--muted);font-size:14px}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
-input{font:inherit;font-size:16px;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid rgba(20,32,28,.18);background:#fff;color:var(--ink);width:100%}
+input{font:inherit;font-size:16px;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid rgba(12,42,68,.18);background:#fff;color:var(--ink);width:100%}
 input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button{font:inherit;font-weight:600;min-height:46px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(229,113,31,.32)}
+button{font:inherit;font-weight:600;min-height:46px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(184,74,8,.32)}
 button:hover{background:var(--accent-ink)}
 .hata{color:var(--late);font-size:13.5px;font-weight:600}
 a.geri{color:var(--muted);font-size:13.5px;text-underline-offset:3px}

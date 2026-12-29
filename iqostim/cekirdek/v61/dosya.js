@@ -4,70 +4,70 @@
    evrakı ve geçilen kapıların kanıt belgesi, yani bölgenin açıldığını gösteren evrak. Taslak ve "bekliyor" satırı yoktur. Örnek bölge ve kurucu adı yazılmaz. */
 const DS_CSS=`
 .ds-kagitlar{display:flex;flex-direction:column;gap:18px;align-items:center}
-.ds-s{scroll-margin-top:76px;position:relative;width:210mm;min-height:297mm;padding:15mm 14mm 14mm;background:#fff;color:#14201c;box-shadow:0 1px 3px rgba(20,32,28,.12),0 8px 28px rgba(20,32,28,.08);font:9.5pt/1.45 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;display:flex;flex-direction:column}
-.ds-s h2{font:700 15pt/1.2 'Space Grotesk',Inter,system-ui,sans-serif;margin:0 0 2mm;letter-spacing:-.01em}
-.ds-s h3{font:700 10.5pt/1.3 'Space Grotesk',Inter,system-ui,sans-serif;margin:5mm 0 2mm}
-.ds-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 92pt/1 'Space Grotesk',Inter,sans-serif;color:rgba(229,113,31,.07);transform:rotate(-32deg);letter-spacing:.06em}
-.ds-ust{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #14201c;padding-bottom:2.5mm;margin-bottom:5mm;font-size:8pt;color:#5b6a64}
-.ds-ust b{color:#14201c;font:700 9pt 'Space Grotesk',Inter,sans-serif}.ds-ust b i{font-style:normal;color:#e5711f}
-.ds-alt{margin-top:auto;padding-top:4mm;border-top:1px solid #dde5e1;display:flex;justify-content:space-between;font-size:7.5pt;color:#8a9792}
+.ds-s{scroll-margin-top:76px;position:relative;width:210mm;min-height:297mm;padding:15mm 14mm 14mm;background:#fff;color:#0c2a44;box-shadow:0 1px 3px rgba(12,42,68,.12),0 8px 28px rgba(12,42,68,.08);font:9.5pt/1.45 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.ds-s h2{font:700 15pt/1.2 'Archivo',Inter,system-ui,sans-serif;margin:0 0 2mm;letter-spacing:-.01em}
+.ds-s h3{font:700 10.5pt/1.3 'Archivo',Inter,system-ui,sans-serif;margin:5mm 0 2mm}
+.ds-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 92pt/1 'Archivo',Inter,sans-serif;color:rgba(184,74,8,.07);transform:rotate(-32deg);letter-spacing:.06em}
+.ds-ust{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #0c2a44;padding-bottom:2.5mm;margin-bottom:5mm;font-size:8pt;color:#46627a}
+.ds-ust b{color:#0c2a44;font:700 9pt 'Archivo',Inter,sans-serif}.ds-ust b i{font-style:normal;color:#b84a08}
+.ds-alt{margin-top:auto;padding-top:4mm;border-top:1px solid #c5dcec;display:flex;justify-content:space-between;font-size:7.5pt;color:#6f879b}
 .ds-band{display:flex;align-items:center;gap:4mm;margin-bottom:4mm}
-.ds-ayr{width:15mm;height:15mm;border-radius:3mm;background:#14201c;color:#fff;display:grid;place-items:center;font:700 20pt 'Space Grotesk',Inter,sans-serif;flex:none}
-.ds-ayr.t{background:#e5711f}
-.ds-band p{margin:0;color:#5b6a64;font-size:8.5pt}
+.ds-ayr{width:15mm;height:15mm;border-radius:3mm;background:#0c2a44;color:#fff;display:grid;place-items:center;font:700 20pt 'Archivo',Inter,sans-serif;flex:none}
+.ds-ayr.t{background:#b84a08}
+.ds-band p{margin:0;color:#46627a;font-size:8.5pt}
 .ds-t{width:100%;border-collapse:collapse;font-size:8.3pt}
-.ds-t th{text-align:left;font-weight:600;font-size:7.5pt;text-transform:uppercase;letter-spacing:.04em;color:#5b6a64;border-bottom:1.2px solid #14201c;padding:1.6mm 1.6mm}
-.ds-t td{border-bottom:1px solid #dde5e1;padding:1.5mm 1.6mm;vertical-align:top}
-.ds-t tr.ad td{background:#f2f5f3;font-weight:600;border-bottom:1px solid #c9d3ce;padding-top:2mm}
-.ds-t tr.ad td small{font-weight:400;color:#5b6a64}
+.ds-t th{text-align:left;font-weight:600;font-size:7.5pt;text-transform:uppercase;letter-spacing:.04em;color:#46627a;border-bottom:1.2px solid #0c2a44;padding:1.6mm 1.6mm}
+.ds-t td{border-bottom:1px solid #c5dcec;padding:1.5mm 1.6mm;vertical-align:top}
+.ds-t tr.ad td{background:#f1f4f6;font-weight:600;border-bottom:1px solid #c6cfd6;padding-top:2mm}
+.ds-t tr.ad td small{font-weight:400;color:#46627a}
 .ds-t tr.kp td{background:#fdf3ea}
 .ds-t td.no{font:600 8pt 'JetBrains Mono',ui-monospace,Menlo,monospace;white-space:nowrap;width:13mm}
-.ds-t td.dy{color:#5b6a64;font-size:7.6pt;width:52mm}
+.ds-t td.dy{color:#46627a;font-size:7.6pt;width:52mm}
 .ds-t td.du{width:27mm;font-size:7.8pt}
 .ds-t td.kg{width:10mm;text-align:center}
-.ds-k{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid #5b6a64;border-radius:.6mm;vertical-align:middle}
+.ds-k{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid #46627a;border-radius:.6mm;vertical-align:middle}
 .ds-k.ok{background:#1c8757;border-color:#1c8757}
 .ds-m{display:inline-block;font-size:6.8pt;font-weight:600;padding:.2mm 1.4mm;border-radius:2mm;margin-right:1mm;background:#e3f4eb;color:#1c8757}
-.ds-m.o{background:#edf2ef;color:#5b6a64}
-.ds-d{font-weight:600}.ds-d.var{color:#1c8757}.ds-d.yok{color:#8a6410}.ds-d.ger{color:#8a9792}
-.ds-bh{display:flex;align-items:center;gap:3mm;border-bottom:1.2px solid #14201c;padding-bottom:2mm;margin-bottom:3mm;font-size:8pt;color:#5b6a64}
-.ds-bh b{font:700 9.5pt 'Space Grotesk',Inter,sans-serif;color:#14201c}.ds-bh code{margin-left:auto;font:500 7.5pt 'JetBrains Mono',ui-monospace,monospace}
+.ds-m.o{background:#eef5fa;color:#46627a}
+.ds-d{font-weight:600}.ds-d.var{color:#1c8757}.ds-d.yok{color:#8a6410}.ds-d.ger{color:#6f879b}
+.ds-bh{display:flex;align-items:center;gap:3mm;border-bottom:1.2px solid #0c2a44;padding-bottom:2mm;margin-bottom:3mm;font-size:8pt;color:#46627a}
+.ds-bh b{font:700 9.5pt 'Archivo',Inter,sans-serif;color:#0c2a44}.ds-bh code{margin-left:auto;font:500 7.5pt 'JetBrains Mono',ui-monospace,monospace}
 .ds-bimg{flex:1;display:flex;flex-direction:column;align-items:center;gap:4mm}
-.ds-bimg img{display:block;max-width:100%;max-height:246mm;object-fit:contain;border:1px solid #dde5e1}
+.ds-bimg img{display:block;max-width:100%;max-height:246mm;object-fit:contain;border:1px solid #c5dcec}
 .ds-bimg img+img{break-before:page;page-break-before:always}
-.ds-bimg .yuk{margin:auto;color:#8a9792;font-size:9pt}
-.ds-dsy{font-size:7.4pt;color:#8a9792;font-family:'JetBrains Mono',ui-monospace,monospace}
+.ds-bimg .yuk{margin:auto;color:#6f879b;font-size:9pt}
+.ds-dsy{font-size:7.4pt;color:#6f879b;font-family:'JetBrains Mono',ui-monospace,monospace}
 .ds-kapak{justify-content:flex-start}
-/* */.ds-kapak .ds-logo b{font-weight:700}.ds-kapak .ds-logo{font:700 13pt 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;gap:2mm}.ds-kapak .ds-logo i{font-style:normal;color:#e5711f}
-.ds-kapak .ds-logo span{display:inline-flex;gap:.8mm}.ds-kapak .ds-logo span u{width:1.6mm;height:1.6mm;background:#e5711f;display:block}
+/* */.ds-kapak .ds-logo b{font-weight:700}.ds-kapak .ds-logo{font:700 13pt 'Archivo',Inter,sans-serif;display:flex;align-items:center;gap:2mm}.ds-kapak .ds-logo i{font-style:normal;color:#b84a08}
+.ds-kapak .ds-logo span{display:inline-flex;gap:.8mm}.ds-kapak .ds-logo span u{width:1.6mm;height:1.6mm;background:#b84a08;display:block}
 .ds-bas{margin:34mm 0 10mm}
-.ds-bas small{display:block;font-size:9pt;letter-spacing:.2em;text-transform:uppercase;color:#e5711f;font-weight:700;margin-bottom:3mm}
-.ds-bas h1{font:700 34pt/1.05 'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.02em}
-.ds-bas p{margin:3mm 0 0;font-size:11pt;color:#5b6a64}
-.ds-alan{display:grid;grid-template-columns:44mm 1fr;border-top:1.2px solid #14201c}
-.ds-alan>*{padding:2.6mm 0;border-bottom:1px solid #dde5e1;font-size:9.5pt}
-.ds-alan dt{color:#5b6a64}.ds-alan dd{margin:0;font-weight:600}
-.ds-bos{display:inline-block;min-width:95mm;border-bottom:1px dotted #8a9792;height:4mm}
+.ds-bas small{display:block;font-size:9pt;letter-spacing:.2em;text-transform:uppercase;color:#b84a08;font-weight:700;margin-bottom:3mm}
+.ds-bas h1{font:700 34pt/1.05 'Archivo',Inter,sans-serif;margin:0;letter-spacing:-.02em}
+.ds-bas p{margin:3mm 0 0;font-size:11pt;color:#46627a}
+.ds-alan{display:grid;grid-template-columns:44mm 1fr;border-top:1.2px solid #0c2a44}
+.ds-alan>*{padding:2.6mm 0;border-bottom:1px solid #c5dcec;font-size:9.5pt}
+.ds-alan dt{color:#46627a}.ds-alan dd{margin:0;font-weight:600}
+.ds-bos{display:inline-block;min-width:95mm;border-bottom:1px dotted #6f879b;height:4mm}
 .ds-iz{font:500 8pt 'JetBrains Mono',ui-monospace,Menlo,monospace;word-break:break-all}
-.ds-dur{display:inline-block;padding:.6mm 2.4mm;border-radius:2mm;font-size:8.5pt;font-weight:700;background:#fdefe3;color:#b4530f}.ds-dur.kesin{background:#e3f4eb;color:#1c8757}
-.ds-kn{margin-top:auto;font-size:8pt;color:#5b6a64;border-left:2px solid #e5711f;padding-left:3mm}
+.ds-dur{display:inline-block;padding:.6mm 2.4mm;border-radius:2mm;font-size:8.5pt;font-weight:700;background:#fbeadd;color:#8f3906}.ds-dur.kesin{background:#e3f4eb;color:#1c8757}
+.ds-kn{margin-top:auto;font-size:8pt;color:#46627a;border-left:2px solid #b84a08;padding-left:3mm}
 .ds-ic{width:100%;border-collapse:collapse;font-size:9.5pt}
-.ds-ic td{padding:2.2mm 1mm;border-bottom:1px solid #dde5e1}
-.ds-ic td:first-child{width:12mm}.ds-ic td.r{text-align:right;white-space:nowrap;color:#5b6a64}
+.ds-ic td{padding:2.2mm 1mm;border-bottom:1px solid #c5dcec}
+.ds-ic td:first-child{width:12mm}.ds-ic td.r{text-align:right;white-space:nowrap;color:#46627a}
 .ds-ic .ds-ayr{width:8mm;height:8mm;font-size:11pt;border-radius:1.6mm}
-.ds-cb{display:inline-block;width:22mm;height:1.6mm;background:#edf2ef;border-radius:1mm;vertical-align:middle;margin-left:2mm;overflow:hidden}.ds-cb i{display:block;height:100%;background:#1c8757}
+.ds-cb{display:inline-block;width:22mm;height:1.6mm;background:#eef5fa;border-radius:1mm;vertical-align:middle;margin-left:2mm;overflow:hidden}.ds-cb i{display:block;height:100%;background:#1c8757}
 .ds-imz{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:6mm}
-.ds-imz div{border:1px solid #c9d3ce;border-radius:2mm;padding:4mm;min-height:52mm;display:flex;flex-direction:column;gap:3mm}
-.ds-imz b{font-size:9.5pt}.ds-imz span{font-size:8.5pt;color:#5b6a64;border-bottom:1px dotted #8a9792;padding-bottom:4mm}
+.ds-imz div{border:1px solid #c6cfd6;border-radius:2mm;padding:4mm;min-height:52mm;display:flex;flex-direction:column;gap:3mm}
+.ds-imz b{font-size:9.5pt}.ds-imz span{font-size:8.5pt;color:#46627a;border-bottom:1px dotted #6f879b;padding-bottom:4mm}
 .ds-et{display:grid;grid-template-columns:46mm 1fr;gap:10mm;flex:1}
-.ds-sirt{border:1px dashed #8a9792;border-radius:2mm;display:flex;flex-direction:column;align-items:center;padding:6mm 3mm;gap:5mm;min-height:240mm}
-.ds-sirt .v{writing-mode:vertical-rl;transform:rotate(180deg);font:700 19pt 'Space Grotesk',Inter,sans-serif;letter-spacing:.02em;flex:1;text-align:center}
-.ds-sirt .v small{display:block;font-size:9pt;font-weight:500;color:#5b6a64;margin-left:2mm}
-.ds-sirt .lg{font:700 10pt 'Space Grotesk',Inter,sans-serif}.ds-sirt .lg i{font-style:normal;color:#e5711f}
+.ds-sirt{border:1px dashed #6f879b;border-radius:2mm;display:flex;flex-direction:column;align-items:center;padding:6mm 3mm;gap:5mm;min-height:240mm}
+.ds-sirt .v{writing-mode:vertical-rl;transform:rotate(180deg);font:700 19pt 'Archivo',Inter,sans-serif;letter-spacing:.02em;flex:1;text-align:center}
+.ds-sirt .v small{display:block;font-size:9pt;font-weight:500;color:#46627a;margin-left:2mm}
+.ds-sirt .lg{font:700 10pt 'Archivo',Inter,sans-serif}.ds-sirt .lg i{font-style:normal;color:#b84a08}
 .ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;align-content:start}
-.ds-tab{border:1px dashed #8a9792;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;min-height:22mm}
+.ds-tab{border:1px dashed #6f879b;border-radius:2mm;padding:3mm;display:flex;align-items:center;gap:3mm;min-height:22mm}
 .ds-tab .ds-ayr{width:12mm;height:12mm;font-size:15pt}
-.ds-tab b{display:block;font-size:9pt}.ds-tab small{font-size:7.5pt;color:#5b6a64}
+.ds-tab b{display:block;font-size:9pt}.ds-tab small{font-size:7.5pt;color:#46627a}
 `;
 const DS_YAZ=`@media print{@page{size:A4;margin:0}
 html,body{background:#fff!important}
@@ -230,9 +230,9 @@ function dsKagitlar(D){
     <p class="ds-kn"><span>Bu dosyadaki evrakın tamamı onaylanmıştır ve bölgenin açıldığını gösterir.</span> Bu dosya IQFounder kurulum kaydından üretilmiştir. Her evrak, klasörde dizindeki numarayla aynı ayraç arkasında durur. Dijital arşivin parmak izi bu sayfadaki izle aynı olmalıdır.</p>
   </section>`;
   h+=`<section class="ds-s" id="ds-icindekiler">${wm}${ust('İçindekiler')}<h2>İçindekiler</h2>
-    <table class="ds-ic">${D.B.map(b=>`<tr><td><span class="ds-ayr">${b.h.id}</span></td><td><b>${esc(b.h.ad)}</b><br><small style="color:#5b6a64">${b.adim} onaylı adım · ${b.kapi} kapı kararı</small></td><td class="r num">${b.top} evrak</td></tr>`).join('')}
-      <tr><td><span class="ds-ayr t">Z</span></td><td><b>Kayıt zinciri</b><br><small style="color:#5b6a64">silinemez olay kaydı</small></td><td class="r num">${S.olay.length} olay</td></tr>
-      <tr><td><span class="ds-ayr t">T</span></td><td><b>Teslim ve imza</b><br><small style="color:#5b6a64">teslim sayfası, klasör ve ayraç etiketleri</small></td><td class="r"></td></tr></table>
+    <table class="ds-ic">${D.B.map(b=>`<tr><td><span class="ds-ayr">${b.h.id}</span></td><td><b>${esc(b.h.ad)}</b><br><small style="color:#46627a">${b.adim} onaylı adım · ${b.kapi} kapı kararı</small></td><td class="r num">${b.top} evrak</td></tr>`).join('')}
+      <tr><td><span class="ds-ayr t">Z</span></td><td><b>Kayıt zinciri</b><br><small style="color:#46627a">silinemez olay kaydı</small></td><td class="r num">${S.olay.length} olay</td></tr>
+      <tr><td><span class="ds-ayr t">T</span></td><td><b>Teslim ve imza</b><br><small style="color:#46627a">teslim sayfası, klasör ve ayraç etiketleri</small></td><td class="r"></td></tr></table>
     <h3>Kapı kararları</h3>
     <table class="ds-t"><tr><th>Kapı</th><th>Karar</th><th>Makam</th><th>Kanıt belgesi</th><th>Karar tarihi</th></tr>
       ${SABLON.kapilar.filter(k=>S.kapi[k.id].d==='gecildi').map(k=>`<tr><td class="no">${k.id}</td><td>${esc(k.ad)}</td><td>${esc(k.makam)}</td><td>${esc(k.kanit)}</td><td class="du"><span class="num">${tarih(S.kapi[k.id].t)}</span></td></tr>`).join('')}</table>
@@ -257,7 +257,7 @@ function dsKagitlar(D){
     <p class="ds-kn" style="margin-top:8mm">Teslim alan, dijital arşivi açıp parmak izini bu sayfadaki izle karşılaştırır. İzler aynıysa arşiv teslim edilen dosyayla birebir aynıdır.</p>
     ${alt('Ayraç T · Teslim')}</section>`;
   const tabs=D.B.map(b=>[b.h.id,b.h.ad,'']).concat([['Z','Kayıt zinciri','t'],['T','Teslim ve imza','t']]);
-  h+=`<section class="ds-s" id="ds-etiket">${ust('Klasör etiketleri')}<h2>Klasör etiketleri</h2><p style="margin:0 0 5mm;color:#5b6a64;font-size:8.5pt">Kesik çizgiden kesin. Sırt etiketi klasörün sırtına, ayraç etiketleri bölüm ayraçlarına yapışır.</p>
+  h+=`<section class="ds-s" id="ds-etiket">${ust('Klasör etiketleri')}<h2>Klasör etiketleri</h2><p style="margin:0 0 5mm;color:#46627a;font-size:8.5pt">Kesik çizgiden kesin. Sırt etiketi klasörün sırtına, ayraç etiketleri bölüm ayraçlarına yapışır.</p>
     <div class="ds-et"><div class="ds-sirt"><span class="lg">IQ<i>Founder</i></span><div class="v">Kurulum dosyası<small>Bölge adı ……………………………</small></div><span class="ds-ayr" style="width:12mm;height:12mm;font-size:13pt">1</span></div>
     <div class="ds-tabs">${tabs.map(t=>`<div class="ds-tab"><span class="ds-ayr ${t[2]}">${t[0]}</span><div><b>${esc(t[1])}</b><small>Kurulum dosyası</small></div></div>`).join('')}</div></div>
     ${alt('Etiketler')}</section>`;
@@ -297,7 +297,7 @@ async function dsZip(){
   const D=dsVeri(), enc=new TextEncoder(), el=document.querySelector('.ds-kagitlar');
   let govde=el?el.cloneNode(true):null;
   if(govde) govde.querySelectorAll('.ds-bimg[data-zip]').forEach(e=>{ const yol=e.dataset.zip; e.innerHTML=`<a href="${yol}" style="margin:auto;font-size:11pt">${yol}</a>`; });
-  const html=`<!DOCTYPE html><html lang="${ui.dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurulum dosyası</title><style>body{margin:0;background:#e9eeeb;padding:18px 0}${DS_CSS}${DS_YAZ}</style></head><body>${govde?govde.outerHTML:'<div class="ds-kagitlar">'+dsKagitlar(D)+'</div>'}</body></html>`;
+  const html=`<!DOCTYPE html><html lang="${ui.dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurulum dosyası</title><style>body{margin:0;background:#e8ecf0;padding:18px 0}${DS_CSS}${DS_YAZ}</style></head><body>${govde?govde.outerHTML:'<div class="ds-kagitlar">'+dsKagitlar(D)+'</div>'}</body></html>`;
   const dizin=[['No','Bölüm','Adım / kapı','Adım adı','Evrak','Muhatap','Tür','Dayanak','Onay tarihi','Dosya','Arşivdeki yeri','SHA-256']];
   const F=[{ad:'00-kurulum-dosyasi.html',veri:enc.encode(html)}], eksik=[];
   for(const b of D.B) for(const g of b.G) for(const x of g.r){
