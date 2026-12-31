@@ -1430,7 +1430,7 @@ html.ip{--ipw:240px;--iph:56px}
 html.ip .top-in{height:var(--iph);padding:0 var(--s-5) 0 var(--s-4);gap:var(--s-2)}
 html.ip body{margin:0}
 html.ip nav.side{padding:0 var(--s-3) var(--s-3)}
-html.ip .ip-lg{flex-direction:row;align-items:center;box-sizing:border-box;height:calc(var(--iph) + 1px);margin:0 calc(-1 * var(--s-3));padding:0 var(--s-4);border-bottom:1px solid rgba(var(--ipa2),.6)}
+html.ip .ip-lg{cursor:default;flex-direction:row;align-items:center;box-sizing:border-box;height:calc(var(--iph) + 1px);margin:0 calc(-1 * var(--s-3));padding:0 var(--s-4);border-bottom:1px solid rgba(var(--ipa2),.6)}
 html.ip .ip-lg small{display:none}
 html.ip .ip-pl{padding:5px var(--s-2);border-radius:var(--r-s)}html.ip .ip-pl .iql{height:26px}
 html.ip .side .ip-nv{margin-top:var(--s-3)}
@@ -1461,6 +1461,8 @@ html.ip .crumb .ip-ak{align-self:stretch;align-items:center}
 html.ip .crumb .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
 html.ip .crumb .ip-aki{display:none}
 html.ip .ip-pl{align-self:center}
+/* Ana sayfa göstergeleri yalnız bilgi verir; sayfalara giriş sol menüden (tek giriş kuralı) */
+html.ip .ip-sg>div{cursor:default}
 html.ip .crumb .ip-akw{flex:1 1 auto}
 html.ip .crumb .ip-akt b{font-size:var(--fs-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ipa)}
 /* Sol menü */
@@ -1529,7 +1531,7 @@ html.ip .ak-cv{grid-template-columns:minmax(0,700px) minmax(360px,1fr)}
 /* Ana sayfa ağı */
 /* Ana sayfa: üstte tek satır sayılar, altta ağ + sıradaki iş */
 .ip-sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-2);margin-bottom:var(--s-3)}
-.ip-sg button{display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--ipk);border:1px solid var(--ipb);text-align:left;min-width:0}
+.ip-sg button,.ip-sg>div{display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--ipk);border:1px solid var(--ipb);text-align:left;min-width:0}
 .ip-sg button:hover{border-color:rgba(var(--ipa2),.55)}
 .ip-si{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:var(--r-s);background:rgba(var(--ipa2),.15);color:var(--ipa)}.ip-si svg.i{width:var(--ic-2);height:var(--ic-2)}
 .ip-sg .ok .ip-si{background:rgba(63,209,139,.15);color:#3fd18b}.ip-sg .ac .ip-si{background:var(--ipa);color:#1d1109}.ip-sg .rk .ip-si{background:rgba(226,86,75,.2);color:#ff8a80}
@@ -1726,7 +1728,6 @@ html.ip .kbag{color:#86a5c0}
     <div class="gr-sw" id="btn-gor" role="group" aria-label="Görünüm"></div>
     <span class="sp"></span>
     <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="asistan" id="btn-asistan"></button>
-    <button class="btn ip-bell" id="ip-bell" data-act="sayfa" data-id="genel" aria-label="Bildirimler"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
