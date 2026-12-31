@@ -116,11 +116,11 @@ function ulkeOlay(act,id){
 // Dönüşüm OKLCH'ta yapılır: lacivert kabuğun açıklığı aynen kalır, yalnız tonu ve doygunluğu aileninkine geçer (HSL'deki gibi kahverengi/çamur çıkmaz).
 // Değişmeyenler: marka turuncusu (--ipa) ve durum renkleri (tamam yeşil, sürüyor turuncu, başlanabilir mavi, risk kırmızı), belgeler (.paper), logo.
 const PALET={ // h = ton, k = doygunluk çarpanı, a = koyu tonları açma payı (fabriq: "Özbekistan rengi güzel, diğerleri iç açıcı değil", "daha açık renkler kullan")
-  petrol:{h:212,k:1.35,a:.09,ad:'Turkuaz'},        // Kazakistan, Azerbaycan, Ruanda
-  civit: {h:284,k:1.35,a:.09,ad:'Çivit'},          // Moğolistan
-  zumrut:{h:166,k:1.4, a:.09,ad:'Zümrüt'},         // Suudi Arabistan, Nijerya, Gana, Fildişi Sahili, Libya, Sudan
-  yakut: {h:12, k:1.45,a:.09,ad:'Yakut'},          // Türkiye, Kırgızistan, Tunus, Endonezya, Arnavutluk, Acara
-  murdum:{h:345,k:1.4, a:.09,ad:'Mürdüm'}          // Katar, Mısır, Irak, Yemen
+  petrol:{h:212,k:1.35,a:.2, ad:'Turkuaz'},        // Kazakistan, Azerbaycan, Ruanda
+  civit: {h:284,k:1.35,a:.2, ad:'Çivit'},          // Moğolistan
+  zumrut:{h:166,k:1.4, a:.2, ad:'Zümrüt'},         // Suudi Arabistan, Nijerya, Gana, Fildişi Sahili, Libya, Sudan
+  yakut: {h:12, k:1.45,a:.2, ad:'Yakut'},          // Türkiye, Kırgızistan, Tunus, Endonezya, Arnavutluk, Acara
+  murdum:{h:345,k:1.4, a:.2, ad:'Mürdüm'}          // Katar, Mısır, Irak, Yemen
 };
 function ulkeTema(){
   const t=PALET[ulkeSimdi().tema]; if(!t) return;
