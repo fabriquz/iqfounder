@@ -3,7 +3,7 @@
 const SIMV = {
   hedefAy: 45,
   // Devlet akışı (UZD) adımları, kurgusal
-  A12:[0.5,0.1,[['Kolu bölge türü ve araziye göre seç','Kuran makam baştan netleşir','Kısa bir analiz gerekir',1,1,1],['Bölge türünü sonradan netleştir','Hızlı başlanır','Teklif yanlış makama gider',.5,.8,6]]],
+  A12:[0.5,0.1,[['Bölge türünü araziye göre seç','Kuran makam baştan netleşir','Kısa bir analiz gerekir',1,1,1],['Bölge türünü sonradan netleştir','Hızlı başlanır','Teklif yanlış makama gider',.5,.8,6]]],
   A13:[1,0.3,[['Ustav ve atamayı karar çıkar çıkmaz hazırla','Direksiya hemen işe başlar','Taslak erken yazılır',1,1,1],['Karardan sonra başla','İş yükü yayılır','Planlama gecikir',1.5,1,3]]],
   C12:[2,0.4,[['Meclis gündemine tam dosyayla gir','Tek oturumda karar','Hazırlığı uzun',1,1,2],['Önce bakanlıkla uzlaş','Ret riski düşer','Süre uzar',1.3,1,1]]],
   E7:[6,1.2,[['Şebekeleri yapımla paralel getir','Devreye alma gecikmez','Koordinasyon yükü',1,1,2],['Yapım bitince getir','Basit takvim','Bölge boş bekler',1.4,1,5]]],
