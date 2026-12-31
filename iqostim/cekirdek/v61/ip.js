@@ -117,8 +117,8 @@ function ipSerit(){
   const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
   const dd=h=>{ const [b,m]=ipHs(h);
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
-      <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
-        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id" ${z.k?'data-nono':''}>${z.k?noKisa(z.id):z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
+      <div class="ip-ddl">${h.it.filter(z=>z.a).map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a, sm=si&&(si.z.id===z.id||(si.z.k&&si.z.k.sonra===z.id));
+        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum yönetimi</b></span></div>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
@@ -146,7 +146,7 @@ function ipAg(){
   s+=N.map((n,i)=>{ const g=akDurum(n.h); return `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" class="ip-ln g-${g}" style="--hc:${n.h.c}"/>`
     +(g==='kilit'?'':`<circle r="3.4" class="ip-ak-n" style="--hc:${n.h.c}"><animateMotion dur="${3.2+i*.35}s" repeatCount="indefinite" path="M${cx},${cy} L${n.x.toFixed(1)},${n.y.toFixed(1)}"/></circle>`); }).join('');
   // aşama düğümleri ve çevresinde adım noktaları
-  s+=N.map(n=>{ const h=n.h, [b,m]=ipHs(h), g=akDurum(h), it=h.it, k=it.length, yay2=Math.min(2.3,.32*k), sim=si&&si.h.id===h.id;
+  s+=N.map(n=>{ const h=n.h, [b,m]=ipHs(h), g=akDurum(h), it=h.it.filter(z=>z.a), k=it.length, yay2=Math.min(2.3,.32*k), sim=si&&si.h.id===h.id;
     const dots=it.map((z,j)=>{ const aa=n.a+(k>1?(-yay2/2+yay2*j/(k-1)):0), r1=46, r2=r1+14+(j%2)*12, [x1,y1]=[n.x+Math.cos(aa)*r1,n.y+Math.sin(aa)*r1], [x2,y2]=[n.x+Math.cos(aa)*r2,n.y+Math.sin(aa)*r2], gd=DGRUP[akD(z)]||'kilit';
       return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ip-dl"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${z.k?4.6:3.6}" class="ip-dt s-${ipDurumR[gd]||'k'} ${z.k?'kp':''}" style="--hc:${h.c}"><title>${z.id} · ${esc((z.a||z.k).ad)}</title></circle>`; }).join('');
     // yazı merkeze dönük tarafta durur; adım noktaları dışarı açılır
@@ -173,7 +173,7 @@ function ipPano(){
   const kpi=[['check','%'+yz,'Kurulum','','genel','ok'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','','yol',''],
     ['clock',on,'Onayınızı bekleyenler','','genel',on?'ac':''],['play',say.g.devam,'Süren adım','','genel',''],['unlock',say.g.acik,'Başlanabilir adım','','genel',''],['alert',ra,'Açık risk','','riskler',ra?'rk':'']];
   return `<section class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<button class="${c}" data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></button>`).join('')}</section>
-    <section class="ip-pn"><div class="ip-png"><div class="ip-ag">${ipAg()}<div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="kp"><i></i>Kapı</span></div></div>
+    <section class="ip-pn"><div class="ip-png"><div class="ip-ag">${ipAg()}<div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span></div></div>
       <aside class="ip-yan">
         ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}
         <div class="ip-kr"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header><div class="ip-bar">${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div></div>

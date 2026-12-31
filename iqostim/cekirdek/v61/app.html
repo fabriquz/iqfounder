@@ -1566,6 +1566,15 @@ html.ip-gir body{overflow:hidden}
 .ip-grr .nt{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-3) 0 0;font-size:var(--fs-2);color:#a9c4dc}.ip-grr .nt svg.i{width:var(--ic-1);height:var(--ic-1)}
 .ip-cik{border-top:1px solid var(--line);margin-top:var(--s-2)}
 /* Sıra numaraları ve yol haritası */
+.muhur{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px 1px 5px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:1px;color:#a9c4dc;border:1px dashed rgba(169,196,220,.45);background:transparent;opacity:.75}
+.muhur svg.i{width:12px;height:12px}.muhur.ok{opacity:1;color:#06301c;background:#3fd18b;border:1px solid #3fd18b}
+.muhur.d-hazir,.muhur.d-onay_bekliyor{opacity:1;color:#ffd2ad;border:1px solid rgba(255,154,82,.7);background:rgba(255,154,82,.12)}
+.ip-ddi .ad .muhur,.yh-m .muhur{display:flex;width:max-content;max-width:100%;margin:4px 0 0;white-space:normal}
+.yh-m{display:block}
+.kapi-ek{margin:4px 12px 12px 54px;display:flex;flex-direction:column;gap:6px}
+.kapi-ek .row.kapi{border-radius:10px}.kapi-ek .row.kapi .row-h{min-height:40px}
+.kapi-ek .row.kapi .nm::before{content:"Onay noktası";display:block;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:#ffd2ad;text-transform:uppercase}
+
 .yh-h{flex:1 0 120px;display:flex;align-items:center;gap:var(--s-2);position:relative;padding:var(--s-1) var(--s-2);background:none;border:0;color:inherit;cursor:pointer;text-align:left}
 .yh-hat:has(.yh-h){gap:var(--s-2)}
 .yh-h .o{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hc) calc(var(--p)*1%),rgba(140,185,225,.18) 0);position:relative}
@@ -1899,11 +1908,11 @@ function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işlet
   return `<div class="bag"><button class="bagl" data-act="evgit" data-id="${a.id}">${ic('file')}<span>Evrak:</span> <b class="num">${n}/${a.belgeler.length}</b> <span>belge</span></button>`
     +(L.length?`<button class="bagl" data-act="islgit" data-id="${a.id}">${ic('gear')}<span>İşletimde:</span> <span class="bn">${L.slice(0,3).map(x=>`<b>${esc(x)}</b>`).join(', ')}${L.length>3?` +${L.length-3}`:''}</span></button>`:'')+'</div>'; }
 function adimSatir(a){
-  const st=S.adim[a.id], aktif=HAT[a.hat].aktif, d=aktif||bitti(a.id)?st.d:'plan', open=ui.acik===a.id, u=ben(), yr=yurutur(u,a), sor=birimKisi(a.birim);
+  const st=S.adim[a.id], aktif=HAT[a.hat].aktif, d=aktif||bitti(a.id)?st.d:'plan', ko=kapiAdim(a.id), open=ui.acik===a.id||ko.some(k=>k.id===ui.acik), u=ben(), yr=yurutur(u,a), sor=birimKisi(a.birim);
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
   const alt=d==='kilitli'?`${ic('lock')}<span data-nono>${[...new Set(bek.map(x=>KAPI[x]?bagAd(x,a.hat):no(x)))].join(', ')} bekleniyor</span>`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span><span class="mk">${ic(kurumIk(a.muhatap))}${esc(a.muhatap)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${a.teyit?' <span class="tag teyit sm">teyit bekliyor</span>':''}${open?`<small>${alt}</small>`:''}</span>
+    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${a.teyit?' <span class="tag teyit sm">teyit bekliyor</span>':''}${ko.map(k=>muhur(k)).join('')}${open?`<small>${alt}</small>`:''}</span>
     ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+(open?adimBag(a):'');
   if(open){
     let kb='', btn='';
@@ -1930,13 +1939,14 @@ function adimSatir(a){
     h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
     h+=(ayr?kutu('a-detay2','list','Bağlantılar','önkoşul, bitince açılır',ayr,false,'in'):'')+'</div>';
+    if(ko.length) h+=`<div class="kapi-ek">${ko.map(kapiSatir).join('')}</div>`; // onay noktası adımın içinde, ayrı satır değil
   }
   return h+'</div>';
 }
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em data-nono>${noKisa(k.id)}</em></span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}${/^hat-/.test(ui.sayfa)?'':`<em data-nono>${noKisa(k.id)}</em>`}</span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
     h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${yol([yolHucre('','Kanıtı kaydeden',avatar(sor,26),`${esc(sor.rol)}<small>${esc(sor.ad)}</small>`),yolHucre(kurumIk(k.makam),'Onay makamı','',esc(k.makam),'k'),yolHucre('','Kaydı onaylayan',avatar(YON,26),esc(YON.ad)),yolHucre('gate','Kapı','',esc(k.ad),'c')])}
       <div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(k.dayanak)} ${teyit(k)}</span></div>${akis(st.d,AKIS_K)}
@@ -2059,7 +2069,7 @@ function hatSayfa(id){
   // Tek akış: devlet akışı. Özel sektör akışı platformda gösterilmez (devir paketi proje dosyalarında).
   const tek=(h,d)=>`<div class="bkp tek s-${DGRUP[d]||d}"><div class="bkpl">${h}</div></div>`;
   const dA=a=>HAT[a.hat].aktif||bitti(a.id)?S.adim[a.id].d:'plan';
-  hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:tek(adimSatir(a),dA(a)),done:bitti(a.id)}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>items.push({id:k.id,d:S.kapi[k.id].d,ad:k.ad,tey:k.teyit,kapi:1,html:tek(kapiSatir(k),S.kapi[k.id].d),done:bitti(k.id)})); });
+  hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:tek(adimSatir(a),dA(a)),done:bitti(a.id)}); }); // onay noktaları ayrı satır değil: tamamlayan adımın satırında mühür (adimSatir)
   const rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}
