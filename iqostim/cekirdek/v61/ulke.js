@@ -13,23 +13,23 @@ IC.globe='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12
    mevzuat: resmî mevzuat sitesi; profil hazırlanırken o ülkenin kaynağından yazılır (boşsa kutuda gösterilmez). */
 const ULKE_LISTE=[
  {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz',tema:null}, // platformun kendi lacivert-turuncu görünümü
- {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}},
+ {kod:'tr',ad:'Türkiye',pid:'TRD',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}},
  {kod:'kg',ad:'Kırgızistan',pid:'KG',renk:['#e8112d','#ffef00','#e8112d'],mevzuat:'cbd.minjust.gov.kg',tema:{ton:352,doy:.85,vurgu:'#ffd84d'}},
  {kod:'ci',ad:'Fildişi Sahili',pid:'CI',renk:['#f77f00','#ffffff','#009e60'],tema:{ton:150,doy:.8,vurgu:'#ffa040'}},
  {kod:'az',ad:'Azerbaycan',pid:'AZ',renk:['#00b5e2','#ef3340','#509e2f'],mevzuat:'e-qanun.az',tema:{ton:193,doy:.95,vurgu:'#ff6f7a'}},
  {kod:'gh',ad:'Gana',pid:'GH',renk:['#ce1126','#fcd116','#006b3f'],tema:{ton:148,doy:.8,vurgu:'#fcd116'}},
  {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],tema:{ton:358,doy:.5,vurgu:'#ff6b6b'}},
- {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],tema:{ton:28,doy:.45,vurgu:'#e0b84a'}},
+ {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:{ton:28,doy:.45,vurgu:'#e0b84a'}},
  {kod:'rw',ad:'Ruanda',pid:'RW',renk:['#20603d','#fad201','#00a1de'],tema:{ton:200,doy:.9,vurgu:'#fad201'}},
  {kod:'mn',ad:'Moğolistan',pid:'MN',renk:['#c4272f','#015197','#c4272f'],mevzuat:'legalinfo.mn',tema:{ton:350,doy:.8,vurgu:'#f9cf02'}},
  {kod:'id',ad:'Endonezya',pid:'ID',renk:['#ff0000','#ffffff'],mevzuat:'peraturan.go.id',tema:{ton:0,doy:.85,vurgu:'#ff8a8a'}},
  {kod:'sa',ad:'Suudi Arabistan',pid:'SA',renk:['#006c35'],tema:{ton:150,doy:.9,vurgu:'#7fe0a6'}},
  {kod:'ng',ad:'Nijerya',pid:'NG',renk:['#008751','#ffffff','#008751'],tema:{ton:145,doy:.85,vurgu:'#a6ecc0'}},
- {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],tema:{ton:356,doy:.6,vurgu:'#ff5a64'}},
+ {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],mevzuat:'matsne.gov.ge',tema:{ton:356,doy:.6,vurgu:'#ff5a64'}},
  {kod:'kz',ad:'Kazakistan',pid:'KZ',renk:['#00afca','#fec50c','#00afca'],mevzuat:'adilet.zan.kz',tema:{ton:190,doy:.95,vurgu:'#fec50c'}},
- {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],tema:{ton:357,doy:.9,vurgu:'#ff8080'}},
+ {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],mevzuat:'iort.gov.tn',tema:{ton:357,doy:.9,vurgu:'#ff8080'}},
  {kod:'qa',ad:'Katar',pid:'QA',renk:['#ffffff','#8a1538','#8a1538'],tema:{ton:340,doy:.7,vurgu:'#e8a0b8'}},
- {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],tema:{ton:0,doy:.75,vurgu:'#ff6060'}},
+ {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],mevzuat:'qbz.gov.al',tema:{ton:0,doy:.75,vurgu:'#ff6060'}},
  {kod:'so',ad:'Somali',pid:'SO',renk:['#4189dd','#ffffff','#4189dd'],tema:{ton:207,doy:1.1,vurgu:'#ffffff'}},
  {kod:'ly',ad:'Libya',pid:'LY',renk:['#e70013','#000000','#239e46'],tema:{ton:140,doy:.6,vurgu:'#ff6464'}},
  {kod:'sd',ad:'Sudan',pid:'SD',renk:['#d21034','#ffffff','#000000','#007229'],tema:{ton:140,doy:.6,vurgu:'#ff6b6b'}},
@@ -80,18 +80,12 @@ function ulkeTus(){
 // Giriş ekranındaki küçük düğme (dil düğmesinin yanında)
 const ulkeGirisTus=()=>{ const u=ulkeSimdi(); return `<button class="btn ul-gt" data-act="ulkesec" aria-label="Ülke değiştir">${bayrak(u.kod)}<span>${esc(u.ad)}</span>${ic('chev')}</button>`; };
 function ulkeSheet(){
-  const H=akHatlar(), su=ulkeSimdi();
-  // fabriq 2026-12-31: kutuda da yalnız bayrak ve ülke adı; adım/onay sayısı ve mevzuat ayrıntıdır, burada gösterilmez
+  // fabriq 2026-12-31: sade ve kompakt; düğmenin altında küçük açılır liste, her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
+  const su=ulkeSimdi(), b=[...document.querySelectorAll('[data-act="ulkesec"]')].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
+  const yer=r?`top:${Math.round(r.bottom+6)}px;right:${Math.max(8,Math.round(innerWidth-r.right))}px`:'top:64px;right:16px';
   const hz=ULKE_HAZIR.map(x=>{ const on=x.pid===su.pid;
-    return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod,'bk')}
-      <span class="nm"><b>${esc(x.ad)}</b></span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
-  const ot=ULKE_LISTE.filter(x=>!ULKE_HAZIR.includes(x)).map(x=>{ const v=ULKELER.find(z=>z.ad===x.ad), r=v?((v.kv[2]||[])[1]||''):'', yr=/^(Yüksek|Çok yüksek|Yasak)/.test(r);
-    return `<div class="ul-o" title="Profil hazırlanıyor">${bayrak(ULKE_KOD[x.ad])}<span class="t">${esc(x.ad)}</span>${yr?`<span class="ul-rk" title="Yüksek risk">${ic('alert')}</span>`:''}</div>`; }).join('');
-  return `<div class="scrim ul-scr" data-act="kapat"></div><div class="sheet ul-sh ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Platform hangi ülke için çalışıyor?">
-    <header class="ul-hd"><b>Platform hangi ülke için çalışıyor?</b><button class="x" data-act="kapat" aria-label="Kapat">${ic('x')}</button></header>
-    <h3>Adım profili hazır</h3>${hz}
-    <h3>OSTİM’in görüştüğü öteki ülkeler <span class="ul-n">${ULKE_LISTE.length-ULKE_HAZIR.length}</span></h3><div class="ul-og">${ot}</div>
-    <p class="ul-nt">${ic('alert')}<span>Bu ülkelerin adım profili hazır olunca seçilebilir.</span></p></div>`;
+    return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod)}<span class="nm">${esc(x.ad)}</span>${on?ic('check'):''}</button>`; }).join('');
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke değiştir" style="${yer}">${hz}</div>`;
 }
 // Ülkeye geç: profil seçimi saklanır, sayfa yeni profille yeniden kurulur; açık adım ve simülasyon adresi bırakılır (adımlar ülkeye göre farklı).
 function ulkeGec(kod,adres){
@@ -147,23 +141,10 @@ setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; session
 .ul-tus .t b{font-size:var(--fs-2);font-weight:600;white-space:nowrap}.ul-tus .t small{font-size:var(--fs-1);color:#9fc0da;white-space:nowrap}
 .ul-tus>svg.i{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;transform:rotate(90deg)}
 .ip-grr .tr{display:flex;align-items:center;gap:var(--s-2);padding:0;border:0;min-height:0}.ul-gt{display:inline-flex;align-items:center;gap:var(--s-2)}.ul-gt>svg.i{width:var(--ic-1);height:var(--ic-1);transform:rotate(90deg)}
-.ul-scr{z-index:69}
-.sheet.ul-sh{z-index:70;width:min(520px,calc(100% - 32px));max-height:84vh;padding-bottom:var(--s-2)}
-.ul-hd{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-3) var(--s-1)}.ul-hd b{flex:1;font-size:var(--fs-4);font-weight:700}
-.ul-hd .x{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);color:var(--muted)}.ul-hd .x:hover{background:rgba(120,180,230,.12)}
-.ul-sh h3{display:flex;align-items:center;gap:var(--s-2)}.ul-n{font-size:var(--fs-1);letter-spacing:0;padding:0 var(--s-2);border-radius:999px;background:rgba(120,180,230,.14);color:var(--muted)}
-.ul-r{display:flex;align-items:flex-start;gap:var(--s-3);width:calc(100% - 2*var(--s-2));margin:0 var(--s-2) var(--s-2);padding:var(--s-3);border:1px solid rgba(120,180,230,.2);border-radius:var(--r);text-align:left;background:rgba(120,180,230,.04)}
-.ul-r:hover{border-color:rgba(255,154,82,.55)}.ul-r.on{border-color:#ff9a52;background:rgba(255,154,82,.1)}
-.ul-r .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}.ul-r .nm b{font-size:var(--fs-4)}.ul-r .nm small{font-size:var(--fs-1);color:var(--muted)}
-.ul-hs{display:flex;flex-wrap:wrap;gap:var(--s-1)}
-.ul-hs i{font-style:normal;display:inline-flex;align-items:center;gap:3px;padding:1px var(--s-2) 1px 2px;border-radius:999px;font-size:var(--fs-1);font-weight:600;background:color-mix(in srgb,var(--hc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc) 45%,transparent)}
-.ul-hs em{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--hc);color:#fff;font-size:11px}
-.ul-mv{display:flex;align-items:center;gap:var(--s-1)}.ul-mv svg.i{width:var(--ic-1);height:var(--ic-1)}
-.ul-ok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ff9a52;color:#06172c;flex:none}.ul-ok svg.i{width:var(--ic-1);height:var(--ic-1);stroke-width:2.6}
-.ul-og{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:0 var(--s-2)}
-.ul-o{display:flex;align-items:center;gap:var(--s-2);min-height:36px;padding:var(--s-1) var(--s-2);border-radius:var(--r-s);color:var(--muted);opacity:.78;cursor:default}
-.ul-o .ul-b{filter:grayscale(.55)}.ul-o .t{flex:1;min-width:0;font-size:var(--fs-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ul-rk{display:grid;place-items:center;color:#f2a33a}.ul-rk svg.i{width:var(--ic-1);height:var(--ic-1)}
-.ul-nt{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-2) var(--s-3) 0;font-size:var(--fs-1);color:var(--muted)}.ul-nt svg.i{width:var(--ic-1);height:var(--ic-1);flex:none}
+.ul-scr{position:fixed;inset:0;z-index:69;background:transparent}
+.ul-dd{position:fixed;z-index:70;min-width:200px;max-height:70vh;overflow:auto;padding:var(--s-1);background:#0e2440;border:1px solid rgba(120,180,230,.22);border-radius:var(--r-s);box-shadow:0 10px 28px rgba(0,0,0,.38)}
+.ul-r{display:flex;align-items:center;gap:var(--s-2);width:100%;min-height:32px;padding:0 var(--s-2);border-radius:var(--r-s);text-align:left;color:#e3eef8;font-size:var(--fs-2)}
+.ul-r:hover{background:rgba(120,180,230,.12)}.ul-r.on{color:#ff9a52;font-weight:600}
+.ul-r .ul-b{width:20px;height:15px;border-radius:2px}.ul-r .nm{flex:1;white-space:nowrap}.ul-r>svg.i{width:var(--ic-1);height:var(--ic-1);stroke-width:2.6}
 `; document.head.appendChild(st); })();
 ulkeTema();

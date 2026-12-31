@@ -8,7 +8,8 @@ const ULKE_PROFIL_PID=[];
  // Koşul: yalnız SEZ yolunda olan adım 'sez', yalnız sanayi bölgesi/park yolunda olan 'szona', ikisinde de olan koşulsuz
  const KOS=s=>{ const t=String(s||'').split(/[,\s]+/).filter(Boolean); if(!t.length) return ''; const sez=t.includes('sez'), dg=t.some(x=>x!=='sez'); return sez&&!dg?'sez':(!sez&&dg?'szona':''); };
  // Bölge yönetiminin adı (ülke verisindeki karşılığı: KZ/KG управляющая компания, AZ idarəedici təşkilat, MN паркийн захиргаа, ID pengelola kawasan)
- const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi'};
+ const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi',TRD:'OSB yönetimi',GE:'Bölge yöneticisi',AL:'Geliştirici',TN:'Bölge yönetimi',EG:'Bölge yönetimi'};
+ const HEYAD={TRD:'Müteşebbis heyet'};
  const ALAN=['ad','birim','muhatap','dayanak','sure','ucret','not'];
  Object.entries(ULKE_PROFIL_VERI).forEach(([pid,v])=>{
   const dz={}, kapali=new Set(U.kapali);
@@ -51,7 +52,7 @@ const ULKE_PROFIL_PID=[];
     MOTOR.KAPI_KAT.forEach(k=>{ const o=dz.gate[k.id], g=o.girdi||k.girdi, y=uyar(g); if(y!==g) o.girdi=y.filter(z=>!KAPI_CIKTI.has(z)); }); });
    if(!degisti) break; }
   P[pid]={id:pid,ad:v.ulke,tur:v.tur,surum:pid+' 0.1',ayar:{arazi:'devlet'},kapali:[...kapali],bloklar:U.bloklar.slice(),adimSira:sira,duzelt:dz,
-   birimMap:U.birimMap,adlar:[],yazim:[],ulke:true,dirad:DIRAD[pid]||'Bölge yönetimi',klasor:v.klasor,kaynaklar:v.kaynaklar||[],kapaliNeden:v.kapali||[],
+   birimMap:U.birimMap,adlar:[],yazim:[],ulke:true,dirad:DIRAD[pid]||'Bölge yönetimi',heyad:HEYAD[pid],klasor:v.klasor,kaynaklar:v.kaynaklar||[],kapaliNeden:v.kapali||[],
    art:{kontrol:'Teknik ve müellif denetimi',kesin_kabul:'İşletme izni',bina:'Bölge yönetim binası',satis_takip:'Arazi ve hizmet geliri takibi',jeoloji:'Mühendislik ve jeolojik etüt',gecici_kabul:'Kabul aktı',ced:'Çevresel değerlendirme sonucu'}};
   ULKE_PROFIL_PID.push(pid);
  });

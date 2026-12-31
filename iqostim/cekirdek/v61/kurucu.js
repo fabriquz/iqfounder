@@ -31,7 +31,7 @@ Object.assign(DIL,{
 });
 
 const DIRAD=()=>SABLON.pid==='TR'?'Kurucu şirket':((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'Direksiya');
-const HEYAD=()=>SABLON.pid==='TR'?'Şirket YK':'Kurucu heyet';
+const HEYAD=()=>SABLON.pid==='TR'?'Şirket YK':((MOTOR.PROFILLER[SABLON.pid]||{}).heyad||'Kurucu heyet');
 /* Heyet: hokimlik ve MIIT temsilcileri (A1). Başkan/sekreter görevleri örnek tasarımdır. */
 function heyetListe(){
   const k=id=>KISI[id]||{};

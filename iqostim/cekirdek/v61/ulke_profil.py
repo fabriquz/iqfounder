@@ -2,7 +2,9 @@
 # Profil verisi ülkenin resmî mevzuatından toplanır; bulunamayan madde "teyit bekliyor" kalır (uydurma yok).
 import json, pathlib, sys
 KAY = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/iqostim/kaynaklar/ulkeler/')
-ULKELER = ['kazakistan', 'kirgizistan', 'azerbaycan', 'mogolistan', 'endonezya']
+ULKELER = ['kazakistan', 'kirgizistan', 'azerbaycan', 'mogolistan', 'endonezya', 'turkiye', 'acara', 'arnavutluk', 'tunus', 'misir']
+# Türkiye kamu OSB profili TRD (eski özel OSB profili TR kodda referans olarak kalır)
+PID_SABIT = {'TRD': 'TRD'}
 # Ajan raporunda yazılı ama profil.json'a koşul olarak girmemiş yol ayrımları
 KOSUL_EK = {'ID': {'C3': 'sez', 'C10': 'sez', 'C12': 'ipark'}}
 ALAN = ['ad', 'birim', 'muhatap', 'belgeler', 'dayanak', 'teyit', 'kosul', 'sure', 'ucret', 'not']
@@ -12,7 +14,7 @@ for u in ULKELER:
     if not f.exists():
         continue
     p = json.loads(f.read_text(encoding='utf-8'))
-    pid = p['pid'][:-1] if p['pid'].endswith('D') else p['pid']
+    pid = PID_SABIT.get(p['pid']) or (p['pid'][:-1] if p['pid'].endswith('D') else p['pid'])
     ad = {k: {x: v[x] for x in ALAN if v.get(x) not in (None, '')} for k, v in p['adimlar'].items()}
     for k, v in KOSUL_EK.get(pid, {}).items():
         if k in ad and not ad[k].get('kosul'):

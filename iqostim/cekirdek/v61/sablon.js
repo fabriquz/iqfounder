@@ -364,7 +364,7 @@ return {ART,HATLAR,BLOKLAR,PROFILLER,ADIM,ADIM_KAT,KAPI_KAT,ARAZI_SECENEK,MAKAM_
 /*ULKEPROFIL*/
 // Etkin profil ve yönetici düzenlemesi
 // Platformda seçilebilen profiller: Özbekistan devlet akışı (varsayılan) ve Türkiye
-const GORUNEN_PROFIL=['UZD','TR'].concat(typeof ULKE_PROFIL_PID!=='undefined'?ULKE_PROFIL_PID:[]); // TR ve ülke profilleri: üst çubuktaki ülke düğmesiyle seçilir (ulke.js)
+const GORUNEN_PROFIL=['UZD'].concat(typeof ULKE_PROFIL_PID!=='undefined'?ULKE_PROFIL_PID:[]); // Ülke profilleri (Türkiye: TRD kamu OSB; eski özel OSB profili TR yalnız referans): üst çubuktaki ülke düğmesiyle seçilir (ulke.js)
 let _PID='UZD', _ED=null;
 try{ const p=localStorage.getItem('iq60-profil'); if(p&&GORUNEN_PROFIL.includes(p)) _PID=p; _ED=JSON.parse(localStorage.getItem('iq60-uyarlama-'+_PID)||'null'); }catch(e){}
 if(MOTOR.PROFILLER[_PID].art) Object.assign(MOTOR.ART,MOTOR.PROFILLER[_PID].art);
