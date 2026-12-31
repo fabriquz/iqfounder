@@ -119,7 +119,7 @@ function islSay(g){ const c={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0}; g.m.fo
 function isletimSayfa(){
   const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
   ISL.forEach(g=>g.m.forEach(r=>{ n++; T[islDurum(r)]++; if(r[3]==='M')T.M++; }));
-  const yeni=['G11','G12','G13','G14','G6'].filter(id=>ADIM[id]);
+  const yeni=SABLON.adimlar.filter(a=>a.hat==='H').map(a=>a.id); // H aşaması: işletmeye hazırlık ve devir
   return `<div class="page-h"><span class="ico">${ic('gear')}</span><div><h1>İşletime hazırlık</h1><p class="num">${n} işletim modülü · ${T.hazir} hazır · ${T.suruyor} hazırlanıyor · ${T.bekliyor} bekliyor · ${T.sonra} devirle başlar · ${T.M} mevzuat dayanaklı</p></div></div>
     ${gvLejant([['gear','Modül','Kurulum bitince bölge bu birimlerle işler',''],['route','Hazırlayan adım','Adım bitince modül hazır başlar',''],['scale','Mevzuat','Madde bu işletim işini öngörüyor','m'],['bulb','Öneri','İşletim için gerekli, sayan madde bulunamadı','o']])}
     <div class="isl-ust"><span class="lab">İşletime hazırlık adımları</span><span class="refs">${yeni.map(x=>ref(x)).join('')}</span></div>

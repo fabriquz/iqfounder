@@ -131,7 +131,7 @@ function akArazi(L,ds,si){
     <div class="ak-arl"><span class="ok"><i></i>Yapıldı</span><span class="tas"><i></i>Yapılıyor</span></div></div>`;
 }
 // Saat düzeni: A–G kadranın etrafında (A tepede, saat yönünde); adımlar dakika çizgisi.
-const AKH={A:'#e5711f',B:'#1c8757',C:'#c0392b',D:'#4f46e5',E:'#be185d',F:'#a16207',G:'#0e7490'};
+const AKH={A:'#e5711f',B:'#1c8757',C:'#c0392b',D:'#4f46e5',E:'#be185d',F:'#a16207',G:'#0e7490',H:'#7c3aed'};
 const akHatlar=()=>SABLON.hatlar.map(h=>{ const adim=hatAdim(h.id), it=[];
   adim.forEach(a=>{ it.push({id:a.id,a}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>it.push({id:k.id,k})); });
   return {id:h.id,ad:h.ad,kisa:h.kisa,ik:h.ikon,c:AKH[h.id]||'#5b6a64',it,adim}; }).filter(x=>x.it.length);

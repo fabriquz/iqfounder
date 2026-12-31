@@ -26,7 +26,7 @@ const DIL = {
 'Kurucu şirket ve tüzel kişilik':['Ta’sischi kompaniya va yuridik shaxs','Компания-учредитель и юрлицо','Founder company and legal entity'],'Şirket':['Kompaniya','Компания','Company'],
 'Arazi':['Yer','Земля','Land'],'Yer ve çevre izinleri':['Joy va ekologiya ruxsatlari','Разрешения на площадку и экологию','Site and environmental permits'],'İzinler':['Ruxsatlar','Разрешения','Permits'],
 'Planlama ve projeler':['Rejalashtirish va loyihalar','Планирование и проекты','Planning and design'],'Planlama':['Rejalashtirish','Планирование','Planning'],
-'Finansman':['Moliyalashtirish','Финансирование','Financing'],'Yapım':['Qurilish','Строительство','Construction'],'Satış ve devir':['Sotuv va topshirish','Продажа и передача','Sales and handover'],'Satış':['Sotuv','Продажи','Sales'],
+'Finansman':['Moliyalashtirish','Финансирование','Financing'],'Yapım':['Qurilish','Строительство','Construction'],'Satış ve devir':['Sotuv va topshirish','Продажа и передача','Sales and handover'],'İşletmeye hazırlık ve devir':['Foydalanishga tayyorlash va topshirish','Подготовка к эксплуатации и передача','Operations readiness and handover'],'Parsel, kira sözleşmesi ve katılımcı listesinin aktarımı':['Uchastka, ijara shartnomasi va ishtirokchilar ro‘yxatini topshirish','Передача участков, договоров аренды и списка участников','Transfer of plots, lease contracts and participant list'],'Satış':['Sotuv','Продажи','Sales'],
 // Durumlar
 'Kilitli':['Qulflangan','Заблокирован','Locked'],'Açık':['Ochiq','Открыт','Open'],'Sürüyor':['Jarayonda','В работе','In progress'],'Onayda':['Tasdiqda','На утверждении','In approval'],
 'Tamam':['Bajarildi','Готово','Done'],'Gerekmiyor':['Kerak emas','Не требуется','Not needed'],'Sonraki sürüm':['Keyingi versiya','След. версия','Next release'],'Kapalı':['Yopiq','Закрыта','Closed'],
@@ -310,8 +310,8 @@ const KALIP = [
 [/^(\d+) adım yürütür$/,['$1 qadamni bajaradi','ведёт $1 шагов','runs $1 steps']],
 [/^(\d+) adım$/,['$1 qadam','$1 шаг.','$1 steps']],
 [/^(\d+) hat$/,['$1 yo‘nalish','$1 линий','$1 tracks']],
-[/^Hat ([A-G]) açılınca$/,['$1 yo‘nalishi ochilganda','когда откроется линия $1','when track $1 opens']],
-[/^Hat ([A-G])$/,['$1 yo‘nalishi','Линия $1','Track $1']],
+[/^Hat ([A-H]) açılınca$/,['$1 yo‘nalishi ochilganda','когда откроется линия $1','when track $1 opens']],
+[/^Hat ([A-H])$/,['$1 yo‘nalishi','Линия $1','Track $1']],
 [/^(\d+) gün gecikme$/,['$1 kun kechikish','просрочка $1 дн.','$1 days late']],
 [/^(\d+) gün kaldı$/,['$1 kun qoldi','осталось $1 дн.','$1 days left']],
 [/^(\d+) gün geçti$/,['$1 kun o‘tdi','просрочено на $1 дн.','$1 days overdue']],
@@ -363,7 +363,7 @@ const KALIP = [
 [/^Para (girişi|çıkışı): (.+), (\S+ mn USD)$/,['Pul $1: $2, $3','Деньги, $1: $2, $3','Cash $1: $2, $3']],
 [/^(.+) ·$/,['$1 ·','$1 ·','$1 ·']],
 [/^(\S+) şablonu$/,['$1 shabloni','шаблон $1','$1 template']],
-[/^(Ö\d+|[A-G]\d+) ([^·].*)$/,['$1 $2','$1 $2','$1 $2']],
+[/^(Ö\d+|[A-H]\d+) ([^·].*)$/,['$1 $2','$1 $2','$1 $2']],
 [/^(.+) bekleniyor$/,['$1 kutilmoqda','ожидается $1','waiting for $1']]
 ];
 const DIL_TOK = [[/ mn USD/g,[' mln USD',' млн USD',' M USD']],[/ ha\b/g,[' ga',' га',' ha']]];

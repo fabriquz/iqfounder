@@ -2634,11 +2634,11 @@ yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
 try{ if(localStorage.getItem('iq50-gor')==='saat') ui.gor='saat'; }catch(e){}
-// Adres doğrudan açılınca o ekran gelir: bütün sayfalar (SAYAD), başlıklar (hat-a…g), adım (adim/B3), simülasyon (sim/…).
+// Adres doğrudan açılınca o ekran gelir: bütün sayfalar (SAYAD), başlıklar (hat-a…h), adım (adim/B3), simülasyon (sim/…).
 function adresGit(h){ if(!h) return false; const m=h.match(/^adim\/(.+)$/);
   if(m&&ADIM[m[1]]){ gorAdimaGit(m[1]); return true; }
   if(simAdres(h)) return true;
-  if(Object.prototype.hasOwnProperty.call(SAYAD,h)||/^hat-[a-g]$/.test(h)){ git(h,null); return true; }
+  if(Object.prototype.hasOwnProperty.call(SAYAD,h)||/^hat-[a-h]$/.test(h)){ git(h,null); return true; }
   return false; }
 let ilkAdres=h0; // rol girişi sonrası da aynı ekrana dönmek için
 if(!adresGit(h0)) git(IP?'pano':'ana',null);
