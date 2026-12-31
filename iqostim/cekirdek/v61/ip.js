@@ -178,9 +178,9 @@ function ipPano(){
   const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
   // Sağ sütun (fabriq 2026-12-31): kompakt, sade, oval hapçıklar
-  const kpi=[['check','%'+yz,'Kurulum','ok'],['gate',`${say.kb}/${say.km}`,'Onay noktası',''],['clock',on,'Onayınızda',on?'ac':''],
+  const kpi=[['check','%'+yz,'Kurulum','ok'],['gate',`${say.kb}/${say.km}`,'Onay',''],['clock',on,'Onayınızda',on?'ac':''],
     ['play',say.g.devam,'Süren',''],['unlock',say.g.acik,'Başlanabilir',''],['alert',ra,'Açık risk',ra?'rk':'']];
-  const hp=`<div class="ip-hp">${kpi.map(([i,v,t,c])=>`<div class="${c}"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+  const hp=`<div class="ip-hp">${kpi.map(([i,v,t,c])=>`<div class="${c}" title="${i==='gate'?'Geçilen onay noktası':t}"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
         ${sn?`<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button>`:''}
