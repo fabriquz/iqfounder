@@ -1382,6 +1382,21 @@ html.ip .top .btn:hover{border-color:rgba(var(--ipa2),.6)}
 html.ip .who{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px 4px 5px;border-radius:8px;background:#0e2b4a;border:1px solid #1f4a70}
 .ip-wn{display:flex;flex-direction:column;line-height:1.2;text-align:left}.ip-wn b{font-size:14px;color:#fff;font-weight:600}.ip-wn small{font-size:12px;color:#a9c4dc}
 html.ip .who>svg.i{transform:rotate(90deg);width:15px;height:15px;color:#a9c4dc}
+/* Sade üst çubuk (2026-12-31): solda yalnız sayfa adı (+ küçük Geri), sağda bildirim, dil, kişi; Asistan sağ altta */
+html.ip .top-in{height:56px;gap:6px}
+html.ip .crumb{font-size:16px}
+html.ip .crumb strong{font-weight:600;color:#fff}
+html.ip .ip-geri{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid #1f4a70;background:transparent;color:#a9c4dc;cursor:pointer;flex:none}
+html.ip .ip-geri:hover{color:#fff;border-color:rgba(var(--ipa2),.6)}.ip-geri svg.i{width:16px;height:16px}
+html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:40px;min-width:40px;padding:0 9px;background:transparent!important;border-color:transparent!important;color:#cfe2f0}
+html.ip .top #ip-bell:hover,html.ip .top #btn-dil:hover{background:rgba(120,180,230,.1)!important}
+html.ip .ip-bn{min-width:20px;padding:0 6px;font-size:11px;line-height:17px}
+html.ip .who{min-height:40px;padding:3px 8px 3px 3px;background:transparent;border-color:transparent}
+html.ip .who:hover{background:rgba(120,180,230,.1)}
+html.ip .top #btn-asistan,.ip-as{display:none}
+html.ip .ip-as{display:grid!important;place-items:center;position:fixed;right:22px;bottom:22px;z-index:30;width:48px;height:48px;min-height:0!important;padding:0!important;border-radius:50%!important;background:var(--ipa)!important;border:0!important;color:#1d1109!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.ip .ip-as .tx{display:none}html.ip .ip-as svg.i{width:22px;height:22px}
+html.ip-gir .ip-as{display:none!important}
 /* Sol menü */
 html.ip .shell{display:block!important;max-width:none;margin:0 0 0 var(--ipw);padding:0 24px 48px}
 html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!important;bottom:auto!important;height:100vh!important;max-height:none!important;margin:0!important;width:var(--ipw);z-index:25;flex-direction:column;gap:0;padding:18px 16px 14px;background:linear-gradient(#0a2746,#051529);border-right:1px solid rgba(var(--ipa2),.6);overflow:auto}
@@ -5580,8 +5595,9 @@ function ipSide(){
 function ipUst(){
   const u=ben(), c=$('#crumb'), y=gYol[gYol.length-1], sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null;
   const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
-  if(c) c.innerHTML=`<span class="ip-yr">Kurulum</span><span class="ip-ch">${ic('flag')}Özbekistan</span><span class="ip-sl">/</span><strong>${esc(ad)}</strong>`
-    +(y?`<button class="btn geri" data-act="geri" title="Geri: ${esc(yerAd(y))}">${ic('undo')}<span class="tx">Geri</span><small>${esc(yerAd(y))}</small></button>`:'');
+  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+`<strong>${esc(ad)}</strong>`;
+  /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
+  const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const n=isler(u).n, bl=$('#ip-bell');
   if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n}`; }
   const w=$('#who'); if(w) w.innerHTML=`${avatar(u,34,true)}<span class="ip-wn"><b>${esc(u.ad)}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`;
