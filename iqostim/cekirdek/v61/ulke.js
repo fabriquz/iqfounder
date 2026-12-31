@@ -81,10 +81,10 @@ function ulkeTus(){
 const ulkeGirisTus=()=>{ const u=ulkeSimdi(); return `<button class="btn ul-gt" data-act="ulkesec" aria-label="Ülke değiştir">${bayrak(u.kod)}<span>${esc(u.ad)}</span>${ic('chev')}</button>`; };
 function ulkeSheet(){
   const H=akHatlar(), su=ulkeSimdi();
-  const hz=ULKE_HAZIR.map(x=>{ const s=ulkeSay(x.pid), on=x.pid===su.pid;
+  // fabriq 2026-12-31: kutuda da yalnız bayrak ve ülke adı; adım/onay sayısı ve mevzuat ayrıntıdır, burada gösterilmez
+  const hz=ULKE_HAZIR.map(x=>{ const on=x.pid===su.pid;
     return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod,'bk')}
-      <span class="nm"><b>${esc(x.ad)}</b><small><span>${s.a}</span> <span>adım</span> · <span>${s.k}</span> <span>onay noktası</span></small>
-      ${x.mevzuat?`<small class="ul-mv">${ic('book')}<span>Mevzuat kaynağı:</span><span data-noc>${x.mevzuat}</span></small>`:''}</span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
+      <span class="nm"><b>${esc(x.ad)}</b></span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
   const ot=ULKE_LISTE.filter(x=>!ULKE_HAZIR.includes(x)).map(x=>{ const v=ULKELER.find(z=>z.ad===x.ad), r=v?((v.kv[2]||[])[1]||''):'', yr=/^(Yüksek|Çok yüksek|Yasak)/.test(r);
     return `<div class="ul-o" title="Profil hazırlanıyor">${bayrak(ULKE_KOD[x.ad])}<span class="t">${esc(x.ad)}</span>${yr?`<span class="ul-rk" title="Yüksek risk">${ic('alert')}</span>`:''}</div>`; }).join('');
   return `<div class="scrim ul-scr" data-act="kapat"></div><div class="sheet ul-sh ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Platform hangi ülke için çalışıyor?">
@@ -135,7 +135,7 @@ function ulkeTema(){
   const st=document.createElement('style'); st.textContent=`html.ip{--ipa:${v}!important;--ipa2:${n.join(',')}!important}`; document.head.appendChild(st);
 }
 // Geçişten sonra kısa bildirim: hangi ülkenin profili, kaç adım
-setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; sessionStorage.removeItem('ul-yeni'); }catch(e){} const u=ULKE_HAZIR.find(z=>z.kod===k); if(!u) return; const s=ulkeSay(u.pid); toast(`${u.ad} · ${s.a} adım · ${s.k} onay noktası`); },400);
+setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; sessionStorage.removeItem('ul-yeni'); }catch(e){} const u=ULKE_HAZIR.find(z=>z.kod===k); if(!u) return; toast(u.ad); },400);
 (function(){ const st=document.createElement('style'); st.textContent=`
 .top::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--ul-serit,transparent);z-index:2;pointer-events:none}
 .ul-b{width:24px;height:18px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.28);display:inline-grid;place-items:center}
