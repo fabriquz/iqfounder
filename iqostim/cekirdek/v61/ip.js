@@ -78,7 +78,7 @@ function ipSide(){
   const grup=(gid,ik,t,ic2,ici)=>{ const ids=ici.map(x=>x[0]), ac=ui.kutu['ip-'+gid]!==undefined?ui.kutu['ip-'+gid]:ids.includes(sy);
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
-  const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
+  const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
     <div class="ip-wm" aria-hidden="true">Kurucu yönetimi</div>`; /* yazı menünün arkasında, yukarıdan aşağı */
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
@@ -103,11 +103,10 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=sr?sr.replace('<div class="ip-aks">',gb+'<div class="ip-aks">'):gb+`<strong>${esc(ad)}</strong>`; /* Geri, Kurulum yönetimi sırtından sonra */
+  if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
-  const n=isler(u).n, bl=$('#ip-bell');
-  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n} iş bekliyor`; }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
   const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
@@ -173,7 +172,7 @@ function ipPano(){
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
   const kpi=[['check','%'+yz,'Kurulum','','genel','ok'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','','yol',''],
     ['clock',on,'Onayınızı bekleyenler','','genel',on?'ac':''],['play',say.g.devam,'Süren adım','','genel',''],['unlock',say.g.acik,'Başlanabilir adım','','genel',''],['alert',ra,'Açık risk','','riskler',ra?'rk':'']];
-  const sg=`<div class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<button class="${c}" data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></button>`).join('')}</div>`;
+  const sg=`<div class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<div class="${c}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></div>`).join('')}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
         ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}

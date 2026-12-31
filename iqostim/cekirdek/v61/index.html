@@ -1409,14 +1409,14 @@ html.ip-gir .ip-as{display:none!important}
 /* Tek satır üst çubuk (2026-12-31): Kurulum yönetimi A–G profil hizasında; Kurucu yönetimi menünün arkasında dikey */
 html.ip .top-in{height:52px;padding:0 var(--s-5);gap:var(--s-1)}
 html.ip .crumb{gap:var(--s-2)}
-html.ip .crumb .ip-ak{flex:1;min-width:0;padding:0;gap:var(--s-2);background:none;border:0;border-radius:0}
-html.ip .crumb .ip-akt{padding-right:var(--s-2)}
-html.ip .crumb .ip-aki{width:24px;height:24px}
-html.ip .crumb .ip-akt b{font-size:var(--fs-2);color:var(--ipa);white-space:nowrap}
-html.ip .crumb .ip-aks{justify-content:flex-start;gap:2px}
-html.ip .crumb .ip-ok,html.ip .crumb .ip-akb .ip-cv{display:none}
-html.ip .crumb .ip-akb{min-height:32px;padding:0 var(--s-2);gap:var(--s-1);font-size:var(--fs-2)}
-html.ip .crumb .ip-akn{width:22px;height:22px}
+html.ip #ipust .ip-ak{flex:1;min-width:0;padding:0;gap:var(--s-2);background:none;border:0;border-radius:0}
+html.ip #ipust .ip-akt{padding-right:var(--s-2)}
+html.ip #ipust .ip-aki{width:24px;height:24px}
+html.ip #ipust .ip-akt b{font-size:var(--fs-2);color:var(--ipa);white-space:nowrap}
+html.ip #ipust .ip-aks{justify-content:flex-start;gap:2px}
+html.ip #ipust .ip-ok,html.ip #ipust .ip-akb .ip-cv{display:none}
+html.ip #ipust .ip-akb{min-height:32px;padding:0 var(--s-2);gap:var(--s-1);font-size:var(--fs-2)}
+html.ip #ipust .ip-akn{width:22px;height:22px}
 html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:34px;min-width:34px;padding:0 var(--s-1)}
 html.ip .top #btn-dil{font-size:var(--fs-1)}
 html.ip .who{min-height:34px;gap:var(--s-2);padding:2px var(--s-2) 2px 2px}
@@ -1430,7 +1430,7 @@ html.ip{--ipw:240px;--iph:56px}
 html.ip .top-in{height:var(--iph);padding:0 var(--s-5) 0 var(--s-4);gap:var(--s-2)}
 html.ip body{margin:0}
 html.ip nav.side{padding:0 var(--s-3) var(--s-3)}
-html.ip .ip-lg{flex-direction:row;align-items:center;box-sizing:border-box;height:calc(var(--iph) + 1px);margin:0 calc(-1 * var(--s-3));padding:0 var(--s-4);border-bottom:1px solid rgba(var(--ipa2),.6)}
+html.ip .ip-lg{cursor:default;flex-direction:row;align-items:center;box-sizing:border-box;height:calc(var(--iph) + 1px);margin:0 calc(-1 * var(--s-3));padding:0 var(--s-4);border-bottom:1px solid rgba(var(--ipa2),.6)}
 html.ip .ip-lg small{display:none}
 html.ip .ip-pl{padding:var(--s-1) var(--s-2);border-radius:var(--r-s)}html.ip .ip-pl .iql{height:26px}
 html.ip .side .ip-nv{margin-top:var(--s-3)}
@@ -1439,30 +1439,37 @@ html.ip .ip-ni svg.i{width:var(--ic-2);height:var(--ic-2)}
 html.ip .ip-sub{margin-left:var(--s-4)}
 html.ip .ip-sub .ip-ni{min-height:36px}
 html.ip .ip-wm{top:var(--iph);font-size:40px}
-html.ip .crumb .ip-ak{gap:var(--s-3)}
-html.ip .crumb .ip-akt{gap:var(--s-2);padding-right:var(--s-3)}
-html.ip .crumb .ip-aki{width:28px;height:28px}
-html.ip .crumb .ip-akt b{font-size:var(--fs-3);font-weight:600}
-html.ip .crumb .ip-aks{justify-content:space-between;gap:var(--s-1)}
-html.ip .crumb .ip-akw{flex:1 1 0;min-width:0;display:flex;justify-content:center}
-html.ip .crumb .ip-akb{min-height:36px;padding:0 var(--s-2);gap:var(--s-2);font-size:var(--fs-3)}
-html.ip .crumb .ip-akn{width:24px;height:24px;font-size:var(--fs-1)}
+html.ip #ipust .ip-ak{gap:var(--s-3)}
+html.ip #ipust .ip-akt{gap:var(--s-2);padding-right:var(--s-3)}
+html.ip #ipust .ip-aki{width:28px;height:28px}
+html.ip #ipust .ip-akt b{font-size:var(--fs-3);font-weight:600}
+html.ip #ipust .ip-aks{justify-content:space-between;gap:var(--s-1)}
+html.ip #ipust .ip-akw{flex:1 1 0;min-width:0;display:flex;justify-content:center}
+html.ip #ipust .ip-akb{min-height:36px;padding:0 var(--s-2);gap:var(--s-2);font-size:var(--fs-3)}
+html.ip #ipust .ip-akn{width:24px;height:24px;font-size:var(--fs-1)}
 html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:36px;min-width:36px}
 html.ip .who{min-height:36px}
 html.ip .ip-wn b{font-size:var(--fs-3)}
-@media (max-width:1360px){html.ip .crumb .ip-akl{display:none}}
+@media (max-width:1360px){html.ip #ipust .ip-akl{display:none}}
 /* Sırt şeritleri (2026-12-31): "Kurucu yönetimi" sol menünün dış kenarında dikey, "Kurulum yönetimi" üst çubuğun başında; ikisi aynı renk ve yazı tarzı */
 html.ip{--ipw:272px;--ipsr:30px}
 html.ip .ip-wm{position:fixed;left:0;top:0;bottom:0;right:auto;width:var(--ipsr);z-index:26;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--body);font-size:var(--fs-2);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ipa);background:linear-gradient(rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55);pointer-events:none;user-select:none}
 html.ip nav.side{padding-left:calc(var(--ipsr) + var(--s-3))}
-html.ip .top-in{padding-left:0}
+html.ip .top-in{padding-left:var(--s-4)}
 html.ip .crumb{align-self:stretch}
-html.ip .crumb .ip-ak{align-self:stretch;align-items:center}
-html.ip .crumb .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
-html.ip .crumb .ip-aki{display:none}
+html.ip #ipust .ip-ak{align-self:stretch;align-items:center}
+html.ip #ipust .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
+html.ip #ipust .ip-aki{display:none}
 html.ip .ip-pl{align-self:center}
-html.ip .crumb .ip-akw{flex:1 1 auto}
-html.ip .crumb .ip-akt b{font-size:var(--fs-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ipa)}
+/* A–G şeridi üst çubuğun bir altında, tam genişlik, 48px; başında Kurulum yönetimi sırtı (2026-12-31) */
+html.ip div#ipust{position:sticky;top:calc(var(--iph) + 1px);z-index:19;margin-left:var(--ipw);padding:0;background:rgba(9,32,58,.92);border-bottom:1px solid rgba(var(--ipa2),.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ip #ipust .ip-ak{height:48px;padding:0 var(--s-4) 0 0;border-radius:0;background:none;border:0}
+html.ip #ipust .ip-akt{align-self:stretch}
+html.ip .shell{padding-top:var(--s-3)}
+/* Ana sayfa göstergeleri yalnız bilgi verir; sayfalara giriş sol menüden (tek giriş kuralı) */
+html.ip .ip-sg>div{cursor:default}
+html.ip #ipust .ip-akw{flex:1 1 auto}
+html.ip #ipust .ip-akt b{font-size:var(--fs-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ipa)}
 /* Sol menü */
 html.ip .shell{display:block!important;max-width:none;margin:0 0 0 var(--ipw);padding:0 var(--s-6) 48px}
 html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!important;bottom:auto!important;height:100vh!important;max-height:none!important;margin:0!important;width:var(--ipw);z-index:25;flex-direction:column;gap:0;padding:var(--s-4) var(--s-4) var(--s-3);background:linear-gradient(#0a2746,#051529);border-right:1px solid rgba(var(--ipa2),.6);overflow:auto}
@@ -1529,7 +1536,7 @@ html.ip .ak-cv{grid-template-columns:minmax(0,700px) minmax(360px,1fr)}
 /* Ana sayfa ağı */
 /* Ana sayfa: üstte tek satır sayılar, altta ağ + sıradaki iş */
 .ip-sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
-.ip-sg button{display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--ipk);border:1px solid var(--ipb);text-align:left;min-width:0}
+.ip-sg button,.ip-sg>div{display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--ipk);border:1px solid var(--ipb);text-align:left;min-width:0}
 .ip-sg button:hover{border-color:rgba(var(--ipa2),.55)}
 .ip-si{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:var(--r-s);background:rgba(var(--ipa2),.15);color:var(--ipa)}.ip-si svg.i{width:var(--ic-2);height:var(--ic-2)}
 .ip-sg .ok .ip-si{background:rgba(63,209,139,.15);color:#3fd18b}.ip-sg .ac .ip-si{background:var(--ipa);color:#1d1109}.ip-sg .rk .ip-si{background:rgba(226,86,75,.2);color:#ff8a80}
@@ -1743,7 +1750,6 @@ html.ip .kbag{color:#86a5c0}
     <div class="gr-sw" id="btn-gor" role="group" aria-label="Görünüm"></div>
     <span class="sp"></span>
     <span class="vtag" title="Platform sürümü">V101</span><button class="btn" data-act="asistan" id="btn-asistan"></button>
-    <button class="btn ip-bell" id="ip-bell" data-act="sayfa" data-id="genel" aria-label="Bildirimler"></button>
     <button class="btn dilb" data-act="dilsec" id="btn-dil" aria-label="Dil"></button>
     <button class="who" id="who" data-act="kisisec" aria-label="Kişi değiştir"></button>
   </div></header>
@@ -5796,7 +5802,7 @@ function ipSide(){
   const grup=(gid,ik,t,ic2,ici)=>{ const ids=ici.map(x=>x[0]), ac=ui.kutu['ip-'+gid]!==undefined?ui.kutu['ip-'+gid]:ids.includes(sy);
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
-  const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
+  const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
     <div class="ip-wm" aria-hidden="true">Kurucu yönetimi</div>`; /* yazı menünün arkasında, yukarıdan aşağı */
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
@@ -5821,11 +5827,10 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=sr?sr.replace('<div class="ip-aks">',gb+'<div class="ip-aks">'):gb+`<strong>${esc(ad)}</strong>`; /* Geri, Kurulum yönetimi sırtından sonra */
+  if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
-  const n=isler(u).n, bl=$('#ip-bell');
-  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n} iş bekliyor`; }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
   const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
@@ -5891,7 +5896,7 @@ function ipPano(){
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
   const kpi=[['check','%'+yz,'Kurulum','','genel','ok'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','','yol',''],
     ['clock',on,'Onayınızı bekleyenler','','genel',on?'ac':''],['play',say.g.devam,'Süren adım','','genel',''],['unlock',say.g.acik,'Başlanabilir adım','','genel',''],['alert',ra,'Açık risk','','riskler',ra?'rk':'']];
-  const sg=`<div class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<button class="${c}" data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></button>`).join('')}</div>`;
+  const sg=`<div class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<div class="${c}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></div>`).join('')}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
         ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}
@@ -5996,7 +6001,7 @@ function ciz(){
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
   $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','anim','isletim','dosya','kapilar','yol','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
-  if(IP){ ipUst(); $('#ipust').innerHTML=ipSekme(); } /* A–G şeridi üst çubukta (ipUst) */
+  if(IP){ ipUst(); } /* üst çubuk + bir altında A–G şeridi (ipUst) */
   $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?simSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#main').toggleAttribute('data-nono',sy==='uyarlama'); // ülke uyarlaması kataloğun iç kimlikleriyle çalışır
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
