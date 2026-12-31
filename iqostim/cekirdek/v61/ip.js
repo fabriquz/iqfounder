@@ -14,6 +14,7 @@ Object.assign(IC,{
 });
 // Yeni kabuğun metinleri: [Özbekçe, Rusça, İngilizce]
 Object.assign(DIL,{
+ 'Onayınızda':['Tasdig‘ingizda','У вас на утверждении','Awaiting you'],'Süren':['Jarayonda','В работе','In progress'],'Onay noktası':['Tasdiq nuqtasi','Точка утверждения','Approval point'],
  'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
  'Kurucu yönetimi':['Ta’sischi boshqaruvi','Управление учредителя','Founder management'],
  'Görünümler':['Ko‘rinishlar','Виды','Views'],'Kayıtlar':['Qaydlar','Записи','Records'],'Finans ve İK':['Moliya va kadrlar','Финансы и кадры','Finance and HR'],
@@ -104,6 +105,7 @@ function ipUst(){
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
   if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
+  document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
@@ -134,6 +136,11 @@ function ipAg(){
   const pt=(a,r1,r2)=>[cx+Math.cos(a)*r1, cy+Math.sin(a)*r2];
   const N=H.map((h,i)=>{ const a=-Math.PI/2+i*2*Math.PI/H.length, [x,y]=pt(a,rx,ry); return {h,a,x,y}; });
   const yay=(x,y,r,p)=>{ const L=2*Math.PI*r; return `<circle cx="${x}" cy="${y}" r="${r}" class="ip-yb"/><circle cx="${x}" cy="${y}" r="${r}" class="ip-yv" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>`; };
+  // A–G halkası: her adım bir dilim, dilim adımın durum renginde (iğnelerle aynı renkler)
+  const dilim=(x,y,r,it)=>{ const k=it.length; if(!k) return ''; const bos=k>1?.09:0;
+    return `<circle cx="${x}" cy="${y}" r="${r}" class="ip-yb"/>`+it.map((z,j)=>{ const a1=-Math.PI/2+j*2*Math.PI/k+bos/2, a2=-Math.PI/2+(j+1)*2*Math.PI/k-bos/2, g=ipDurumR[DGRUP[akD(z)]||'kilit']||'k';
+      const P=a=>`${(x+Math.cos(a)*r).toFixed(1)} ${(y+Math.sin(a)*r).toFixed(1)}`;
+      return k===1?`<circle cx="${x}" cy="${y}" r="${r}" class="ip-sd s-${g}"/>`:`<path d="M${P(a1)} A${r} ${r} 0 ${a2-a1>Math.PI?1:0} 1 ${P(a2)}" class="ip-sd s-${g}"/>`; }).join(''); };
   let s=`<svg class="ip-agv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Kurulum aşamaları ağı"><defs>
     <radialGradient id="ipgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a52" stop-opacity=".32"/><stop offset=".55" stop-color="#ff9a52" stop-opacity=".07"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
     <radialGradient id="ipgn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -147,11 +154,11 @@ function ipAg(){
   // aşama düğümleri ve çevresinde adım noktaları
   s+=N.map(n=>{ const h=n.h, [b,m]=ipHs(h), g=akDurum(h), it=h.it.filter(z=>z.a), k=it.length, yay2=Math.min(2.3,.32*k), sim=si&&si.h.id===h.id;
     const dots=it.map((z,j)=>{ const aa=n.a+(k>1?(-yay2/2+yay2*j/(k-1)):0), r1=46, r2=r1+14+(j%2)*12, [x1,y1]=[n.x+Math.cos(aa)*r1,n.y+Math.sin(aa)*r1], [x2,y2]=[n.x+Math.cos(aa)*r2,n.y+Math.sin(aa)*r2], gd=DGRUP[akD(z)]||'kilit';
-      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ip-dl"/><g class="ip-pin" data-act="ipdot" data-id="${z.id}" data-x="${(x2/W*100).toFixed(2)}" data-y="${(y2/Hh*100).toFixed(2)}" role="button" tabindex="0" aria-label="${NO[z.id]||z.id} · ${esc((z.a||z.k).ad)}"><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="11" class="ip-hit"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${z.k?4.6:3.6}" class="ip-dt s-${ipDurumR[gd]||'k'} ${z.k?'kp':''}" style="--hc:${h.c}"/></g>`; }).join('');
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ip-dl s-${ipDurumR[gd]||'k'}"/><g class="ip-pin" data-act="ipdot" data-id="${z.id}" data-x="${(x2/W*100).toFixed(2)}" data-y="${(y2/Hh*100).toFixed(2)}" role="button" tabindex="0" aria-label="${z.id} · ${esc((z.a||z.k).ad)}"><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="11" class="ip-hit"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${z.k?4.6:3.6}" class="ip-dt s-${ipDurumR[gd]||'k'} ${z.k?'kp':''}" style="--hc:${h.c}"/></g>`; }).join('');
     // yazı merkeze dönük tarafta durur; adım noktaları dışarı açılır
     const sn=Math.sin(n.a), cs=Math.cos(n.a), dik=Math.abs(sn)>.55, lx=dik?n.x:n.x-cs*44, ly=dik?(sn<0?n.y+52:n.y-58):n.y-3, an=dik?'middle':(cs>0?'end':'start');
     return `<g class="ip-nd g-${g} ${sim?'simdi':''}" style="--hc:${h.c}" data-act="ipgit" data-id="${h.id}" role="button" tabindex="0" aria-label="${esc(h.ad)} · ${b}/${m}">${dots}
-      ${sim?`<circle cx="${n.x}" cy="${n.y}" r="40" class="ip-pu"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="36" fill="url(#ipgn)"/><circle cx="${n.x}" cy="${n.y}" r="29" class="ip-nb"/>${yay(n.x,n.y,29,m?b/m:0)}
+      ${sim?`<circle cx="${n.x}" cy="${n.y}" r="40" class="ip-pu"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="36" fill="url(#ipgn)"/><circle cx="${n.x}" cy="${n.y}" r="29" class="ip-nb"/>${dilim(n.x,n.y,29,it)}
       <text x="${n.x}" y="${n.y+7}" class="ip-nh">${h.id}</text>
       <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
   // merkez: kurulum göstergesi (fabriq 2026-12-31): saat gibi 60 çentik (her adım bir çentik), dolan halka, ucunda ibre, ortada yüzde
@@ -171,14 +178,15 @@ function ipPano(){
   // Ana sayfa (fabriq 2026-12-31): logo kartı, "nabız" başlığı, köşe süsleri ve tekrar eden göstergeler kalktı; tek satır sayılar + ağ + sıradaki iş.
   const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
-  const kpi=[['check','%'+yz,'Kurulum','','genel','ok'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','','yol',''],
-    ['clock',on,'Onayınızı bekleyenler','','genel',on?'ac':''],['play',say.g.devam,'Süren adım','','genel',''],['unlock',say.g.acik,'Başlanabilir adım','','genel',''],['alert',ra,'Açık risk','','riskler',ra?'rk':'']];
-  const sg=`<div class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<div class="${c}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></div>`).join('')}</div>`;
+  // Sağ sütun (fabriq 2026-12-31): kompakt, sade, oval hapçıklar
+  const kpi=[['check','%'+yz,'Kurulum','ok'],['gate',`${say.kb}/${say.km}`,'Onay noktası',''],['clock',on,'Onayınızda',on?'ac':''],
+    ['play',say.g.devam,'Süren',''],['unlock',say.g.acik,'Başlanabilir',''],['alert',ra,'Açık risk',ra?'rk':'']];
+  const hp=`<div class="ip-hp">${kpi.map(([i,v,t,c])=>`<div class="${c}"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
-        ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}
-        ${sg}
-        <div class="ip-kr"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header><div class="ip-bar">${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div></div>
+        ${sn?`<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button>`:''}
+        ${hp}
+        <div class="ip-asl"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header>${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div>
       </aside></div></section>`;
 }
 
@@ -198,7 +206,8 @@ function ipGiris(){
         <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div>`;
 }
 
-/* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez */
+/* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.
+   Numara iç kimlikle yazılır; sira.js gözcüsü (noCevir) ekranda görünen numaraya (A1…) bir kez çevirir. */
 function ipBalKapat(){ document.querySelectorAll('.ip-bal').forEach(x=>x.remove()); document.querySelectorAll('.ip-pin.on').forEach(x=>x.classList.remove('on')); }
 function ipBal(id){
   const pin=document.querySelector(`.ip-pin[data-id="${id}"]`), w=pin&&pin.closest('.ip-agw'); if(!w) return;
@@ -207,7 +216,7 @@ function ipBal(id){
   const zz=h.it.find(q=>q.id===id), d=akD(zz), g=ipDurumR[DGRUP[d]||'kilit']||'k', x=+pin.dataset.x, y=+pin.dataset.y;
   const el=document.createElement('div');
   el.className=`ip-bal ${y<30?'alt':''} ${x<22?'sol':x>78?'sag':''}`; el.style.left=x+'%'; el.style.top=y+'%'; el.setAttribute('role','dialog');
-  el.innerHTML=`<header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><small>${esc(tx(h.kisa))} · ${no(id)}</small><b>${esc(z.ad)}</b></div><button class="x" data-act="ipbalx" aria-label="Kapat">${ic('x')}</button></header>
+  el.innerHTML=`<header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><small>${esc(tx(h.kisa))} · ${id}</small><b>${esc(z.ad)}</b></div><button class="x" data-act="ipbalx" aria-label="Kapat">${ic('x')}</button></header>
     <p><span class="ip-du s-${g}"><i></i>${esc(AD[d]||'')}</span>${z.birim?`<span class="ip-bb">${ic('users')}${esc(z.birim)}</span>`:''}</p>
     <button class="btn sm pri" data-act="ipadim" data-id="${id}">Adımı aç${ic('chev')}</button>`;
   w.appendChild(el); pin.classList.add('on');
