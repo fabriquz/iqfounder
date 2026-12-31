@@ -103,7 +103,8 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=sr?sr.replace('<div class="ip-aks">',gb+'<div class="ip-aks">'):gb+`<strong>${esc(ad)}</strong>`; /* Geri, Kurulum yönetimi sırtından sonra */
+  if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
