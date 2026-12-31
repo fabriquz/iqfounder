@@ -1548,6 +1548,7 @@ html.ip #ipust:empty{display:none}
 .ip-aks>.ip-akw:nth-last-child(-n+3) .ip-dd{left:auto;right:0;transform:none}.ip-aks>.ip-akw:first-child .ip-dd{left:0;transform:none}
 .ip-dd header{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-3);border-bottom:1px solid var(--ipb)}
 .ip-dd header>div{flex:1;min-width:0}.ip-dd header b{display:block;font-size:var(--fs-3);color:#fff;white-space:normal}.ip-dd header small{font-size:var(--fs-1);color:#a9c4dc}
+.ip-dd header.ip-ddg{cursor:pointer;transition:background .15s}.ip-dd header.ip-ddg:hover{background:rgba(var(--ipa2),.1)}.ip-dd header.ip-ddg>svg.i{width:var(--ic-2);height:var(--ic-2);color:#9cc4e4;flex:none}.ip-dd header.ip-ddg:hover>svg.i{color:var(--ipa)}
 .ip-dd header .btn{min-height:36px;font-size:var(--fs-2);background:#0e2b4a;border-color:#1f4a70;color:#eaf4fb;white-space:nowrap}
 .ip-ddh{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:var(--fs-2);color:#fff;background:var(--hc)}
 .ip-ddl{overflow:auto;padding:var(--s-2)}
@@ -6140,7 +6141,7 @@ function ipSerit(){
   if(ben().rol==='Danışman') return '';
   const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
   const dd=h=>{ const [b,m]=ipHs(h);
-    return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+    return `<div class="ip-dd" role="menu"><header class="ip-ddg" data-act="ipgit" data-id="${h.id}" role="link" title="${esc(h.ad)} sayfasını aç"><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div>${ic('chev')}</header>
       <div class="ip-ddl">${h.it.filter(z=>z.a).map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a, sm=si&&(si.z.id===z.id||(si.z.k&&si.z.k.sonra===z.id));
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<fieldset class="ip-ak ip-fs"><legend>Kurulum yönetimi</legend>

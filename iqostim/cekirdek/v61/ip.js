@@ -118,7 +118,7 @@ function ipSerit(){
   if(ben().rol==='Danışman') return '';
   const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
   const dd=h=>{ const [b,m]=ipHs(h);
-    return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+    return `<div class="ip-dd" role="menu"><header class="ip-ddg" data-act="ipgit" data-id="${h.id}" role="link" title="${esc(h.ad)} sayfasını aç"><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div>${ic('chev')}</header>
       <div class="ip-ddl">${h.it.filter(z=>z.a).map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a, sm=si&&(si.z.id===z.id||(si.z.k&&si.z.k.sonra===z.id));
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<fieldset class="ip-ak ip-fs"><legend>Kurulum yönetimi</legend>
