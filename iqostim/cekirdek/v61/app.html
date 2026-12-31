@@ -1932,8 +1932,8 @@ const AD={kilitli:'Kilitli',acik:'Açık',devam:'Sürüyor',onayda:'Onayda',tama
 const PIK={kilitli:'lock',acik:'unlock',devam:'play',onayda:'clock',tamam:'check',atlandi:'skip',plan:'cal',kapali:'lock',hazir:'flag',onay_bekliyor:'clock',gecildi:'check'};
 const tarih=t=>{const d=new Date(t);return [d.getDate(),d.getMonth()+1,d.getFullYear()].map((x,i)=>i<2?String(x).padStart(2,'0'):x).join('.');};
 const bugun=()=>new Date().toISOString().slice(0,10);
-const pill=(d,x='')=>`<span class="pill ${d} ${x}">${PIK[d]?ic(PIK[d]):''}${AD[d]}</span>`;
-const teyit=n=>n.teyit?'<span class="tag teyit">teyit bekliyor</span>':/^Öneri/.test(n.dayanak||'')?'<span class="tag">öneri</span>':'<span class="tag" style="background:var(--ok-soft);color:var(--ok)">mevzuat</span>';
+const pill=(d,x='')=>gvDurum(d); // görsel anlatım: durum yalnız renkli ikon, adı ipucunda (gorsel.js)
+const teyit=n=>gvTur(n); // görsel anlatım: dayanak türü ikonla (terazi mevzuat, ünlem teyit, ampul öneri)
 const hatAdim=h=>SABLON.adimlar.filter(a=>a.hat===h);
 const hatSay=h=>{const l=hatAdim(h);return [l.filter(a=>bitti(a.id)).length,l.length];};
 function ref(id,soft){ const ok=bitti(id), n=dugum(id);
@@ -1954,7 +1954,7 @@ function evrakTur(ad){ const s=ad.toLocaleLowerCase('tr');
 const TURAD={cizim:'Pafta',tablo:'Tablo',rapor:'Rapor',sozlesme:'Sözleşme',tutanak:'Tutanak',karar:'Karar',belge:'Resmî belge',yazi:'Resmî yazı'};
 const IMZA='<svg viewBox="0 0 54 20"><path d="M3 15c5-9 8-12 10-9s-4 10 0 9 6-11 9-10-1 9 3 8 5-6 8-6 2 5 6 4 6-3 11-5"/></svg>';
 const LN=n=>Array.from({length:n},(_,i)=>`<div class="ln ${i===n-1?'s':''}"></div>`).join('');
-const KS=e=>e?`<span class="ks ${e.k}">${e.k==='M'?'Mevzuat':'Önerilen tasarım'}</span>`:'';
+const KS=e=>e?`<span class="ks ${e.k}">${ic(e.k==='M'?'scale':'bulb')}${e.k==='M'?'Mevzuat':'Öneri'}</span>`:'';
 function evBilgi(e){ if(!e)return '';
   const r=(a,b)=>b?`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`:'';
   const frm=e.ex&&e.ex.form?`<details class="evf" open><summary>Türkçe tercüme (aslı Özbekçe; resmî değildir)</summary><div class="fh">${esc(e.ex.form.baslik)}</div>${e.ex.form.hitap?`<div class="fs">${esc(e.ex.form.hitap)}</div>`:''}${e.ex.form.bol.map(b=>`<div class="fb"><b>${esc(b[0])}</b><ol>${b[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>`).join('')}${e.ex.form.imza?`<div class="fs">${esc(e.ex.form.imza)}</div>`:''}</details>`:'';
@@ -2017,7 +2017,7 @@ function kagit(c,s){
 function kutuMenu(o){ const r={}; Object.keys(o||{}).forEach(k=>{ if(/^(ip|m)-/.test(k)) r[k]=o[k]; }); return r; }
 function kutuSifirla(){ ui.kutu=kutuMenu(ui.kutu); }
 function kutu(id,ik,t,sag,govde,varsay,cls){ varsay=false; const o=ui.kutu[id]!==undefined?ui.kutu[id]:false;
-  return `<section class="box ${o?'open':''} ${cls||''}"><button class="box-h" data-act="kutu" data-id="${id}" data-v="${varsay?1:0}" aria-expanded="${!!o}">${ic(ik)}<span class="bt">${t}</span>${sag!==''&&sag!=null?`<span class="bs num">${sag}</span>`:''}<span class="chev">${ic('chev')}</span></button>${o?`<div class="box-b ${ui.fx.kutu===id?'fx':''}">${govde}</div>`:''}</section>`; }
+  return `<section class="box ${o?'open':''} ${cls||''}"><button class="box-h" data-act="kutu" data-id="${id}" data-v="${varsay?1:0}" aria-expanded="${!!o}">${ic(ik)}<span class="bt">${t}</span>${sag!==''&&sag!=null?`<span class="bs num">${gvOran(sag)}${sag}</span>`:''}<span class="chev">${ic('chev')}</span></button>${o?`<div class="box-b ${ui.fx.kutu===id?'fx':''}">${govde}</div>`:''}</section>`; }
 
 /* ---------- 5N1K: adım ve onay noktası kartı ----------
    Üstte birimin işi sade: Ne, Kim, Nasıl, Ne zaman. Neden (dayanak) ve Nerede/Nereden (ilgili kurum) açılır kutuda, varsayılan kapalı.
@@ -2062,7 +2062,7 @@ function akis(d,l){ return gvAkis(d,l); } // görsel anlatım: ikonlu durum akı
 const AKIS_A=['kilitli','acik','devam','onayda','tamam'], AKIS_K=['kapali','hazir','onay_bekliyor','gecildi'];
 const rolKilit=(k,ne)=>`<div class="lockbox role">${avatar(k,22)}<div>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} olarak geç</button>`}</div></div>`;
 function kilitKutu(id){ const n=dugum(id), bek=n.onkosul.filter(x=>!bitti(x)), tt=tutan(id).liste.filter(x=>!bek.includes(x));
-  return `<div class="lockbox">${ic('lock')}<div><b>Kilitli.</b> ${id==='B5'&&dugum(id).girdi.includes('yer_kesin')&&!bitti('Ö4')?'Risk kuralı: yer seçimi kesinleşmeden tapu devri yapılmaz. ':''}${id==='B5'&&!dugum(id).girdi.includes('yer_kesin')?'Mülkiyet şartı: tapu, talepten önce kurucuya geçer (YSY m.6/1-c, teyit bekliyor). ':''}Bekleyen:<div class="refs">${bek.map(x=>ref(x)).join('')}</div>${tt.length?`<div style="margin-top:7px">Kilidi açacak iş:</div><div class="refs">${tt.map(x=>ref(x)).join('')}</div>`:''}</div></div>`; }
+  return `<div class="lockbox">${ic('lock')}<div><b>Kilitli.</b> ${id==='B5'&&dugum(id).girdi.includes('yer_kesin')&&!bitti('Ö4')?'Risk kuralı: yer seçimi kesinleşmeden tapu devri yapılmaz. ':''}${id==='B5'&&!dugum(id).girdi.includes('yer_kesin')?'Mülkiyet şartı: tapu, talepten önce kurucuya geçer (YSY m.6/1-c, teyit bekliyor). ':''}<div class="gvkl"><span class="gvkt" title="Bekleyen">${ic('clock')}</span><div class="refs">${bek.map(x=>ref(x)).join('')}</div>${tt.length?`<span class="gvo">${ic('arrow')}</span><span class="gvkt" title="Kilidi açacak iş">${ic('key')}</span><div class="refs">${tt.map(x=>ref(x)).join('')}</div>`:''}</div></div></div>`; }
 function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işletim bağı
   const st=S.adim[a.id], n=a.belgeler.filter((_,i)=>st.bel[i]).length; if(st.d!=='tamam'&&!n) return '';
   const L=[...new Set(ISL_ADIM[a.id]||[])];
@@ -2196,7 +2196,7 @@ function evrakSayfa(){
   SABLON.adimlar.forEach(a=>a.belgeler.forEach((b,i)=>{ top++; const v=S.adim[a.id].bel[i]; if(v)var_++; if(a.hat===f) L.push({e:{id:a.id,i},ad:b,ref:a.id,v:!!v,ev:EVK.get(a.id,i)}); }));
   SABLON.kapilar.forEach(k=>{ top++; const v=S.kapi[k.id].kanit; if(v)var_++; if(k.hat===f) L.push({e:{id:k.id},ad:k.kanit,ref:k.id+' kapı kanıtı',v:!!v,ev:EVK.kapi(k.id)}); });
   return `<div class="page-h"><span class="ico">${ic('file')}</span><div><h1>Evrak</h1><p class="num">${top} evrak · ${var_} yüklü · ${EVSAY().M} mevzuat, ${EVSAY().T} önerilen tasarım</p></div></div>
-    <div class="note" style="margin:0 0 10px"><b>Mevzuat:</b> evrakı kanun veya karar madde olarak sayıyor. <b>Önerilen tasarım:</b> adım gerekli, ama Özbekistan’da evrakı sayan madde bulunamadı; Türkiye uygulamasından uyarlandı. Çizimler şablondur, gerçek belge değildir.</div>
+    ${gvLejant([['scale','Mevzuat','Evrakı kanun veya karar madde olarak sayıyor','m'],['bulb','Öneri','Adım gerekli, ama evrakı sayan madde bulunamadı; Türkiye uygulamasından uyarlandı','o'],['file','Şablon','Çizimler şablondur, gerçek belge değildir',''],['check','Yüklü','Belge yüklendi','ok']])}
     <div class="chips" style="display:flex">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===f?'on':''}" data-act="ehat" data-id="${x.id}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="evg">${L.map(x=>`<button class="evc ${ui.bagId===x.e.id?'hl':''}" data-act="evrak" data-id="${x.e.id}" ${x.e.i!=null?`data-i="${x.e.i}"`:''}>${kagit(evrakCtx(x.e),.34)}<b>${esc(x.ad)}</b>${KS(x.ev)}<small class="${x.v?'var':''}">${x.v?ic('check'):''}${x.ref}${x.v?' · yüklü':''}</small></button>`).join('')}</div>`;
 }
@@ -2246,12 +2246,12 @@ function araziSayfa(){
     ${kutu('p-list','list','Parsel listesi',P.length,`<div class="tbl"><div class="tr th"><span>Parsel</span><span>${DEVLET()?'Arazi kullanıcısı ve durum':'Malik ve durum'}</span><span class="r alan">Alan</span><span></span></div>${P.map((p,i)=>`<div class="tr"><b class="num">${p.no}</b><span>${esc(p.malik)}<small style="display:block;color:var(--muted);font-size:var(--fs-1)">${PAD[p.d]}</small></span><span class="r alan num">${p.alan} ha</span><span>${p.d==='pazarlik'?(()=>{const k=ADIM.B3?'B3':'B7';return `<button class="btn sm" data-act="vaat" data-i="${i}" ${S.adim[k]&&S.adim[k].d==='devam'&&yurutur(ben(),ADIM[k])?'':'disabled'}>${k==='B7'?'Muvafakati kaydet':'Vaadi kaydet'}</button>`;})():p.d==='hazine'?`<button class="link" data-act="git" data-id="${ADIM.B4?'B4':'B7'}">${ADIM.B4?'B4':'B7'}</button>`:`<button class="pw" data-act="evrak" data-p="${i}" aria-label="Sözleşme örneği">${kagit(evrakCtx({p:i}),.1)}</button>`}</span></div>`).join('')}</div>`,true,'pad0')}`;
 }
 function kayitSayfa(){
-  return `<div class="page-h"><span class="ico">${ic('list')}</span><div><h1>Kayıt</h1><p class="num">${S.olay.length} olay · silinemez, her kayıt öncekine bağlı</p></div></div>
+  return `<div class="page-h"><span class="ico">${ic('list')}</span><div><h1>Kayıt</h1><p class="num">${S.olay.length} olay · ${ic('lock')} silinemez · ${ic('route')} zincirli</p></div></div>
     ${kayitAylar()}`;
 }
 function kayitAylar(){ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], G=[], m={};
   S.olay.slice().reverse().forEach(e=>{ const d=new Date(e.t), k=isNaN(d)?'?':d.getFullYear()+'-'+d.getMonth(); if(!m[k]){ m[k]={ad:isNaN(d)?'Tarihsiz':AY[d.getMonth()]+' '+d.getFullYear(),l:[]}; G.push(k); } m[k].l.push(e); });
-  return G.map(k=>kutu('ky-'+k,'cal',m[k].ad,m[k].l.length+' olay',`<div class="log">${m[k].l.map(e=>`<div class="ev"><time class="num">${tarih(e.t)}</time><span>${esc(e.ne)}<small>${kimAv(e.kim)}</small></span><code>#${e.h}</code></div>`).join('')}</div>`,false,'pad0')).join('');
+  return G.map(k=>kutu('ky-'+k,'cal',m[k].ad,m[k].l.length+' olay',`<div class="log">${m[k].l.map(e=>`<div class="ev"><time class="num">${gvOlay(e.ne)}${tarih(e.t)}</time><span>${esc(e.ne)}<small>${kimAv(e.kim)}</small></span><code>#${e.h}</code></div>`).join('')}</div>`,false,'pad0')).join('');
 }
 
 /* ---------- Asistan (örnek; şablondan yanıtlar) ---------- */
@@ -2295,7 +2295,7 @@ function finans(){ const g=S.hareket.filter(h=>h.tur==='giris').reduce((s,h)=>s+
 const sirali=()=>S.hareket.slice().sort((a,b)=>a.t<b.t?1:-1);
 function hareketSatir(h){ const i=S.hareket.indexOf(h), gi=h.tur==='giris', hs=ORNEK.hesaplar.find(x=>x.id===h.hesap);
   return `<div class="hr2"><span class="io ${gi?'up':'dn'}">${ic(gi?'in':'out')}</span><span class="nm">${esc(h.ad)}<small>${tarih(h.t)} · ${esc(hs.ad)}${h.adim?' · '+h.adim:''}</small></span><span class="tu ${gi?'up':'dn'}">${gi?'+':'−'}${para(h.tutar)}</span><button class="pw" data-act="evrak" data-g="har:${i}" aria-label="Belge örneği">${kagit(evrakCtx({g:'har:'+i}),.09)}</button></div>`; }
-function paraOzet(f){ return `<div class="fin3"><div><b class="up">+${para(f.g)}</b><span>${ic('in')}giriş</span></div><div><b class="dn">−${para(f.c)}</b><span>${ic('out')}çıkış</span></div><div><b>%${(f.c/f.plan*100).toFixed(1).replace('.',',')}</b><span>${ic('wallet')}bütçe kullanımı</span></div></div>`; }
+function paraOzet(f){ return gvPara(f); } // görsel anlatım: giriş/çıkış büyük ok ikonları, bütçe kullanımı halka (gorsel.js)
 function butceSayfa(){ const f=finans();
   return `<div class="page-h"><span class="ico">${ic('wallet')}</span><div><h1>Bütçe ve harcamalar</h1><p class="num">Plan ${para(f.plan)} · harcanan ${para(f.c)}</p></div></div>${paraOzet(f)}`
     +kutu('b-kalem','layout','Bütçe kalemleri',ORNEK.butce.length,ORNEK.butce.map(k=>{ const h=f.kh[k[0]]||0, p=Math.min(100,h/k[2]*100);

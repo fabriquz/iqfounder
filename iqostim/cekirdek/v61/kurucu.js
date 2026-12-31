@@ -45,14 +45,14 @@ function heyetListe(){
 const heyetAdim=()=>SABLON.adimlar.filter(a=>a.birim===HEYAD());
 function kurBelgeler(id){ const a=ADIM[id]; if(!a) return '';
   return a.belgeler.map((b,i)=>{ const v=S.adim[id].bel[i];
-    return `<div class="urow"><button class="pw" data-act="evrak" data-id="${id}" data-i="${i}" aria-label="${esc(b)}">${kagit(evrakCtx({id,i}),.09)}</button><span class="nm">${esc(b)}<small>${v?`yüklü · ${tarih(v.t)}`:'henüz yüklenmedi'}</small></span>${v?`<span class="pill tamam">${ic('check')}yüklü</span>`:'<span class="pill">bekliyor</span>'}</div>`; }).join(''); }
+    return `<div class="urow"><button class="pw" data-act="evrak" data-id="${id}" data-i="${i}" aria-label="${esc(b)}">${kagit(evrakCtx({id,i}),.09)}</button><span class="nm">${esc(b)}<small>${v?`yüklü · ${tarih(v.t)}`:'henüz yüklenmedi'}</small></span>${v?gvDurum('tamam'):gvDurum('onay_bekliyor').replace('g-apr','g-kilit').replace(/title="[^"]*"/,'title="bekliyor"')}</div>`; }).join(''); }
 const kurSat=(ik,ad,alt,sag)=>`<div class="urow"><span class="ava">${ic(ik)}</span><span class="nm">${ad}${alt?`<small>${alt}</small>`:''}</span>${sag||''}</div>`;
 
 function heyetSayfa(){
   const L=heyetListe(), a1=ADIM.A1;
   return `<div class="page-h"><span class="ico">${ic('users')}</span><div><h1>Heyet üyeleri</h1><p class="num">${L.length} kişi · ${esc(HEYAD())} · hokimlik ve MIIT temsilcileri</p></div></div>`
     +kutu('kh-uye','users','Üyeler',L.length,L.map(x=>{ const u=x.u, ad=u?u.ad:x.ad;
-      return `<div class="urow">${avatar(u||{ad},30)}<span class="nm">${esc(ad)}<small>${esc(x.gorev)} · ${esc(x.kurum)}${u?'':' · platform kullanıcısı değil'}</small></span><span class="pill">${esc(x.yetki)}</span></div>`; }).join(''),true,'pad0')
+      return `<div class="urow">${avatar(u||{ad},30)}<span class="nm">${esc(ad)}<small>${esc(x.gorev)} · ${esc(x.kurum)}${u?'':' · platform kullanıcısı değil'}</small></span><span class="pill">${ic(/imza/i.test(x.yetki)?'pen':/tutanak/i.test(x.yetki)?'file':/oy/i.test(x.yetki)?'hands':'user')}${esc(x.yetki)}</span></div>`; }).join(''),true,'pad0')
     +(a1?kutu('kh-kur','stamp','Heyetin kuruluşu',`${a1.belgeler.filter((_,i)=>S.adim.A1.bel[i]).length}/${a1.belgeler.length}`,kurSat('route',esc(a1.ad),'Kuruluş adımı',ref('A1')+pill(S.adim.A1.d))+kurBelgeler('A1'),true,'pad0'):'')
     +`<div class="note">Heyet platformda kararlarını kaydeder; hokimlik ve bakanlık kurum olarak muhataptır. Başkan ve sekreter görevleri örnek, kurgusal.</div>`;
 }
@@ -76,9 +76,9 @@ function firmaSayfa(){
     ].join(''),true,'pad0')
     +(d?kutu('fr-bel','file','Kuruluş belgeleri',`${d.belgeler.filter((_,i)=>S.adim.A13.bel[i]).length}/${d.belgeler.length}`,kurBelgeler('A13'),true,'pad0'):'')
     +kutu('fr-yet','key','Yetkililer',3,[
-      dir&&`<div class="urow">${avatar(dir,30)}<span class="nm">${esc(dir.ad)}<small>${esc(dir.gorev)}</small></span><span class="pill">Birinci imza</span></div>`,
-      ml&&`<div class="urow">${avatar(ml,30)}<span class="nm">${esc(ml.ad)}<small>${esc(ml.gorev)}</small></span><span class="pill">Ödemede ikinci imza</span></div>`,
-      hk&&`<div class="urow">${avatar(hk,30)}<span class="nm">${esc(hk.ad)}<small>${esc(hk.gorev)}</small></span><span class="pill">Sözleşme parafı</span></div>`].filter(Boolean).join(''),true,'pad0')
+      dir&&`<div class="urow">${avatar(dir,30)}<span class="nm">${esc(dir.ad)}<small>${esc(dir.gorev)}</small></span><span class="pill">${ic('pen')}Birinci imza</span></div>`,
+      ml&&`<div class="urow">${avatar(ml,30)}<span class="nm">${esc(ml.ad)}<small>${esc(ml.gorev)}</small></span><span class="pill">${ic('coin')}Ödemede ikinci imza</span></div>`,
+      hk&&`<div class="urow">${avatar(hk,30)}<span class="nm">${esc(hk.ad)}<small>${esc(hk.gorev)}</small></span><span class="pill">${ic('hands')}Sözleşme parafı</span></div>`].filter(Boolean).join(''),true,'pad0')
     +kutu('fr-hes','bank','Banka hesapları',ORNEK.hesaplar.length,ORNEK.hesaplar.map(h=>kurSat('bank',esc(h.ad),`${esc(h.tur)} · <code>${esc(h.iban)}</code>`,`<span class="num">${h.pasif?'—':para(f.hb[h.id])}</span>`)).join(''),false,'pad0')
     +`<div class="note">Yetki dağılımı örnek, kurgusal. Firmanın birimleri, finansı, muhasebesi ve İK'sı soldaki menüde bu firmanın altındadır.</div>`;
 }
@@ -105,7 +105,7 @@ function birimlerSayfa(){
           :`<div class="urow"><span class="ava">${ic('route')}</span><span class="nm">Kurulum adımı yok<small>${b==='Muhasebe'?'Para hareketlerini kaydeder':'Destek birimi'}</small></span>${b==='Muhasebe'?`<button class="link" data-act="sayfa" data-id="muhasebe">Muhasebe</button>`:''}</div>`)
         +(v.acik.length?`<div class="urow"><span class="ava">${ic('play')}</span><span class="nm">Açık işler<small>${v.acik.map(a=>esc(a.id+' · '+a.ad)).join(' · ')}</small></span></div>`:'');
       const n=v.kisi.length+v.ek.length;
-      return kutu('br-'+b,'sitemap',`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`${n} kişi${v.acik.length?' · '+v.acik.length+' açık iş':''}`,govde,false,'pad0'); }).join('')
+      return kutu('br-'+b,'sitemap',`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`<span class="gvku" title="${n} kişi">${[...v.kisi,...v.ek].slice(0,4).map(k=>avatar(k,22)).join('')}</span>${v.ad.length?gvOran(v.biten+'/'+v.ad.length):''}${v.acik.length?`<span class="gvd g-run" title="${v.acik.length} açık iş" style="width:20px;height:20px;margin-left:4px">${ic('play')}</span>`:''}`,govde,false,'pad0'); }).join('')
     +`<div class="note">Birim sorumlusu ilk kayıtlı kişidir. Kişi ve rol değişikliği: Kullanıcılar ve roller.</div>`;
 }
 /* Muhasebe: her para hareketi bir fiş. Borç/alacak: bütçe kalemi ve banka hesabı. */

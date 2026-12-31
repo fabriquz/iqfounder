@@ -110,18 +110,18 @@ function islDurum(r){
 }
 function islEksik(){ const L=[]; ISL.forEach(g=>g.m.forEach(r=>{ const d=islDurum(r); if(d==='suruyor'||d==='bekliyor') L.push(r[0]); })); return L; }
 const ISD={hazir:['Hazır','tamam','check'],suruyor:['Hazırlanıyor','devam','play'],bekliyor:['Bekliyor','','clock'],yok:['Adım yok','late','alert'],sonra:['Devirle başlar','acik','key']};
-const islPill=d=>`<span class="pill ${ISD[d][1]}">${ic(ISD[d][2])}${ISD[d][0]}</span>`;
+const islPill=d=>`<span class="gvd g-${({tamam:'ok',devam:'run',acik:'acik',late:'late'})[ISD[d][1]]||'kilit'}" title="${ISD[d][0]}" role="img" aria-label="${ISD[d][0]}">${ic(ISD[d][2])}</span>`; // görsel anlatım
 function islRef(id){ if(!ADIM[id]) return `<span class="ref no" title="Bu profilde kapalı">${id}</span>`; const g6=islSira('G6');
   return g6>=0&&islSira(id)>g6?`<button class="ref soft" data-act="git" data-id="${id}" title="${esc(ADIM[id].ad)}">${ic('clock')}${id} · devirden sonra</button>`:ref(id); }
 function islSatir(r){ const d=islDurum(r);
-  return `<div class="isl-r ${ui.bagId&&r[2].includes(ui.bagId)?'hl':''}"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${r[3]==='M'?'Mevzuat':'Önerilen tasarım'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
+  return `<div class="isl-r ${ui.bagId&&r[2].includes(ui.bagId)?'hl':''}"><span class="isl-n"><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span><span class="refs">${r[2].map(islRef).join('')}</span><span class="isl-k" title="${esc(r[4])}"><span class="ks ${r[3]}">${ic(r[3]==='M'?'scale':'bulb')}${r[3]==='M'?'Mevzuat':'Öneri'}</span><small>${esc(r[4])}</small></span>${islPill(d)}</div>`; }
 function islSay(g){ const c={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0}; g.m.forEach(r=>c[islDurum(r)]++); return c; }
 function isletimSayfa(){
   const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
   ISL.forEach(g=>g.m.forEach(r=>{ n++; T[islDurum(r)]++; if(r[3]==='M')T.M++; }));
   const yeni=['G11','G12','G13','G14','G6'].filter(id=>ADIM[id]);
   return `<div class="page-h"><span class="ico">${ic('gear')}</span><div><h1>İşletime hazırlık</h1><p class="num">${n} işletim modülü · ${T.hazir} hazır · ${T.suruyor} hazırlanıyor · ${T.bekliyor} bekliyor · ${T.sonra} devirle başlar · ${T.M} mevzuat dayanaklı</p></div></div>
-    <div class="note" style="margin:0 0 10px">Kurulum bitince bölge bu birimlerle işler. Her modülün yanında onu hazırlayan kurulum adımı var; adım bitince modül hazır başlar. <b>Mevzuat:</b> madde bu işletim işini öngörüyor. <b>Önerilen tasarım:</b> işletim için gerekli, sayan madde bulunamadı.</div>
+    ${gvLejant([['gear','Modül','Kurulum bitince bölge bu birimlerle işler',''],['route','Hazırlayan adım','Adım bitince modül hazır başlar',''],['scale','Mevzuat','Madde bu işletim işini öngörüyor','m'],['bulb','Öneri','İşletim için gerekli, sayan madde bulunamadı','o']])}
     <div class="isl-ust"><span class="lab">İşletime hazırlık adımları</span><span class="refs">${yeni.map(x=>ref(x)).join('')}</span></div>
     ${ISL.map((g,i)=>{ const c=islSay(g); return kutu('isl-'+g.id,g.ik,esc(g.ad),`${c.hazir}/${g.m.length}`,`<div class="isl-t">${g.m.map(islSatir).join('')}</div>`,i===1,'pad0'); }).join('')}`;
 }

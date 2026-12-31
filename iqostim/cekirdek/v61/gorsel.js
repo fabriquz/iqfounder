@@ -75,6 +75,26 @@ function gvEksik(t){ const m=String(t).match(/^(\d+)\s+(.*)$/), n=m?m[1]:'', s=(
 const gvHalka=(v,m,ik,lab,cls)=>{ const p=m?Math.min(1,v/m):(m===null?1:0), r=17, c=2*Math.PI*r;
   return `<div class="gvh ${cls||''}" title="${lab}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" class="bg"/><circle cx="20" cy="20" r="${r}" class="fg" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/></svg><span class="gvhi">${ic(ik)}</span><div><b class="num">${v}${m!=null?`<small>/${m}</small>`:''}</b><span>${lab}</span></div></div>`; };
 
+/* ---------- Bütün platform: ortak görsel yardımcılar ---------- */
+/* Dayanak türü: terazi mevzuat, ünlem teyit, ampul öneri */
+const gvTur=n=>n.teyit?`<span class="gvtur t" title="teyit bekliyor" role="img" aria-label="teyit bekliyor">${ic('alert')}</span>`:/^Öneri/.test(n.dayanak||'')?`<span class="gvtur o" title="öneri" role="img" aria-label="öneri">${ic('bulb')}</span>`:`<span class="gvtur m" title="mevzuat" role="img" aria-label="mevzuat">${ic('scale')}</span>`;
+/* Kutu başlığındaki "n/m" sayısının yanına küçük doluluk halkası */
+function gvOran(sag){ const m=String(sag).match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/); if(!m||+m[2]===0) return '';
+  const p=Math.min(1,+m[1]/+m[2]), r=6, c=2*Math.PI*r;
+  return `<svg class="gvor ${p>=1?'tam':''}" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="${r}" class="bg"/><circle cx="8" cy="8" r="${r}" class="fg" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/></svg>`; }
+/* Açıklama paragrafı yerine ikonlu anahtar: [ikon, kısa ad, ipucu, renk] */
+const gvLejant=L=>`<div class="gvlj">${L.map(x=>`<span class="${x[3]||''}" title="${esc(x[2])}">${ic(x[0])}<b>${x[1]}</b></span>`).join('')}</div>`;
+/* Para özeti: giriş, çıkış, bütçe kullanımı */
+function gvPara(f){ const k=f.plan?f.c/f.plan:0;
+  return `<div class="gvpa"><div class="g"><span>${ic('in')}</span><div><b class="num">+${para(f.g)}</b><small>giriş</small></div></div><div class="c"><span>${ic('out')}</span><div><b class="num">−${para(f.c)}</b><small>çıkış</small></div></div>${gvHalka(0,0,'wallet','bütçe kullanımı','ay').replace(/stroke-dasharray="[^"]*"/,`stroke-dasharray="${(2*Math.PI*17*Math.min(1,k)).toFixed(1)} 200"`).replace(/<b class="num">.*?<\/b>/,`<b class="num">%${(k*100).toFixed(1).replace('.',',')}</b>`)}</div>`; }
+/* Kayıt olayı: ne olduğunu gösteren ikon */
+function gvOlay(t){ const s=String(t), k=/yüklendi/.test(s)?['upload','run']:/onaylandı|geçildi|tamamlandı/.test(s)?['check','ok']:/onaya gönderildi/.test(s)?['send','apr']:/başlatıldı/.test(s)?['play','run']:/açıldı|hazır/.test(s)?['unlock','acik']:/geri gönderildi/.test(s)?['undo','late']:/atlandı/.test(s)?['skip','kilit']:['dot','kilit'];
+  return `<span class="gvd g-${k[1]} gvol" aria-hidden="true">${k[0]==='dot'?'<i></i>':ic(k[0])}</span>`; }
+/* Nokta sırası: her adım bir nokta, biten dolu */
+const gvNokta=(n,m,lab)=>`<span class="gvnks" title="${n}/${m} ${lab}">${Array.from({length:m},(_,i)=>`<i class="gvnk ${i<n?'on':''}"></i>`).join('')}</span>`;
+/* Risk alanı ikonları */
+const gvRiskIk=a=>({Planlama:'layout',Geliştirme:'crane',Finansal:'coin',Pazar:'mega',Mevzuat:'scale',İşletme:'gear',Çevre:'leaf',Arazi:'map'})[a]||'alert';
+
 (function(){ const s=document.createElement('style'); s.textContent=`
 .gvd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--muted)}
 .gvd svg.i{width:var(--ic-1);height:var(--ic-1)}
@@ -160,4 +180,36 @@ const gvHalka=(v,m,ik,lab,cls)=>{ const p=m?Math.min(1,v/m):(m===null?1:0), r=17
 .gvh>div>span{display:block;font-size:var(--fs-1);color:var(--muted);margin-top:2px}
 .gvbos{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-1);color:var(--muted);font-size:var(--fs-2)}
 .gvbos>span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ok-soft);color:var(--ok)}
+.gvor{width:14px;height:14px;vertical-align:-2px;margin-right:5px;transform:rotate(-90deg)}
+.gvor circle{fill:none;stroke-width:2.6}.gvor .bg{stroke:var(--line)}.gvor .fg{stroke:var(--run);stroke-linecap:round}.gvor.tam .fg{stroke:var(--ok)}
+.gvlj{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-3)}
+.gvlj>span{display:inline-flex;align-items:center;gap:var(--s-1);padding:var(--s-1) var(--s-3) var(--s-1) var(--s-2);border-radius:999px;background:var(--sunk);color:var(--muted);font-size:var(--fs-1);cursor:help}
+.gvlj>span svg.i{width:var(--ic-1);height:var(--ic-1)}.gvlj>span b{font-weight:600;color:var(--ink)}
+.gvlj>span.m{color:var(--ok)}.gvlj>span.o{color:var(--accent)}.gvlj>span.ok{color:var(--ok)}
+.ks{display:inline-flex;align-items:center;gap:3px}.ks svg.i{width:12px;height:12px}
+.gvpa{display:flex;gap:var(--s-3);margin:0 0 var(--s-3);flex-wrap:wrap}
+.gvpa>div{flex:1 1 200px;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--sunk);border:1px solid var(--hair)}
+.gvpa>div>span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.gvpa>div>span svg.i{width:var(--ic-3);height:var(--ic-3);stroke-width:2.4}
+.gvpa .g>span{background:var(--ok-soft);color:var(--ok)}.gvpa .c>span{background:var(--late-soft);color:var(--late)}
+.gvpa b{font-size:var(--fs-4);display:block;line-height:1.1}.gvpa .g b{color:var(--ok)}.gvpa .c b{color:var(--late)}
+.gvpa small{font-size:var(--fs-1);color:var(--muted)}
+.gvpa>.gvh{padding:var(--s-2) var(--s-3)}.gvpa>.gvh .gvhi{left:calc(var(--s-3) + 22px)}
+.log .ev{grid-template-columns:118px minmax(0,1fr) auto;align-items:center}
+.ev time{display:inline-flex;align-items:center}
+.gvol{width:22px;height:22px;flex:none;margin-right:var(--s-2)}.gvol svg.i{width:12px;height:12px}
+.gvol i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.gvkl{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
+.gvkl .refs{margin:0}.gvkl .gvo{margin-top:0}
+.gvkt{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sunk);color:var(--muted);cursor:help}.gvkt svg.i{width:var(--ic-1);height:var(--ic-1)}
+.gvyh{display:flex!important;align-items:center;gap:var(--s-2);flex-wrap:wrap}
+.gvyh b{font-size:var(--fs-1);color:var(--muted);font-weight:600}
+.gvnks{display:inline-flex;flex-wrap:wrap;gap:3px;max-width:260px}
+.gvnk{display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.gvnk.on{background:var(--ok);box-shadow:none}
+.gvym{display:inline-flex;gap:3px;margin-left:var(--s-1)}
+.gvym i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sunk);color:var(--faint)}
+.gvym i.on{background:var(--ok);color:#06281a}.gvym i svg.i{width:11px;height:11px}
+.gvyp{display:flex!important;align-items:center;gap:var(--s-1);flex-wrap:wrap}.gvyp svg.i{width:var(--ic-1);height:var(--ic-1)}.gvyp>span{opacity:.5;margin:0 var(--s-1)}
+.pill svg.i{flex:none}
 `; document.head.appendChild(s); })();

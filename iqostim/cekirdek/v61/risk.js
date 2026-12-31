@@ -28,15 +28,15 @@ function rkSatir(r){ const d=rkDur(r), z=rkDuzey(d);
   return `<div class="rk-r ${d.s==='kapandi'?'kp':''}"><span class="rk-n"><b>${esc(r.ad)}</b><small>${esc(r.alan)} · ${esc(r.birim)} · ${esc(r.kay)}</small><small class="rk-o">${esc(r.onlem)}</small></span>
     <span class="refs">${r.adim.map(rkRef).join('')}</span>
     <label class="rk-s">Olasılık${rkSec('o',r.id,d.o,RKS)}</label><label class="rk-s">Etki${rkSec('e',r.id,d.e,RKS)}</label>
-    <span class="pill ${z[1]}">${z[0]}</span><label class="rk-s">Durum${rkSec('s',r.id,d.s,RKD)}</label>${r.ek?`<button class="link" data-act="rksil" data-id="${r.id}">Sil</button>`:'<span></span>'}</div>`; }
+    <span class="pill ${z[1]}">${ic(z[1]==='late'?'alert':z[1]==='gecildi'?'check':z[1]?'chart':'search')}${z[0]}</span><label class="rk-s">Durum${rkSec('s',r.id,d.s,RKD)}</label>${r.ek?`<button class="link" data-act="rksil" data-id="${r.id}">Sil</button>`:'<span></span>'}</div>`; }
 function riskSayfa(){
   const L=rkList(), F=ui.frm, say={Yüksek:0,Orta:0,Düşük:0,Değerlendirilmedi:0};
   L.forEach(r=>{ if(rkDur(r).s!=='kapandi') say[rkDuzey(rkDur(r))[0]]++; });
   const opt=(l,v)=>l.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('');
   const gr=RKA.filter(a=>L.some(r=>r.alan===a));
   return `<div class="page-h"><span class="ico">${ic('alert')}</span><div><h1>Risk kaydı</h1><p class="num">${L.length} risk · ${rkAcik()} açık · ${say.Yüksek} yüksek · ${say.Orta} orta · ${say.Düşük} düşük · ${say.Değerlendirilmedi} değerlendirilmedi</p></div></div>
-    <div class="note" style="margin:0 0 10px">Olasılık ve etkiyi seçin; düzey kendiliğinden hesaplanır. Her riskin yanında ilgili kurulum adımı var.</div>
-    ${gr.map(a=>{ const R=L.filter(r=>r.alan===a); return kutu('rk-'+a,'alert',esc(a),R.length,`<div class="rk-t">${R.map(rkSatir).join('')}</div>`,true,'pad0'); }).join('')}
+    ${gvLejant([['chart','Olasılık × Etki','Seçin, düzey kendiliğinden hesaplanır',''],['route','İlgili adım','Her riskin yanında ilgili kurulum adımı var','']])}
+    ${gr.map(a=>{ const R=L.filter(r=>r.alan===a); return kutu('rk-'+a,gvRiskIk(a),esc(a),R.length,`<div class="rk-t">${R.map(rkSatir).join('')}</div>`,true,'pad0'); }).join('')}
     ${kutu('rk-ekle','plus','Risk ekle','',`<div class="frm"><label>Risk<input data-f="rkad" value="${esc(F.rkad||'')}" placeholder="Ne olabilir?"></label><label>Alan<select data-f="rkalan">${opt(RKA,F.rkalan||'Planlama')}</select></label><label>İlgili adım<input data-f="rkadim" value="${esc(F.rkadim||'')}" placeholder="Örn. D7"></label><label>Önlem<input data-f="rkonlem" value="${esc(F.rkonlem||'')}" placeholder="Ne yapılacak?"></label><label>&nbsp;<button class="btn sm" data-act="rkekle">${ic('plus')}Ekle</button></label></div>`,false)}`;
 }
 function rkDegis(kind,id,v){ RK.d[id]=Object.assign(rkDur({id}),{[kind]:v}); rkSakla(); ui.fx.row=null; ciz(); }
