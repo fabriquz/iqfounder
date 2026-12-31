@@ -61,6 +61,8 @@ Object.assign(DIL,{
 const IPS=['pano','ana','akis']; // sekmeli üç ekran
 let IPLOGO='';
 const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).innerHTML||'IQFounder');
+/* Bağlantıyla gelen adres (ör. #hat-h): girişten sonra doğrudan oraya gidilir. */
+let IP_ILK=location.hash||'';
 function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
 function ipSayi(){
   const A=SABLON.adimlar, K=SABLON.kapilar, g={tamam:0,devam:0,onay:0,acik:0,kilit:0,gerekmez:0};
@@ -228,7 +230,11 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
+<<<<<<< HEAD
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres=''; if(!(ia&&ia!=='pano'&&adresGit(ia))) git(KISI[id].rol==='Danışman'?'islerim':'pano',null); return true; }
+=======
+  if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; git(KISI[id].rol==='Danışman'?'islerim':'pano',null); if(IP_ILK&&!/^#(pano)?$/.test(IP_ILK)){ const h=IP_ILK; IP_ILK=''; location.hash=h; } return true; }
+>>>>>>> 6d6ab1f72947e4fa6fc8b5c77426ff7f2f093faa
   if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; ciz(); window.scrollTo(0,0); return true; }
   return false;
 }
