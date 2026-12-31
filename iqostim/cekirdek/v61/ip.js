@@ -105,6 +105,7 @@ function ipUst(){
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
   if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
+  document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';

@@ -1484,6 +1484,20 @@ html.ip div#ipust{position:sticky;top:calc(var(--iph) + 1px);z-index:19;margin-l
 html.ip #ipust .ip-ak{height:48px;padding:0 var(--s-4) 0 0;border-radius:0;background:none;border:0}
 html.ip #ipust .ip-akt{align-self:stretch}
 html.ip .shell{padding-top:var(--s-3)}
+/* Izgara (2026-12-31): sol menü 248px; üst bant = üst çubuk 52px + aşama şeridi 64px, tek alt çizgi; logo hücresi bandın tam yüksekliğinde, çizgisi aynı hizada; şerit kenar boşluğu içerikle aynı (24px), sol menü iç boşluğu 16px */
+html.ip{--ipw:248px;--iph:52px;--ipsh:64px}
+html.ip .top-in{height:var(--iph);padding:0 var(--s-6)}
+html.ip.ip-srt .top{border-bottom-color:transparent!important}
+html.ip div#ipust{top:calc(var(--iph) + 1px);background:rgba(6,24,47,.82);box-sizing:border-box;height:var(--ipsh);padding:var(--s-2) var(--s-6) var(--s-2);border-bottom:1px solid rgba(var(--ipa2),.6)}
+html.ip #ipust .ip-ak.ip-fs{height:100%;box-sizing:border-box;align-items:center}
+html.ip nav.side{padding:0 var(--s-4) var(--s-3)}
+html.ip .ip-lg{margin:0 calc(-1 * var(--s-4));padding:0 var(--s-4);height:calc(var(--iph) + 1px);flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--s-2)}
+html.ip.ip-srt .ip-lg{height:calc(var(--iph) + 1px + var(--ipsh))}
+html.ip.ip-srt .ip-lg small{display:block;font-size:var(--fs-1);color:#a9c4dc;padding-left:2px}
+html.ip .ip-pl{align-self:flex-start}html.ip .ip-pl .iql{height:28px}
+html.ip .side .ip-nv{margin-top:var(--s-4)}
+html.ip .ip-fs-k{margin:var(--s-4) 0}
+html.ip .shell{padding-top:var(--s-4)}
 /* Ana sayfa göstergeleri yalnız bilgi verir; sayfalara giriş sol menüden (tek giriş kuralı) */
 html.ip .ip-sg>div{cursor:default}
 html.ip #ipust .ip-akw{flex:1 1 auto}
@@ -6059,6 +6073,7 @@ function ipUst(){
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
   if(c) c.innerHTML=gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
+  document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
