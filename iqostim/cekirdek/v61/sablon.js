@@ -362,8 +362,8 @@ function kur(pid,ed){
 return {ART,HATLAR,BLOKLAR,PROFILLER,ADIM,ADIM_KAT,KAPI_KAT,ARAZI_SECENEK,MAKAM_SECENEK,etkin,kur,dogrula,blokAdimlari,ayarGirdi,girdiOf,kapiOf};
 })();
 // Etkin profil ve yönetici düzenlemesi
-// Platformda görünen profiller: yalnız devlet akışı
-const GORUNEN_PROFIL=['UZD'];
+// Platformda seçilebilen profiller: Özbekistan devlet akışı (varsayılan) ve Türkiye
+const GORUNEN_PROFIL=['UZD','TR']; // TR: üst çubuktaki ülke düğmesiyle seçilir (ulke.js)
 let _PID='UZD', _ED=null;
 try{ const p=localStorage.getItem('iq60-profil'); if(p&&GORUNEN_PROFIL.includes(p)) _PID=p; _ED=JSON.parse(localStorage.getItem('iq60-uyarlama-'+_PID)||'null'); }catch(e){}
 if(MOTOR.PROFILLER[_PID].art) Object.assign(MOTOR.ART,MOTOR.PROFILLER[_PID].art);

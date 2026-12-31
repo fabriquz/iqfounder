@@ -86,8 +86,8 @@ function ipSide(){
   return ust+kc(`<div class="ip-nv">`
     +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))
     +'<hr>'
-    +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
-    +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
+    +grup('kh','users',HEYAD(),'',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
+    +grup('dr','building',DIRAD(),'',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
     +grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')]])
     +grup('ikg','idcard','İnsan kaynakları','',[['ik','idcard','Kadro ve açık pozisyonlar'],['araclar','truck','Araçlar ve demirbaş']])
     +'<hr>'
@@ -198,8 +198,8 @@ function ipGiris(){
   const yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dis=K.filter(k=>['Danışman','Salt okur'].includes(k.rol));
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, kapılar ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul>
-      <div class="org">${ic('building')}<span><b>Örnek kurulum · Özbekistan</b><small>Kapalı devre kurulum platformu</small></span></div></div></div>
-    <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
+      <div class="org">${ic('building')}<span><b>Örnek kurulum · ${esc(ulkeSimdi().ad)}</b><small>Kapalı devre kurulum platformu</small></span></div></div></div>
+    <div class="ip-grr"><div class="tr">${ulkeGirisTus()}<button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="card"><h1>Kim olarak giriyorsunuz?</h1><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
         ${grp('building','Kurucu yönetimi','Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar',yon,[],'y')}
         ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'b')}
