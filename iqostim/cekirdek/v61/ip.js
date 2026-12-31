@@ -86,7 +86,7 @@ function ipSide(){
   return ust+`<div class="ip-nv">`
     +nav('pano','grid','Pano')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
-    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
+    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası',`<span class="ip-c">K1–K${say.km}</span>`],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
     +grup('fn','wallet','Finans ve İK','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['ik','idcard','İnsan kaynakları'],['araclar','truck','Araçlar']])
     +(onaylar(u)?grup('ay','gear','Ayarlar','',[['kullanicilar','users','Kullanıcılar ve roller'],['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
@@ -162,7 +162,7 @@ function ipGosterge(p,ad,alt,cl){ const r=52, L=Math.PI*1.5*r, v=(L*Math.max(0,M
 function ipPano(){
   const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h;
-  const kpi=[['check',say.g.tamam,'Tamamlanan adım','genel'],['play',say.g.devam,'Süren adım','genel'],['clock',say.g.onay,'Onay bekleyen adım','genel'],['unlock',say.g.acik,'Başlanabilir adım','genel'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','kapilar'],['alert',ra,'Açık risk','riskler']];
+  const kpi=[['check',say.g.tamam,'Tamamlanan adım','genel'],['play',say.g.devam,'Süren adım','genel'],['clock',say.g.onay,'Onay bekleyen adım','genel'],['unlock',say.g.acik,'Başlanabilir adım','genel'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','yol'],['alert',ra,'Açık risk','riskler']];
   return `<section class="ip-pn">
     <span class="ip-kc a"></span><span class="ip-kc b"></span>
     <header class="ip-pnh"><div><span class="ip-pl b">${ipLogo()}</span><p>Kurulan bölgenin nabzı</p></div>
