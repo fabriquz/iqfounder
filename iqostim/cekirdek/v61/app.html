@@ -2453,12 +2453,14 @@ function menuHtml(){
 /*GORUNUM*/
 /*ANA*/
 /*IP*/
+/*ULKE*/
 function katman(){
   let h='';
   if(ui.sheet==='menu') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet sol ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Menü"><div class="side2">${menuHtml()}</div></div>`;
   if(ui.sheet==='kisi') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Kişi seç"><h3>Görüntüleyen kişi</h3>${ORNEK.kisiler.map(k=>`<button class="urow" data-act="kisi" data-id="${k.id}">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)}</small></span>${k.id===ben().id?ic('check'):''}</button>`).join('')}${IP?`<button class="urow ip-cik" data-act="ipcik">${ic('logout')}<span class="nm">Oturumu kapat<small>Rol seçimine dön</small></span></button>`:''}</div>`;
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
   if(IP&&!ipGirdi()) h+=ipGiris();
+  if(ui.sheet==='ulke') h+=ulkeSheet();
   if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
     h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${dsGercek(ui.evrak)||(c.exk&&EVK.ex(c.exk)&&EVK.ex(c.exk).form?'':kagit(c,s))}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.ex(c.exk)}):c.ev)}</div></div>`; }
   return h;
@@ -2504,6 +2506,7 @@ function ciz(){
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
   $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','anim','isletim','dosya','kapilar','yol','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
   if(IP){ ipUst(); } /* üst çubuk + bir altında A–G şeridi (ipUst) */
+  ulkeTus(); /* üst çubukta bayraklı ülke düğmesi (ulke.js) */
   $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?simSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#main').toggleAttribute('data-nono',sy==='uyarlama'); // ülke uyarlaması kataloğun iç kimlikleriyle çalışır
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
@@ -2570,6 +2573,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b||b.disabled)return;
   const act=b.dataset.act, id=b.dataset.id, t=bugun();
   if(IP&&act.startsWith('ip')&&ipOlay(act,id)) return;
+  if(act.startsWith('ulke')&&ulkeOlay(act,id)) return;
   if(act.startsWith('an')&&anOlay(act,id)) return;
   if(act.startsWith('rk')&&rkOlay(act,id,b)) return;
   if(/^ak(git|ileri|geri)$/.test(act)&&ui.sayfa==='ana'){ // dijitalde Saat kartı: aynı sıra, maketin yanında kalır
@@ -2629,15 +2633,16 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
-window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
 try{ if(localStorage.getItem('iq50-gor')==='saat') ui.gor='saat'; }catch(e){}
-// Adres doğrudan açılınca o ekran gelir: bütün sayfalar (SAYAD), başlıklar (hat-a…h), adım (adim/B3), simülasyon (sim/…).
+// Adres doğrudan açılınca o ekran gelir: bütün sayfalar (SAYAD), başlıklar (hat-a…h), adım (adim/B3), simülasyon (sim/…), ülke seçimi (ulke, ulke/tr).
 function adresGit(h){ if(!h) return false; const m=h.match(/^adim\/(.+)$/);
   if(m&&ADIM[m[1]]){ gorAdimaGit(m[1]); return true; }
   if(simAdres(h)) return true;
+  if(ulkeAdres(h)) return true; /* #ulke, #ulke/tr: ülke seçimi */
   if(Object.prototype.hasOwnProperty.call(SAYAD,h)||/^hat-[a-h]$/.test(h)){ git(h,null); return true; }
   return false; }
 let ilkAdres=h0; // rol girişi sonrası da aynı ekrana dönmek için

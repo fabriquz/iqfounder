@@ -1,0 +1,122 @@
+/* ---------- Ülke seçimi (fabriq, 2026-12-31) ----------
+   Platformun hangi ülke için çalıştığı üst çubukta bayraklı düğmede görünür; oradan ülke seçilir.
+   Seçilen ülkenin profili (adımlar, onay noktaları, kurumlar, dayanaklar, adlar) bütün ekranlara yansır: sablon.js MOTOR.kur(pid).
+   Listede önce adım profili hazır ülkeler, sonra OSTİM'in görüştüğü öteki ülkeler (ULKELER, OSTİM sunumu s.14).
+   Profili hazır olmayan ülke seçilemez: adım uydurulmaz, "profil hazırlanıyor" yazar.
+   Adres: #ulke seçim kutusunu açar; #ulke/tr, #ulke/uz o ülkeye geçip kutuyu açar (adresGit). */
+IC.globe='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18';
+/*BAYRAK*/
+const ULKE_HAZIR=[
+ {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz'},
+ {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr'}
+];
+const ULKE_KOD={'Özbekistan':'uz','Kırgızistan':'kg','Fildişi Sahili':'ci','Azerbaycan':'az','Gana':'gh','Irak':'iq','Mısır':'eg','Ruanda':'rw','Moğolistan':'mn','Endonezya':'id','Suudi Arabistan':'sa','Nijerya':'ng','Acara (Gürcistan)':'ge','Kazakistan':'kz','Tunus':'tn','Katar':'qa','Arnavutluk':'al','Somali':'so','Libya':'ly','Sudan':'sd','Yemen':'ye','Kırım':''};
+Object.assign(DIL,{
+ 'Türkiye':['Turkiya','Турция','Türkiye'],'Kırgızistan':['Qirg‘iziston','Кыргызстан','Kyrgyzstan'],'Fildişi Sahili':['Kot-d’Ivuar','Кот-д’Ивуар','Côte d’Ivoire'],
+ 'Azerbaycan':['Ozarbayjon','Азербайджан','Azerbaijan'],'Gana':['Gana','Гана','Ghana'],'Irak':['Iroq','Ирак','Iraq'],'Mısır':['Misr','Египет','Egypt'],
+ 'Ruanda':['Ruanda','Руанда','Rwanda'],'Moğolistan':['Mo‘g‘uliston','Монголия','Mongolia'],'Endonezya':['Indoneziya','Индонезия','Indonesia'],
+ 'Suudi Arabistan':['Saudiya Arabistoni','Саудовская Аравия','Saudi Arabia'],'Nijerya':['Nigeriya','Нигерия','Nigeria'],'Acara (Gürcistan)':['Ajariya (Gruziya)','Аджария (Грузия)','Adjara (Georgia)'],
+ 'Kazakistan':['Qozog‘iston','Казахстан','Kazakhstan'],'Tunus':['Tunis','Тунис','Tunisia'],'Katar':['Qatar','Катар','Qatar'],'Arnavutluk':['Albaniya','Албания','Albania'],
+ 'Somali':['Somali','Сомали','Somalia'],'Libya':['Liviya','Ливия','Libya'],'Sudan':['Sudan','Судан','Sudan'],'Yemen':['Yaman','Йемен','Yemen'],'Kırım':['Qrim','Крым','Crimea'],
+ 'Platform hangi ülke için çalışıyor?':['Platforma qaysi davlat uchun ishlayapti?','Для какой страны работает платформа?','Which country is the platform working for?'],
+ 'Adım profili hazır':['Qadamlar profili tayyor','Профиль шагов готов','Step profile ready'],
+ 'OSTİM’in görüştüğü öteki ülkeler':['OSTİM muzokara olib borgan boshqa davlatlar','Другие страны, с которыми ведёт переговоры OSTİM','Other countries OSTİM is in talks with'],
+ 'Profil hazırlanıyor':['Profil tayyorlanmoqda','Профиль готовится','Profile in preparation'],
+ 'Bu ülkelerin adım profili hazır olunca seçilebilir.':['Bu davlatlarning qadamlar profili tayyor bo‘lgach, tanlash mumkin bo‘ladi.','Эти страны можно будет выбрать, когда профиль шагов будет готов.','These countries can be chosen once their step profile is ready.'],
+ 'onay noktası':['tasdiq nuqtasi','точек утверждения','approval points'],'aşama':['qism','разделов','sections'],
+ 'Yüksek risk':['Yuqori xavf','Высокий риск','High risk'],'Mevzuat kaynağı':['Huquqiy manba','Источник законодательства','Source of law'],
+ 'Ülke değiştir':['Davlatni almashtirish','Сменить страну','Change country'],'Örnek kurulum · Türkiye':['Namunaviy tashkil etish · Turkiya','Пример создания · Турция','Sample setup · Türkiye'],
+ 'Kurucu şirket':['Ta’sischi kompaniya','Компания-учредитель','Founder company'],
+ 'profiline geçildi':['profiliga o‘tildi','профиль включён','profile switched on']
+});
+const ulkeSimdi=()=>ULKE_HAZIR.find(u=>u.pid===SABLON.pid)||ULKE_HAZIR[0];
+const bayrak=(kod,cl='')=>kod&&BAYRAK[kod]?`<img class="ul-b ${cl}" src="${BAYRAK[kod]}" alt="" aria-hidden="true">`:`<span class="ul-b ul-yok ${cl}" aria-hidden="true">${ic('globe')}</span>`;
+const ULSAY={};
+function ulkeSay(pid){
+  if(ULSAY[pid]) return ULSAY[pid];
+  const s=pid===SABLON.pid?SABLON:MOTOR.kur(pid,null), h={};
+  s.adimlar.forEach(a=>{ h[a.hat]=(h[a.hat]||0)+1; });
+  return ULSAY[pid]={a:s.adimlar.length,k:s.kapilar.length,h,hn:s.hatlar.length};
+}
+const ulkeSerit=u=>{ const r=u.renk, p=100/r.length; return 'linear-gradient(90deg,'+r.map((c,i)=>`${c} ${(i*p).toFixed(2)}% ${((i+1)*p).toFixed(2)}%`).join(',')+')'; };
+// Üst çubuktaki ülke düğmesi: bayrak, ülke adı, adım sayısı (dil düğmesinin solunda); üst kenarda bayrak renklerinde ince şerit
+function ulkeTus(){
+  const dl=$('#btn-dil'); if(!dl) return;
+  let b=$('#btn-ulke');
+  if(!b){ b=document.createElement('button'); b.id='btn-ulke'; b.className='btn ul-tus'; b.dataset.act='ulkesec'; dl.parentNode.insertBefore(b,dl); }
+  const u=ulkeSimdi(), s=ulkeSay(u.pid);
+  b.innerHTML=`${bayrak(u.kod)}<span class="t"><b>${esc(u.ad)}</b><small><span>${s.a}</span> <span>adım</span></small></span>${ic('chev')}`;
+  b.title='Platform hangi ülke için çalışıyor?'; b.setAttribute('aria-label','Ülke değiştir');
+  const r=document.documentElement; r.style.setProperty('--ul-serit',ulkeSerit(u)); r.dataset.ulke=u.kod;
+}
+// Giriş ekranındaki küçük düğme (dil düğmesinin yanında)
+const ulkeGirisTus=()=>{ const u=ulkeSimdi(); return `<button class="btn ul-gt" data-act="ulkesec" aria-label="Ülke değiştir">${bayrak(u.kod)}<span>${esc(u.ad)}</span>${ic('chev')}</button>`; };
+function ulkeSheet(){
+  const H=akHatlar(), su=ulkeSimdi();
+  const hz=ULKE_HAZIR.map(x=>{ const s=ulkeSay(x.pid), on=x.pid===su.pid;
+    return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod,'bk')}
+      <span class="nm"><b>${esc(x.ad)}</b><small><span>${s.a}</span> <span>adım</span> · <span>${s.k}</span> <span>onay noktası</span> · <span>${s.hn}</span> <span>aşama</span></small>
+      <span class="ul-hs">${H.map(h=>`<i style="--hc:${h.c}" title="${esc(h.ad)}"><em>${h.id}</em>${s.h[h.id]||0}</i>`).join('')}</span>
+      <small class="ul-mv">${ic('book')}<span>Mevzuat kaynağı:</span><span data-noc>${x.mevzuat}</span></small></span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
+  const ot=ULKELER.filter(x=>!ULKE_HAZIR.some(u=>u.ad===x.ad)).map(x=>{ const r=(x.kv[2]||[])[1]||'', yr=/^(Yüksek|Çok yüksek|Yasak)/.test(r);
+    return `<div class="ul-o" title="Profil hazırlanıyor">${bayrak(ULKE_KOD[x.ad])}<span class="t">${esc(x.ad)}</span>${yr?`<span class="ul-rk" title="Yüksek risk">${ic('alert')}</span>`:''}</div>`; }).join('');
+  return `<div class="scrim ul-scr" data-act="kapat"></div><div class="sheet ul-sh ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Platform hangi ülke için çalışıyor?">
+    <header class="ul-hd"><b>Platform hangi ülke için çalışıyor?</b><button class="x" data-act="kapat" aria-label="Kapat">${ic('x')}</button></header>
+    <h3>Adım profili hazır</h3>${hz}
+    <h3>OSTİM’in görüştüğü öteki ülkeler <span class="ul-n">${ULKELER.length-1}</span></h3><div class="ul-og">${ot}</div>
+    <p class="ul-nt">${ic('alert')}<span>Bu ülkelerin adım profili hazır olunca seçilebilir.</span></p></div>`;
+}
+// Ülkeye geç: profil seçimi saklanır, sayfa yeni profille yeniden kurulur; açık adım ve simülasyon adresi bırakılır (adımlar ülkeye göre farklı).
+function ulkeGec(kod,adres){
+  const x=ULKE_HAZIR.find(u=>u.kod===kod); if(!x) return false;
+  if(x.pid===SABLON.pid){ ui.sheet=null; ciz(); return true; }
+  const h=adres||(/^(adim|sim)\//.test(yerH())?ui.sayfa:yerH());
+  try{ localStorage.setItem('iq60-profil',x.pid); sessionStorage.setItem('ul-yeni',x.kod); history.replaceState(null,'','#'+h); }catch(e){}
+  location.reload(); return true;
+}
+// Adres #ulke ve #ulke/<kod> (adresGit buradan çağırır)
+function ulkeAdres(h){
+  const m=h.match(/^ulke(?:\/([a-z]{2}))?$/i); if(!m) return false;
+  const k=(m[1]||'').toLowerCase(), x=ULKE_HAZIR.find(u=>u.kod===k);
+  if(x&&x.pid!==SABLON.pid) return ulkeGec(k,'ulke/'+k);
+  git(IP?'pano':'ana',null);
+  if(!(IP&&!ipGirdi())){ ui.sheet='ulke'; ui.fx.sheet=1; ciz(); }
+  return true;
+}
+function ulkeOlay(act,id){
+  if(act==='ulkesec'){ ui.sheet=ui.sheet==='ulke'?null:'ulke'; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ulke'){ ulkeGec(id); return true; }
+  return false;
+}
+// Geçişten sonra kısa bildirim: hangi ülkenin profili, kaç adım
+setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; sessionStorage.removeItem('ul-yeni'); }catch(e){} const u=ULKE_HAZIR.find(z=>z.kod===k); if(!u) return; const s=ulkeSay(u.pid); toast(`${u.ad} · ${s.a} adım · ${s.k} onay noktası`); },400);
+(function(){ const st=document.createElement('style'); st.textContent=`
+.top::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--ul-serit,transparent);z-index:2;pointer-events:none}
+.ul-b{width:24px;height:18px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.28);display:inline-grid;place-items:center}
+.ul-b.bk{width:40px;height:30px;border-radius:5px}
+.ul-yok{background:rgba(120,180,230,.14);color:#9fc0da}.ul-yok svg.i{width:var(--ic-1);height:var(--ic-1)}
+.ul-tus{display:inline-flex;align-items:center;gap:var(--s-2);min-height:38px;padding:0 var(--s-2);margin-right:var(--s-1);background:rgba(120,180,230,.07)!important;border:1px solid rgba(120,180,230,.22)!important;border-radius:var(--r-s);color:#e6f0f8}
+.ul-tus:hover{background:rgba(120,180,230,.14)!important}
+.ul-tus .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.ul-tus .t b{font-size:var(--fs-2);font-weight:600;white-space:nowrap}.ul-tus .t small{font-size:var(--fs-1);color:#9fc0da;white-space:nowrap}
+.ul-tus>svg.i{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;transform:rotate(90deg)}
+.ip-grr .tr{display:flex;align-items:center;gap:var(--s-2);padding:0;border:0;min-height:0}.ul-gt{display:inline-flex;align-items:center;gap:var(--s-2)}.ul-gt>svg.i{width:var(--ic-1);height:var(--ic-1);transform:rotate(90deg)}
+.ul-scr{z-index:69}
+.sheet.ul-sh{z-index:70;width:min(520px,calc(100% - 32px));max-height:84vh;padding-bottom:var(--s-2)}
+.ul-hd{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-3) var(--s-1)}.ul-hd b{flex:1;font-size:var(--fs-4);font-weight:700}
+.ul-hd .x{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);color:var(--muted)}.ul-hd .x:hover{background:rgba(120,180,230,.12)}
+.ul-sh h3{display:flex;align-items:center;gap:var(--s-2)}.ul-n{font-size:var(--fs-1);letter-spacing:0;padding:0 var(--s-2);border-radius:999px;background:rgba(120,180,230,.14);color:var(--muted)}
+.ul-r{display:flex;align-items:flex-start;gap:var(--s-3);width:calc(100% - 2*var(--s-2));margin:0 var(--s-2) var(--s-2);padding:var(--s-3);border:1px solid rgba(120,180,230,.2);border-radius:var(--r);text-align:left;background:rgba(120,180,230,.04)}
+.ul-r:hover{border-color:rgba(255,154,82,.55)}.ul-r.on{border-color:#ff9a52;background:rgba(255,154,82,.1)}
+.ul-r .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}.ul-r .nm b{font-size:var(--fs-4)}.ul-r .nm small{font-size:var(--fs-1);color:var(--muted)}
+.ul-hs{display:flex;flex-wrap:wrap;gap:var(--s-1)}
+.ul-hs i{font-style:normal;display:inline-flex;align-items:center;gap:3px;padding:1px var(--s-2) 1px 2px;border-radius:999px;font-size:var(--fs-1);font-weight:600;background:color-mix(in srgb,var(--hc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hc) 45%,transparent)}
+.ul-hs em{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--hc);color:#fff;font-size:11px}
+.ul-mv{display:flex;align-items:center;gap:var(--s-1)}.ul-mv svg.i{width:var(--ic-1);height:var(--ic-1)}
+.ul-ok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ff9a52;color:#06172c;flex:none}.ul-ok svg.i{width:var(--ic-1);height:var(--ic-1);stroke-width:2.6}
+.ul-og{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:0 var(--s-2)}
+.ul-o{display:flex;align-items:center;gap:var(--s-2);min-height:36px;padding:var(--s-1) var(--s-2);border-radius:var(--r-s);color:var(--muted);opacity:.78;cursor:default}
+.ul-o .ul-b{filter:grayscale(.55)}.ul-o .t{flex:1;min-width:0;font-size:var(--fs-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ul-rk{display:grid;place-items:center;color:#f2a33a}.ul-rk svg.i{width:var(--ic-1);height:var(--ic-1)}
+.ul-nt{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-2) var(--s-3) 0;font-size:var(--fs-1);color:var(--muted)}.ul-nt svg.i{width:var(--ic-1);height:var(--ic-1);flex:none}
+`; document.head.appendChild(st); })();
