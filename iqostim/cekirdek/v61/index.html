@@ -5595,7 +5595,7 @@ function ipSide(){
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
-    +nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
+    +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
     +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
     +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
