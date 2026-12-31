@@ -120,7 +120,7 @@ function ipSerit(){
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<fieldset class="ip-ak ip-fs"><legend>Kurulum yönetimi</legend>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
-      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
+      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${m&&b===m?'bt':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
 }
 function ipSekme(){
   return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı

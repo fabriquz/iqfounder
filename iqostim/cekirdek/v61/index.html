@@ -1461,10 +1461,20 @@ html.ip #ipust .ip-ak{align-self:stretch;align-items:center}
 html.ip #ipust .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
 html.ip #ipust .ip-aki{display:none}
 html.ip .ip-pl{align-self:center}
+/* Aşama hapçıkları (2026-12-31): oval, ince çizgili, şeffaf; şu anki aşama turuncu dolu, biten yeşil çizgi, açık sayfa turuncu çizgi; arkada A→G bağ çizgisi */
+html.ip #ipust .ip-fs .ip-aks{position:relative;justify-content:space-between;gap:var(--s-2);padding:var(--s-1) 0}
+html.ip #ipust .ip-fs .ip-aks::before{content:'';position:absolute;left:var(--s-4);right:var(--s-4);top:50%;height:1px;background:rgba(150,190,225,.32)}
+html.ip #ipust .ip-fs .ip-akw{flex:0 0 auto;position:relative;z-index:1}
+html.ip #ipust .ip-fs .ip-akb{min-height:34px;padding:0 var(--s-3) 0 var(--s-1);gap:var(--s-2);border-radius:999px;border:1px solid rgba(150,190,225,.38);background:#0b2645;color:#eaf4fb;transition:border-color .15s,background .15s}
+html.ip #ipust .ip-fs .ip-akb:hover,html.ip #ipust .ip-fs .ip-akb.ac{border-color:rgba(var(--ipa2),.7);background:#10304f}
+html.ip #ipust .ip-fs .ip-akb.bt{border-color:rgba(63,209,139,.75)}
+html.ip #ipust .ip-fs .ip-akb.on{border-color:var(--ipa);background:rgba(var(--ipa2),.16)}
+html.ip #ipust .ip-fs .ip-akb.simdi{background:var(--ipa);border-color:var(--ipa);color:#1d1109;font-weight:600}
+html.ip #ipust .ip-fs .ip-akb.simdi .ip-akn{background:#1d1109;color:var(--ipa);box-shadow:none}
 /* Kapsayıcı çerçeveler (2026-12-31): başlık üst çizginin ortasında, çerçeve kapsadığı öğeleri sarar; Kurulum yönetimi A–G'yi, Kurucu yönetimi kurucu gruplarını */
 html.ip .ip-fs{margin:0;min-width:0;border:1px solid rgba(var(--ipa2),.55);border-radius:var(--r)}
 html.ip .ip-fs>legend{margin:0 auto;padding:0 var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ipa);line-height:1;white-space:nowrap}
-html.ip #ipust .ip-ak.ip-fs{display:flex;height:auto;padding:0 var(--s-2) var(--s-1);border-radius:var(--r);border:1px solid rgba(var(--ipa2),.55)}
+html.ip #ipust .ip-ak.ip-fs{display:flex;height:auto;padding:0 var(--s-3) var(--s-1);border-radius:var(--r);border:1px solid rgba(var(--ipa2),.55)}
 html.ip #ipust .ip-fs .ip-aks{flex:1}
 html.ip .ip-fs-k{display:flex;flex-direction:column;gap:2px;margin:var(--s-3) 0;padding:var(--s-1) var(--s-1) var(--s-2)}
 html.ip .ip-wm{display:none!important}
@@ -6042,7 +6052,7 @@ function ipSerit(){
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<fieldset class="ip-ak ip-fs"><legend>Kurulum yönetimi</legend>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
-      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
+      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${m&&b===m?'bt':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
 }
 function ipSekme(){
   return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
