@@ -1425,7 +1425,44 @@ html.ip .who>svg.i{width:var(--ic-1);height:var(--ic-1)}
 html.ip .ip-wm{position:absolute;right:6px;top:120px;bottom:96px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:'Archivo',var(--display);font-weight:800;font-size:44px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:rgba(var(--ipa2),.075);pointer-events:none;user-select:none;z-index:0}
 html.ip .side>*:not(.ip-wm){position:relative;z-index:1}
 html.ip .side .ip-nv{margin-top:var(--s-3)}
-@media (max-width:1300px){html.ip .crumb .ip-akl{display:none}html.ip .crumb .ip-akb{padding:0 var(--s-1)}}
+/* Uyumlu ölçü (2026-12-31): sol menü 240px; menü başlığı üst çubukla aynı 56px satırda, çizgiler hizalı; A–G sol menüyle aynı yazı boyu (--fs-3), eşit aralıkla bütün genişliğe yayılır */
+html.ip{--ipw:240px;--iph:56px}
+html.ip .top-in{height:var(--iph);padding:0 var(--s-5) 0 var(--s-4);gap:var(--s-2)}
+html.ip body{margin:0}
+html.ip nav.side{padding:0 var(--s-3) var(--s-3)}
+html.ip .ip-lg{flex-direction:row;align-items:center;box-sizing:border-box;height:calc(var(--iph) + 1px);margin:0 calc(-1 * var(--s-3));padding:0 var(--s-4);border-bottom:1px solid rgba(var(--ipa2),.6)}
+html.ip .ip-lg small{display:none}
+html.ip .ip-pl{padding:5px var(--s-2);border-radius:var(--r-s)}html.ip .ip-pl .iql{height:26px}
+html.ip .side .ip-nv{margin-top:var(--s-3)}
+html.ip .ip-ni{min-height:40px;gap:var(--s-2);padding:0 var(--s-2);font-size:var(--fs-3)}
+html.ip .ip-ni svg.i{width:var(--ic-2);height:var(--ic-2)}
+html.ip .ip-sub{margin-left:var(--s-4)}
+html.ip .ip-sub .ip-ni{min-height:36px}
+html.ip .ip-wm{top:var(--iph);font-size:40px}
+html.ip .crumb .ip-ak{gap:var(--s-3)}
+html.ip .crumb .ip-akt{gap:var(--s-2);padding-right:var(--s-3)}
+html.ip .crumb .ip-aki{width:28px;height:28px}
+html.ip .crumb .ip-akt b{font-size:var(--fs-3);font-weight:600}
+html.ip .crumb .ip-aks{justify-content:space-between;gap:var(--s-1)}
+html.ip .crumb .ip-akw{flex:1 1 0;min-width:0;display:flex;justify-content:center}
+html.ip .crumb .ip-akb{min-height:36px;padding:0 var(--s-2);gap:var(--s-2);font-size:var(--fs-3)}
+html.ip .crumb .ip-akn{width:24px;height:24px;font-size:var(--fs-1)}
+html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:36px;min-width:36px}
+html.ip .who{min-height:36px}
+html.ip .ip-wn b{font-size:var(--fs-3)}
+@media (max-width:1360px){html.ip .crumb .ip-akl{display:none}}
+/* Sırt şeritleri (2026-12-31): "Kurucu yönetimi" sol menünün dış kenarında dikey, "Kurulum yönetimi" üst çubuğun başında; ikisi aynı renk ve yazı tarzı */
+html.ip{--ipw:272px;--ipsr:30px}
+html.ip .ip-wm{position:fixed;left:0;top:0;bottom:0;right:auto;width:var(--ipsr);z-index:26;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--body);font-size:var(--fs-2);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ipa);background:linear-gradient(rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55);pointer-events:none;user-select:none}
+html.ip nav.side{padding-left:calc(var(--ipsr) + var(--s-3))}
+html.ip .top-in{padding-left:0}
+html.ip .crumb{align-self:stretch}
+html.ip .crumb .ip-ak{align-self:stretch;align-items:center}
+html.ip .crumb .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
+html.ip .crumb .ip-aki{display:none}
+html.ip .ip-pl{align-self:center}
+html.ip .crumb .ip-akw{flex:1 1 auto}
+html.ip .crumb .ip-akt b{font-size:var(--fs-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ipa)}
 /* Sol menü */
 html.ip .shell{display:block!important;max-width:none;margin:0 0 0 var(--ipw);padding:0 var(--s-6) 48px}
 html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!important;bottom:auto!important;height:100vh!important;max-height:none!important;margin:0!important;width:var(--ipw);z-index:25;flex-direction:column;gap:0;padding:var(--s-4) var(--s-4) var(--s-3);background:linear-gradient(#0a2746,#051529);border-right:1px solid rgba(var(--ipa2),.6);overflow:auto}

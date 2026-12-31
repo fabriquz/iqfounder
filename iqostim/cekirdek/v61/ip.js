@@ -102,7 +102,8 @@ function ipUst(){
   const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
-  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+(sr||`<strong>${esc(ad)}</strong>`);
+  const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
+  if(c) c.innerHTML=sr?sr.replace('<div class="ip-aks">',gb+'<div class="ip-aks">'):gb+`<strong>${esc(ad)}</strong>`; /* Geri, Kurulum yönetimi sırtından sonra */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const n=isler(u).n, bl=$('#ip-bell');
