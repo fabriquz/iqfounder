@@ -1,6 +1,6 @@
 /* ---------- IQPark kalıbı (deneme, 2026-12-31) ----------
    IQFounder içeriği IQPark'ın ekran düzeninde: rol seçerek giriş, solda kurucunun kendi işleri (sol menü),
-   üstte bölgeye dönük kurulum işleri (A–G numaralı şerit, her başlık açılınca adımları), Pano = "Kurulan bölgenin nabzı".
+   üstte bölgeye dönük kurulum işleri (A–G numaralı şerit, her başlık açılınca adımları), Ana sayfa = kurulumun kompakt özeti.
    Veri, adım, kapı ve kartlar değişmez; yalnız kabuk ve görünüm değişir. */
 Object.assign(IC,{
   bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
@@ -83,7 +83,7 @@ function ipSide(){
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
-    +nav('pano','grid','Pano')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
+    +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
     +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
@@ -118,12 +118,12 @@ function ipSerit(){
 function ipSekme(){
   return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
   if(!IPS.includes(ui.sayfa)) return '';
-  return `<div class="ip-tabs" role="tablist">${[['pano','grid','Pano'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
+  return `<div class="ip-tabs" role="tablist">${[['pano','home','Ana sayfa'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
 }
 
 /* Pano: kurulan bölgenin nabzı */
 function ipAg(){
-  const H=akHatlar(), si=ipSimdi(), say=ipSayi(), W=760, Hh=560, cx=380, cy=282, rx=268, ry=196;
+  const H=akHatlar(), si=ipSimdi(), say=ipSayi(), W=760, Hh=500, cx=380, cy=250, rx=268, ry=178;
   const pt=(a,r1,r2)=>[cx+Math.cos(a)*r1, cy+Math.sin(a)*r2];
   const N=H.map((h,i)=>{ const a=-Math.PI/2+i*2*Math.PI/H.length, [x,y]=pt(a,rx,ry); return {h,a,x,y}; });
   const yay=(x,y,r,p)=>{ const L=2*Math.PI*r; return `<circle cx="${x}" cy="${y}" r="${r}" class="ip-yb"/><circle cx="${x}" cy="${y}" r="${r}" class="ip-yv" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>`; };
@@ -159,20 +159,17 @@ function ipGosterge(p,ad,alt,cl){ const r=52, L=Math.PI*1.5*r, v=(L*Math.max(0,M
     ${Array.from({length:13},(_,i)=>{ const a=(135+i*270/12)*Math.PI/180; return `<line x1="${(70+Math.cos(a)*40).toFixed(1)}" y1="${(66+Math.sin(a)*40).toFixed(1)}" x2="${(70+Math.cos(a)*43).toFixed(1)}" y2="${(66+Math.sin(a)*43).toFixed(1)}" class="ip-gt"/>`; }).join('')}
     <text x="70" y="74" class="ip-gn">${ad[0]}</text></svg><b>${ad[1]}</b><small>${alt}</small></div>`; }
 function ipPano(){
+  // Ana sayfa (fabriq 2026-12-31): logo kartı, "nabız" başlığı, köşe süsleri ve tekrar eden göstergeler kalktı; tek satır sayılar + ağ + sıradaki iş.
   const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
-  const sn=si&&(si.z.a||si.z.k), snH=si&&si.h;
-  const kpi=[['check',say.g.tamam,'Tamamlanan adım','genel'],['play',say.g.devam,'Süren adım','genel'],['clock',say.g.onay,'Onay bekleyen adım','genel'],['unlock',say.g.acik,'Başlanabilir adım','genel'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','yol'],['alert',ra,'Açık risk','riskler']];
-  return `<section class="ip-pn">
-    <span class="ip-kc a"></span><span class="ip-kc b"></span>
-    <header class="ip-pnh"><div><span class="ip-pl b">${ipLogo()}</span><p>Kurulan bölgenin nabzı</p></div>
-      <div class="ip-job"><button data-act="sayfa" data-id="genel"><i>${on}</i>Onayınızı bekleyenler</button><button data-act="sayfa" data-id="riskler"><i>${ra}</i>Dikkat gerektirenler</button></div></header>
-    <div class="ip-png"><div class="ip-ag">${ipAg()}<div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="kp"><i></i>Kapı</span></div></div>
+  const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
+  const kpi=[['check','%'+yz,'Kurulum','','genel','ok'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','','yol',''],
+    ['clock',on,'Onayınızı bekleyenler','','genel',on?'ac':''],['play',say.g.devam,'Süren adım','','genel',''],['unlock',say.g.acik,'Başlanabilir adım','','genel',''],['alert',ra,'Açık risk','','riskler',ra?'rk':'']];
+  return `<section class="ip-sg">${kpi.map(([i,v,t,a,s,c])=>`<button class="${c}" data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><span class="ip-sv"><b>${v}</b><small>${t}${a?` · ${a}`:''}</small></span></button>`).join('')}</section>
+    <section class="ip-pn"><div class="ip-png"><div class="ip-ag">${ipAg()}<div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="kp"><i></i>Kapı</span></div></div>
       <aside class="ip-yan">
-        <div class="ip-iki">${ipGosterge(say.am?say.ab/say.am:0,['%'+(say.am?Math.round(say.ab*100/say.am):0),'Kurulum'],`${say.ab}/${say.am} adım tamam`)}${ipGosterge(say.km?say.kb/say.km:0,[`${say.kb}/${say.km}`,'Kapılar'],'geçilen kapı','y')}</div>
         ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}
         <div class="ip-kr"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header><div class="ip-bar">${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div></div>
-      </aside></div></section>
-    <section class="ip-sy"><header><h3>Kurulum sayıları</h3></header><div class="ip-sg">${kpi.map(([i,v,t,s])=>`<button data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><b>${v}</b><small>${t}</small></button>`).join('')}</div></section>`;
+      </aside></div></section>`;
 }
 
 /* Giriş: kim olarak giriyorsunuz? */
