@@ -7,8 +7,8 @@
 IC.globe='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18';
 /*BAYRAK*/
 const ULKE_HAZIR=[
- {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz'},
- {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr'}
+ {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz',tema:null}, // platformun kendi lacivert-turuncu görünümü
+ {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}} // bordo zemin, açık kırmızı vurgu
 ];
 const ULKE_KOD={'Özbekistan':'uz','Kırgızistan':'kg','Fildişi Sahili':'ci','Azerbaycan':'az','Gana':'gh','Irak':'iq','Mısır':'eg','Ruanda':'rw','Moğolistan':'mn','Endonezya':'id','Suudi Arabistan':'sa','Nijerya':'ng','Acara (Gürcistan)':'ge','Kazakistan':'kz','Tunus':'tn','Katar':'qa','Arnavutluk':'al','Somali':'so','Libya':'ly','Sudan':'sd','Yemen':'ye','Kırım':''};
 Object.assign(DIL,{
@@ -39,11 +39,11 @@ function ulkeSay(pid){
   return ULSAY[pid]={a:s.adimlar.length,k:s.kapilar.length,h,hn:s.hatlar.length};
 }
 const ulkeSerit=u=>{ const r=u.renk, p=100/r.length; return 'linear-gradient(90deg,'+r.map((c,i)=>`${c} ${(i*p).toFixed(2)}% ${((i+1)*p).toFixed(2)}%`).join(',')+')'; };
-// Üst çubuktaki ülke düğmesi: bayrak, ülke adı, adım sayısı (dil düğmesinin solunda); üst kenarda bayrak renklerinde ince şerit
+// Üst çubuktaki ülke düğmesi: bayrak, ülke adı, adım sayısı (profilin hemen solunda); üst kenarda bayrak renklerinde ince şerit
 function ulkeTus(){
-  const dl=$('#btn-dil'); if(!dl) return;
+  const kp=$('#who'); if(!kp) return;
   let b=$('#btn-ulke');
-  if(!b){ b=document.createElement('button'); b.id='btn-ulke'; b.className='btn ul-tus'; b.dataset.act='ulkesec'; dl.parentNode.insertBefore(b,dl); }
+  if(!b){ b=document.createElement('button'); b.id='btn-ulke'; b.className='btn ul-tus'; b.dataset.act='ulkesec'; kp.parentNode.insertBefore(b,kp); }
   const u=ulkeSimdi(), s=ulkeSay(u.pid);
   b.innerHTML=`${bayrak(u.kod)}<span class="t"><b>${esc(u.ad)}</b><small><span>${s.a}</span> <span>adım</span></small></span>${ic('chev')}`;
   b.title='Platform hangi ülke için çalışıyor?'; b.setAttribute('aria-label','Ülke değiştir');
@@ -88,6 +88,25 @@ function ulkeOlay(act,id){
   if(act==='ulke'){ ulkeGec(id); return true; }
   return false;
 }
+
+// Ülke renk teması (fabriq 2026-12-31: "ülke seçilince tüm platform rengi değişmeli").
+// Koyu kabuğun (html.ip, html.dj, .ip-, .ul- kuralları) lacivert zemin, çizgi ve açık yazı tonları ülkenin tonuna döndürülür, vurgu rengi (--ipa) ülkenin vurgusu olur.
+// Durum renkleri (tamam yeşil, sürüyor turuncu, başlanabilir mavi, risk kırmızı), belgeler (.paper) ve logo değişmez.
+function ulkeTema(){
+  const t=ulkeSimdi().tema; if(!t) return;
+  const hsl=(r,g,b)=>{ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0,s=0;
+      if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4); h*=60; } return [h,s,l]; };
+  const rgb=(h,s,l)=>{ const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))); return [f(0),f(8),f(4)]; };
+  const don=(r,g,b)=>{ const [h,s,l]=hsl(r,g,b); if(h<195||h>232||s<.12||(l>=.32&&l<=.6)) return null; return rgb(t.ton,Math.min(1,s*t.doy),l); };
+  const hex=v=>v.map(x=>x.toString(16).padStart(2,'0')).join('');
+  const renk=css=>css.replace(/#([0-9a-f]{6})\b/gi,(m,x)=>{ const n=don(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4),16)); return n?'#'+hex(n):m; })
+    .replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g,(m,a,b2,c)=>{ const n=don(+a,+b2,+c); return n?m.replace(/\d+,\s*\d+,\s*\d+/,n.join(',')):m; });
+  document.querySelectorAll('style').forEach(st=>{ const s=st.textContent;
+    const y=s.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,g)=>/html\.(ip|dj)|\.ip-|\.ul-/.test(sel)&&!/\.paper/.test(sel)?sel+'{'+renk(g)+'}':m);
+    if(y!==s) st.textContent=y; });
+  const v=t.vurgu, n=[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)), r=document.documentElement;
+  const st=document.createElement('style'); st.textContent=`html.ip{--ipa:${v}!important;--ipa2:${n.join(',')}!important}`; document.head.appendChild(st);
+}
 // Geçişten sonra kısa bildirim: hangi ülkenin profili, kaç adım
 setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; sessionStorage.removeItem('ul-yeni'); }catch(e){} const u=ULKE_HAZIR.find(z=>z.kod===k); if(!u) return; const s=ulkeSay(u.pid); toast(`${u.ad} · ${s.a} adım · ${s.k} onay noktası`); },400);
 (function(){ const st=document.createElement('style'); st.textContent=`
@@ -120,3 +139,4 @@ setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; session
 .ul-rk{display:grid;place-items:center;color:#f2a33a}.ul-rk svg.i{width:var(--ic-1);height:var(--ic-1)}
 .ul-nt{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-2) var(--s-3) 0;font-size:var(--fs-1);color:var(--muted)}.ul-nt svg.i{width:var(--ic-1);height:var(--ic-1);flex:none}
 `; document.head.appendChild(st); })();
+ulkeTema();
