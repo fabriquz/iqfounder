@@ -1461,8 +1461,16 @@ html.ip #ipust .ip-ak{align-self:stretch;align-items:center}
 html.ip #ipust .ip-akt{align-self:stretch;padding:0 var(--s-4);margin-right:var(--s-1);background:linear-gradient(90deg,rgba(var(--ipa2),.2),rgba(var(--ipa2),.12));border-right:1px solid rgba(var(--ipa2),.55)}
 html.ip #ipust .ip-aki{display:none}
 html.ip .ip-pl{align-self:center}
+/* Kapsayıcı çerçeveler (2026-12-31): başlık üst çizginin ortasında, çerçeve kapsadığı öğeleri sarar; Kurulum yönetimi A–G'yi, Kurucu yönetimi kurucu gruplarını */
+html.ip .ip-fs{margin:0;min-width:0;border:1px solid rgba(var(--ipa2),.55);border-radius:var(--r)}
+html.ip .ip-fs>legend{margin:0 auto;padding:0 var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ipa);line-height:1;white-space:nowrap}
+html.ip #ipust .ip-ak.ip-fs{display:flex;height:auto;padding:0 var(--s-2) var(--s-1);border-radius:var(--r);border:1px solid rgba(var(--ipa2),.55)}
+html.ip #ipust .ip-fs .ip-aks{flex:1}
+html.ip .ip-fs-k{display:flex;flex-direction:column;gap:2px;margin:var(--s-3) 0;padding:var(--s-1) var(--s-1) var(--s-2)}
+html.ip .ip-wm{display:none!important}
+html.ip nav.side{padding-left:var(--s-3)}
 /* A–G şeridi üst çubuğun bir altında, tam genişlik, 48px; başında Kurulum yönetimi sırtı (2026-12-31) */
-html.ip div#ipust{position:sticky;top:calc(var(--iph) + 1px);z-index:19;margin-left:var(--ipw);padding:0;background:rgba(9,32,58,.92);border-bottom:1px solid rgba(var(--ipa2),.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ip div#ipust{position:sticky;top:calc(var(--iph) + 1px);z-index:19;margin-left:var(--ipw);padding:var(--s-2) var(--s-4);background:rgba(9,32,58,.92);border-bottom:1px solid rgba(var(--ipa2),.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html.ip #ipust .ip-ak{height:48px;padding:0 var(--s-4) 0 0;border-radius:0;background:none;border:0}
 html.ip #ipust .ip-akt{align-self:stretch}
 html.ip .shell{padding-top:var(--s-3)}
