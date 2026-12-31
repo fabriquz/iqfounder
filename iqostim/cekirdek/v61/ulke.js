@@ -6,11 +6,39 @@
    Adres: #ulke seçim kutusunu açar; #ulke/tr, #ulke/uz o ülkeye geçip kutuyu açar (adresGit). */
 IC.globe='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18';
 /*BAYRAK*/
-const ULKE_HAZIR=[
+/* Ülke listesi: OSTİM'in görüştüğü ülkeler (sunum s.14) + Türkiye. Her ülkenin bayrağı, bayrak şeridi (renk), renk teması (tema) ve profil kodu (pid) hazır.
+   YENİ ÜLKE NASIL AÇILIR: sablon.js'te MOTOR.PROFILLER[pid] tanımlanır (adımlar o ülkenin mevzuatından, uydurma yok) ve pid GORUNEN_PROFIL'e eklenir.
+   Başka bir şey gerekmez: ülke kutuda kendiliğinden "Adım profili hazır" grubuna geçer, seçilince rengi ve bayrağı gelir.
+   tema: ton = koyu kabuğun yeni rengi (derece, 0 kırmızı, 120 yeşil, 200 mavi), doy = doygunluk çarpanı, vurgu = seçili aşama, çerçeve başlıkları vb.
+   mevzuat: resmî mevzuat sitesi; profil hazırlanırken o ülkenin kaynağından yazılır (boşsa kutuda gösterilmez). */
+const ULKE_LISTE=[
  {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz',tema:null}, // platformun kendi lacivert-turuncu görünümü
- {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}} // bordo zemin, açık kırmızı vurgu
+ {kod:'tr',ad:'Türkiye',pid:'TR',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}},
+ {kod:'kg',ad:'Kırgızistan',pid:'KG',renk:['#e8112d','#ffef00','#e8112d'],tema:{ton:352,doy:.85,vurgu:'#ffd84d'}},
+ {kod:'ci',ad:'Fildişi Sahili',pid:'CI',renk:['#f77f00','#ffffff','#009e60'],tema:{ton:150,doy:.8,vurgu:'#ffa040'}},
+ {kod:'az',ad:'Azerbaycan',pid:'AZ',renk:['#00b5e2','#ef3340','#509e2f'],tema:{ton:193,doy:.95,vurgu:'#ff6f7a'}},
+ {kod:'gh',ad:'Gana',pid:'GH',renk:['#ce1126','#fcd116','#006b3f'],tema:{ton:148,doy:.8,vurgu:'#fcd116'}},
+ {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],tema:{ton:358,doy:.5,vurgu:'#ff6b6b'}},
+ {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],tema:{ton:28,doy:.45,vurgu:'#e0b84a'}},
+ {kod:'rw',ad:'Ruanda',pid:'RW',renk:['#20603d','#fad201','#00a1de'],tema:{ton:200,doy:.9,vurgu:'#fad201'}},
+ {kod:'mn',ad:'Moğolistan',pid:'MN',renk:['#c4272f','#015197','#c4272f'],tema:{ton:350,doy:.8,vurgu:'#f9cf02'}},
+ {kod:'id',ad:'Endonezya',pid:'ID',renk:['#ff0000','#ffffff'],tema:{ton:0,doy:.85,vurgu:'#ff8a8a'}},
+ {kod:'sa',ad:'Suudi Arabistan',pid:'SA',renk:['#006c35'],tema:{ton:150,doy:.9,vurgu:'#7fe0a6'}},
+ {kod:'ng',ad:'Nijerya',pid:'NG',renk:['#008751','#ffffff','#008751'],tema:{ton:145,doy:.85,vurgu:'#a6ecc0'}},
+ {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],tema:{ton:356,doy:.6,vurgu:'#ff5a64'}},
+ {kod:'kz',ad:'Kazakistan',pid:'KZ',renk:['#00afca','#fec50c','#00afca'],tema:{ton:190,doy:.95,vurgu:'#fec50c'}},
+ {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],tema:{ton:357,doy:.9,vurgu:'#ff8080'}},
+ {kod:'qa',ad:'Katar',pid:'QA',renk:['#ffffff','#8a1538','#8a1538'],tema:{ton:340,doy:.7,vurgu:'#e8a0b8'}},
+ {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],tema:{ton:0,doy:.75,vurgu:'#ff6060'}},
+ {kod:'so',ad:'Somali',pid:'SO',renk:['#4189dd','#ffffff','#4189dd'],tema:{ton:207,doy:1.1,vurgu:'#ffffff'}},
+ {kod:'ly',ad:'Libya',pid:'LY',renk:['#e70013','#000000','#239e46'],tema:{ton:140,doy:.6,vurgu:'#ff6464'}},
+ {kod:'sd',ad:'Sudan',pid:'SD',renk:['#d21034','#ffffff','#000000','#007229'],tema:{ton:140,doy:.6,vurgu:'#ff6b6b'}},
+ {kod:'ye',ad:'Yemen',pid:'YE',renk:['#ce1126','#ffffff','#000000'],tema:{ton:0,doy:.5,vurgu:'#ff7070'}},
+ {kod:'',ad:'Kırım',pid:'',renk:['#6f879b'],tema:null} // bayrak yok; yaptırım nedeniyle konu dışı (ulkeler-veri.js)
 ];
-const ULKE_KOD={'Özbekistan':'uz','Kırgızistan':'kg','Fildişi Sahili':'ci','Azerbaycan':'az','Gana':'gh','Irak':'iq','Mısır':'eg','Ruanda':'rw','Moğolistan':'mn','Endonezya':'id','Suudi Arabistan':'sa','Nijerya':'ng','Acara (Gürcistan)':'ge','Kazakistan':'kz','Tunus':'tn','Katar':'qa','Arnavutluk':'al','Somali':'so','Libya':'ly','Sudan':'sd','Yemen':'ye','Kırım':''};
+// Seçilebilen ülkeler: motorda profili olan ve GORUNEN_PROFIL'de bulunanlar
+const ULKE_HAZIR=ULKE_LISTE.filter(u=>u.pid&&MOTOR.PROFILLER[u.pid]&&GORUNEN_PROFIL.includes(u.pid));
+const ULKE_KOD=Object.fromEntries(ULKE_LISTE.map(u=>[u.ad,u.kod]));
 Object.assign(DIL,{
  'Türkiye':['Turkiya','Турция','Türkiye'],'Kırgızistan':['Qirg‘iziston','Кыргызстан','Kyrgyzstan'],'Fildişi Sahili':['Kot-d’Ivuar','Кот-д’Ивуар','Côte d’Ivoire'],
  'Azerbaycan':['Ozarbayjon','Азербайджан','Azerbaijan'],'Gana':['Gana','Гана','Ghana'],'Irak':['Iroq','Ирак','Iraq'],'Mısır':['Misr','Египет','Egypt'],
@@ -39,13 +67,13 @@ function ulkeSay(pid){
   return ULSAY[pid]={a:s.adimlar.length,k:s.kapilar.length,h,hn:s.hatlar.length};
 }
 const ulkeSerit=u=>{ const r=u.renk, p=100/r.length; return 'linear-gradient(90deg,'+r.map((c,i)=>`${c} ${(i*p).toFixed(2)}% ${((i+1)*p).toFixed(2)}%`).join(',')+')'; };
-// Üst çubuktaki ülke düğmesi: bayrak, ülke adı, adım sayısı (profilin hemen solunda); üst kenarda bayrak renklerinde ince şerit
+// Üst çubuktaki ülke düğmesi: bayrak ve ülke adı (profilin hemen solunda); üst kenarda bayrak renklerinde ince şerit
 function ulkeTus(){
   const kp=$('#who'); if(!kp) return;
   let b=$('#btn-ulke');
   if(!b){ b=document.createElement('button'); b.id='btn-ulke'; b.className='btn ul-tus'; b.dataset.act='ulkesec'; kp.parentNode.insertBefore(b,kp); }
   const u=ulkeSimdi(), s=ulkeSay(u.pid);
-  b.innerHTML=`${bayrak(u.kod)}<span class="t"><b>${esc(u.ad)}</b><small><span>${s.a}</span> <span>adım</span></small></span>${ic('chev')}`;
+  b.innerHTML=`${bayrak(u.kod)}<span class="t"><b>${esc(u.ad)}</b></span>`; /* fabriq: düğmede yalnız ülke adı (bayrakla) */
   b.title='Platform hangi ülke için çalışıyor?'; b.setAttribute('aria-label','Ülke değiştir');
   const r=document.documentElement; r.style.setProperty('--ul-serit',ulkeSerit(u)); r.dataset.ulke=u.kod;
 }
@@ -55,15 +83,14 @@ function ulkeSheet(){
   const H=akHatlar(), su=ulkeSimdi();
   const hz=ULKE_HAZIR.map(x=>{ const s=ulkeSay(x.pid), on=x.pid===su.pid;
     return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod,'bk')}
-      <span class="nm"><b>${esc(x.ad)}</b><small><span>${s.a}</span> <span>adım</span> · <span>${s.k}</span> <span>onay noktası</span> · <span>${s.hn}</span> <span>aşama</span></small>
-      <span class="ul-hs">${H.map(h=>`<i style="--hc:${h.c}" title="${esc(h.ad)}"><em>${h.id}</em>${s.h[h.id]||0}</i>`).join('')}</span>
-      <small class="ul-mv">${ic('book')}<span>Mevzuat kaynağı:</span><span data-noc>${x.mevzuat}</span></small></span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
-  const ot=ULKELER.filter(x=>!ULKE_HAZIR.some(u=>u.ad===x.ad)).map(x=>{ const r=(x.kv[2]||[])[1]||'', yr=/^(Yüksek|Çok yüksek|Yasak)/.test(r);
+      <span class="nm"><b>${esc(x.ad)}</b><small><span>${s.a}</span> <span>adım</span> · <span>${s.k}</span> <span>onay noktası</span></small>
+      ${x.mevzuat?`<small class="ul-mv">${ic('book')}<span>Mevzuat kaynağı:</span><span data-noc>${x.mevzuat}</span></small>`:''}</span>${on?`<span class="ul-ok">${ic('check')}</span>`:''}</button>`; }).join('');
+  const ot=ULKE_LISTE.filter(x=>!ULKE_HAZIR.includes(x)).map(x=>{ const v=ULKELER.find(z=>z.ad===x.ad), r=v?((v.kv[2]||[])[1]||''):'', yr=/^(Yüksek|Çok yüksek|Yasak)/.test(r);
     return `<div class="ul-o" title="Profil hazırlanıyor">${bayrak(ULKE_KOD[x.ad])}<span class="t">${esc(x.ad)}</span>${yr?`<span class="ul-rk" title="Yüksek risk">${ic('alert')}</span>`:''}</div>`; }).join('');
   return `<div class="scrim ul-scr" data-act="kapat"></div><div class="sheet ul-sh ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Platform hangi ülke için çalışıyor?">
     <header class="ul-hd"><b>Platform hangi ülke için çalışıyor?</b><button class="x" data-act="kapat" aria-label="Kapat">${ic('x')}</button></header>
     <h3>Adım profili hazır</h3>${hz}
-    <h3>OSTİM’in görüştüğü öteki ülkeler <span class="ul-n">${ULKELER.length-1}</span></h3><div class="ul-og">${ot}</div>
+    <h3>OSTİM’in görüştüğü öteki ülkeler <span class="ul-n">${ULKE_LISTE.length-ULKE_HAZIR.length}</span></h3><div class="ul-og">${ot}</div>
     <p class="ul-nt">${ic('alert')}<span>Bu ülkelerin adım profili hazır olunca seçilebilir.</span></p></div>`;
 }
 // Ülkeye geç: profil seçimi saklanır, sayfa yeni profille yeniden kurulur; açık adım ve simülasyon adresi bırakılır (adımlar ülkeye göre farklı).
