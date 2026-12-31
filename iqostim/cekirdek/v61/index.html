@@ -6501,27 +6501,27 @@ const BAYRAK={
    mevzuat: resmî mevzuat sitesi; profil hazırlanırken o ülkenin kaynağından yazılır (boşsa kutuda gösterilmez). */
 const ULKE_LISTE=[
  {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz',tema:null}, // platformun kendi lacivert-turuncu görünümü
- {kod:'tr',ad:'Türkiye',pid:'TRD',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:'bordo'},
- {kod:'kg',ad:'Kırgızistan',pid:'KG',renk:['#e8112d','#ffef00','#e8112d'],mevzuat:'cbd.minjust.gov.kg',tema:'bordo'},
+ {kod:'tr',ad:'Türkiye',pid:'TRD',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:'yakut'},
+ {kod:'kg',ad:'Kırgızistan',pid:'KG',renk:['#e8112d','#ffef00','#e8112d'],mevzuat:'cbd.minjust.gov.kg',tema:'yakut'},
  {kod:'ci',ad:'Fildişi Sahili',pid:'CI',renk:['#f77f00','#ffffff','#009e60'],mevzuat:'faolex.fao.org',tema:'zumrut'},
  {kod:'az',ad:'Azerbaycan',pid:'AZ',renk:['#00b5e2','#ef3340','#509e2f'],mevzuat:'e-qanun.az',tema:'petrol'},
  {kod:'gh',ad:'Gana',pid:'GH',renk:['#ce1126','#fcd116','#006b3f'],mevzuat:'faolex.fao.org',tema:'zumrut'},
- {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:'antrasit'},
- {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:'antrasit'},
+ {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:'murdum'},
+ {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:'murdum'},
  {kod:'rw',ad:'Ruanda',pid:'RW',renk:['#20603d','#fad201','#00a1de'],mevzuat:'rdb.rw',tema:'petrol'},
- {kod:'mn',ad:'Moğolistan',pid:'MN',renk:['#c4272f','#015197','#c4272f'],mevzuat:'legalinfo.mn',tema:'indigo'},
- {kod:'id',ad:'Endonezya',pid:'ID',renk:['#ff0000','#ffffff'],mevzuat:'peraturan.go.id',tema:'bordo'},
+ {kod:'mn',ad:'Moğolistan',pid:'MN',renk:['#c4272f','#015197','#c4272f'],mevzuat:'legalinfo.mn',tema:'civit'},
+ {kod:'id',ad:'Endonezya',pid:'ID',renk:['#ff0000','#ffffff'],mevzuat:'peraturan.go.id',tema:'yakut'},
  {kod:'sa',ad:'Suudi Arabistan',pid:'SA',renk:['#006c35'],mevzuat:'faolex.fao.org',tema:'zumrut'},
  {kod:'ng',ad:'Nijerya',pid:'NG',renk:['#008751','#ffffff','#008751'],mevzuat:'nepza.gov.ng',tema:'zumrut'},
- {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],mevzuat:'matsne.gov.ge',tema:'bordo'},
+ {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],mevzuat:'matsne.gov.ge',tema:'yakut'},
  {kod:'kz',ad:'Kazakistan',pid:'KZ',renk:['#00afca','#fec50c','#00afca'],mevzuat:'adilet.zan.kz',tema:'petrol'},
- {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],mevzuat:'iort.gov.tn',tema:'bordo'},
+ {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],mevzuat:'iort.gov.tn',tema:'yakut'},
  {kod:'qa',ad:'Katar',pid:'QA',renk:['#ffffff','#8a1538','#8a1538'],mevzuat:'faolex.fao.org',tema:'murdum'},
- {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],mevzuat:'qbz.gov.al',tema:'bordo'},
+ {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],mevzuat:'qbz.gov.al',tema:'yakut'},
  {kod:'so',ad:'Somali',pid:'SO',renk:['#4189dd','#ffffff','#4189dd'],tema:null},
  {kod:'ly',ad:'Libya',pid:'LY',renk:['#e70013','#000000','#239e46'],tema:'zumrut'},
  {kod:'sd',ad:'Sudan',pid:'SD',renk:['#d21034','#ffffff','#000000','#007229'],tema:'zumrut'},
- {kod:'ye',ad:'Yemen',pid:'YE',renk:['#ce1126','#ffffff','#000000'],tema:'antrasit'},
+ {kod:'ye',ad:'Yemen',pid:'YE',renk:['#ce1126','#ffffff','#000000'],tema:'murdum'},
  {kod:'',ad:'Kırım',pid:'',renk:['#6f879b'],tema:null} // bayrak yok; yaptırım nedeniyle konu dışı (ulkeler-veri.js)
 ];
 // Seçilebilen ülkeler: motorda profili olan ve GORUNEN_PROFIL'de bulunanlar
@@ -6603,13 +6603,12 @@ function ulkeOlay(act,id){
 // Hazır renk aileleri: her biri koyu kabukta denenmiş, göz yormayan bir ton. Ülke bayrağına en yakın aileyi alır.
 // Dönüşüm OKLCH'ta yapılır: lacivert kabuğun açıklığı aynen kalır, yalnız tonu ve doygunluğu aileninkine geçer (HSL'deki gibi kahverengi/çamur çıkmaz).
 // Değişmeyenler: marka turuncusu (--ipa) ve durum renkleri (tamam yeşil, sürüyor turuncu, başlanabilir mavi, risk kırmızı), belgeler (.paper), logo.
-const PALET={
-  petrol:  {h:222,k:1.05,ad:'Petrol mavisi'},   // Kazakistan, Azerbaycan, Ruanda
-  indigo:  {h:272,k:1.0, ad:'Çivit'},           // Moğolistan
-  zumrut:  {h:178,k:.85, ad:'Zümrüt'},          // Suudi Arabistan, Nijerya, Gana, Fildişi Sahili, Libya, Sudan
-  bordo:   {h:2,  k:.85, ad:'Bordo'},           // Türkiye, Kırgızistan, Tunus, Endonezya, Arnavutluk, Acara
-  murdum:  {h:345,k:.8,  ad:'Mürdüm'},          // Katar
-  antrasit:{h:255,k:.22, ad:'Antrasit'}         // Mısır, Irak, Yemen
+const PALET={ // h = ton, k = doygunluk çarpanı, a = koyu tonları açma payı (fabriq: "Özbekistan rengi güzel, diğerleri iç açıcı değil", "daha açık renkler kullan")
+  petrol:{h:212,k:1.35,a:.09,ad:'Turkuaz'},        // Kazakistan, Azerbaycan, Ruanda
+  civit: {h:284,k:1.35,a:.09,ad:'Çivit'},          // Moğolistan
+  zumrut:{h:166,k:1.4, a:.09,ad:'Zümrüt'},         // Suudi Arabistan, Nijerya, Gana, Fildişi Sahili, Libya, Sudan
+  yakut: {h:12, k:1.45,a:.09,ad:'Yakut'},          // Türkiye, Kırgızistan, Tunus, Endonezya, Arnavutluk, Acara
+  murdum:{h:345,k:1.4, a:.09,ad:'Mürdüm'}          // Katar, Mısır, Irak, Yemen
 };
 function ulkeTema(){
   const t=PALET[ulkeSimdi().tema]; if(!t) return;
@@ -6622,8 +6621,9 @@ function ulkeTema(){
     const l=Math.pow(L+.3963377774*A+.2158037573*B,3), m=Math.pow(L-.1055613458*A-.0638541728*B,3), s=Math.pow(L-.0894841775*A-1.291485548*B,3);
     return [gm(4.0767416621*l-3.3077115913*m+.2309699292*s), gm(-1.2684380046*l+2.6097574011*m-.3413193965*s), gm(-.0041960863*l-.7034186147*m+1.707614701*s)]; };
   // Kabuk = html.ip/html.dj/:root.dj/.dj/.ip-/.ul- kuralları. Yalnız kabuğun lacivert tonları döner; doygun durum mavisi (başlanabilir) ve öteki renkler olduğu gibi kalır.
-  const don=(r,g,b)=>{ const [L,C,H]=lch(r,g,b); if(H<228||H>268||C<.012||C>.125) return null;
+  const don=(r,g,b)=>{ let [L,C,H]=lch(r,g,b); if(H<228||H>268||C<.012||C>.125) return null;
     let c=C*t.k; if(L>.7) c=Math.min(c,.045); // açık yazı tonları neredeyse nötr kalır, okunur
+    L=L+t.a*Math.max(0,(.55-L)/.55); // koyu zemin ve çizgiler biraz açılır, yazılar aynı kalır
     let n=rgb(L,c,t.h); for(let i=0;i<6&&n.some((v,j)=>v===0||v===255)&&L<.9;i++){ c*=.85; n=rgb(L,c,t.h); } return n; };
   const hex=v=>v.map(x=>x.toString(16).padStart(2,'0')).join('');
   const renk=css=>css.replace(/#([0-9a-f]{6})\b/gi,(m,x)=>{ const n=don(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4),16)); return n?'#'+hex(n):m; })
