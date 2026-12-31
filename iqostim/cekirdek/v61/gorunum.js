@@ -8,11 +8,12 @@ const gorDj=()=>ui.gor!=='saat';
 function gorSakla(v){ ui.gor=v; try{ localStorage.setItem('iq50-gor',v); }catch(e){} }
 function gorAdimaGit(id){
   akDur();
+  if(typeof IP!=='undefined'&&IP){ const n=dugum(id); if(!n) return git('pano',null); ui.fx.row=id; return git('hat-'+n.hat.toLowerCase(),id,true); } // IQPark kalıbı: Dijital/Saat yok, adım başlık sayfasında açılır
   const x=gorSira().find(y=>y.z.id===id); if(!x) return git('ana',null);
   if(gorDj()){ ui.anaAd=id; return git('ana',null); }
   ui.akis=ui.akis||{}; ui.akis[x.h.id]=x.zi; ui.akSec=x.h.id; ui.akK=null; ui.akIlk=true; ui.fx.ak=x.h.id; git('akis',null);
 }
-function gorHataGit(hid){ const L=gorSira().filter(x=>x.h.id===hid), x=L.find(y=>['devam','onayda','acik','hazir','onay_bekliyor'].includes(akD(y.z)))||L.find(y=>!bitti(y.z.id))||L[0]; if(x) gorAdimaGit(x.z.id); }
+function gorHataGit(hid){ if(typeof IP!=='undefined'&&IP) return git('hat-'+hid.toLowerCase(),null); const L=gorSira().filter(x=>x.h.id===hid), x=L.find(y=>['devam','onayda','acik','hazir','onay_bekliyor'].includes(akD(y.z)))||L.find(y=>!bitti(y.z.id))||L[0]; if(x) gorAdimaGit(x.z.id); }
 // Üst çubuğun ortasındaki anahtar: "Dijital görünüm | Saat görünümü"; seçili olan turuncu.
 function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; t.hidden=!izinli('ana',ben()); const dj=gorDj();
   t.innerHTML=[['dijital','cube','Dijital görünüm',dj],['saat','clock','Saat görünümü',!dj]].map(([id,i,ad,on])=>`<button type="button" class="${on?'on':''}" data-act="gorcevir" data-id="${id}" aria-pressed="${on}" title="${ad}">${ic(i)}<span>${ad}</span></button>`).join(''); }

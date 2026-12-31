@@ -1476,7 +1476,7 @@ html.ip .ak-cv{grid-template-columns:minmax(0,700px) minmax(360px,1fr)}
 .ip-nd.simdi .ip-ns{fill:#ffb27d}
 .ip-pu{fill:none;stroke:var(--ipa);stroke-width:2;opacity:.8;transform-box:fill-box;transform-origin:center;animation:ippu 2.2s ease-out infinite}
 @keyframes ippu{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-.ip-mz{cursor:pointer}.ip-mi{fill:none;stroke:#ffd2ad;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ip-mz{cursor:default}.ip-mi{fill:none;stroke:#ffd2ad;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .ip-lj{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;color:#a9c4dc;margin-top:4px}
 .ip-lj span{display:inline-flex;align-items:center;gap:6px}.ip-lj i{width:10px;height:10px;border-radius:50%;display:inline-block}.ip-lj .kp i{box-shadow:inset 0 0 0 2px #a9c4dc}
 .ip-yan{display:flex;flex-direction:column;gap:14px}
@@ -5161,11 +5161,12 @@ const gorDj=()=>ui.gor!=='saat';
 function gorSakla(v){ ui.gor=v; try{ localStorage.setItem('iq50-gor',v); }catch(e){} }
 function gorAdimaGit(id){
   akDur();
+  if(typeof IP!=='undefined'&&IP){ const n=dugum(id); if(!n) return git('pano',null); ui.fx.row=id; return git('hat-'+n.hat.toLowerCase(),id,true); } // IQPark kalıbı: Dijital/Saat yok, adım başlık sayfasında açılır
   const x=gorSira().find(y=>y.z.id===id); if(!x) return git('ana',null);
   if(gorDj()){ ui.anaAd=id; return git('ana',null); }
   ui.akis=ui.akis||{}; ui.akis[x.h.id]=x.zi; ui.akSec=x.h.id; ui.akK=null; ui.akIlk=true; ui.fx.ak=x.h.id; git('akis',null);
 }
-function gorHataGit(hid){ const L=gorSira().filter(x=>x.h.id===hid), x=L.find(y=>['devam','onayda','acik','hazir','onay_bekliyor'].includes(akD(y.z)))||L.find(y=>!bitti(y.z.id))||L[0]; if(x) gorAdimaGit(x.z.id); }
+function gorHataGit(hid){ if(typeof IP!=='undefined'&&IP) return git('hat-'+hid.toLowerCase(),null); const L=gorSira().filter(x=>x.h.id===hid), x=L.find(y=>['devam','onayda','acik','hazir','onay_bekliyor'].includes(akD(y.z)))||L.find(y=>!bitti(y.z.id))||L[0]; if(x) gorAdimaGit(x.z.id); }
 // Üst çubuğun ortasındaki anahtar: "Dijital görünüm | Saat görünümü"; seçili olan turuncu.
 function gorTusu(){ const t=document.getElementById('btn-gor'); if(!t) return; t.hidden=!izinli('ana',ben()); const dj=gorDj();
   t.innerHTML=[['dijital','cube','Dijital görünüm',dj],['saat','clock','Saat görünümü',!dj]].map(([id,i,ad,on])=>`<button type="button" class="${on?'on':''}" data-act="gorcevir" data-id="${id}" aria-pressed="${on}" title="${ad}">${ic(i)}<span>${ad}</span></button>`).join(''); }
@@ -5413,6 +5414,7 @@ function ipSerit(){
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
 }
 function ipSekme(){
+  return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
   if(!IPS.includes(ui.sayfa)) return '';
   return `<div class="ip-tabs" role="tablist">${[['pano','grid','Pano'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
 }
@@ -5445,7 +5447,7 @@ function ipAg(){
       <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
   // merkez: sanayi bölgesi
   const p=say.am?say.ab/say.am:0;
-  s+=`<g class="ip-mz" data-act="sayfa" data-id="ana" role="button" aria-label="Dijital görünüm"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
+  s+=`<g class="ip-mz"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
     <path d="M${cx-17} ${cy-8}l17-9 17 9-17 9z M${cx-17} ${cy+1}l17 9 17-9 M${cx-17} ${cy+10}l17 9 17-9" class="ip-mi"/>
     <text x="${cx}" y="${cy+82}" class="ip-nl b">${tx('Sanayi bölgesi')}</text><text x="${cx}" y="${cy+100}" class="ip-ns">${say.ab}/${say.am} ${tx('adım tamam')}</text></g>`;
   return s+'</svg>';
@@ -5595,6 +5597,7 @@ function adresYaz(){ const hs=yerH(); try{ const su=decodeURIComponent(location.
 window.addEventListener('popstate',()=>{ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(e){} const y=gYol[gYol.length-1];
   if(y&&y.h===h){ gYol.pop(); yereGit(y); } });
 function git(sayfa,acik,kaydir){
+  if(IP&&(sayfa==='ana'||sayfa==='akis')) sayfa='pano'; // IQPark kalıbında Dijital ve Saat görünümü yok
   if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
   const yeniSayfa=sayfa!==ui.sayfa;

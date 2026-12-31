@@ -117,6 +117,7 @@ function ipSerit(){
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
 }
 function ipSekme(){
+  return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
   if(!IPS.includes(ui.sayfa)) return '';
   return `<div class="ip-tabs" role="tablist">${[['pano','grid','Pano'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
 }
@@ -149,7 +150,7 @@ function ipAg(){
       <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
   // merkez: sanayi bölgesi
   const p=say.am?say.ab/say.am:0;
-  s+=`<g class="ip-mz" data-act="sayfa" data-id="ana" role="button" aria-label="Dijital görünüm"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
+  s+=`<g class="ip-mz"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
     <path d="M${cx-17} ${cy-8}l17-9 17 9-17 9z M${cx-17} ${cy+1}l17 9 17-9 M${cx-17} ${cy+10}l17 9 17-9" class="ip-mi"/>
     <text x="${cx}" y="${cy+82}" class="ip-nl b">${tx('Sanayi bölgesi')}</text><text x="${cx}" y="${cy+100}" class="ip-ns">${say.ab}/${say.am} ${tx('adım tamam')}</text></g>`;
   return s+'</svg>';
