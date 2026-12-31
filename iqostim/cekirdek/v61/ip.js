@@ -1,0 +1,205 @@
+/* ---------- IQPark kalıbı (deneme, 2026-12-31) ----------
+   IQFounder içeriği IQPark'ın ekran düzeninde: rol seçerek giriş, solda kurucunun kendi işleri (sol menü),
+   üstte bölgeye dönük kurulum işleri (A–G numaralı şerit, her başlık açılınca adımları), Pano = "Kurulan bölgenin nabzı".
+   Veri, adım, kapı ve kartlar değişmez; yalnız kabuk ve görünüm değişir. */
+Object.assign(IC,{
+  bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  chart:'M3 3v18h18M7 15l4-4 3 3 5-6',
+  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+  logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  flask:'M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3',
+  route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h4M18 9v6a4 4 0 0 1-4 4h-4',
+  folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'
+});
+// Yeni kabuğun metinleri: [Özbekçe, Rusça, İngilizce]
+Object.assign(DIL,{
+ 'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
+ 'Kurucu yönetimi':['Ta’sischi boshqaruvi','Управление учредителя','Founder management'],
+ 'Kurucunun kendi işleri':['Ta’sischining o‘z ishlari','Собственные дела учредителя','The founder’s own work'],
+ 'Görünümler':['Ko‘rinishlar','Виды','Views'],'Kayıtlar':['Qaydlar','Записи','Records'],'Finans ve İK':['Moliya va kadrlar','Финансы и кадры','Finance and HR'],
+ 'Simülasyon alanı':['Simulyatsiya maydoni','Зона симуляции','Simulation area'],'Canlı akış':['Jonli oqim','Живой поток','Live flow'],
+ 'Özbekistan':['O‘zbekiston','Узбекистан','Uzbekistan'],'Bildirimler':['Bildirishnomalar','Уведомления','Notifications'],
+ 'Kurulum işleri':['Tashkil etish ishlari','Работы по созданию','Setup work'],'Bölgeye dönük adımlar':['Hududga oid qadamlar','Шаги по зоне','Steps for the zone'],
+ 'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['bosqich','веха','gate'],'şimdi':['hozir','сейчас','now'],
+ 'Kurulan bölgenin nabzı':['Qurilayotgan hudud pulsi','Пульс создаваемой зоны','Pulse of the zone being built'],
+ 'Onayınızı bekleyenler':['Tasdig‘ingizni kutayotganlar','Ждут вашего утверждения','Awaiting your approval'],
+ 'Dikkat gerektirenler':['E’tibor talab qiladiganlar','Требуют внимания','Need attention'],
+ 'Başlanabilir':['Boshlash mumkin','Можно начать','Ready to start'],'Sırada':['Navbatda','В очереди','Queued'],
+ 'geçilen kapı':['o‘tilgan bosqich','пройдено вех','gates passed'],'Sıradaki iş':['Navbatdagi ish','Следующая задача','Next task'],
+ 'Adımı aç':['Qadamni ochish','Открыть шаг','Open step'],'Aşamalar':['Qismlar bo‘yicha','По разделам','By section'],
+ 'Kurulum sayıları':['Tashkil etish ko‘rsatkichlari','Показатели создания','Setup figures'],
+ 'Tamamlanan adım':['Bajarilgan qadam','Выполнено шагов','Steps done'],'Süren adım':['Jarayondagi qadam','Шагов в работе','Steps in progress'],
+ 'Onay bekleyen adım':['Tasdiq kutayotgan qadam','Шагов на утверждении','Steps awaiting approval'],'Başlanabilir adım':['Boshlash mumkin bo‘lgan qadam','Шагов можно начать','Steps ready to start'],
+ 'Geçilen kapı':['O‘tilgan bosqich','Пройдено вех','Gates passed'],'Açık risk':['Ochiq xavf','Открытые риски','Open risks'],
+ 'Sanayi bölgesi':['Sanoat zonasi','Промышленная зона','Industrial zone'],'şimdi burada':['hozir shu yerda','сейчас здесь','now here'],
+ 'adım':['qadam','шагов','steps'],'adım tamam':['qadam bajarildi','шагов выполнено','steps done'],
+ 'Kim olarak giriyorsunuz?':['Kim sifatida kirasiz?','Кем вы входите?','Who are you signing in as?'],
+ 'Görevinizi seçin; yalnız size ait ekranlar açılır.':['Lavozimingizni tanlang; faqat sizga tegishli ekranlar ochiladi.','Выберите должность; откроются только ваши экраны.','Choose your role; only your screens will open.'],
+ 'Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar':['Ta’sischilar kengashi va ta’sischi kompaniya boshqaruvi: qarorlar, tasdiqlar va bosqichlar','Учредительный совет и руководство компании-учредителя: решения, утверждения и вехи','Founding board and founder company management: decisions, approvals and gates'],
+ 'Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış':['Tashkil etishni olib boruvchi bo‘limlar: huquq, moliya, yer, rejalashtirish, xarita, texnik ishlar, sotuv','Отделы, ведущие создание: право, финансы, земля, планирование, картография, технические работы, продажи','Units running the setup: legal, finance, land, planning, mapping, engineering, sales'],
+ 'Danışman ve okuyucu':['Maslahatchi va kuzatuvchi','Консультант и наблюдатель','Consultant and viewer'],
+ 'Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi':['Biriktirilgan ishni bajaruvchi maslahatchi va jarayonni kuzatuvchi sherik vakili','Консультант по назначенной работе и представитель партнёра, наблюдающий за созданием','The consultant doing assigned work and the partner representative following the setup'],
+ 'Öteki kişiler':['Boshqa xodimlar','Другие сотрудники','Other people'],
+ 'Sanayi bölgesi kurulum sistemi':['Sanoat zonasini tashkil etish tizimi','Система создания промышленной зоны','Industrial zone setup system'],
+ 'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, bosqichlar va hujjatlar bitta platformada','Шаги создания, вехи и документы на одной платформе','Setup steps, gates and documents on one platform'],
+ 'Kurucu ve birimlerin işleri tek ekranda':['Ta’sischi va bo‘limlar ishlari bitta ekranda','Дела учредителя и отделов на одном экране','The founder’s and units’ work on one screen'],
+ 'Kurulum dosyası ve mevzuat dayanağı her an hazır':['Tashkil etish yig‘majildi va huquqiy asos doim tayyor','Дело о создании и правовая основа всегда под рукой','Setup dossier and legal basis always ready'],
+ 'Örnek kurulum · Özbekistan':['Namunaviy tashkil etish · O‘zbekiston','Пример создания · Узбекистан','Sample setup · Uzbekistan'],
+ 'Kapalı devre kurulum platformu':['Yopiq tashkil etish platformasi','Закрытая платформа создания','Closed setup platform'],
+ 'Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.':['Namunaviy tashkil etish: rangli ismni bossangiz, parolsiz shu xodim sifatida kirasiz.','Пример: нажмите на цветное имя, чтобы войти этим сотрудником без пароля.','Sample setup: click a coloured name to sign in as that person without a password.'],
+ 'Oturumu kapat':['Seansni yopish','Завершить сеанс','Sign out'],'Rol seçimine dön':['Lavozim tanloviga qaytish','Вернуться к выбору роли','Back to role choice'],
+ 'Sürüm V101':['V101 versiya','Версия V101','Version V101'],
+ 'Kurulum aşamaları ağı':['Tashkil etish qismlari tarmog‘i','Сеть разделов создания','Network of setup sections'],
+ 'Kurucu yapı ve tüzel kişilik':['Ta’sischilar tuzilmasi va yuridik shaxs','Структура учредителей и юрлицо','Founder structure and legal entity'],
+ 'Ortak temsilcisi':['Sherik vakili','Представитель партнёра','Partner representative'],
+ 'Kurucu heyet üyesi (hokimlik temsilcisi)':['Ta’sischilar kengashi a’zosi (hokimlik vakili)','Член учредительного совета (представитель хокимията)','Founding board member (hokimiyat representative)'],
+ 'Direksiya direktörü':['Direksiya direktori','Директор дирекции','Directorate director'],
+ 'MIIT temsilcisi':['MIIT vakili','Представитель МИИТ','MIIT representative'],
+ 'Arazi ve kadastro uzmanı':['Yer va kadastr mutaxassisi','Специалист по земле и кадастру','Land and cadastre specialist']
+});
+const IPS=['pano','ana','akis']; // sekmeli üç ekran
+let IPLOGO='';
+const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).innerHTML||'IQFounder');
+function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
+function ipSayi(){
+  const A=SABLON.adimlar, K=SABLON.kapilar, g={tamam:0,devam:0,onay:0,acik:0,kilit:0,gerekmez:0};
+  A.forEach(a=>{ const x=DGRUP[akD({id:a.id,a})]||'kilit'; g[x]=(g[x]||0)+1; });
+  return {ab:A.filter(a=>bitti(a.id)).length, am:A.length, kb:K.filter(k=>bitti(k.id)).length, km:K.length, g};
+}
+const ipHs=h=>{ const ad=h.it.filter(z=>z.a), b=ad.filter(z=>bitti(z.id)).length; return [b,ad.length]; };
+function ipSimdi(){ const L=gorSira(); return L[gorSimdi(L)]; }
+const ipDurumR={tamam:'t',gerekmez:'t',devam:'d',onay:'o',acik:'a',kilit:'k'};
+
+/* Sol menü: kurucunun kendi işleri */
+function ipSide(){
+  const sy=ui.sayfa, u=ben(), n=isler(u).n, say=ipSayi();
+  const nav=(id,ik,t,c='')=>`<button class="ip-ni ${sy===id?'on':''}" data-act="sayfa" data-id="${id}">${ic(ik)}<span class="t">${t}</span>${c}</button>`;
+  const say1=(v,cl='')=>v?`<span class="ip-bd ${cl}">${v}</span>`:'';
+  const grup=(gid,ik,t,ic2,ici)=>{ const ids=ici.map(x=>x[0]), ac=ui.kutu['ip-'+gid]!==undefined?ui.kutu['ip-'+gid]:ids.includes(sy);
+    return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
+      +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
+  const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
+    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b><small>Kurucunun kendi işleri</small></span></div>`;
+  if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
+  const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
+  return ust+`<div class="ip-nv">`
+    +nav('pano','grid','Pano')+nav('genel','cal','Yapılacaklar',say1(n,'s'))
+    +'<hr>'
+    +grup('gor','cube','Görünümler','',[['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü',`<span class="ip-c">${say.ab}/${say.am}</span>`],['anim','play','Canlı akış']])
+    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
+    +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
+    +grup('fn','wallet','Finans ve İK','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['ik','idcard','İnsan kaynakları'],['araclar','truck','Araçlar']])
+    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['kullanicilar','users','Kullanıcılar ve roller'],['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
+    +`</div><div class="ip-alt">${nav('sim','flask','Simülasyon alanı')}<div class="ip-sr">Sürüm V101</div></div>`;
+}
+
+/* Üst çubuk: yer, bildirim, dil, kişi */
+function ipUst(){
+  const u=ben(), c=$('#crumb'), y=gYol[gYol.length-1], sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null;
+  const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
+  if(c) c.innerHTML=`<span class="ip-yr">Kurulum</span><span class="ip-ch">${ic('flag')}Özbekistan</span><span class="ip-sl">/</span><strong>${esc(ad)}</strong>`
+    +(y?`<button class="btn geri" data-act="geri" title="Geri: ${esc(yerAd(y))}">${ic('undo')}<span class="tx">Geri</span><small>${esc(yerAd(y))}</small></button>`:'');
+  const n=isler(u).n, bl=$('#ip-bell');
+  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n}`; }
+  const w=$('#who'); if(w) w.innerHTML=`${avatar(u,34,true)}<span class="ip-wn"><b>${esc(u.ad)}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`;
+}
+
+/* Üst şerit: bölgeye dönük kurulum işleri, A–G */
+function ipSerit(){
+  if(ben().rol==='Danışman') return '';
+  const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
+  const dd=h=>{ const [b,m]=ipHs(h);
+    return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+      <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
+        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
+  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum işleri</b><small>Bölgeye dönük adımlar</small></span></div>
+    <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
+      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
+}
+function ipSekme(){
+  if(!IPS.includes(ui.sayfa)) return '';
+  return `<div class="ip-tabs" role="tablist">${[['pano','grid','Pano'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
+}
+
+/* Pano: kurulan bölgenin nabzı */
+function ipAg(){
+  const H=akHatlar(), si=ipSimdi(), say=ipSayi(), W=760, Hh=560, cx=380, cy=282, rx=268, ry=196;
+  const pt=(a,r1,r2)=>[cx+Math.cos(a)*r1, cy+Math.sin(a)*r2];
+  const N=H.map((h,i)=>{ const a=-Math.PI/2+i*2*Math.PI/H.length, [x,y]=pt(a,rx,ry); return {h,a,x,y}; });
+  const yay=(x,y,r,p)=>{ const L=2*Math.PI*r; return `<circle cx="${x}" cy="${y}" r="${r}" class="ip-yb"/><circle cx="${x}" cy="${y}" r="${r}" class="ip-yv" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>`; };
+  let s=`<svg class="ip-agv" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Kurulum aşamaları ağı"><defs>
+    <radialGradient id="ipgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a52" stop-opacity=".32"/><stop offset=".55" stop-color="#ff9a52" stop-opacity=".07"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ipgn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx+70}" ry="${ry+52}" class="ip-or"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" class="ip-or"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.55}" ry="${ry*.55}" class="ip-or"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="250" ry="200" fill="url(#ipgl)"/>`;
+  // sıra halkası A→B→…→G
+  s+=N.slice(1).map((n,i)=>{ const o=N[i], g=akDurum(o.h); return `<line x1="${o.x}" y1="${o.y}" x2="${n.x}" y2="${n.y}" class="ip-sh ${g==='tamam'?'t':''}"/>`; }).join('');
+  // merkezden aşamalara çizgiler, üstünde akan nokta
+  s+=N.map((n,i)=>{ const g=akDurum(n.h); return `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" class="ip-ln g-${g}" style="--hc:${n.h.c}"/>`
+    +(g==='kilit'?'':`<circle r="3.4" class="ip-ak-n" style="--hc:${n.h.c}"><animateMotion dur="${3.2+i*.35}s" repeatCount="indefinite" path="M${cx},${cy} L${n.x.toFixed(1)},${n.y.toFixed(1)}"/></circle>`); }).join('');
+  // aşama düğümleri ve çevresinde adım noktaları
+  s+=N.map(n=>{ const h=n.h, [b,m]=ipHs(h), g=akDurum(h), it=h.it, k=it.length, yay2=Math.min(2.3,.32*k), sim=si&&si.h.id===h.id;
+    const dots=it.map((z,j)=>{ const aa=n.a+(k>1?(-yay2/2+yay2*j/(k-1)):0), r1=46, r2=r1+14+(j%2)*12, [x1,y1]=[n.x+Math.cos(aa)*r1,n.y+Math.sin(aa)*r1], [x2,y2]=[n.x+Math.cos(aa)*r2,n.y+Math.sin(aa)*r2], gd=DGRUP[akD(z)]||'kilit';
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ip-dl"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${z.k?4.6:3.6}" class="ip-dt s-${ipDurumR[gd]||'k'} ${z.k?'kp':''}" style="--hc:${h.c}"><title>${z.id} · ${esc((z.a||z.k).ad)}</title></circle>`; }).join('');
+    // yazı merkeze dönük tarafta durur; adım noktaları dışarı açılır
+    const sn=Math.sin(n.a), cs=Math.cos(n.a), dik=Math.abs(sn)>.55, lx=dik?n.x:n.x-cs*44, ly=dik?(sn<0?n.y+52:n.y-58):n.y-3, an=dik?'middle':(cs>0?'end':'start');
+    return `<g class="ip-nd g-${g} ${sim?'simdi':''}" style="--hc:${h.c}" data-act="ipgit" data-id="${h.id}" role="button" tabindex="0" aria-label="${esc(h.ad)} · ${b}/${m}">${dots}
+      ${sim?`<circle cx="${n.x}" cy="${n.y}" r="40" class="ip-pu"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="36" fill="url(#ipgn)"/><circle cx="${n.x}" cy="${n.y}" r="29" class="ip-nb"/>${yay(n.x,n.y,29,m?b/m:0)}
+      <text x="${n.x}" y="${n.y+7}" class="ip-nh">${h.id}</text>
+      <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
+  // merkez: sanayi bölgesi
+  const p=say.am?say.ab/say.am:0;
+  s+=`<g class="ip-mz" data-act="sayfa" data-id="ana" role="button" aria-label="Dijital görünüm"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
+    <path d="M${cx-17} ${cy-8}l17-9 17 9-17 9z M${cx-17} ${cy+1}l17 9 17-9 M${cx-17} ${cy+10}l17 9 17-9" class="ip-mi"/>
+    <text x="${cx}" y="${cy+82}" class="ip-nl b">${tx('Sanayi bölgesi')}</text><text x="${cx}" y="${cy+100}" class="ip-ns">${say.ab}/${say.am} ${tx('adım tamam')}</text></g>`;
+  return s+'</svg>';
+}
+function ipGosterge(p,ad,alt,cl){ const r=52, L=Math.PI*1.5*r, v=(L*Math.max(0,Math.min(1,p))).toFixed(1);
+  return `<div class="ip-gs ${cl||''}"><svg viewBox="0 0 140 120" aria-hidden="true"><g transform="rotate(135 70 66)"><circle cx="70" cy="66" r="${r}" class="ip-gb" stroke-dasharray="${L.toFixed(1)} 999"/><circle cx="70" cy="66" r="${r}" class="ip-gv" stroke-dasharray="${v} 999"/></g>
+    ${Array.from({length:13},(_,i)=>{ const a=(135+i*270/12)*Math.PI/180; return `<line x1="${(70+Math.cos(a)*40).toFixed(1)}" y1="${(66+Math.sin(a)*40).toFixed(1)}" x2="${(70+Math.cos(a)*43).toFixed(1)}" y2="${(66+Math.sin(a)*43).toFixed(1)}" class="ip-gt"/>`; }).join('')}
+    <text x="70" y="74" class="ip-gn">${ad[0]}</text></svg><b>${ad[1]}</b><small>${alt}</small></div>`; }
+function ipPano(){
+  const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
+  const sn=si&&(si.z.a||si.z.k), snH=si&&si.h;
+  const kpi=[['check',say.g.tamam,'Tamamlanan adım','genel'],['play',say.g.devam,'Süren adım','genel'],['clock',say.g.onay,'Onay bekleyen adım','genel'],['unlock',say.g.acik,'Başlanabilir adım','genel'],['gate',`${say.kb}/${say.km}`,'Geçilen kapı','kapilar'],['alert',ra,'Açık risk','riskler']];
+  return `<section class="ip-pn">
+    <span class="ip-kc a"></span><span class="ip-kc b"></span>
+    <header class="ip-pnh"><div><span class="ip-pl b">${ipLogo()}</span><p>Kurulan bölgenin nabzı</p></div>
+      <div class="ip-job"><button data-act="sayfa" data-id="genel"><i>${on}</i>Onayınızı bekleyenler</button><button data-act="sayfa" data-id="riskler"><i>${ra}</i>Dikkat gerektirenler</button></div></header>
+    <div class="ip-png"><div class="ip-ag">${ipAg()}<div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="kp"><i></i>Kapı</span></div></div>
+      <aside class="ip-yan">
+        <div class="ip-iki">${ipGosterge(say.am?say.ab/say.am:0,['%'+(say.am?Math.round(say.ab*100/say.am):0),'Kurulum'],`${say.ab}/${say.am} adım tamam`)}${ipGosterge(say.km?say.kb/say.km:0,[`${say.kb}/${say.km}`,'Kapılar'],'geçilen kapı','y')}</div>
+        ${sn?`<button class="ip-kr ip-sr2" data-act="ipadim" data-id="${si.z.id}"><header><b>Sıradaki iş</b><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span></header><strong>${si.z.id} · ${esc(sn.ad)}</strong><small>${si.z.k?'Kapı · '+esc(si.z.k.makam):esc(si.z.a.birim)} · ${AD[akD(si.z)]||''}</small><span class="ip-ac">Adımı aç${ic('chev')}</span></button>`:''}
+        <div class="ip-kr"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header><div class="ip-bar">${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div></div>
+      </aside></div></section>
+    <section class="ip-sy"><header><h3>Kurulum sayıları</h3></header><div class="ip-sg">${kpi.map(([i,v,t,s])=>`<button data-act="sayfa" data-id="${s}"><span class="ip-si">${ic(i)}</span><b>${v}</b><small>${t}</small></button>`).join('')}</div></section>`;
+}
+
+/* Giriş: kim olarak giriyorsunuz? */
+function ipGiris(){
+  const K=ORNEK.kisiler, kis=k=>`<button class="ip-gp ${k.id==='ka'?'on':''}" data-act="ipgir" data-id="${k.id}">${ic('user')}<b>${esc(k.ad)}</b><span>${esc(k.gorev||k.rol)}</span></button>`;
+  const grp=(ik,t,p,ana,oteki,gid)=>`<div class="ip-gk"><span class="ip-gki">${ic(ik)}</span><div><b>${t}</b><p>${p}</p><div class="ip-gpp">${ana.map(kis).join('')}</div>${oteki.length?`<details class="ip-go"><summary>${ic('chev')}Öteki kişiler <span>${oteki.length}</span></summary><div class="ip-gpp">${oteki.map(kis).join('')}</div></details>`:''}</div></div>`;
+  const yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dis=K.filter(k=>['Danışman','Salt okur'].includes(k.rol));
+  return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
+      <ul><li>${ic('route')}Kurulum adımları, kapılar ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul>
+      <div class="org">${ic('building')}<span><b>Örnek kurulum · Özbekistan</b><small>Kapalı devre kurulum platformu</small></span></div></div></div>
+    <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
+      <div class="card"><h1>Kim olarak giriyorsunuz?</h1><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
+        ${grp('building','Kurucu yönetimi','Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar',yon,[],'y')}
+        ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'b')}
+        ${grp('eye','Danışman ve okuyucu','Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi',dis,[],'d')}
+        <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div>`;
+}
+
+function ipOlay(act,id){
+  if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
+  if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
+  if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
+  if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; git(KISI[id].rol==='Danışman'?'islerim':'pano',null); return true; }
+  if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; ciz(); window.scrollTo(0,0); return true; }
+  return false;
+}
+// Açık A–G listesi: dışına tıklayınca kapanır.
+document.addEventListener('click',e=>{ if(!ui.ipAc||e.target.closest('.ip-akw')) return; ui.ipAc=null; if(!e.target.closest('[data-act]')) ciz(); },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ui.ipAc){ ui.ipAc=null; ciz(); } });
