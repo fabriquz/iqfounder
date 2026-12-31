@@ -62,38 +62,44 @@ Object.assign(DIL,{
  'Bu onay noktasına kadar yapılan adımlar':['Shu tasdiq nuqtasigacha bajariladigan qadamlar','Шаги до этой точки утверждения','Steps up to this approval point'],
  'Son onay noktasından sonra':['Oxirgi tasdiq nuqtasidan keyin','После последней точки утверждения','After the last approval point'],'İşletime devir':['Foydalanishga topshirish','Передача в эксплуатацию','Handover to operation'],
  'bekleniyor':['kutilmoqda','ожидается','waiting'],'geçildi':['o‘tildi','пройдена','passed'],'Önce':['Avval','Сначала','First'],'Onay makamı':['Tasdiqlovchi organ','Утверждающий орган','Approving authority'],
+ 'Yedi aşama sırayla ilerler. Her aşamada adımlar (A1, A2…) ve o aşamanın onay noktaları (Onay 1, Onay 2…) yapılış sırasıyla durur.':['Yetti qism ketma-ket boradi. Har qismda qadamlar (A1, A2…) va shu qismning tasdiq nuqtalari (Tasdiq 1, Tasdiq 2…) bajarilish tartibida turadi.','Семь разделов идут по порядку. В каждом разделе шаги (A1, A2…) и точки утверждения этого раздела (Утверждение 1…) стоят в порядке выполнения.','Seven sections run in order. In each section the steps (A1, A2…) and that section’s approval points (Approval 1…) stand in the order they are done.'],'aşaması':['qismi','раздел','section'],'onay':['tasdiq','утв.','approvals'],'onay noktası geçildi':['tasdiq nuqtasi o‘tildi','точек утверждения пройдено','approval points passed'],'Bölge türü seçimi: SEZ veya sanayi bölgesi':['Hudud turini tanlash: EIZ yoki sanoat zonasi','Выбор типа зоны: СЭЗ или промышленная зона','Zone type choice: SEZ or industrial zone'],'Bölge türü seçimi notu (kuran makam, yetkili organ, arazi usulü)':['Hudud turini tanlash eslatmasi (tashkil etuvchi organ, vakolatli organ, yer tartibi)','Записка о выборе типа зоны (учредитель, уполномоченный орган, порядок земли)','Zone type choice note (founding body, authorised body, land procedure)'],'Heyet kararı ve bölge türü seçimi notu':['Kengash qarori va hudud turini tanlash eslatmasi','Решение совета и записка о выборе типа зоны','Board decision and zone type choice note'],
  'Aşamasında geçilir':['Qismida o‘tiladi','Проходится в разделе','Passed in section'],'Yapılış sırası':['Bajarilish tartibi','Порядок выполнения','Order of work']
 });
 
-/* Yol haritası: onay noktaları yapılış sırasıyla; her biri kendi aşamasının harfini taşır.
-   Her kartta önce geçilmesi gereken ve geçilince açtığı onay noktası, ondan önce yapılan adımlar. */
+// Onay noktaları kendi aşamasında kalır: aynı aşamadaki "Onay 1", başka aşamadaki ise yalnız "D aşaması" diye anılır.
+const sayfaHat=()=>/^hat-/.test(ui.sayfa)?ui.sayfa.slice(4).toUpperCase():null;
+function bagAd(id,hat){ const k=KAPI[id]; if(!k) return id; if(!hat) return no(id); return k.hat===hat?noKisa(id):`${k.hat} aşaması`; }
+// Bir listeyi aşamaya göre sadeleştirir: aynı aşamadaki onaylar tek tek, başka aşamalar harfiyle bir kez.
+function bagGrup(L,hat){ const out=[], seen={};
+  L.forEach(id=>{ const k=KAPI[id];
+    if(!k||k.hat===hat){ out.push({id,ad:k?noKisa(id):id,ok:bitti(id),hat:k?k.hat:null,tek:true}); return; }
+    if(!seen[k.hat]){ seen[k.hat]={id,ad:`${k.hat} aşaması`,ok:true,hat:k.hat,ids:[]}; out.push(seen[k.hat]); }
+    seen[k.hat].ids.push(id); if(!bitti(id)) seen[k.hat].ok=false; });
+  return out; }
+// Onay noktası satırındaki bağ: "Önce: Onay 1 geçildi, D aşaması bekleniyor"
+function kapiBag(k){ const G=bagGrup(NO_ONCE[k.id],k.hat); if(!G.length) return '';
+  return `<span class="kbag" data-nono>${ic('gate')}Önce: ${G.map(g=>`<b class="${g.ok?'ok':''}">${g.ad}${g.tek&&KAPI[g.id]?` (${esc(KAPI[g.id].ad)})`:''} ${g.ok?'geçildi':'bekleniyor'}</b>`).join(', ')}</span>`; }
+// Bağ düğmeleri (açık satırda): aynı aşamadaki onay noktasına gider; başka aşama düğmesi o aşamanın sayfasını açar.
+function bagDugme(L,hat){ return bagGrup(L,hat).map(g=>g.tek?ref(g.id)
+  :`<button class="ref ${g.ok?'ok':'no'}" data-act="sayfa" data-id="hat-${g.hat.toLowerCase()}" data-nono title="${g.ids.map(x=>esc(KAPI[x].ad)).join(', ')}">${ic(g.ok?'check':'lock')}${g.ad}</button>`).join(''); }
+
+/* Yol haritası: yedi aşama sırayla; her aşamada adımlar ve o aşamanın onay noktaları yapılış sırasıyla.
+   Başka aşamaya bağlı onay noktasında yalnız "Önce: D aşaması" yazar. */
 const yhDurum=id=>{ const d=KAPI[id]?S.kapi[id].d:(HAT[ADIM[id].hat].aktif||bitti(id)?S.adim[id].d:'plan'); return ipDurumR[DGRUP[d]||'kilit']||'k'; };
 const hcol=h=>AKH[h]||'#5b6a64';
-function yhRef(id){ const n=dugum(id), k=!!KAPI[id];
-  return `<button class="yh-rf s-${yhDurum(id)} ${k?'kp':''}" data-act="${k?'yhgit':'git'}" data-id="${id}" title="${esc(n.ad)}"><i></i>${id}${k?`<small>${esc(n.ad)}</small>`:''}</button>`; }
-// Onay noktası satırındaki açık bağ: "Önce: C · Onay 2 (Kuruluş kararı çıktı) bekleniyor"
-function kapiBag(k){ const L=NO_ONCE[k.id]; if(!L.length) return '';
-  return `<span class="kbag">${ic('gate')}Önce: ${L.map(p=>`<b class="${bitti(p)?'ok':''}">${p} (${esc(KAPI[p].ad)}) ${bitti(p)?'geçildi':'bekleniyor'}</b>`).join(', ')}</span>`; }
 function yolSayfa(){
-  const K=SABLON.kapilar, pos={}; SABLON.sira.forEach((id,i)=>pos[id]=i);
-  const seg=K.map(()=>[]), son=[];
-  SABLON.adimlar.forEach(a=>{ const j=K.findIndex(k=>k.pos>pos[a.id]); (j<0?son:seg[j]).push(a); });
-  const gec=K.filter(k=>bitti(k.id)).length, si=K.find(k=>!bitti(k.id));
-  const adimC=a=>`<button class="yh-a s-${yhDurum(a.id)}" data-act="git" data-id="${a.id}" style="--hc:${hcol(a.hat)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}</span><i></i></button>`;
-  const hat=`<div class="yh-hat">${K.map(k=>{ const d=yhDurum(k.id);
-    return `<button class="yh-d s-${d} ${si&&si.id===k.id?'simdi':''}" data-act="yhgit" data-id="${k.id}" title="${esc(k.ad)}" style="--hc:${hcol(k.hat)}"><span class="o"><b>${k.hat}</b></span><span class="l"><strong data-nono>${noKisa(k.id)}</strong>${esc(k.ad)}</span></button>`; }).join('')}</div>`;
-  const leg=`<div class="yh-lg">${SABLON.hatlar.map(h=>{ const l=SABLON.adimlar.filter(a=>a.hat===h.id), kk=K.filter(k=>k.hat===h.id).length; return l.length?`<span style="--hc:${hcol(h.id)}"><b>${h.id}</b>${esc(h.kisa)}<small>${l.length} adım${kk?' · '+kk+' onay':''}</small></span>`:''; }).join('')}</div>`;
-  const kart=(k,i)=>{ const st=S.kapi[k.id].d, A=seg[i], on=NO_ONCE[k.id], sn=NO_SONRA[k.id];
-    return `<section class="yh-k s-${yhDurum(k.id)} ${si&&si.id===k.id?'simdi':''}" id="yh-${k.id}" style="--hc:${hcol(k.hat)}">
-      <div class="yh-kn"><span class="o"><b>${k.hat}</b></span>${i<K.length-1?'<span class="c"></span>':''}</div>
-      <div class="yh-kb"><header><div><small class="yh-ust2"><span class="yh-ah">${k.hat}</span>${esc(HAT[k.hat].kisa)} aşaması · ${k.sira}. onay noktası</small><h3><span class="yh-no">${k.id}</span>${esc(k.ad)}</h3><small>Onay makamı: ${esc(k.makam)}</small></div>${pill(st)}</header>
-        <div class="yh-bg"><span class="yh-bl">${ic('gate')}Önce geçilmesi gereken</span>${on.length?on.map(yhRef).join(''):'<span class="yh-yok">Yok, ilk onay noktası</span>'}</div>
-        ${sn.length?`<div class="yh-bg"><span class="yh-bl">${ic('arrow')}Geçilince açtığı</span>${sn.map(yhRef).join('')}</div>`:''}
-        ${A.length?`<div class="yh-al"><div class="yh-bl">Bu onay noktasına kadar yapılan adımlar <span>${A.filter(a=>bitti(a.id)).length}/${A.length}</span></div><div class="yh-ag">${A.map(adimC).join('')}</div></div>`:''}</div></section>`; };
-  const sonK=son.length?`<section class="yh-k son"><div class="yh-kn"><span class="o">${ic('flag')}</span></div><div class="yh-kb"><header><div><h3>Son onay noktasından sonra</h3><small>İşletime devir</small></div></header>
-      <div class="yh-al"><div class="yh-ag">${son.map(adimC).join('')}</div></div></div></section>`:'';
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Kurulum 13 onay noktasından geçer. Adımlar her aşamada yapılış sırasıyla numaralı (A1, A2…); onay noktaları da aşamasının harfini taşır (A · Onay 1, A · Onay 2…).</p></div><span class="yh-say num">${gec}/${K.length}</span></div>
-    <section class="yh-ust">${hat}${leg}</section><div class="yh-ls">${K.map(kart).join('')}${sonK}</div>`;
+  const H=akHatlar(), K=SABLON.kapilar, gec=K.filter(k=>bitti(k.id)).length, si=ipSimdi();
+  const hs=h=>{ const a=h.it.filter(z=>z.a), o=h.it.filter(z=>z.k); return {ab:a.filter(z=>bitti(z.id)).length,am:a.length,ob:o.filter(z=>bitti(z.id)).length,om:o.length}; };
+  const ust=`<div class="yh-hat">${H.map(h=>{ const x=hs(h), p=x.am?x.ab/x.am:0, g=x.ab===x.am&&x.ob===x.om?'t':si&&si.h.id===h.id?'d':x.ab?'a':'k';
+    return `<button class="yh-h s-${g}" data-act="yhgit" data-id="${h.id}" style="--hc:${hcol(h.id)};--p:${Math.round(p*100)}"><span class="o"><b>${h.id}</b></span><span class="l"><strong>${esc(h.kisa)}</strong>${x.ab}/${x.am} adım</span></button>`; }).join('')}</div>`;
+  const oge=(z,h)=>{ if(z.a){ const a=z.a; return `<button class="yh-a s-${yhDurum(a.id)} ${si&&si.z.id===a.id?'simdi':''}" data-act="git" data-id="${a.id}" style="--hc:${hcol(h.id)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}</span><i></i></button>`; }
+    const k=z.k, dis=bagGrup(NO_ONCE[k.id],k.hat).filter(g=>!g.tek);
+    return `<button class="yh-o s-${yhDurum(k.id)} ${si&&si.z.id===k.id?'simdi':''}" data-act="git" data-id="${k.id}" style="--hc:${hcol(h.id)}" data-nono><span class="d">${ic(bitti(k.id)?'check':'gate')}</span><span class="t"><b>${noKisa(k.id)}</b>${esc(k.ad)}${dis.length?`<small>Önce: ${dis.map(g=>`<em class="${g.ok?'ok':''}">${g.ad}</em>`).join(', ')}</small>`:''}</span></button>`; };
+  const kart=h=>{ const x=hs(h);
+    return `<section class="yh-as ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small>${x.ab}/${x.am} adım tamam${x.om?` · ${x.ob}/${x.om} onay noktası geçildi`:''}</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+      <div class="yh-ag">${h.it.map(z=>oge(z,h)).join('')}</div></section>`; };
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Yedi aşama sırayla ilerler. Her aşamada adımlar (A1, A2…) ve o aşamanın onay noktaları (Onay 1, Onay 2…) yapılış sırasıyla durur.</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
+    <section class="yh-ust">${ust}</section><div class="yh-ls">${H.map(kart).join('')}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();
   const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); }

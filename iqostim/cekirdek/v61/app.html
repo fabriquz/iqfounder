@@ -1391,6 +1391,21 @@ html.ip .top .btn:hover{border-color:rgba(var(--ipa2),.6)}
 html.ip .who{display:flex;align-items:center;gap:var(--s-2);min-height:44px;padding:var(--s-1) var(--s-3) var(--s-1) var(--s-1);border-radius:var(--r-s);background:#0e2b4a;border:1px solid #1f4a70}
 .ip-wn{display:flex;flex-direction:column;line-height:var(--lh-s);text-align:left}.ip-wn b{font-size:var(--fs-3);color:#fff;font-weight:600}.ip-wn small{font-size:var(--fs-1);color:#a9c4dc}
 html.ip .who>svg.i{transform:rotate(90deg);width:var(--ic-1);height:var(--ic-1);color:#a9c4dc}
+/* Sade üst çubuk (2026-12-31): solda yalnız sayfa adı (+ küçük Geri), sağda bildirim, dil, kişi; Asistan sağ altta */
+html.ip .top-in{height:56px;gap:var(--s-2)}
+html.ip .crumb{font-size:var(--fs-4)}
+html.ip .crumb strong{font-weight:600;color:#fff}
+html.ip .ip-geri{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);border:1px solid #1f4a70;background:transparent;color:#a9c4dc;cursor:pointer;flex:none}
+html.ip .ip-geri:hover{color:#fff;border-color:rgba(var(--ipa2),.6)}.ip-geri svg.i{width:var(--ic-2);height:var(--ic-2)}
+html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:40px;min-width:40px;padding:0 var(--s-2);background:transparent!important;border-color:transparent!important;color:#cfe2f0}
+html.ip .top #ip-bell:hover,html.ip .top #btn-dil:hover{background:rgba(120,180,230,.1)!important}
+html.ip .ip-bn{min-width:20px;padding:0 var(--s-2);font-size:var(--fs-1);line-height:17px}
+html.ip .who{min-height:40px;padding:3px var(--s-2) 3px 3px;background:transparent;border-color:transparent}
+html.ip .who:hover{background:rgba(120,180,230,.1)}
+html.ip .top #btn-asistan,.ip-as{display:none}
+html.ip .ip-as{display:grid!important;place-items:center;position:fixed;right:22px;bottom:22px;z-index:30;width:48px;height:48px;min-height:0!important;padding:0!important;border-radius:50%!important;background:var(--ipa)!important;border:0!important;color:#1d1109!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+html.ip .ip-as .tx{display:none}html.ip .ip-as svg.i{width:var(--ic-3);height:var(--ic-3)}
+html.ip-gir .ip-as{display:none!important}
 /* Sol menü */
 html.ip .shell{display:block!important;max-width:none;margin:0 0 0 var(--ipw);padding:0 var(--s-6) 48px}
 html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!important;bottom:auto!important;height:100vh!important;max-height:none!important;margin:0!important;width:var(--ipw);z-index:25;flex-direction:column;gap:0;padding:var(--s-4) var(--s-4) var(--s-3);background:linear-gradient(#0a2746,#051529);border-right:1px solid rgba(var(--ipa2),.6);overflow:auto}
@@ -1454,7 +1469,7 @@ html.ip #ipust:empty{display:none}
 html.ip #main{padding-top:var(--s-4);max-width:none}
 /* Saat 700px kalır; kart yanındaki boşluğu doldurur */
 html.ip .ak-cv{grid-template-columns:minmax(0,700px) minmax(360px,1fr)}
-/* Pano */
+/* Ana sayfa ağı */
 /* Ana sayfa: üstte tek satır sayılar, altta ağ + sıradaki iş */
 .ip-sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s-2);margin-bottom:var(--s-3)}
 .ip-sg button{display:flex;align-items:center;gap:var(--s-2);min-height:56px;padding:var(--s-2) var(--s-3);border-radius:var(--r);background:var(--ipk);border:1px solid var(--ipb);text-align:left;min-width:0}
@@ -1531,6 +1546,24 @@ html.ip-gir body{overflow:hidden}
 .ip-grr .nt{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-3) 0 0;font-size:var(--fs-2);color:#a9c4dc}.ip-grr .nt svg.i{width:var(--ic-1);height:var(--ic-1)}
 .ip-cik{border-top:1px solid var(--line);margin-top:var(--s-2)}
 /* Sıra numaraları ve yol haritası */
+.yh-h{flex:1 0 120px;display:flex;align-items:center;gap:var(--s-2);position:relative;padding:var(--s-1) var(--s-2);background:none;border:0;color:inherit;cursor:pointer;text-align:left}
+.yh-hat:has(.yh-h){gap:var(--s-2)}
+.yh-h .o{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hc) calc(var(--p)*1%),rgba(140,185,225,.18) 0);position:relative}
+.yh-h .o::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0b2340}.yh-h .o b{position:relative;z-index:1;color:#fff;font-size:var(--fs-3)}
+.yh-h.s-t .o::after{background:#14513a}.yh-h.s-d .o{box-shadow:0 0 0 4px rgba(var(--ipa2,229,113,31),.3)}
+.yh-h .l{font-size:var(--fs-1);color:#a9c4dc;line-height:var(--lh-s)}.yh-h .l strong{display:block;font-size:var(--fs-3);color:#fff}
+.yh-as{border-radius:var(--r);background:var(--ipk,var(--surface));border:1px solid var(--ipb,var(--line));border-left:4px solid var(--hc);padding:var(--s-3) var(--s-4);margin-bottom:var(--s-3);display:flex;flex-direction:column;gap:var(--s-3);scroll-margin:120px}
+.yh-as.simdi{border-color:rgba(var(--ipa2,229,113,31),.6);border-left-color:var(--hc)}
+.yh-as.fx{animation:yhfx 1.2s ease}
+.yh-as header{display:flex;align-items:center;gap:var(--s-3)}.yh-as header>div{flex:1}.yh-as h3{font-size:var(--fs-4);color:#fff;margin:0 0 2px}.yh-as header small{font-size:var(--fs-2);color:#a9c4dc}
+.yh-ah.b{width:34px;height:34px;font-size:var(--fs-3)}
+.yh-o{display:flex;align-items:center;gap:var(--s-2);min-height:38px;padding:var(--s-2) var(--s-2) var(--s-2) var(--s-2);border-radius:var(--r-s);background:rgba(var(--ipa2,229,113,31),.07);border:1.5px dashed rgba(var(--ipa2,229,113,31),.55);text-align:left;color:#d5e5f3;cursor:pointer}
+.yh-o .d{flex:none;width:26px;height:26px;border-radius:var(--r-s);display:grid;place-items:center;background:#0b2340;box-shadow:inset 0 0 0 1.6px var(--hc)}.yh-o .d svg.i{width:var(--ic-1);height:var(--ic-1);color:#ffd2ad}
+.yh-o.s-t{border-style:solid;border-color:rgba(63,209,139,.55);background:rgba(63,209,139,.08)}.yh-o.s-t .d{background:#3fd18b;box-shadow:none}.yh-o.s-t .d svg.i{color:#06301c}
+.yh-o .t{flex:1;min-width:0;font-size:var(--fs-2);line-height:var(--lh-s)}.yh-o .t b{display:block;font-size:var(--fs-1);color:#ffd2ad;letter-spacing:.02em}
+.yh-o .t small{display:block;margin-top:2px;font-size:var(--fs-1);color:#86a5c0}.yh-o .t small em{font-style:normal;font-weight:600;color:#ffd2ad}.yh-o .t small em.ok{color:#8fe3b8}
+.yh-a.simdi,.yh-o.simdi{box-shadow:0 0 0 2px var(--ipa,#e5711f)}
+
 .kah{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hc);color:#fff;font-size:var(--fs-1);font-weight:700;margin-right:var(--s-2);vertical-align:1px}
 .row.kapi .code em{white-space:nowrap;font-size:10.5px;letter-spacing:0}
 .kbag b{font-weight:600;color:#ffd2ad}.kbag b.ok{color:#8fe3b8}.kbag{white-space:normal}
@@ -1631,7 +1664,7 @@ const IKKURAL=[ // ilk eşleşen kazanır; metin küçük harfle aranır
  ['anlaşma','hands'],['sözleşme','hands'],['muvafakat','hands'],['uzlaş','hands'],['devir','hands'],['devri','hands'],
  ['yasak','ban'],['fizibilite','chart'],['bütçe','wallet'],['maliyet','wallet'],['sermaye','coin'],['vergi','coin'],['banka','coin'],['kredi','coin'],['gelir','coin'],['bedel','coin'],['teşvik','coin'],['gümrük','truck'],['kira','coin'],
  ['tanıtım','mega'],['hedef sektör','mega'],['açık artırma','tag'],['tahsis','tag'],['ön talep','tag'],['fiyat','tag'],['satış','tag'],
- ['yetkili','key'],['tür ve büyüklük','ruler'],['kol seçimi','ruler'],['jeolojik','layers'],['ekolog','leaf'],
+ ['yetkili','key'],['tür ve büyüklük','ruler'],['bölge türü','ruler'],['jeolojik','layers'],['ekolog','leaf'],
  ['parsel','grid'],['harita','pin'],['kadastro','pin'],['sınır','pin'],['arazi','map'],['aday alan','map'],
  ['bağlantı','zap'],['enerji','zap'],['şebeke','zap'],['altyapı','zap'],['konsept','cube'],['plan','layout'],
  ['görüş','chat'],['teklif','folder'],['dosya','folder'],['tek pencere','window'],['yer teslimi','flag'],
@@ -1755,7 +1788,8 @@ const teyit=n=>n.teyit?'<span class="tag teyit">teyit bekliyor</span>':/^Öneri/
 const hatAdim=h=>SABLON.adimlar.filter(a=>a.hat===h);
 const hatSay=h=>{const l=hatAdim(h);return [l.filter(a=>bitti(a.id)).length,l.length];};
 function ref(id,soft){ const ok=bitti(id), n=dugum(id);
-  return `<button class="ref ${ok?'ok':soft?'soft':'no'}" data-act="git" data-id="${id}" title="${esc(n.ad)}">${ic(ok?'check':KAPI[id]?'gate':soft?'alert':'lock')}${id}${soft&&!ok?' · öneri':''}</button>`; }
+  const kh=KAPI[id]&&sayfaHat(); // başlık sayfasında onay noktası kendi aşamasında "Onay 1", başka aşamada "D aşaması"
+  return `<button class="ref ${ok?'ok':soft?'soft':'no'}" data-act="git" data-id="${id}" title="${esc(n.ad)}" ${kh?'data-nono':''}>${ic(ok?'check':KAPI[id]?'gate':soft?'alert':'lock')}${kh?bagAd(id,kh):id}${soft&&!ok?' · öneri':''}</button>`; }
 
 /*EVRAK*/
 /* ---------- Evrak şablon görüntüsü (şablondan üretilir; gerçek belge değildir) ---------- */
@@ -1847,7 +1881,7 @@ function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işlet
 function adimSatir(a){
   const st=S.adim[a.id], aktif=HAT[a.hat].aktif, d=aktif||bitti(a.id)?st.d:'plan', open=ui.acik===a.id, u=ben(), yr=yurutur(u,a), sor=birimKisi(a.birim);
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
-  const alt=d==='kilitli'?`${ic('lock')}${bek.join(', ')} bekleniyor`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span><span class="mk">${ic(kurumIk(a.muhatap))}${esc(a.muhatap)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
+  const alt=d==='kilitli'?`${ic('lock')}<span data-nono>${[...new Set(bek.map(x=>KAPI[x]?bagAd(x,a.hat):no(x)))].join(', ')} bekleniyor</span>`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span><span class="mk">${ic(kurumIk(a.muhatap))}${esc(a.muhatap)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
     <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${a.teyit?' <span class="tag teyit sm">teyit bekliyor</span>':''}${open?`<small>${alt}</small>`:''}</span>
     ${gec?`<span class="pill late wide-only">${ic('clock')}${-gec.kalan} gün gecikme</span>`:''}${pill(d)}<span class="chev">${ic('chev')}</span></button>`+(open?adimBag(a):'');
@@ -1859,7 +1893,7 @@ function adimSatir(a){
     else if(st.d==='devam'){ if(yr){ const e=eksik(a.id); btn=`<button class="btn pri" data-act="gonder" data-id="${a.id}" ${e.length?'disabled':''}>${ic('send')}Onaya gönder</button>${e.length?`<span class="why">Eksik: ${e.join(', ')}</span>`:''}`; } else kb=rolKilit(sor,`Bu adımı ${esc(a.birim)} yürütür.`); }
     else if(st.d==='onayda'){ if(onaylar(u)) btn=`<button class="btn pri" data-act="onay" data-id="${a.id}">${ic('check')}Onayla</button><button class="btn" data-act="geri" data-id="${a.id}">${ic('undo')}Geri gönder</button>`; else kb=rolKilit(YON,'Onayı kurucu yöneticisi verir; yürüten onaylayamaz.'); }
     else if(st.d==='tamam') btn=`<span class="why">${tarih(st.bit)} tarihinde tamamlandı.</span>`;
-    else if(st.d==='atlandi') btn=`<span class="why">Bu kurulumda gerekmiyor (${({ihtisas:'karma OSB',sez:'sanayi bölgesi kolu seçildi',szona:'SEZ kolu seçildi'})[a.kosul]||'varyant'}).</span>`;
+    else if(st.d==='atlandi') btn=`<span class="why">Bu kurulumda gerekmiyor (${({ihtisas:'karma OSB',sez:'sanayi bölgesi türü seçildi',szona:'SEZ türü seçildi'})[a.kosul]||'varyant'}).</span>`;
     const gorsel=yol([yolHucre('in','İster','',a.girdi.length?a.girdi.map(x=>esc(MOTOR.ART[x]||x)).join(', '):'Önkoşul yok','g'),
         yolHucre('','Sorumlu',avatar(sor,26),`${esc(a.birim)}<small>${esc(sor.ad)}</small>`),
         yolHucre(kurumIk(a.muhatap),'Muhatap','',esc(a.muhatap),'k'),
@@ -1889,7 +1923,7 @@ function kapiSatir(k){
       <div><div class="lab">Kanıt belgesi</div><div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div></div>`;
     if(st.d==='kapali') h+=`<div class="lockbox">${ic('lock')}<div><b>Kapalı.</b> Önkoşul:<div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div>${tt.liste.filter(x=>!k.onkosul.includes(x)).length?`<div style="margin-top:7px">Şu an tutan:</div><div class="refs">${tt.liste.filter(x=>!k.onkosul.includes(x)).map(x=>ref(x)).join('')}</div>`:''}</div></div>`;
     else h+=`<div><div class="lab">Önkoşul</div><div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div></div>`;
-    h+=`<div><div class="lab">Önce geçilmesi gereken onay noktası</div><div class="refs">${NO_ONCE[k.id].length?NO_ONCE[k.id].map(x=>ref(x)).join(''):'<span class="why">Yok, ilk onay noktası</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı onay noktası</div><div class="refs">${NO_SONRA[k.id].map(x=>ref(x)).join('')}</div></div>`:'');
+    h+=`<div><div class="lab">Önce geçilmesi gereken</div><div class="refs">${NO_ONCE[k.id].length?bagDugme(NO_ONCE[k.id],k.hat):'<span class="why">Yok, ilk onay noktası</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı</div><div class="refs">${bagDugme(NO_SONRA[k.id],k.hat)}</div></div>`:'');
     if(ACAR[k.id]) h+=`<div><div class="lab">Geçilince açılan adımlar</div><div class="refs">${ACAR[k.id].map(x=>ref(x)).join('')}</div></div>`;
     let kb='', btn='';
     if(!aktif&&st.d!=='gecildi') btn=`<span class="why">Bu hat ilk sürümde yalnız görünür.</span>`;
@@ -2291,6 +2325,7 @@ function git(sayfa,acik,kaydir){
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
   const yeniSayfa=sayfa!==ui.sayfa;
   if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
+  if(yeniSayfa) ui.ipAc=null; // üst şeritte açık liste sayfa değişince kapanır (başka aşamanın listesi açık kalmasın)
   ui.sayfa=sayfa; ui.sheet=null; if(acik!==undefined) ui.acik=acik;
   if(sayfa==='akis') gorSakla('saat'); else if(sayfa==='ana') gorSakla('dijital');
   adresYaz();

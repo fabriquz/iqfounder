@@ -96,8 +96,9 @@ function ipSide(){
 function ipUst(){
   const u=ben(), c=$('#crumb'), y=gYol[gYol.length-1], sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null;
   const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
-  if(c) c.innerHTML=`<span class="ip-yr">Kurulum</span><span class="ip-ch">${ic('flag')}Özbekistan</span><span class="ip-sl">/</span><strong>${esc(ad)}</strong>`
-    +(y?`<button class="btn geri" data-act="geri" title="Geri: ${esc(yerAd(y))}">${ic('undo')}<span class="tx">Geri</span><small>${esc(yerAd(y))}</small></button>`:'');
+  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+`<strong>${esc(ad)}</strong>`;
+  /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
+  const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const n=isler(u).n, bl=$('#ip-bell');
   if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n}`; }
   const w=$('#who'); if(w) w.innerHTML=`${avatar(u,34,true)}<span class="ip-wn"><b>${esc(u.ad)}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`;
@@ -121,7 +122,7 @@ function ipSekme(){
   return `<div class="ip-tabs" role="tablist">${[['pano','home','Ana sayfa'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
 }
 
-/* Pano: kurulan bölgenin nabzı */
+/* Ana sayfa: aşama ağı (ipAg), sayılar, sıradaki iş */
 function ipAg(){
   const H=akHatlar(), si=ipSimdi(), say=ipSayi(), W=760, Hh=500, cx=380, cy=250, rx=268, ry=178;
   const pt=(a,r1,r2)=>[cx+Math.cos(a)*r1, cy+Math.sin(a)*r2];

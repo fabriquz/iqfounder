@@ -84,7 +84,7 @@ if(SABLON.pid==='UZD'){
     { id:'h2', ad:'Altyapı bütçesi hesabı', tur:'Bütçe tahsisi', iban:'UZ•• •••• •••• 7305' },
     { id:'h3', ad:'Bölge altyapı fonu', tur:'Arazi geliri, açık artırmadan sonra açılacak (G7)', iban:'henüz yok', pasif:true }];
   const BA={A:'Kurucu yapı ve direksiya',B:'Arazi ve kadastro',E:'Bütçe ve fon giderleri'}; ORNEK.butce.forEach(b=>{ if(BA[b[0]]) b[1]=BA[b[0]]; });
-  const HA={'Ortak sermaye, 1. taksit':['Bütçe tahsisi, 1. dilim','E'],'Ortak sermaye, 2. taksit':['Bütçe tahsisi, 2. dilim','E'],'Sicil tescil ve noter masrafı':['Heyet çalışma giderleri','A','A1'],'İmza sirküleri ve vekalet':['Kol seçimi notu, danışman','A','A12'],'Tapu kayıtları ve harçlar':['Kadastro kayıtları ve harçlar','B','B2']};
+  const HA={'Ortak sermaye, 1. taksit':['Bütçe tahsisi, 1. dilim','E'],'Ortak sermaye, 2. taksit':['Bütçe tahsisi, 2. dilim','E'],'Sicil tescil ve noter masrafı':['Heyet çalışma giderleri','A','A1'],'İmza sirküleri ve vekalet':['Bölge türü seçimi notu, danışman','A','A12'],'Tapu kayıtları ve harçlar':['Kadastro kayıtları ve harçlar','B','B2']};
   ORNEK.hareketler.forEach(h=>{ const y=HA[h.ad]; if(y){ h.ad=y[0]; h.kalem=y[1]; h.adim=y[2]; } });
   ORNEK.senaryo=[
     ['2026-06-16','bas','A1'],['2026-06-22','bel','A1',0],['2026-06-24','bel','A1',1],['2026-06-24','gonder','A1'],['2026-06-25','onay','A1'],
