@@ -100,14 +100,14 @@ function yolSayfa(){
   const oge=(z,h)=>{ if(z.a){ const a=z.a, ko=kapiAdim(a.id); return `<button class="yh-a s-${yhDurum(a.id)} ${si&&si.z.id===a.id?'simdi':''}" data-act="git" data-id="${a.id}" style="--hc:${hcol(h.id)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}${ko.length?`<span class="yh-m">${ko.map(muhur).join('')}</span>`:''}</span><i></i></button>`; }
     const k=z.k, dis=bagGrup(NO_ONCE[k.id],k.hat).filter(g=>!g.tek);
     return `<button class="yh-o s-${yhDurum(k.id)} ${si&&si.z.id===k.id?'simdi':''}" data-act="git" data-id="${k.id}" style="--hc:${hcol(h.id)}" data-nono><span class="d">${ic(bitti(k.id)?'check':'gate')}</span><span class="t"><b>${noKisa(k.id)}</b>${esc(k.ad)}${dis.length?`<small>Önce: ${dis.map(g=>`<em class="${g.ok?'ok':''}">${g.ad}</em>`).join(', ')}</small>`:''}</span></button>`; };
-  const kart=h=>{ const x=hs(h);
-    return `<section class="yh-as ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small>${x.ab}/${x.am} adım tamam${x.om?` · ${x.ob}/${x.om} onay noktası geçildi`:''}</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
-      <div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div></section>`; };
+  const kart=h=>{ const x=hs(h), ac=!!ui.kutu['yh-'+h.id]; // varsayılan kapalı: yalnız aşama başlığı; tıklayınca adımlar açılır
+    return `<section class="yh-as ${ac?'open':''} ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><button class="yh-tg" data-act="kutu" data-id="yh-${h.id}" data-v="0" aria-expanded="${ac}"><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small>${x.ab}/${x.am} adım tamam${x.om?` · ${x.ob}/${x.om} onay noktası geçildi`:''}</small></div><span class="chev">${ic('chev')}</span></button><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+      ${ac?`<div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div>`:''}</section>`; };
   return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Yedi aşama sırayla ilerler. Her aşamada adımlar yapılış sırasıyla numaralı (A1, A2…); onay noktası, onu tamamlayan adımın altında mühür olarak durur.</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
     <section class="yh-ust">${ust}</section><div class="yh-ls">${H.map(kart).join('')}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();
-  const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); }
+  const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); } ui.kutu['yh-'+id]=true; ciz();
   const el=document.getElementById('yh-'+id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.remove('fx'); void el.offsetWidth; el.classList.add('fx'); } },true);
 // Onay noktası simgesi: kapı kemeri yerine onay mührü
 IC.gate='M9 12l2 2 4-4M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.9 1 2.9-2.2 2-.9 2.9-3 .2L12 21l-2.4-1.8-3-.2-.9-2.9L3.5 14l1-2.9-1-2.9 2.2-2 .9-2.9 3-.2z';

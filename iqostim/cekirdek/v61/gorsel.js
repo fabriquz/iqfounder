@@ -28,8 +28,10 @@ function gvAdim(a,st,sor){
   const onay=gvDug(`<span class="gva">${avatar(YON,40)}<i class="gvbi st">${ic('stamp')}</i></span>`,'Onay',`${esc(YON.rol)}<span class="gvs">${esc(YON.ad)}</span>`);
   const ne=gvDug(`<span class="gvi buyuk ${bit?'ok':''}" style="--hc:${gvRenk(a.hat)}">${ic(konuIk(MOTOR.ART[a.cikti]||a.cikti||a.ad,'out'))}${bit?`<i class="gvc">${ic('check')}</i>`:''}</span>`,'Ne',esc(MOTOR.ART[a.cikti]||a.cikti||a.ad),'gv-ne');
   return `<div class="gvf">${[once,kim,nas,onay,ne].join(gvOk)}</div>`
-    +(tarihS?`<div class="gvz">${ic('cal')}${tarihS}</div>`:'')
-    +gvKutular(a.id,a.dayanak,a,a.muhatap||'','İlgili kurum'); }
+    +(tarihS?`<div class="gvz">${ic('cal')}${tarihS}</div>`:''); }
+/* Adım içi kapalı başlıklar (içleri kapalı kuralı): başlıkta ikon özeti, içinde resimli akış */
+function gvListe(a,st,sor){ return n5Is(a.id,gvAdim(a,st,sor),`<span class="gvku">${avatar(sor,22)}${avatar(YON,22)}</span>${gvBelMini(a,st)}`)+gvKutular(a.id,a.dayanak,a,a.muhatap||'','İlgili kurum'); }
+function gvKapiListe(k,st,sor){ return n5Is(k.id,gvKapi(k,st,sor),`<span class="gvku">${avatar(sor,22)}${avatar(YON,22)}</span>`)+gvKutular(k.id,k.dayanak,k,k.makam||'','Onay makamı'); }
 /* Onay noktası: Ne zaman → Kim → Kanıt → Onay → Ne */
 function gvKapi(k,st,sor){
   const ok=st.d==='gecildi', g=(k.girdi||[]).map(x=>MOTOR.ART[x]||x);
@@ -39,14 +41,13 @@ function gvKapi(k,st,sor){
   const onay=gvDug(`<span class="gva">${avatar(YON,40)}<i class="gvbi st">${ic('stamp')}</i></span>`,'Onay',`${esc(YON.rol)}<span class="gvs">${esc(YON.ad)}</span>`);
   const ne=gvDug(`<span class="gvi buyuk ${ok?'ok':''}" style="--hc:${gvRenk(k.hat)}">${ic('gate')}${ok?`<i class="gvc">${ic('check')}</i>`:''}</span>`,'Ne',esc(k.ad),'gv-ne');
   return `<div class="gvf">${[once,kim,kan,onay,ne].join(gvOk)}</div>`
-    +(ok&&st.t?`<div class="gvz">${ic('cal')}<em class="ok">${ic('check')}${tarih(st.t)}</em></div>`:'')
-    +gvKutular(k.id,k.dayanak,k,k.makam||'','Onay makamı'); }
+    +(ok&&st.t?`<div class="gvz">${ic('cal')}<em class="ok">${ic('check')}${tarih(st.t)}</em></div>`:''); }
 /* Neden / Nerede: başlıkta ikon ve küçük önizleme (kurum ikonları), içi varsayılan kapalı */
 function gvKutular(id,dayanak,n,muhatap,lab2){
   const L=/[:·→;]/.test(muhatap)?[muhatap]:muhatap.split(',').map(x=>x.trim()).filter(Boolean);
   const onz=`<span class="gvku">${L.slice(0,4).map(x=>`<i title="${esc(x)}">${ic(kurumIk(x))}</i>`).join('')}${L.length>4?`<b>+${L.length-4}</b>`:''}</span>`;
   const tur=n.teyit?`<span class="gvtur t" title="teyit bekliyor">${ic('alert')}</span>`:/^Öneri/.test(n.dayanak||'')?`<span class="gvtur o" title="öneri">${ic('bulb')}</span>`:`<span class="gvtur m" title="mevzuat">${ic('scale')}</span>`;
-  return `<div class="n5x gvx">${kutu('n5-neden','book','<span class="n5bk">Neden</span><span class="n5bl">Dayanak</span>',tur,`<p class="n5d">${esc(dayanak||'Dayanak yazılmadı.')}</p>`,false,'in n5b')}${kutu('n5-nerede','building','<span class="n5bk">Nerede</span><span class="n5bl">'+lab2+'</span>',onz,n5Kurum(muhatap),false,'in n5b')}</div>`; }
+  return `<div class="n5x gvx">${kutu('n5-neden-'+id,'book','<span class="n5bk">Neden</span><span class="n5bl">Dayanak</span>',tur,`<p class="n5d">${esc(dayanak||'Dayanak yazılmadı.')}</p>`,false,'in n5b')}${kutu('n5-nerede-'+id,'building','<span class="n5bk">Nerede</span><span class="n5bl">'+lab2+'</span>',onz,n5Kurum(muhatap),false,'in n5b')}</div>`; }
 /* Durum akışı: ikonlu daireler çizgiyle bağlı; yalnız şimdiki durumun adı yazılı */
 function gvAkis(d,l){ const i=l.indexOf(d); if(i<0) return '';
   return `<div class="gvak" role="list">${l.map((x,j)=>`<span role="listitem" class="${j<i?'ok':j===i?'now':''}" title="${AD[x]}">${ic(j<i?'check':PIK[x])}${j===i?`<b>${AD[x]}</b>`:''}</span>`).join('<i></i>')}</div>`; }
@@ -81,6 +82,7 @@ const gvHalka=(v,m,ik,lab,cls)=>{ const p=m?Math.min(1,v/m):(m===null?1:0), r=17
 .gvd.g-acik{background:transparent;color:var(--run);box-shadow:inset 0 0 0 2px var(--run)}.gvd.g-kilit{background:var(--sunk);color:var(--faint)}
 .gvt{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--tey);color:#2b1d00;font-size:var(--fs-1);font-weight:800;line-height:1;margin-left:var(--s-1);vertical-align:1px}
 .gvbm{flex:none;display:inline-flex;gap:3px;align-items:center;margin-right:var(--s-1)}
+.box-h .gvbm{margin-left:var(--s-2)}
 .gvbm i{width:9px;height:12px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--faint);opacity:.8}
 .gvbm i.on{background:var(--ok);box-shadow:none;opacity:1}
 .row-h .gvra{flex:none;display:inline-flex;align-items:center;margin-right:var(--s-1);opacity:.95}
@@ -111,6 +113,7 @@ const gvHalka=(v,m,ik,lab,cls)=>{ const p=m?Math.min(1,v/m):(m===null?1:0), r=17
 .gvz em{font-style:normal;display:inline-flex;align-items:center;gap:var(--s-1);padding:2px var(--s-2);border-radius:999px;background:var(--run-soft);color:var(--run);font-weight:600}
 .gvz em.ok{background:var(--ok-soft);color:var(--ok)}.gvz svg.i{width:var(--ic-1);height:var(--ic-1)}
 .gvku{display:inline-flex;gap:3px;align-items:center}.gvku i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.gvku .av{border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px var(--surface)}.gvku .av:first-child{margin-left:0}
 .gvku i svg.i{width:12px;height:12px}.gvku b{font-size:var(--fs-1);color:var(--muted);margin-left:2px}
 .gvtur{display:grid;place-items:center;width:22px;height:22px;border-radius:50%}.gvtur svg.i{width:13px;height:13px}
 .gvtur.m{background:var(--ok-soft);color:var(--ok)}.gvtur.t{background:var(--tey-soft);color:var(--tey)}.gvtur.o{background:var(--accent-soft);color:var(--accent)}

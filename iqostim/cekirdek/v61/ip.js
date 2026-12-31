@@ -78,18 +78,17 @@ function ipSide(){
   const grup=(gid,ik,t,ic2,ici)=>{ const ids=ici.map(x=>x[0]), ac=ui.kutu['ip-'+gid]!==undefined?ui.kutu['ip-'+gid]:ids.includes(sy);
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
-  const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-    <div class="ip-wm" aria-hidden="true">Kurucu yönetimi</div>`; /* yazı menünün arkasında, yukarıdan aşağı */
+  const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>`;
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
     +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))
-    +'<hr>'
+    +'<fieldset class="ip-fs ip-fs-k"><legend>Kurucu yönetimi</legend>'
     +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
     +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
     +grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')]])
     +grup('ikg','idcard','İnsan kaynakları','',[['ik','idcard','Kadro ve açık pozisyonlar'],['araclar','truck','Araçlar ve demirbaş']])
-    +'<hr>'
+    +'</fieldset>'
     +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
     +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
@@ -119,9 +118,9 @@ function ipSerit(){
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       <div class="ip-ddl">${h.it.filter(z=>z.a).map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a, sm=si&&(si.z.id===z.id||(si.z.k&&si.z.k.sonra===z.id));
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${sm?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}${kapiAdim(z.id).map(muhur).join('')}</span>${sm?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
-  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum yönetimi</b></span></div>
+  return `<fieldset class="ip-ak ip-fs"><legend>Kurulum yönetimi</legend>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
-      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
+      return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
 }
 function ipSekme(){
   return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
@@ -155,11 +154,13 @@ function ipAg(){
       ${sim?`<circle cx="${n.x}" cy="${n.y}" r="40" class="ip-pu"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="36" fill="url(#ipgn)"/><circle cx="${n.x}" cy="${n.y}" r="29" class="ip-nb"/>${yay(n.x,n.y,29,m?b/m:0)}
       <text x="${n.x}" y="${n.y+7}" class="ip-nh">${h.id}</text>
       <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
-  // merkez: sanayi bölgesi
-  const p=say.am?say.ab/say.am:0;
-  s+=`<g class="ip-mz"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
-    <path d="M${cx-17} ${cy-8}l17-9 17 9-17 9z M${cx-17} ${cy+1}l17 9 17-9 M${cx-17} ${cy+10}l17 9 17-9" class="ip-mi"/>
-    <text x="${cx}" y="${cy+82}" class="ip-nl b">${tx('Sanayi bölgesi')}</text><text x="${cx}" y="${cy+100}" class="ip-ns">${say.ab}/${say.am} ${tx('adım tamam')}</text></g>`;
+  // merkez: kurulum göstergesi (fabriq 2026-12-31): saat gibi 60 çentik (her adım bir çentik), dolan halka, ucunda ibre, ortada yüzde
+  const p=say.am?say.ab/say.am:0, R=58, yz=Math.round(p*100), uc=-Math.PI/2+p*2*Math.PI;
+  const cen=Array.from({length:say.am},(_,i)=>{ const a=-Math.PI/2+(i+.5)*2*Math.PI/say.am, uzun=i%5===4, r1=R+10, r2=R+(uzun?19:15);
+    return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" class="ip-cn ${i<say.ab?'t':''} ${uzun?'u':''}"/>`; }).join('');
+  s+=`<g class="ip-mz" role="img" aria-label="${tx('Kurulum')} %${yz} · ${say.ab}/${say.am} ${tx('adım tamam')}"><title>${tx('Sanayi bölgesi')} · ${say.ab}/${say.am} ${tx('adım tamam')}</title><circle cx="${cx}" cy="${cy}" r="${R+26}" fill="url(#ipgn)"/>${cen}<circle cx="${cx}" cy="${cy}" r="${R}" class="ip-nb m"/>${yay(cx,cy,R,p).replace(/ip-yv/,'ip-yv m')}
+    <circle cx="${(cx+Math.cos(uc)*R).toFixed(1)}" cy="${(cy+Math.sin(uc)*R).toFixed(1)}" r="6" class="ip-ibu"/>
+    <text x="${cx}" y="${cy-20}" class="ip-mk">${tx('Kurulum')}</text><text x="${cx}" y="${cy+11}" class="ip-my">%${yz}</text><text x="${cx}" y="${cy+30}" class="ip-ma">${say.ab}/${say.am} ${tx('adım')}</text></g>`;
   return s+'</svg>';
 }
 function ipGosterge(p,ad,alt,cl){ const r=52, L=Math.PI*1.5*r, v=(L*Math.max(0,Math.min(1,p))).toFixed(1);
