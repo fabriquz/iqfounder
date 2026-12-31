@@ -88,7 +88,7 @@ function kapiBag(k){ const G=bagGrup(NO_ONCE[k.id],k.hat); if(!G.length) return 
 function bagDugme(L,hat){ return bagGrup(L,hat).map(g=>g.tek?ref(g.id)
   :`<button class="ref ${g.ok?'ok':'no'}" data-act="sayfa" data-id="hat-${g.hat.toLowerCase()}" data-nono title="${g.ids.map(x=>esc(KAPI[x].ad)).join(', ')}">${ic(g.ok?'check':'lock')}${g.ad}</button>`).join(''); }
 
-/* Yol haritası: yedi aşama sırayla; her aşamada adımlar ve o aşamanın onay noktaları yapılış sırasıyla.
+/* Yol haritası: sekiz aşama sırayla; her aşamada adımlar ve o aşamanın onay noktaları yapılış sırasıyla.
    Başka aşamaya bağlı onay noktasında yalnız "Önce: D aşaması" yazar. */
 const yhDurum=id=>{ const d=KAPI[id]?S.kapi[id].d:(HAT[ADIM[id].hat].aktif||bitti(id)?S.adim[id].d:'plan'); return ipDurumR[DGRUP[d]||'kilit']||'k'; };
 const hcol=h=>AKH[h]||'#5b6a64';
@@ -103,7 +103,7 @@ function yolSayfa(){
   const kart=h=>{ const x=hs(h), ac=!!ui.kutu['yh-'+h.id]; // varsayılan kapalı: yalnız aşama başlığı; tıklayınca adımlar açılır
     return `<section class="yh-as ${ac?'open':''} ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><button class="yh-tg" data-act="kutu" data-id="yh-${h.id}" data-v="0" aria-expanded="${ac}"><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small class="gvyh">${gvNokta(x.ab,x.am,'adım tamam')}<b class="num">${x.ab}/${x.am}</b>${x.om?`<span class="gvym" title="${x.ob}/${x.om} onay noktası geçildi">${Array.from({length:x.om},(_,i)=>`<i class="${i<x.ob?'on':''}">${ic(i<x.ob?'check':'gate')}</i>`).join('')}</span>`:''}</small></div><span class="chev">${ic('chev')}</span></button><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       ${ac?`<div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div>`:''}</section>`; };
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p class="gvyp">A ${ic('arrow')} G <span>·</span> <i class="gvnk on"></i> adım <span>·</span> ${ic('gate')} onay noktası</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p class="gvyp">A ${ic('arrow')} ${SABLON.hatlar[SABLON.hatlar.length-1].id} <span>·</span> <i class="gvnk on"></i> adım <span>·</span> ${ic('gate')} onay noktası</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
     <section class="yh-ust">${ust}</section><div class="yh-ls">${H.map(kart).join('')}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();

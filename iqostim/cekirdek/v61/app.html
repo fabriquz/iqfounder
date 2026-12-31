@@ -2636,7 +2636,7 @@ let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
 try{ if(localStorage.getItem('iq50-gor')==='saat') ui.gor='saat'; }catch(e){}
 const h0a=h0.match(/^adim\/(.+)$/);
 if(simAdres(h0));
-else if(/^(pano|ana|genel|akis|sim|hat-[a-g]|anim|isletim|kapilar|yol|riskler|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+else if(/^(pano|ana|genel|akis|sim|hat-[a-h]|anim|isletim|kapilar|yol|riskler|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else if(h0a) gorAdimaGit(h0a[1]);
 else git(IP?'pano':'ana',null);
 iqsBasla();

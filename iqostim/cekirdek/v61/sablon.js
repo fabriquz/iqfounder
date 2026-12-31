@@ -21,7 +21,7 @@ ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi
 };
 const HATLAR=[
  {id:'A',ad:'Kurucu yapı ve tüzel kişilik',kisa:'Kurucu',ikon:'building'},{id:'B',ad:'Arazi',kisa:'Arazi',ikon:'map'},{id:'C',ad:'Yer ve çevre izinleri',kisa:'İzinler',ikon:'shield'},
- {id:'D',ad:'Planlama ve projeler',kisa:'Planlama',ikon:'layout'},{id:'E',ad:'Finansman',kisa:'Finansman',ikon:'wallet'},{id:'F',ad:'Yapım',kisa:'Yapım',ikon:'helmet'},{id:'G',ad:'Satış ve devir',kisa:'Satış',ikon:'key'}
+ {id:'D',ad:'Planlama ve projeler',kisa:'Planlama',ikon:'layout'},{id:'E',ad:'Finansman',kisa:'Finansman',ikon:'wallet'},{id:'F',ad:'Yapım',kisa:'Yapım',ikon:'helmet'},{id:'G',ad:'Satış',kisa:'Satış',ikon:'tag'},{id:'H',ad:'İşletmeye hazırlık ve devir',kisa:'Devir',ikon:'key'}
 ].map(h=>Object.assign({aktif:true},h));
 // ---- Kapılar: [id, ad, makam, kanıt, dayanak, teyit, girdi, çıktı] ----
 const KAPI_KAT=[
@@ -41,6 +41,8 @@ const KAPI_KAT=[
 ].map(k=>({id:k[0],ad:k[1],makam:k[2],kanit:k[3],dayanak:k[4],teyit:k[5],girdi:k[6],cikti:k[7]}));
 // ---- Adımlar: [id, ad, birim, muhatap, belgeler, dayanak, teyit, girdi, çıktı, ek] ----
 const D='Öneri';
+// Aşama, kimliğin ilk harfinden gelir; işletmeye hazırlık ve devir adımları iç kimlikleri G kalarak H aşamasında durur (kayıtlar bozulmaz).
+const HAT_ES={G18:'H',G11:'H',G12:'H',G13:'H',G14:'H',G6:'H'};
 const ADIM_KAT=[
 ['A1','İş modeli ve ortaklık yapısı','Kurucu ortaklar','Ortaklar',['Niyet mektubu','Ortaklar sözleşmesi taslağı'],D,false,[],'ortak_taslak'],
 ['A11','Kuruluş toplantısı, kuruluş sözleşmesi ve ustav','Hukuk','Kurucular (muassislar)',['Kuruluş toplantısı kararı (muassislarning qarori)','Kuruluş sözleşmesi (ta’sis shartnomasi) ve ustav'],'MChJ-K m.11-14; AJ-K m.10-13',false,['ortak_taslak'],'ta_sis_belgeleri'],
@@ -133,7 +135,7 @@ const ADIM_KAT=[
 ['G18','İşletmecinin belirlenmesi: direksiya mı, rekabetle seçilen özel işletmeci mi','Devir','Viloyat hokimligi veya MIIT, Hukumat komissiyasi',['İşletme modeli kararı (direksiya mı, özel işletmeci mi)','Rekabet şartları: altyapı yapma ve yatırım yükümlülüğü (özel işletmeci seçilirse)','Hükümet Komisyonu uzlaşısı ve işletme anlaşması (özel işletmeci seçilirse)'],'PF-41 m.8(a) (özel yatırımcı yönetime rekabetle, gerekli altyapıyı yapma ve yatırım yükümlülüğü şartıyla alınır), m.8(b) (hokimlik, bakanlık veya kurum teklifiyle, Hükümet Komisyonu uzlaşısıyla, anlaşmayla devredilir); sanayi bölgesinde direksiya güvenilir yönetim sözleşmesiyle özel yönetim kuruluşuna verilebilir: VMQ-134 m.9. m.8(v) (alt kira izni) PF-68 m.4 (24.04.2026) ile yürürlükten kalktı. Rekabetin nasıl yapılacağını düzenleyen yönetmelik lex.uz’da bulunamadı',true,['kesin_kabul'],'isletmeci'],
 ['G17','Katılımcı ve süre izleme','Satış','MIIT',['Katılımcı listesi','Yatırıma başlama takip tablosu'],'O‘RQ-604 m.22 (1 yılda katılımcı yoksa ya da 6 ayda yatırım başlamazsa tasfiye riski); PF-41 m.5(d)',false,['katilimci_kaydi'],'izleme'],
 ['G19','Yatırım başvurularının incelenmesi','Satış','Direksiya, Viloyat hokimligi',['Yatırım başvurusu (iş planı ve yatırım anlaşması taslağıyla)','Direksiya inceleme tutanağı','Hokim onayı (SEZ)'],'SEZ: O‘RQ-604 m.26-28 (başvuru direksiyaya verilir, 10 iş günü içinde incelenir, karar tutanağı arazinin e-açık artırmaya çıkmasına dayanaktır), m.7 (arazi hokim kararıyla onaylanan başvuruya göre açık artırmaya çıkar); sanayi bölgesi: PF-153 m.4 (yerleşim kararı direksiyada 10 iş günü)',false,['ilkeler_kabul','tanitim_plani'],'yatirim_basvuru']
-].map(a=>Object.assign({id:a[0],hat:a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
+].map(a=>Object.assign({id:a[0],hat:HAT_ES[a[0]]||a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
 const SAYACLAR=[
  {id:'S1',ad:'Görüş yazısı bekleme süresi',tetik:'C2',olay:'basladi',gun:30,bagli:'C2',yalniz:['TR']},
  {id:'S2',ad:'Satış vaadi opsiyon bitişi',tetik:'B3',olay:'basladi',gun:270,bagli:'B3'},
@@ -231,7 +233,7 @@ const PROFILLER={
   B8:{muhatap:'Viloyat hokimligi, Qishloq xo‘jaligi vazirligi, Kadastr agentligi',dayanak:'Arazi Kanunu m.9 (tarım dışı kategoriler arası geçiş: viloyat hokimi); tarım arazisinde Bakanlar Kurulu kararı; usul VMQ-246 (2026)',teyit:false},
   C1:{girdi:['kurucu_hazir','devam_karari','kaynak_plani'],muhatap:'Viloyat hokimligi, MIIT',belgeler:['Kuruluş kararı taslağı (SEZ: Cumhurbaşkanı kararı · sanayi bölgesi: meclis kararı)','Gelişim programı ve iş planı','Kadastro planı ve sınırlar','Arazi kullanıcıları listesi ve yazılı muvafakatler','Direksiya ustavı taslağı (SEZ)'],dayanak:'SEZ: O‘RQ-604 m.21 (teklif ekleri); sanayi bölgesi: VMQ-134 m.6 (gerekçe, sınır ve alan, altyapı ve finansman bilgisi), PF-41 m.4(b) (master plan esas)',teyit:false},
   C2:{ad:'Teklifin sunulması (önerici yazısı)',muhatap:'SEZ: MIIT veya Viloyat hokimligi → Vazirlar Mahkamasi · sanayi bölgesi: Xalq deputatlari viloyat Kengashi, MIIT',belgeler:['Önerici yazısı','Teklif dosyasının teslim kaydı'],dayanak:'SEZ: O‘RQ-604 m.20 (bakanlık veya hokimlik teklifi Vazirlar Mahkamasi’na verir); sanayi bölgesi: VMQ-134 m.4, m.6 (teklif bakanlığa ve halk temsilcileri meclisine sunulur), PF-41 m.4(b)',teyit:false,cikti:'oneri_yazisi',girdi:['talep_dosyasi','komisyon_uzlasi']},
-  G6:{muhatap:'Direksiya, işletim birimleri',belgeler:['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi (özel işletmeci seçildiyse)','Bölge içi geliştirme ve işletme kuralları'],girdi:['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket','isletmeci']},
+  G6:{muhatap:'Direksiya, işletim birimleri',belgeler:['Modül bazında devir listesi','Envanter aktarım tutanağı','Parsel, kira sözleşmesi ve katılımcı listesinin aktarımı','İşletmeci sözleşmesi (özel işletmeci seçildiyse)','Bölge içi geliştirme ve işletme kuralları'],girdi:['hazir','isletmeci','isletim_kadro','tek_pencere','tarife','isletim_paket']},
   C6:{ad:'Mühendislik ve jeolojik etüt',muhatap:'Lisanslı etüt firması',belgeler:['Mühendislik ve jeolojik etüt raporu'],dayanak:'Şehircilik Kanunu m.45, m.11: plan belgeleri mühendislik etüdüne dayanır; ayrı izin yok',teyit:false},
   C7:{kosul:''},
   C3:{ad:'Bakanlar Kurulu incelemesi (30 gün, SEZ)',muhatap:'Vazirlar Mahkamasi',belgeler:['Bakanlar Kurulu uygun görüşü','Cumhurbaşkanlığı İdaresi’ne iletim yazısı'],girdi:['talep_iletildi'],cikti:'vm_uygun',kosul:'sez'},

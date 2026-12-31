@@ -1856,7 +1856,7 @@ ilkeler_kabul:'Tahsis ilkeleri kabul edildi',yonetici_secildi:'Yönetim şirketi
 };
 const HATLAR=[
  {id:'A',ad:'Kurucu yapı ve tüzel kişilik',kisa:'Kurucu',ikon:'building'},{id:'B',ad:'Arazi',kisa:'Arazi',ikon:'map'},{id:'C',ad:'Yer ve çevre izinleri',kisa:'İzinler',ikon:'shield'},
- {id:'D',ad:'Planlama ve projeler',kisa:'Planlama',ikon:'layout'},{id:'E',ad:'Finansman',kisa:'Finansman',ikon:'wallet'},{id:'F',ad:'Yapım',kisa:'Yapım',ikon:'helmet'},{id:'G',ad:'Satış ve devir',kisa:'Satış',ikon:'key'}
+ {id:'D',ad:'Planlama ve projeler',kisa:'Planlama',ikon:'layout'},{id:'E',ad:'Finansman',kisa:'Finansman',ikon:'wallet'},{id:'F',ad:'Yapım',kisa:'Yapım',ikon:'helmet'},{id:'G',ad:'Satış',kisa:'Satış',ikon:'tag'},{id:'H',ad:'İşletmeye hazırlık ve devir',kisa:'Devir',ikon:'key'}
 ].map(h=>Object.assign({aktif:true},h));
 // ---- Kapılar: [id, ad, makam, kanıt, dayanak, teyit, girdi, çıktı] ----
 const KAPI_KAT=[
@@ -1876,6 +1876,8 @@ const KAPI_KAT=[
 ].map(k=>({id:k[0],ad:k[1],makam:k[2],kanit:k[3],dayanak:k[4],teyit:k[5],girdi:k[6],cikti:k[7]}));
 // ---- Adımlar: [id, ad, birim, muhatap, belgeler, dayanak, teyit, girdi, çıktı, ek] ----
 const D='Öneri';
+// Aşama, kimliğin ilk harfinden gelir; işletmeye hazırlık ve devir adımları iç kimlikleri G kalarak H aşamasında durur (kayıtlar bozulmaz).
+const HAT_ES={G18:'H',G11:'H',G12:'H',G13:'H',G14:'H',G6:'H'};
 const ADIM_KAT=[
 ['A1','İş modeli ve ortaklık yapısı','Kurucu ortaklar','Ortaklar',['Niyet mektubu','Ortaklar sözleşmesi taslağı'],D,false,[],'ortak_taslak'],
 ['A11','Kuruluş toplantısı, kuruluş sözleşmesi ve ustav','Hukuk','Kurucular (muassislar)',['Kuruluş toplantısı kararı (muassislarning qarori)','Kuruluş sözleşmesi (ta’sis shartnomasi) ve ustav'],'MChJ-K m.11-14; AJ-K m.10-13',false,['ortak_taslak'],'ta_sis_belgeleri'],
@@ -1968,7 +1970,7 @@ const ADIM_KAT=[
 ['G18','İşletmecinin belirlenmesi: direksiya mı, rekabetle seçilen özel işletmeci mi','Devir','Viloyat hokimligi veya MIIT, Hukumat komissiyasi',['İşletme modeli kararı (direksiya mı, özel işletmeci mi)','Rekabet şartları: altyapı yapma ve yatırım yükümlülüğü (özel işletmeci seçilirse)','Hükümet Komisyonu uzlaşısı ve işletme anlaşması (özel işletmeci seçilirse)'],'PF-41 m.8(a) (özel yatırımcı yönetime rekabetle, gerekli altyapıyı yapma ve yatırım yükümlülüğü şartıyla alınır), m.8(b) (hokimlik, bakanlık veya kurum teklifiyle, Hükümet Komisyonu uzlaşısıyla, anlaşmayla devredilir); sanayi bölgesinde direksiya güvenilir yönetim sözleşmesiyle özel yönetim kuruluşuna verilebilir: VMQ-134 m.9. m.8(v) (alt kira izni) PF-68 m.4 (24.04.2026) ile yürürlükten kalktı. Rekabetin nasıl yapılacağını düzenleyen yönetmelik lex.uz’da bulunamadı',true,['kesin_kabul'],'isletmeci'],
 ['G17','Katılımcı ve süre izleme','Satış','MIIT',['Katılımcı listesi','Yatırıma başlama takip tablosu'],'O‘RQ-604 m.22 (1 yılda katılımcı yoksa ya da 6 ayda yatırım başlamazsa tasfiye riski); PF-41 m.5(d)',false,['katilimci_kaydi'],'izleme'],
 ['G19','Yatırım başvurularının incelenmesi','Satış','Direksiya, Viloyat hokimligi',['Yatırım başvurusu (iş planı ve yatırım anlaşması taslağıyla)','Direksiya inceleme tutanağı','Hokim onayı (SEZ)'],'SEZ: O‘RQ-604 m.26-28 (başvuru direksiyaya verilir, 10 iş günü içinde incelenir, karar tutanağı arazinin e-açık artırmaya çıkmasına dayanaktır), m.7 (arazi hokim kararıyla onaylanan başvuruya göre açık artırmaya çıkar); sanayi bölgesi: PF-153 m.4 (yerleşim kararı direksiyada 10 iş günü)',false,['ilkeler_kabul','tanitim_plani'],'yatirim_basvuru']
-].map(a=>Object.assign({id:a[0],hat:a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
+].map(a=>Object.assign({id:a[0],hat:HAT_ES[a[0]]||a[0][0],ad:a[1],birim:a[2],muhatap:a[3],belgeler:a[4],dayanak:a[5],teyit:a[6],girdi:a[7],cikti:a[8],oneri:[]},a[9]||{}));
 const SAYACLAR=[
  {id:'S1',ad:'Görüş yazısı bekleme süresi',tetik:'C2',olay:'basladi',gun:30,bagli:'C2',yalniz:['TR']},
  {id:'S2',ad:'Satış vaadi opsiyon bitişi',tetik:'B3',olay:'basladi',gun:270,bagli:'B3'},
@@ -2066,7 +2068,7 @@ const PROFILLER={
   B8:{muhatap:'Viloyat hokimligi, Qishloq xo‘jaligi vazirligi, Kadastr agentligi',dayanak:'Arazi Kanunu m.9 (tarım dışı kategoriler arası geçiş: viloyat hokimi); tarım arazisinde Bakanlar Kurulu kararı; usul VMQ-246 (2026)',teyit:false},
   C1:{girdi:['kurucu_hazir','devam_karari','kaynak_plani'],muhatap:'Viloyat hokimligi, MIIT',belgeler:['Kuruluş kararı taslağı (SEZ: Cumhurbaşkanı kararı · sanayi bölgesi: meclis kararı)','Gelişim programı ve iş planı','Kadastro planı ve sınırlar','Arazi kullanıcıları listesi ve yazılı muvafakatler','Direksiya ustavı taslağı (SEZ)'],dayanak:'SEZ: O‘RQ-604 m.21 (teklif ekleri); sanayi bölgesi: VMQ-134 m.6 (gerekçe, sınır ve alan, altyapı ve finansman bilgisi), PF-41 m.4(b) (master plan esas)',teyit:false},
   C2:{ad:'Teklifin sunulması (önerici yazısı)',muhatap:'SEZ: MIIT veya Viloyat hokimligi → Vazirlar Mahkamasi · sanayi bölgesi: Xalq deputatlari viloyat Kengashi, MIIT',belgeler:['Önerici yazısı','Teklif dosyasının teslim kaydı'],dayanak:'SEZ: O‘RQ-604 m.20 (bakanlık veya hokimlik teklifi Vazirlar Mahkamasi’na verir); sanayi bölgesi: VMQ-134 m.4, m.6 (teklif bakanlığa ve halk temsilcileri meclisine sunulur), PF-41 m.4(b)',teyit:false,cikti:'oneri_yazisi',girdi:['talep_dosyasi','komisyon_uzlasi']},
-  G6:{muhatap:'Direksiya, işletim birimleri',belgeler:['Modül bazında devir listesi','Envanter aktarım tutanağı','İşletmeci sözleşmesi (özel işletmeci seçildiyse)','Bölge içi geliştirme ve işletme kuralları'],girdi:['hazir','isletim_kadro','tek_pencere','tarife','isletim_paket','isletmeci']},
+  G6:{muhatap:'Direksiya, işletim birimleri',belgeler:['Modül bazında devir listesi','Envanter aktarım tutanağı','Parsel, kira sözleşmesi ve katılımcı listesinin aktarımı','İşletmeci sözleşmesi (özel işletmeci seçildiyse)','Bölge içi geliştirme ve işletme kuralları'],girdi:['hazir','isletmeci','isletim_kadro','tek_pencere','tarife','isletim_paket']},
   C6:{ad:'Mühendislik ve jeolojik etüt',muhatap:'Lisanslı etüt firması',belgeler:['Mühendislik ve jeolojik etüt raporu'],dayanak:'Şehircilik Kanunu m.45, m.11: plan belgeleri mühendislik etüdüne dayanır; ayrı izin yok',teyit:false},
   C7:{kosul:''},
   C3:{ad:'Bakanlar Kurulu incelemesi (30 gün, SEZ)',muhatap:'Vazirlar Mahkamasi',belgeler:['Bakanlar Kurulu uygun görüşü','Cumhurbaşkanlığı İdaresi’ne iletim yazısı'],girdi:['talep_iletildi'],cikti:'vm_uygun',kosul:'sez'},
@@ -2426,7 +2428,7 @@ const DIL = {
 'Kurucu şirket ve tüzel kişilik':['Ta’sischi kompaniya va yuridik shaxs','Компания-учредитель и юрлицо','Founder company and legal entity'],'Şirket':['Kompaniya','Компания','Company'],
 'Arazi':['Yer','Земля','Land'],'Yer ve çevre izinleri':['Joy va ekologiya ruxsatlari','Разрешения на площадку и экологию','Site and environmental permits'],'İzinler':['Ruxsatlar','Разрешения','Permits'],
 'Planlama ve projeler':['Rejalashtirish va loyihalar','Планирование и проекты','Planning and design'],'Planlama':['Rejalashtirish','Планирование','Planning'],
-'Finansman':['Moliyalashtirish','Финансирование','Financing'],'Yapım':['Qurilish','Строительство','Construction'],'Satış ve devir':['Sotuv va topshirish','Продажа и передача','Sales and handover'],'Satış':['Sotuv','Продажи','Sales'],
+'Finansman':['Moliyalashtirish','Финансирование','Financing'],'Yapım':['Qurilish','Строительство','Construction'],'Satış ve devir':['Sotuv va topshirish','Продажа и передача','Sales and handover'],'İşletmeye hazırlık ve devir':['Foydalanishga tayyorlash va topshirish','Подготовка к эксплуатации и передача','Operations readiness and handover'],'Parsel, kira sözleşmesi ve katılımcı listesinin aktarımı':['Uchastka, ijara shartnomasi va ishtirokchilar ro‘yxatini topshirish','Передача участков, договоров аренды и списка участников','Transfer of plots, lease contracts and participant list'],'Satış':['Sotuv','Продажи','Sales'],
 // Durumlar
 'Kilitli':['Qulflangan','Заблокирован','Locked'],'Açık':['Ochiq','Открыт','Open'],'Sürüyor':['Jarayonda','В работе','In progress'],'Onayda':['Tasdiqda','На утверждении','In approval'],
 'Tamam':['Bajarildi','Готово','Done'],'Gerekmiyor':['Kerak emas','Не требуется','Not needed'],'Sonraki sürüm':['Keyingi versiya','След. версия','Next release'],'Kapalı':['Yopiq','Закрыта','Closed'],
@@ -2710,8 +2712,8 @@ const KALIP = [
 [/^(\d+) adım yürütür$/,['$1 qadamni bajaradi','ведёт $1 шагов','runs $1 steps']],
 [/^(\d+) adım$/,['$1 qadam','$1 шаг.','$1 steps']],
 [/^(\d+) hat$/,['$1 yo‘nalish','$1 линий','$1 tracks']],
-[/^Hat ([A-G]) açılınca$/,['$1 yo‘nalishi ochilganda','когда откроется линия $1','when track $1 opens']],
-[/^Hat ([A-G])$/,['$1 yo‘nalishi','Линия $1','Track $1']],
+[/^Hat ([A-H]) açılınca$/,['$1 yo‘nalishi ochilganda','когда откроется линия $1','when track $1 opens']],
+[/^Hat ([A-H])$/,['$1 yo‘nalishi','Линия $1','Track $1']],
 [/^(\d+) gün gecikme$/,['$1 kun kechikish','просрочка $1 дн.','$1 days late']],
 [/^(\d+) gün kaldı$/,['$1 kun qoldi','осталось $1 дн.','$1 days left']],
 [/^(\d+) gün geçti$/,['$1 kun o‘tdi','просрочено на $1 дн.','$1 days overdue']],
@@ -2763,7 +2765,7 @@ const KALIP = [
 [/^Para (girişi|çıkışı): (.+), (\S+ mn USD)$/,['Pul $1: $2, $3','Деньги, $1: $2, $3','Cash $1: $2, $3']],
 [/^(.+) ·$/,['$1 ·','$1 ·','$1 ·']],
 [/^(\S+) şablonu$/,['$1 shabloni','шаблон $1','$1 template']],
-[/^(Ö\d+|[A-G]\d+) ([^·].*)$/,['$1 $2','$1 $2','$1 $2']],
+[/^(Ö\d+|[A-H]\d+) ([^·].*)$/,['$1 $2','$1 $2','$1 $2']],
 [/^(.+) bekleniyor$/,['$1 kutilmoqda','ожидается $1','waiting for $1']]
 ];
 const DIL_TOK = [[/ mn USD/g,[' mln USD',' млн USD',' M USD']],[/ ha\b/g,[' ga',' га',' ha']]];
@@ -3059,7 +3061,7 @@ function kapiBag(k){ const G=bagGrup(NO_ONCE[k.id],k.hat); if(!G.length) return 
 function bagDugme(L,hat){ return bagGrup(L,hat).map(g=>g.tek?ref(g.id)
   :`<button class="ref ${g.ok?'ok':'no'}" data-act="sayfa" data-id="hat-${g.hat.toLowerCase()}" data-nono title="${g.ids.map(x=>esc(KAPI[x].ad)).join(', ')}">${ic(g.ok?'check':'lock')}${g.ad}</button>`).join(''); }
 
-/* Yol haritası: yedi aşama sırayla; her aşamada adımlar ve o aşamanın onay noktaları yapılış sırasıyla.
+/* Yol haritası: sekiz aşama sırayla; her aşamada adımlar ve o aşamanın onay noktaları yapılış sırasıyla.
    Başka aşamaya bağlı onay noktasında yalnız "Önce: D aşaması" yazar. */
 const yhDurum=id=>{ const d=KAPI[id]?S.kapi[id].d:(HAT[ADIM[id].hat].aktif||bitti(id)?S.adim[id].d:'plan'); return ipDurumR[DGRUP[d]||'kilit']||'k'; };
 const hcol=h=>AKH[h]||'#5b6a64';
@@ -3074,7 +3076,7 @@ function yolSayfa(){
   const kart=h=>{ const x=hs(h), ac=!!ui.kutu['yh-'+h.id]; // varsayılan kapalı: yalnız aşama başlığı; tıklayınca adımlar açılır
     return `<section class="yh-as ${ac?'open':''} ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><button class="yh-tg" data-act="kutu" data-id="yh-${h.id}" data-v="0" aria-expanded="${ac}"><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small class="gvyh">${gvNokta(x.ab,x.am,'adım tamam')}<b class="num">${x.ab}/${x.am}</b>${x.om?`<span class="gvym" title="${x.ob}/${x.om} onay noktası geçildi">${Array.from({length:x.om},(_,i)=>`<i class="${i<x.ob?'on':''}">${ic(i<x.ob?'check':'gate')}</i>`).join('')}</span>`:''}</small></div><span class="chev">${ic('chev')}</span></button><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       ${ac?`<div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div>`:''}</section>`; };
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p class="gvyp">A ${ic('arrow')} G <span>·</span> <i class="gvnk on"></i> adım <span>·</span> ${ic('gate')} onay noktası</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p class="gvyp">A ${ic('arrow')} ${SABLON.hatlar[SABLON.hatlar.length-1].id} <span>·</span> <i class="gvnk on"></i> adım <span>·</span> ${ic('gate')} onay noktası</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
     <section class="yh-ust">${ust}</section><div class="yh-ls">${H.map(kart).join('')}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();
@@ -5100,7 +5102,7 @@ function islSay(g){ const c={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0}; g.m.fo
 function isletimSayfa(){
   const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
   ISL.forEach(g=>g.m.forEach(r=>{ n++; T[islDurum(r)]++; if(r[3]==='M')T.M++; }));
-  const yeni=['G11','G12','G13','G14','G6'].filter(id=>ADIM[id]);
+  const yeni=SABLON.adimlar.filter(a=>a.hat==='H').map(a=>a.id); // H aşaması: işletmeye hazırlık ve devir
   return `<div class="page-h"><span class="ico">${ic('gear')}</span><div><h1>İşletime hazırlık</h1><p class="num">${n} işletim modülü · ${T.hazir} hazır · ${T.suruyor} hazırlanıyor · ${T.bekliyor} bekliyor · ${T.sonra} devirle başlar · ${T.M} mevzuat dayanaklı</p></div></div>
     ${gvLejant([['gear','Modül','Kurulum bitince bölge bu birimlerle işler',''],['route','Hazırlayan adım','Adım bitince modül hazır başlar',''],['scale','Mevzuat','Madde bu işletim işini öngörüyor','m'],['bulb','Öneri','İşletim için gerekli, sayan madde bulunamadı','o']])}
     <div class="isl-ust"><span class="lab">İşletime hazırlık adımları</span><span class="refs">${yeni.map(x=>ref(x)).join('')}</span></div>
@@ -5736,7 +5738,7 @@ function akArazi(L,ds,si){
     <div class="ak-arl"><span class="ok"><i></i>Yapıldı</span><span class="tas"><i></i>Yapılıyor</span></div></div>`;
 }
 // Saat düzeni: A–G kadranın etrafında (A tepede, saat yönünde); adımlar dakika çizgisi.
-const AKH={A:'#e5711f',B:'#1c8757',C:'#c0392b',D:'#4f46e5',E:'#be185d',F:'#a16207',G:'#0e7490'};
+const AKH={A:'#e5711f',B:'#1c8757',C:'#c0392b',D:'#4f46e5',E:'#be185d',F:'#a16207',G:'#0e7490',H:'#7c3aed'};
 const akHatlar=()=>SABLON.hatlar.map(h=>{ const adim=hatAdim(h.id), it=[];
   adim.forEach(a=>{ it.push({id:a.id,a}); SABLON.kapilar.filter(k=>k.sonra===a.id).forEach(k=>it.push({id:k.id,k})); });
   return {id:h.id,ad:h.ad,kisa:h.kisa,ik:h.ikon,c:AKH[h.id]||'#5b6a64',it,adim}; }).filter(x=>x.it.length);
@@ -6577,7 +6579,7 @@ let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
 try{ if(localStorage.getItem('iq50-gor')==='saat') ui.gor='saat'; }catch(e){}
 const h0a=h0.match(/^adim\/(.+)$/);
 if(simAdres(h0));
-else if(/^(pano|ana|genel|akis|sim|hat-[a-g]|anim|isletim|kapilar|yol|riskler|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
+else if(/^(pano|ana|genel|akis|sim|hat-[a-h]|anim|isletim|kapilar|yol|riskler|arazi|kayit|islerim|evrak|dosya|konsept|kullanicilar|uyarlama|iqstate|butce|kasa|ik|araclar)$/.test(h0)) git(h0,null);
 else if(h0a) gorAdimaGit(h0a[1]);
 else git(IP?'pano':'ana',null);
 iqsBasla();
