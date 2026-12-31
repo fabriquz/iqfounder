@@ -2,6 +2,8 @@
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
 const DIL = {
 // 5N1K adım kartı
+// Görsel anlatım (gorsel.js)
+'Kanıt':['Dalil','Доказательство','Evidence'],'Hemen':['Darhol','Сразу','Now'],'Sizden iş yok':['Sizdan ish yo‘q','Для вас задач нет','Nothing for you'],'Süreci en çok tutan:':['Jarayonni eng ko‘p ushlab turgan:','Больше всего задерживает:','Holding the process most:'],'muvafakat':['rozilik','согласие','consent'],'satış vaadi':['sotish va’dasi','обещание продажи','sale promise'],
 'Ne':['Nima','Что','What'],'Kim':['Kim','Кто','Who'],'Nasıl':['Qanday','Как','How'],'Ne zaman':['Qachon','Когда','When'],'Neden':['Nega','Почему','Why'],'Nerede':['Qayerda','Где','Where'],
 'yapılacak iş':['bajariladigan ish','что сделать','the task'],'yapar, onaylar':['bajaradi, tasdiqlaydi','выполняет, утверждает','does, approves'],'kaydeder, onaylar':['qayd etadi, tasdiqlaydi','фиксирует, утверждает','records, approves'],'yol':['yo‘l','порядок','method'],'sıra':['navbat','очерёдность','order'],'onay noktası':['tasdiq nuqtasi','точка утверждения','approval point'],
 'bu adımın sonucu':['ushbu qadam natijasi','результат этого шага','result of this step'],'İlgili kurum':['Tegishli tashkilot','Профильный орган','Relevant body'],'Onay makamı':['Tasdiqlovchi organ','Утверждающий орган','Approving authority'],
