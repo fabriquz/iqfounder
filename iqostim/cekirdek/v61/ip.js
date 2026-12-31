@@ -155,11 +155,13 @@ function ipAg(){
       ${sim?`<circle cx="${n.x}" cy="${n.y}" r="40" class="ip-pu"/>`:''}<circle cx="${n.x}" cy="${n.y}" r="36" fill="url(#ipgn)"/><circle cx="${n.x}" cy="${n.y}" r="29" class="ip-nb"/>${yay(n.x,n.y,29,m?b/m:0)}
       <text x="${n.x}" y="${n.y+7}" class="ip-nh">${h.id}</text>
       <text x="${lx}" y="${ly}" class="ip-nl" text-anchor="${an}">${esc(tx(h.kisa))}</text><text x="${lx}" y="${ly+17}" class="ip-ns" text-anchor="${an}">${sim?tx('şimdi burada')+' · ':''}${b}/${m} ${tx('adım')}</text></g>`; }).join('');
-  // merkez: sanayi bölgesi
-  const p=say.am?say.ab/say.am:0;
-  s+=`<g class="ip-mz"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#ipgn)"/><circle cx="${cx}" cy="${cy}" r="47" class="ip-nb m"/>${yay(cx,cy,47,p).replace(/ip-yv/,'ip-yv m')}
-    <path d="M${cx-17} ${cy-8}l17-9 17 9-17 9z M${cx-17} ${cy+1}l17 9 17-9 M${cx-17} ${cy+10}l17 9 17-9" class="ip-mi"/>
-    <text x="${cx}" y="${cy+82}" class="ip-nl b">${tx('Sanayi bölgesi')}</text><text x="${cx}" y="${cy+100}" class="ip-ns">${say.ab}/${say.am} ${tx('adım tamam')}</text></g>`;
+  // merkez: kurulum göstergesi (fabriq 2026-12-31): saat gibi 60 çentik (her adım bir çentik), dolan halka, ucunda ibre, ortada yüzde
+  const p=say.am?say.ab/say.am:0, R=58, yz=Math.round(p*100), uc=-Math.PI/2+p*2*Math.PI;
+  const cen=Array.from({length:say.am},(_,i)=>{ const a=-Math.PI/2+(i+.5)*2*Math.PI/say.am, uzun=i%5===4, r1=R+10, r2=R+(uzun?19:15);
+    return `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" class="ip-cn ${i<say.ab?'t':''} ${uzun?'u':''}"/>`; }).join('');
+  s+=`<g class="ip-mz" role="img" aria-label="${tx('Kurulum')} %${yz} · ${say.ab}/${say.am} ${tx('adım tamam')}"><title>${tx('Sanayi bölgesi')} · ${say.ab}/${say.am} ${tx('adım tamam')}</title><circle cx="${cx}" cy="${cy}" r="${R+26}" fill="url(#ipgn)"/>${cen}<circle cx="${cx}" cy="${cy}" r="${R}" class="ip-nb m"/>${yay(cx,cy,R,p).replace(/ip-yv/,'ip-yv m')}
+    <circle cx="${(cx+Math.cos(uc)*R).toFixed(1)}" cy="${(cy+Math.sin(uc)*R).toFixed(1)}" r="6" class="ip-ibu"/>
+    <text x="${cx}" y="${cy-20}" class="ip-mk">${tx('Kurulum')}</text><text x="${cx}" y="${cy+11}" class="ip-my">%${yz}</text><text x="${cx}" y="${cy+30}" class="ip-ma">${say.ab}/${say.am} ${tx('adım')}</text></g>`;
   return s+'</svg>';
 }
 function ipGosterge(p,ad,alt,cl){ const r=52, L=Math.PI*1.5*r, v=(L*Math.max(0,Math.min(1,p))).toFixed(1);
