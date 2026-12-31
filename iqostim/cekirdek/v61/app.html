@@ -2225,7 +2225,6 @@ function menuHtml(){
 /*IP*/
 function katman(){
   let h='';
-  if(ui.sheet==='simlist') h+=simListe();
   if(ui.sheet==='menu') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet sol ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Menü"><div class="side2">${menuHtml()}</div></div>`;
   if(ui.sheet==='kisi') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Kişi seç"><h3>Görüntüleyen kişi</h3>${ORNEK.kisiler.map(k=>`<button class="urow" data-act="kisi" data-id="${k.id}">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)}</small></span>${k.id===ben().id?ic('check'):''}</button>`).join('')}${IP?`<button class="urow ip-cik" data-act="ipcik">${ic('logout')}<span class="nm">Oturumu kapat<small>Rol seçimine dön</small></span></button>`:''}</div>`;
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
@@ -2275,13 +2274,13 @@ function ciz(){
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
   $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','anim','isletim','dosya','kapilar','yol','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
   if(IP){ ipUst(); $('#ipust').innerHTML=ipSerit()+ipSekme(); }
-  $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?simSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#main').toggleAttribute('data-nono',sy==='uyarlama'); // ülke uyarlaması kataloğun iç kimlikleriyle çalışır
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
   cevir($('#app'));
   const b=$('#as-b'); if(b) b.scrollTop=b.scrollHeight;
-  init3d(); anSonCiz(); dsSonCiz();
+  init3d(); anSonCiz(); dsSonCiz(); simSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
 // Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,
@@ -2290,7 +2289,7 @@ let hYaz='',hEski='';
 // Geçmiş: her sayfa ve adım açılışı tarayıcı geçmişine yazılır. Tarayıcının Geri tuşu ve üst çubuktaki "Geri" düğmesi
 // bir önceki yere (sayfa, açık adım, saatte açık kart) döner; önceden Geri tuşu platformdan çıkarıyordu.
 // Adımdan adıma (kartta İleri/Geri) geçiş yeni kayıt açmaz, yerinde güncellenir.
-const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Canlı akış',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı'};
+const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı'};
 /*KURUCU*/
 let gYol=[], gSon=null, gDon=false;
 const yerH=()=>ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:ui.sayfa;
