@@ -30,7 +30,7 @@ Object.assign(DIL,{
  'Kişiler':['Xodimlar','Сотрудники','People'],'Adımlar':['Qadamlar','Шаги','Steps'],'örnek, kurgusal':['namuna, shartli','пример, условный','sample, fictional']
 });
 
-const DIRAD=()=>SABLON.pid==='TR'?'Kurucu şirket':'Direksiya';
+const DIRAD=()=>SABLON.pid==='TR'?'Kurucu şirket':((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'Direksiya');
 const HEYAD=()=>SABLON.pid==='TR'?'Şirket YK':'Kurucu heyet';
 /* Heyet: hokimlik ve MIIT temsilcileri (A1). Başkan/sekreter görevleri örnek tasarımdır. */
 function heyetListe(){

@@ -48,7 +48,7 @@ const ORNEK = {
     ['412/4','A. Tursunov',6.1,'vaat'],['413/1','Nurmatov kardeşler',10.3,'vaat'],['413/2','S. Aliyev',7.5,'vaat'],
     ['413/3','M. Hasanova',5.9,'vaat'],['413/4','B. Ergashev',8.8,'vaat'],['414/1','Z. Qodirov',6.6,'vaat'],
     ['414/2','İsmoilov ailesi',7.2,'pazarlik'],['414/3','O. Sobirov',9.4,'pazarlik'],['414/4','L. Azimova',4.8,'pazarlik'],
-    ['415/1','Devlet (hokimlik)',8.0,'hazine']
+    ['415/1',(typeof SABLON==='undefined'||SABLON.pid==='UZD')?'Devlet (hokimlik)':'Devlet',8.0,'hazine']
   ].map(p => ({ no:p[0], malik:p[1], alan:p[2], d:p[3] })),
   // [tarih, işlem, kimlik, belge sırası]
   senaryo: [
@@ -72,19 +72,20 @@ const ORNEK = {
 // Tutarlar önce TL ölçeğinde yazılmıştı; USD ölçeğine çevrilir (proje maliyeti ≈150 mn USD).
 ORNEK.butce.forEach(b=>{b[2]=+(b[2]/15).toFixed(3);}); ORNEK.hareketler.forEach(h=>{h.tutar=+(h.tutar/15).toFixed(3);});
 // Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; bölge türü: sanayi bölgesi. Kurgusal.
-if(SABLON.pid==='UZD'){
-  ORNEK.kurucu='Sanayi bölgesi direksiyası';
+if(SABLON.pid!=='TR'){
+  const UZB=SABLON.pid==='UZD', UK=UZB?'UZ':SABLON.pid;
+  ORNEK.kurucu=UZB?'Sanayi bölgesi direksiyası':'Sanayi bölgesi '+((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'yönetimi').toLocaleLowerCase('tr');
   ORNEK.varyant=Object.assign({},ORNEK.varyant,{sez:false,szona:true});
   const K=id=>ORNEK.kisiler.find(k=>k.id===id);
-  Object.assign(K('yk'),{rol:'Kurucu heyet',birimler:['Kurucu heyet'],gorev:'Kurucu heyet üyesi (hokimlik temsilcisi)'});
-  Object.assign(K('ka'),{gorev:'Direksiya direktörü'});
-  Object.assign(K('so'),{gorev:'MIIT temsilcisi'});
+  Object.assign(K('yk'),{rol:'Kurucu heyet',birimler:['Kurucu heyet'],gorev:UZB?'Kurucu heyet üyesi (hokimlik temsilcisi)':'Kurucu heyet üyesi (yerel yönetim temsilcisi)'});
+  Object.assign(K('ka'),{gorev:UZB?'Direksiya direktörü':((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'Bölge yönetimi')+' başkanı'});
+  Object.assign(K('so'),{gorev:UZB?'MIIT temsilcisi':'Bakanlık temsilcisi'});
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
-    { id:'h1', ad:'İşletme hesabı', tur:'Direksiya bütçesi', iban:'UZ•• •••• •••• 4821' },
-    { id:'h2', ad:'Altyapı bütçesi hesabı', tur:'Bütçe tahsisi', iban:'UZ•• •••• •••• 7305' },
+    { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },
+    { id:'h2', ad:'Altyapı bütçesi hesabı', tur:'Bütçe tahsisi', iban:UK+'•• •••• •••• 7305' },
     { id:'h3', ad:'Bölge altyapı fonu', tur:'Arazi geliri, açık artırmadan sonra açılacak (G7)', iban:'henüz yok', pasif:true }];
-  const BA={A:'Kurucu yapı ve direksiya',B:'Arazi ve kadastro',E:'Bütçe ve fon giderleri'}; ORNEK.butce.forEach(b=>{ if(BA[b[0]]) b[1]=BA[b[0]]; });
+  const BA={A:UZB?'Kurucu yapı ve direksiya':'Kurucu yapı ve bölge yönetimi',B:'Arazi ve kadastro',E:'Bütçe ve fon giderleri'}; ORNEK.butce.forEach(b=>{ if(BA[b[0]]) b[1]=BA[b[0]]; });
   const HA={'Ortak sermaye, 1. taksit':['Bütçe tahsisi, 1. dilim','E'],'Ortak sermaye, 2. taksit':['Bütçe tahsisi, 2. dilim','E'],'Sicil tescil ve noter masrafı':['Heyet çalışma giderleri','A','A1'],'İmza sirküleri ve vekalet':['Bölge türü seçimi notu, danışman','A','A12'],'Tapu kayıtları ve harçlar':['Kadastro kayıtları ve harçlar','B','B2']};
   ORNEK.hareketler.forEach(h=>{ const y=HA[h.ad]; if(y){ h.ad=y[0]; h.kalem=y[1]; h.adim=y[2]; } });
   ORNEK.senaryo=[

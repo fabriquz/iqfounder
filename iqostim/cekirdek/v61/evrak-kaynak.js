@@ -254,9 +254,10 @@ const KV={
 // Gerçek form örnekleri devlet akışında başvuru ve kayıt adımına bağlanır
 const EXV={'G19:0':'G1:1','G8:2':'G1:2'};
 const pidOf=()=>typeof SABLON!=='undefined'?SABLON.pid:'';
-const gerek=(id,i)=>{const p=pidOf(); const x=(p==='UZD'&&DV[id])||((p==='UZ'||p==='UZD')&&UZD[id])||D[id]; return x&&x[i]||null;};
+const yeniUlke=()=>{const p=pidOf(); return !!(typeof MOTOR!=='undefined'&&MOTOR.PROFILLER[p]&&MOTOR.PROFILLER[p].ulke);};
+const gerek=(id,i)=>{const p=pidOf(); if(yeniUlke()) return null; const x=(p==='UZD'&&DV[id])||((p==='UZ'||p==='UZD')&&UZD[id])||D[id]; return x&&x[i]||null;};
 return {D,K,TEY,EX,get:gerek,
-  ex:k=>pidOf()==='UZD'?(EXV[k]?EX[EXV[k]]:(/^G1:/.test(k)?null:EX[k]||null)):EX[k]||null,
-  kapi:id=>(pidOf()==='UZD'&&KV[id])||K[id]||null,
+  ex:k=>yeniUlke()?null:pidOf()==='UZD'?(EXV[k]?EX[EXV[k]]:(/^G1:/.test(k)?null:EX[k]||null)):EX[k]||null,
+  kapi:id=>yeniUlke()?null:(pidOf()==='UZD'&&KV[id])||K[id]||null,
   etiket:e=>!e?'':e.k==='M'?'Mevzuat':'Önerilen tasarım'};
 })();

@@ -36,7 +36,7 @@ const NO_ONCE={}, NO_SONRA={};
   SABLON.kapilar.forEach(k=>NO_ONCE[k.id].forEach(p=>NO_SONRA[p].push(k.id)));
 })();
 // Ekrandaki metinde iç kimliği numarayla değiştirir. Yalnız bu kurulumda açık adım ve kapılar çevrilir (ör. "A4 kâğıt" dokunulmaz).
-const NO_RE=/(^|[^0-9A-Za-zÀ-ɏ])(Ö\d{1,2}|[A-G]\d{1,2})(?![0-9A-Za-zÀ-ɏ])/g;
+const NO_RE=/(^|[^0-9A-Za-zÀ-ɏ])(Ö\d{1,2}|[A-G]\d{1,2}|[A-H][A-Z]{2}\d{1,2})(?![0-9A-Za-zÀ-ɏ])/g;
 // Türkçe ekranda "kapı" sözcüğü "onay noktası" olur (kaynak metin ve çeviri anahtarları değişmez).
 const KAPI_SOZ={'':'onay noktası',lar:'onay noktaları','ları':'onay noktaları','ların':'onay noktalarının',dan:'onay noktasından','sı':'onay noktası','sına':'onay noktasına','sını':'onay noktasını','yı':'onay noktasını',ya:'onay noktasına','nın':'onay noktasının',da:'onay noktasında',ysa:'onay noktasıysa'};
 const KAPI_RE=/(^|[^A-Za-zçğıöşüÇĞİÖŞÜ])([Kk])apı(ların|ları|lar|dan|sına|sını|sı|yı|ya|nın|da|ysa)?(?![A-Za-zçğıöşü])/g;
