@@ -85,10 +85,14 @@ function ipSide(){
   return ust+`<div class="ip-nv">`
     +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
+    +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
+    +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
+    +grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')]])
+    +grup('ikg','idcard','İnsan kaynakları','',[['ik','idcard','Kadro ve açık pozisyonlar'],['araclar','truck','Araçlar ve demirbaş']])
+    +'<hr>'
     +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
-    +grup('fn','wallet','Finans ve İK','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['ik','idcard','İnsan kaynakları'],['araclar','truck','Araçlar']])
-    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['kullanicilar','users','Kullanıcılar ve roller'],['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
+    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
     +`</div><div class="ip-alt">${nav('sim','flask','Simülasyon alanı')}<div class="ip-sr">Sürüm V101</div></div>`;
 }
 
