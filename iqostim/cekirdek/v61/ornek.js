@@ -70,7 +70,7 @@ const ORNEK = {
 };
 // Tutarlar önce TL ölçeğinde yazılmıştı; USD ölçeğine çevrilir (proje maliyeti ≈150 mn USD).
 ORNEK.butce.forEach(b=>{b[2]=+(b[2]/15).toFixed(3);}); ORNEK.hareketler.forEach(h=>{h.tutar=+(h.tutar/15).toFixed(3);});
-// Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; kol: sanayi bölgesi. Kurgusal.
+// Devlet akışı (UZD, 2026-12-23): örnek kurulum devlet kurulumudur. Kurucu heyet (hokimlik ve MIIT temsilcileri) ve direksiya; bölge türü: sanayi bölgesi. Kurgusal.
 if(SABLON.pid==='UZD'){
   ORNEK.kurucu='Sanayi bölgesi direksiyası';
   ORNEK.varyant=Object.assign({},ORNEK.varyant,{sez:false,szona:true});

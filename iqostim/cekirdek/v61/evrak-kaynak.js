@@ -193,7 +193,7 @@ C7:[m('O‘RQ-1036 m.6, m.8, m.11','Yer seçimi materyalleri devlet ekologik eks
 const DV={
 A1:[o('Taraflar (hokimlik ve MIIT temsilcileri); amaç ve bölge türü; teklifi verecek kamu önericisi; imzalar','O‘RQ-604 m.20 (teklifi kamu önericisi verir) adımına bağlı'),
     o('Heyet üyeleri; her üyenin görevi ve sorumlu olduğu adımlar; karar usulü')],
-A12:[o('Seçilen kol (SEZ veya sanayi bölgesi); kuran makam; yetkili organ; arazi tahsis usulü; gerekçe','PF-41 m.2, m.4, m.6, m.7')],
+A12:[o('Seçilen bölge türü (SEZ veya sanayi bölgesi); kuran makam; yetkili organ; arazi tahsis usulü; gerekçe','PF-41 m.2, m.4, m.6, m.7')],
 B1:[D.B1[0],D.B1[2],D.B1[3]],
 E1:[m('O‘RQ-604 m.21','Gelişim programı taslağı: somut tedbirler, sorumlu kişi ve kuruluşlar, finansman kaynakları'),D.E1[0]],
 C1:[m('O‘RQ-604 m.21; PF-41 m.4(b)','SEZ: Cumhurbaşkanı kararı taslağı (ad, süre, amaç, tür, özel rejim, uzmanlaşma, alan ve sınır, tedbirler). Sanayi bölgesi: halk temsilcileri meclisi kararı taslağı (master plana göre)'),
@@ -242,7 +242,7 @@ G18:[o('Seçilen model; gerekçe; karar makamı','PF-41 m.8'),
     m('PF-41 m.8(b)','Devir ve arazi tahsisi hokimlik, bakanlık veya kurum teklifiyle, Hükümet Komisyonu uzlaşısıyla, anlaşmayla yapılır')]
 };
 const KV={
-'Ö1':o('Heyet kararı; seçilen kol; tarih'),
+'Ö1':o('Heyet kararı; seçilen bölge türü; tarih'),
 'Ö3':m('O‘RQ-604 m.20; PF-41 m.4(b)','Önerici yazısı ve teslim kaydı: SEZ’de Vazirlar Mahkamasi’na, sanayi bölgesinde halk temsilcileri meclisine'),
 'Ö4':m('O‘RQ-604 m.20; PF-41 m.4(b)','Kuruluş kararı: SEZ’de Cumhurbaşkanı kararı, sanayi bölgesinde meclis kararı'),
 'Ö5':m('O‘RQ-604 m.4, m.24; VMQ-134 m.9','Ustav onayı ve direktör atama kararı'),
