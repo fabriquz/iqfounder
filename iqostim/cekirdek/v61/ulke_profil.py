@@ -2,7 +2,7 @@
 # Profil verisi ülkenin resmî mevzuatından toplanır; bulunamayan madde "teyit bekliyor" kalır (uydurma yok).
 import json, pathlib, sys
 KAY = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/iqostim/kaynaklar/ulkeler/')
-ULKELER = ['kazakistan', 'kirgizistan', 'azerbaycan', 'mogolistan', 'endonezya', 'turkiye', 'acara', 'arnavutluk', 'tunus', 'misir']
+ULKELER = ['kazakistan', 'kirgizistan', 'azerbaycan', 'mogolistan', 'endonezya', 'turkiye', 'acara', 'arnavutluk', 'tunus', 'misir', 'irak', 'suudi-arabistan', 'katar', 'ruanda', 'nijerya', 'gana', 'fildisi-sahili']
 # Türkiye kamu OSB profili TRD (eski özel OSB profili TR kodda referans olarak kalır)
 PID_SABIT = {'TRD': 'TRD'}
 # Ajan raporunda yazılı ama profil.json'a koşul olarak girmemiş yol ayrımları

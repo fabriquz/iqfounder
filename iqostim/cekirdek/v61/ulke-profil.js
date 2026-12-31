@@ -8,7 +8,7 @@ const ULKE_PROFIL_PID=[];
  // Koşul: yalnız SEZ yolunda olan adım 'sez', yalnız sanayi bölgesi/park yolunda olan 'szona', ikisinde de olan koşulsuz
  const KOS=s=>{ const t=String(s||'').split(/[,\s]+/).filter(Boolean); if(!t.length) return ''; const sez=t.includes('sez'), dg=t.some(x=>x!=='sez'); return sez&&!dg?'sez':(!sez&&dg?'szona':''); };
  // Bölge yönetiminin adı (ülke verisindeki karşılığı: KZ/KG управляющая компания, AZ idarəedici təşkilat, MN паркийн захиргаа, ID pengelola kawasan)
- const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi',TRD:'OSB yönetimi',GE:'Bölge yöneticisi',AL:'Geliştirici',TN:'Bölge yönetimi',EG:'Bölge yönetimi'};
+ const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi',TRD:'OSB yönetimi',GE:'Bölge yöneticisi',AL:'Geliştirici',TN:'Bölge yönetimi',EG:'Bölge yönetimi',IQ:'Bölge yönetimi',SA:'Bölge yönetimi',QA:'Bölge yönetimi',RW:'Geliştirici',NG:'Bölge yönetim şirketi',GH:'Geliştirici',CI:'Bölge yönetimi'};
  const HEYAD={TRD:'Müteşebbis heyet'};
  const ALAN=['ad','birim','muhatap','dayanak','sure','ucret','not'];
  Object.entries(ULKE_PROFIL_VERI).forEach(([pid,v])=>{

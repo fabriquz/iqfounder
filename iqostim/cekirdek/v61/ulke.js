@@ -15,20 +15,20 @@ const ULKE_LISTE=[
  {kod:'uz',ad:'Özbekistan',pid:'UZD',renk:['#0099b5','#ffffff','#1eb53a'],mevzuat:'lex.uz',tema:null}, // platformun kendi lacivert-turuncu görünümü
  {kod:'tr',ad:'Türkiye',pid:'TRD',renk:['#e30a17'],mevzuat:'mevzuat.gov.tr',tema:{ton:356,doy:.9,vurgu:'#ff7a80'}},
  {kod:'kg',ad:'Kırgızistan',pid:'KG',renk:['#e8112d','#ffef00','#e8112d'],mevzuat:'cbd.minjust.gov.kg',tema:{ton:352,doy:.85,vurgu:'#ffd84d'}},
- {kod:'ci',ad:'Fildişi Sahili',pid:'CI',renk:['#f77f00','#ffffff','#009e60'],tema:{ton:150,doy:.8,vurgu:'#ffa040'}},
+ {kod:'ci',ad:'Fildişi Sahili',pid:'CI',renk:['#f77f00','#ffffff','#009e60'],mevzuat:'faolex.fao.org',tema:{ton:150,doy:.8,vurgu:'#ffa040'}},
  {kod:'az',ad:'Azerbaycan',pid:'AZ',renk:['#00b5e2','#ef3340','#509e2f'],mevzuat:'e-qanun.az',tema:{ton:193,doy:.95,vurgu:'#ff6f7a'}},
- {kod:'gh',ad:'Gana',pid:'GH',renk:['#ce1126','#fcd116','#006b3f'],tema:{ton:148,doy:.8,vurgu:'#fcd116'}},
- {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],tema:{ton:358,doy:.5,vurgu:'#ff6b6b'}},
+ {kod:'gh',ad:'Gana',pid:'GH',renk:['#ce1126','#fcd116','#006b3f'],mevzuat:'faolex.fao.org',tema:{ton:148,doy:.8,vurgu:'#fcd116'}},
+ {kod:'iq',ad:'Irak',pid:'IQ',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:{ton:358,doy:.5,vurgu:'#ff6b6b'}},
  {kod:'eg',ad:'Mısır',pid:'EG',renk:['#ce1126','#ffffff','#000000'],mevzuat:'faolex.fao.org',tema:{ton:28,doy:.45,vurgu:'#e0b84a'}},
- {kod:'rw',ad:'Ruanda',pid:'RW',renk:['#20603d','#fad201','#00a1de'],tema:{ton:200,doy:.9,vurgu:'#fad201'}},
+ {kod:'rw',ad:'Ruanda',pid:'RW',renk:['#20603d','#fad201','#00a1de'],mevzuat:'rdb.rw',tema:{ton:200,doy:.9,vurgu:'#fad201'}},
  {kod:'mn',ad:'Moğolistan',pid:'MN',renk:['#c4272f','#015197','#c4272f'],mevzuat:'legalinfo.mn',tema:{ton:350,doy:.8,vurgu:'#f9cf02'}},
  {kod:'id',ad:'Endonezya',pid:'ID',renk:['#ff0000','#ffffff'],mevzuat:'peraturan.go.id',tema:{ton:0,doy:.85,vurgu:'#ff8a8a'}},
- {kod:'sa',ad:'Suudi Arabistan',pid:'SA',renk:['#006c35'],tema:{ton:150,doy:.9,vurgu:'#7fe0a6'}},
- {kod:'ng',ad:'Nijerya',pid:'NG',renk:['#008751','#ffffff','#008751'],tema:{ton:145,doy:.85,vurgu:'#a6ecc0'}},
+ {kod:'sa',ad:'Suudi Arabistan',pid:'SA',renk:['#006c35'],mevzuat:'faolex.fao.org',tema:{ton:150,doy:.9,vurgu:'#7fe0a6'}},
+ {kod:'ng',ad:'Nijerya',pid:'NG',renk:['#008751','#ffffff','#008751'],mevzuat:'nepza.gov.ng',tema:{ton:145,doy:.85,vurgu:'#a6ecc0'}},
  {kod:'ge',ad:'Acara (Gürcistan)',pid:'GE',renk:['#ffffff','#ff0000','#ffffff'],mevzuat:'matsne.gov.ge',tema:{ton:356,doy:.6,vurgu:'#ff5a64'}},
  {kod:'kz',ad:'Kazakistan',pid:'KZ',renk:['#00afca','#fec50c','#00afca'],mevzuat:'adilet.zan.kz',tema:{ton:190,doy:.95,vurgu:'#fec50c'}},
  {kod:'tn',ad:'Tunus',pid:'TN',renk:['#e70013','#ffffff','#e70013'],mevzuat:'iort.gov.tn',tema:{ton:357,doy:.9,vurgu:'#ff8080'}},
- {kod:'qa',ad:'Katar',pid:'QA',renk:['#ffffff','#8a1538','#8a1538'],tema:{ton:340,doy:.7,vurgu:'#e8a0b8'}},
+ {kod:'qa',ad:'Katar',pid:'QA',renk:['#ffffff','#8a1538','#8a1538'],mevzuat:'faolex.fao.org',tema:{ton:340,doy:.7,vurgu:'#e8a0b8'}},
  {kod:'al',ad:'Arnavutluk',pid:'AL',renk:['#e41e20','#000000','#e41e20'],mevzuat:'qbz.gov.al',tema:{ton:0,doy:.75,vurgu:'#ff6060'}},
  {kod:'so',ad:'Somali',pid:'SO',renk:['#4189dd','#ffffff','#4189dd'],tema:{ton:207,doy:1.1,vurgu:'#ffffff'}},
  {kod:'ly',ad:'Libya',pid:'LY',renk:['#e70013','#000000','#239e46'],tema:{ton:140,doy:.6,vurgu:'#ff6464'}},
@@ -83,7 +83,8 @@ function ulkeSheet(){
   // fabriq 2026-12-31: sade ve kompakt; düğmenin altında küçük açılır liste, her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
   const su=ulkeSimdi(), b=[...document.querySelectorAll('[data-act="ulkesec"]')].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
   const yer=r?`top:${Math.round(r.bottom+6)}px;right:${Math.max(8,Math.round(innerWidth-r.right))}px`:'top:64px;right:16px';
-  const hz=ULKE_HAZIR.map(x=>{ const on=x.pid===su.pid;
+  const ilk=['uz','tr'], L=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
+  const hz=L.map(x=>{ const on=x.pid===su.pid;
     return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod)}<span class="nm">${esc(x.ad)}</span>${on?ic('check'):''}</button>`; }).join('');
   return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke değiştir" style="${yer}">${hz}</div>`;
 }
