@@ -79,11 +79,11 @@ function ipSide(){
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b></span></div>`;
+    <div class="ip-wm" aria-hidden="true">Kurucu yönetimi</div>`; /* yazı menünün arkasında, yukarıdan aşağı */
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
+    +nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
     +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
     +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
@@ -100,12 +100,15 @@ function ipSide(){
 function ipUst(){
   const u=ben(), c=$('#crumb'), y=gYol[gYol.length-1], sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null;
   const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
-  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+`<strong>${esc(ad)}</strong>`;
+  /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
+  const sr=ipSerit();
+  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+(sr||`<strong>${esc(ad)}</strong>`);
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const n=isler(u).n, bl=$('#ip-bell');
-  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n}`; }
-  const w=$('#who'); if(w) w.innerHTML=`${avatar(u,34,true)}<span class="ip-wn"><b>${esc(u.ad)}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`;
+  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n} iş bekliyor`; }
+  const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
+  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
 
 /* Üst şerit: bölgeye dönük kurulum işleri, A–G */

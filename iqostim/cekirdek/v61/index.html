@@ -1406,6 +1406,26 @@ html.ip .top #btn-asistan,.ip-as{display:none}
 html.ip .ip-as{display:grid!important;place-items:center;position:fixed;right:22px;bottom:22px;z-index:30;width:48px;height:48px;min-height:0!important;padding:0!important;border-radius:50%!important;background:var(--ipa)!important;border:0!important;color:#1d1109!important;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 html.ip .ip-as .tx{display:none}html.ip .ip-as svg.i{width:var(--ic-3);height:var(--ic-3)}
 html.ip-gir .ip-as{display:none!important}
+/* Tek satır üst çubuk (2026-12-31): Kurulum yönetimi A–G profil hizasında; Kurucu yönetimi menünün arkasında dikey */
+html.ip .top-in{height:52px;padding:0 var(--s-5);gap:var(--s-1)}
+html.ip .crumb{gap:var(--s-2)}
+html.ip .crumb .ip-ak{flex:1;min-width:0;padding:0;gap:var(--s-2);background:none;border:0;border-radius:0}
+html.ip .crumb .ip-akt{padding-right:var(--s-2)}
+html.ip .crumb .ip-aki{width:24px;height:24px}
+html.ip .crumb .ip-akt b{font-size:var(--fs-2);color:var(--ipa);white-space:nowrap}
+html.ip .crumb .ip-aks{justify-content:flex-start;gap:2px}
+html.ip .crumb .ip-ok,html.ip .crumb .ip-akb .ip-cv{display:none}
+html.ip .crumb .ip-akb{min-height:32px;padding:0 var(--s-2);gap:var(--s-1);font-size:var(--fs-2)}
+html.ip .crumb .ip-akn{width:22px;height:22px}
+html.ip .top #ip-bell,html.ip .top #btn-dil{min-height:34px;min-width:34px;padding:0 var(--s-1)}
+html.ip .top #btn-dil{font-size:var(--fs-1)}
+html.ip .who{min-height:34px;gap:var(--s-2);padding:2px var(--s-2) 2px 2px}
+html.ip .ip-wn b{font-size:var(--fs-2)}
+html.ip .who>svg.i{width:var(--ic-1);height:var(--ic-1)}
+html.ip .ip-wm{position:absolute;right:6px;top:120px;bottom:96px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:'Archivo',var(--display);font-weight:800;font-size:44px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:rgba(var(--ipa2),.075);pointer-events:none;user-select:none;z-index:0}
+html.ip .side>*:not(.ip-wm){position:relative;z-index:1}
+html.ip .side .ip-nv{margin-top:var(--s-3)}
+@media (max-width:1300px){html.ip .crumb .ip-akl{display:none}html.ip .crumb .ip-akb{padding:0 var(--s-1)}}
 /* Sol menü */
 html.ip .shell{display:block!important;max-width:none;margin:0 0 0 var(--ipw);padding:0 var(--s-6) 48px}
 html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!important;bottom:auto!important;height:100vh!important;max-height:none!important;margin:0!important;width:var(--ipw);z-index:25;flex-direction:column;gap:0;padding:var(--s-4) var(--s-4) var(--s-3);background:linear-gradient(#0a2746,#051529);border-right:1px solid rgba(var(--ipa2),.6);overflow:auto}
@@ -5571,11 +5591,11 @@ function ipSide(){
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b></span></div>`;
+    <div class="ip-wm" aria-hidden="true">Kurucu yönetimi</div>`; /* yazı menünün arkasında, yukarıdan aşağı */
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
+    +nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
     +grup('kh','users','Kurucu heyet','',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
     +grup('dr','building','Direksiya','',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
@@ -5592,12 +5612,15 @@ function ipSide(){
 function ipUst(){
   const u=ben(), c=$('#crumb'), y=gYol[gYol.length-1], sy=ui.sayfa, hid=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null;
   const ad=hid?`${hid} · ${(akHatlar().find(h=>h.id===hid)||{}).kisa||''}`:(SAYAD[sy]||sy);
-  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+`<strong>${esc(ad)}</strong>`;
+  /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
+  const sr=ipSerit();
+  if(c) c.innerHTML=(y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'')+(sr||`<strong>${esc(ad)}</strong>`);
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const n=isler(u).n, bl=$('#ip-bell');
-  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n}`; }
-  const w=$('#who'); if(w) w.innerHTML=`${avatar(u,34,true)}<span class="ip-wn"><b>${esc(u.ad)}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`;
+  if(bl){ bl.innerHTML=ic('bell')+(n?`<span class="ip-bn">${n>99?'99+':n}</span>`:''); bl.title=`Bildirimler · ${n} iş bekliyor`; }
+  const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
+  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
 
 /* Üst şerit: bölgeye dönük kurulum işleri, A–G */
@@ -5748,7 +5771,7 @@ function ciz(){
   $('#side').innerHTML=menuHtml();
   const bn=(act,id,ik,t,on)=>`<button class="${on?'on':''}" data-act="${act}" data-id="${id}">${ic(ik)}${t}</button>`;
   $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','anim','isletim','dosya','kapilar','yol','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
-  if(IP){ ipUst(); $('#ipust').innerHTML=ipSerit()+ipSekme(); }
+  if(IP){ ipUst(); $('#ipust').innerHTML=ipSekme(); } /* A–G şeridi üst çubukta (ipUst) */
   $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?anSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
   $('#main').toggleAttribute('data-nono',sy==='uyarlama'); // ülke uyarlaması kataloğun iç kimlikleriyle çalışır
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
