@@ -1859,7 +1859,7 @@ function kagit(c,s){
   if(tur==='yazi') g=`<div class="hd">${esc(gelen?mu:ORNEK.kurucu)}<small>${gelen?'':esc(c.birim)+' birimi'}</small></div><div class="hr"></div>
     <div class="f"><span>Sayı: ………</span><span>${tr}</span></div><div class="t"><b>Konu:</b> ${esc(c.ad)}</div>
     <div class="t" style="text-align:center;font-weight:600;margin-top:6px">${esc(gelen?ORNEK.kurucu:mu.toLocaleUpperCase('tr')+' MAKAMINA')}</div>
-    <div class="t">${esc(K.ad)} (${K.alan} ha, ${K.tur.toLowerCase()}) kuruluş işlemleri kapsamında ${gelen?'ilgi başvurunuz incelenmiştir.':'aşağıdaki talebimizi bilgilerinize sunarız.'}</div>${LN(5)}${LN(3)}
+    <div class="t">${esc(K.ad)} kuruluş işlemleri kapsamında ${gelen?'ilgi başvurunuz incelenmiştir.':'aşağıdaki talebimizi bilgilerinize sunarız.'}</div>${LN(5)}${LN(3)}
     ${gelen?sig('M','Yetkili imza'):sig(kisi.ad+' · '+kisi.rol,SABLON.pid==='UZD'?'Kurum mührü':'Şirket kaşesi')}`;
   else if(tur==='sozlesme') g=`<div class="hd">${esc(c.ad)}</div><div class="hr"></div><div class="f"><span>${c.ek?esc(c.ek):esc(K.ad)}</span><span>${tr}</span></div>
     <div class="t"><b>Taraflar:</b> ${esc(ORNEK.kurucu)} ile ${esc(c.ek?c.ek.split(' · ')[1]:mu)}</div>
@@ -1879,7 +1879,7 @@ function kagit(c,s){
   else if(tur==='tablo') g=`<div class="hd">${esc(c.ad)}<small>${esc(K.ad)}</small></div><div class="hr"></div><div class="f"><span>Hazırlayan: ${esc(c.birim)}</span><span>${tr}</span></div>
     <table><tr><th>Kalem</th><th>Açıklama</th><th>Tutar</th></tr>${[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td><div class="ln ${i%2?'':'s'}"></div></td><td><div class="ln s"></div></td></tr>`).join('')}<tr><th colspan="2">Toplam</th><th><div class="ln"></div></th></tr></table>
     ${sig(kisi.ad+' · '+kisi.rol)}`;
-  else if(tur==='rapor') g=`<div class="f"><span>${esc(ORNEK.kurucu)}</span><span>${tr}</span></div><div class="big">${esc(c.ad)}</div><div class="t" style="color:#46627a">${esc(K.ad)} · ${K.alan} ha</div>
+  else if(tur==='rapor') g=`<div class="f"><span>${esc(ORNEK.kurucu)}</span><span>${tr}</span></div><div class="big">${esc(c.ad)}</div><div class="t" style="color:#46627a">${esc(K.ad)}</div>
     <div class="hr" style="background:#b84a08;width:40px;height:3px"></div><div class="t" style="margin-top:14px"><b>İçindekiler</b></div>${[1,2,3,4].map(i=>`<div class="f"><div class="ln" style="width:${70-i*8}%"></div><span>${i*3}</span></div>`).join('')}
     ${sig('Hazırlayan: '+esc(c.birim))}`;
   else g=`<svg viewBox="0 0 244 300" style="width:100%;flex:1"><rect x="1" y="1" width="242" height="298" fill="none" stroke="#0c2a44"/>
@@ -2046,7 +2046,7 @@ function evrakSayfa(){
 }
 const ZON=[['sanayi','Sanayi parselleri',66,'#f3b27a'],['yol','Yollar ve otopark',14,'#96a1aa'],['yesil','Yeşil ve ortak alan',10,'#7cc296'],['hizmet','Hizmet alanı',6,'#7fa8e0'],['teknik','Teknik altyapı',4,'#b59ad6']];
 function konseptSayfa(){
-  return `<div class="page-h"><span class="ico">${ic('cube')}</span><div><h1>Konsept proje</h1><p>D6 · ${ORNEK.kurulum.alan} ha kaba yerleşim · kurgusal taslak</p></div></div>
+  return `<div class="page-h"><span class="ico">${ic('cube')}</span><div><h1>Konsept proje</h1><p>D6 · kaba yerleşim · kurgusal taslak</p></div></div>
     <div class="k3" id="k3"><div class="ctl"><button class="btn sm" data-act="k3" data-id="3b">${ic('cube')}3B</button><button class="btn sm" data-act="k3" data-id="ust">${ic('map')}Üstten</button><button class="btn sm" data-act="k3" data-id="don" aria-label="Döndür">${ic('rotate')}</button></div><span class="hint">Sürükle: döndür · iki parmak: yakınlaştır</span></div>
     <div class="zon">${ZON.map(z=>`<button class="chip ${ui.zon===z[0]?'on':''}" data-act="zon" data-id="${z[0]}"><i style="background:${z[3]}"></i>${z[1]} · <span class="num">&nbsp;${z[2]} ha</span></button>`).join('')}</div>
     <div class="tbl"><div class="urow"><span class="ava">${ic('layout')}</span><span class="nm">40 sanayi parseli<small>ortalama 1,65 ha · 66 ha</small></span></div>

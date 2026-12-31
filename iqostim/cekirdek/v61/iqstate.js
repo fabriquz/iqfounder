@@ -45,7 +45,7 @@ function iqstateSayfa(){
   const serit=`<div class="iqs-st"><span class="pill ${bag[0]}">${bag[1]}</span>${adr?`<span class="pill ${adr[0]}">${adr[1]}</span>`:''}${d&&k?`<span class="pill plan num">${c.gonderildi} gönderildi · ${c.bekliyor} bekliyor · ${c.hata} hata</span>`:''}</div>`;
   const hata=IQS.hata&&!['sunucu','db'].includes(IQS.hata)?`<div class="timer late">${ic('alert')}<span>${esc(IQS.hata)}</span></div>`:'';
   const form=`<div class="frm"><label>Vilayet<select data-f="iq_region"><option value="">Seçin</option>${iqsOpt(IQS_VIL,v('iq_region',k?k.region:''))}</select></label>
-    <label>Alan (ha)<input data-f="iq_alan" inputmode="decimal" value="${esc(v('iq_alan',k?(k.areaHa==null?'':k.areaHa):ORNEK.kurulum.alan))}"></label>
+    <label>Alan (ha)<input data-f="iq_alan" inputmode="decimal" value="${esc(v('iq_alan',k?(k.areaHa==null?'':k.areaHa):(ORNEK.kurulum.alan??'')))}"></label>
     <label>Bölge kodu<input data-f="iq_zone" value="${esc(v('iq_zone',k&&k.zone||''))}" placeholder="Kod gelince yazılır"></label></div>
     <div class="acts" style="margin-top:8px"><button class="btn pri" data-act="iqs-kaydet" ${d?'':'disabled'}>${ic('check')}${k?'Kaydet':'Kurulumu kaydet'}</button></div>`;
   const ol=d&&k?d.olaylar:[];
@@ -62,7 +62,7 @@ function iqsTik(act){
   if(act==='iqs-kaydet'){ const F=ui.frm, k=IQS.d&&IQS.d.kurulum;
     const region=F.iq_region!==undefined?F.iq_region:k?k.region:'';
     if(!region) return toast('Vilayet seçilmeli.');
-    const alan=String(F.iq_alan!==undefined?F.iq_alan:k?(k.areaHa==null?'':k.areaHa):ORNEK.kurulum.alan).replace(',','.').trim();
+    const alan=String(F.iq_alan!==undefined?F.iq_alan:k?(k.areaHa==null?'':k.areaHa):(ORNEK.kurulum.alan??'')).replace(',','.').trim();
     const zone=String(F.iq_zone!==undefined?F.iq_zone:k&&k.zone||'').trim();
     iqsIstek({is:'kurulum',region,tenancy:'state',areaHa:alan===''?null:Number(alan),zone:zone||null,acilis:ORNEK.kurulum.baslangic})
       .then(ok=>{ if(ok){ ['iq_region','iq_alan','iq_zone'].forEach(f=>delete ui.frm[f]); iqsEsitle(); toast('Kurulum kaydedildi.'); } });

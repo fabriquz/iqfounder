@@ -1,7 +1,8 @@
 /* IQFounder v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
 const ORNEK = {
-  kurucu: 'Turan Sanayi Parkları A.Ş.',
-  kurulum: { ad:'Taşkent Özbek-Türk Sanayi Bölgesi', tur:'Karma', alan:100, baslangic:'2026-06-15', hedefAy:45 },
+  kurucu: '[Kurucu adı]', // örnek ad yok (fabriq 2026-11-30): yer tutucu
+  kurulum: { ad:'[Bölge adı]', tur:'', alan:null, // örnek bölge yok: ad yer tutucu, alan/tür boş
+    baslangic:'2026-06-15', hedefAy:45 },
   // Kullanıcılar: yalnız kurucunun kendi birimleri. Dış kurumlar kullanıcı değil, muhataptır.
   kisiler: [
     { id:'ka', ad:'Kerem Aydın',      rol:'Kurucu yöneticisi', birimler:[], gorev:'Genel müdür', bas:'2026-06-15' },

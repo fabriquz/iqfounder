@@ -10,7 +10,7 @@ const DIL = {
 'İnsan kaynakları':['Kadrlar','Кадры','Human resources'],'Araçlar':['Transport','Транспорт','Vehicles'],'Yönetim':['Boshqaruv','Управление','Admin'],
 'Kullanıcılar ve roller':['Foydalanuvchilar va rollar','Пользователи и роли','Users and roles'],'Menü':['Menyu','Меню','Menu'],'Asistan':['Yordamchi','Ассистент','Assistant'],
 'Sonra':['Keyin','Позже','Later'],'Dil':['Til','Язык','Language'],'Kapat':['Yopish','Закрыть','Close'],'Kişi değiştir':['Foydalanuvchini almashtirish','Сменить пользователя','Switch user'],
-'Görüntüleyen kişi':['Ko‘rayotgan shaxs','Вы смотрите как','Viewing as'],'Taşkent Özbek-Türk Sanayi Bölgesi':['Toshkent O‘zbek-Turk sanoat zonasi','Ташкентская узбекско-турецкая промзона','Tashkent Uzbek-Turkish Industrial Zone'],
+'Görüntüleyen kişi':['Ko‘rayotgan shaxs','Вы смотрите как','Viewing as'],'[Bölge adı]':['[Zona nomi]','[Название зоны]','[Zone name]'],'[Kurucu adı]':['[Ta’sischi nomi]','[Название учредителя]','[Founder name]'],'kaba yerleşim':['dastlabki joylashuv','эскиз планировки','rough layout'],
 'Örnek kurulum':['Namuna loyiha','Пример проекта','Sample setup'],'Özel OSB':['Xususiy sanoat zonasi','Частная промзона','Private industrial zone'],'Karma':['Aralash','Смешанная','Mixed'],
 // Hatlar
 'Kurucu şirket ve tüzel kişilik':['Ta’sischi kompaniya va yuridik shaxs','Компания-учредитель и юрлицо','Founder company and legal entity'],'Şirket':['Kompaniya','Компания','Company'],
