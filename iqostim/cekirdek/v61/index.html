@@ -6426,6 +6426,11 @@ const BIRIS={Hukuk:'Tescil, sözleşme, hukuki görüşler',Mali:'Bütçe, fizib
 /* Her birimin kendi ikonu (ikon setinden); tanımsız birim genel şema ikonunu alır */
 const BIRIK={Hukuk:'gavel',Mali:'coin',Muhasebe:'book','İK':'idcard',Arazi:'pin',Planlama:'layout',Harita:'map','Fen işleri':'helmet','Satış':'tag',Devir:'key','İdari işler':'brief'};
 const birimIk=b=>BIRIK[b]&&IC[BIRIK[b]]?BIRIK[b]:'sitemap';
+/* Her birimin kendi rengi (fabriq 2026-12-31: "her birime ayrı renk olmalı"); renk tonları birbirinden uzak seçildi */
+const BIRENK={Hukuk:'#a78bfa',Mali:'#facc15',Muhasebe:'#a3e635','İK':'#f472b6',Arazi:'#d6a26b',Planlama:'#60a5fa',Harita:'#2dd4bf','Fen işleri':'#fb923c','Satış':'#4ade80',Devir:'#f87171','İdari işler':'#94a3b8'};
+const birimRenk=b=>BIRENK[b]||'var(--accent)';
+/* Kutu başlığındaki ilk ikonu birim renginde kutucuğa alır */
+const birimIkKutu=(h,b)=>h.replace(/(<button class="box-h"[^>]*>)(<svg class="i"[\s\S]*?<\/svg>)/,(m,a,svg)=>`${a}<span class="br-ik" style="--bc:${birimRenk(b)};flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r-s);background:color-mix(in srgb,var(--bc) 24%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 45%,transparent);color:var(--bc)">${svg.replace('<svg class="i"','<svg class="i" style="color:var(--bc);stroke-width:2.1;width:18px;height:18px"')}</span>`);
 function birimlerSayfa(){
   const B=birimListe();
   const veri=b=>{ const kisi=ORNEK.kisiler.filter(k=>k.birimler.includes(b)), ek=ORNEK.ekPersonel.filter(p=>p.birim===b), ad=SABLON.adimlar.filter(a=>a.birim===b);
@@ -6440,7 +6445,7 @@ function birimlerSayfa(){
           :`<div class="urow"><span class="ava">${ic('route')}</span><span class="nm">Kurulum adımı yok<small>${b==='Muhasebe'?'Para hareketlerini kaydeder':'Destek birimi'}</small></span>${b==='Muhasebe'?`<button class="link" data-act="sayfa" data-id="muhasebe">Muhasebe</button>`:''}</div>`)
         +(v.acik.length?`<div class="urow"><span class="ava">${ic('play')}</span><span class="nm">Açık işler<small>${v.acik.map(a=>esc(a.id+' · '+a.ad)).join(' · ')}</small></span></div>`:'');
       const n=v.kisi.length+v.ek.length;
-      return kutu('br-'+b,birimIk(b),`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`<span class="gvku" title="${n} kişi">${[...v.kisi,...v.ek].slice(0,4).map(k=>avatar(k,22)).join('')}</span>${v.ad.length?gvOran(v.biten+'/'+v.ad.length):''}${v.acik.length?`<span class="gvd g-run" title="${v.acik.length} açık iş" style="width:20px;height:20px;margin-left:4px">${ic('play')}</span>`:''}`,govde,false,'pad0'); }).join('')
+      return birimIkKutu(kutu('br-'+b,birimIk(b),`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`<span class="gvku" title="${n} kişi">${[...v.kisi,...v.ek].slice(0,4).map(k=>avatar(k,22)).join('')}</span>${v.ad.length?gvOran(v.biten+'/'+v.ad.length):''}${v.acik.length?`<span class="gvd g-run" title="${v.acik.length} açık iş" style="width:20px;height:20px;margin-left:4px">${ic('play')}</span>`:''}`,govde,false,'pad0'),b); }).join('')
     +`<div class="note">Birim sorumlusu ilk kayıtlı kişidir. Kişi ve rol değişikliği: Kullanıcılar ve roller.</div>`;
 }
 /* Muhasebe: her para hareketi bir fiş. Borç/alacak: bütçe kalemi ve banka hesabı. */
