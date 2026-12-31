@@ -1,6 +1,14 @@
 /* IQFounder v53 — çeviri sözlüğü. Anahtar Türkçe metin; değer [Özbekçe, Rusça, İngilizce].
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
 const DIL = {
+// 5N1K adım kartı
+'Ne':['Nima','Что','What'],'Kim':['Kim','Кто','Who'],'Nasıl':['Qanday','Как','How'],'Ne zaman':['Qachon','Когда','When'],'Neden':['Nega','Почему','Why'],'Nerede':['Qayerda','Где','Where'],
+'yapılacak iş':['bajariladigan ish','что сделать','the task'],'yapar, onaylar':['bajaradi, tasdiqlaydi','выполняет, утверждает','does, approves'],'kaydeder, onaylar':['qayd etadi, tasdiqlaydi','фиксирует, утверждает','records, approves'],'yol':['yo‘l','порядок','method'],'sıra':['navbat','очерёдность','order'],'onay noktası':['tasdiq nuqtasi','точка утверждения','approval point'],
+'bu adımın sonucu':['ushbu qadam natijasi','результат этого шага','result of this step'],'İlgili kurum':['Tegishli tashkilot','Профильный орган','Relevant body'],'Onay makamı':['Tasdiqlovchi organ','Утверждающий орган','Approving authority'],
+'Belgeler hazırlanır, yüklenir, onaya gönderilir.':['Hujjatlar tayyorlanadi, yuklanadi, tasdiqqa yuboriladi.','Документы готовятся, загружаются и отправляются на утверждение.','Documents are prepared, uploaded and sent for approval.'],'Onaya gönderilir.':['Tasdiqqa yuboriladi.','Отправляется на утверждение.','Sent for approval.'],
+'Kanıt belgesi kaydedilir, kurucu yöneticisi onaylar.':['Dalil hujjati qayd etiladi, ta’sischi rahbari tasdiqlaydi.','Подтверждающий документ фиксируется, утверждает руководитель учредителя.','The evidence document is recorded; the founder manager approves.'],
+'Önce hazır olmalı:':['Avval tayyor bo‘lishi kerak:','Сначала должно быть готово:','Must be ready first:'],'Önkoşul yok, hemen başlanabilir.':['Old shart yo‘q, darhol boshlash mumkin.','Без предусловий, можно начинать сразу.','No prerequisite, can start now.'],
+'Simülasyonda göster':['Simulyatsiyada ko‘rsatish','Показать в симуляции','Show in simulation'],'önce, sonra':['oldin, keyin','до, после','before, after'],'Dayanak yazılmadı.':['Asos yozilmagan.','Основание не указано.','No basis given.'],
 // Menü ve genel
 'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],'Ana sayfa':['Bosh sahifa','Главная','Home'],'Şimdi sizin yapmanız gereken':['Hozir sizning vazifangiz','Что нужно сделать вам сейчас','What you need to do now'],'Bekleyen adımlar':['Kutilayotgan qadamlar','Ожидающие шаги','Pending steps'],'Eksikler':['Yetishmayotganlar','Недостающее','Missing'],
 'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Tasdiq nuqtalari','Точки утверждения','Approval points'],'Kapı':['Tasdiq nuqtasi','Точка утверждения','Approval point'],
@@ -277,6 +285,7 @@ const DIL = {
 };
 // Kalıplar: [düzenli ifade, [Özbekçe, Rusça, İngilizce]]; $n grupları da çevrilir.
 const KALIP = [
+[/^(\S+) tarihinde başladı\.$/,['$1 da boshlandi.','Начато $1.','Started on $1.']],
 [/^Belge kaydedildi: (.+)$/,['Hujjat saqlandi: $1','Документ сохранён: $1','Document saved: $1']],
 [/^(\d+) dosya$/,['$1 fayl','$1 файлов','$1 files']],
 [/^(\d+) onaylı evrak$/,['$1 ta tasdiqlangan hujjat','$1 утверждённых документов','$1 approved documents']],
