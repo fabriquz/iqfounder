@@ -1647,6 +1647,9 @@ html.ip-gir body{overflow:hidden}
 .yh-as.fx{animation:yhfx 1.2s ease}
 .yh-as header{display:flex;align-items:center;gap:var(--s-3)}.yh-as header>div{flex:1}.yh-as h3{font-size:var(--fs-4);color:#fff;margin:0 0 2px}.yh-as header small{font-size:var(--fs-2);color:#a9c4dc}
 .yh-ah.b{width:34px;height:34px;font-size:var(--fs-3)}
+.yh-tg{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s-3);text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer}.yh-tg>div{flex:1;min-width:0}
+.yh-tg .chev{color:#a9c4dc;transition:transform .15s}.yh-as.open .yh-tg .chev{transform:rotate(90deg)}
+.yh-as:not(.open){padding-top:var(--s-2);padding-bottom:var(--s-2);margin-bottom:var(--s-2)}
 .yh-o{display:flex;align-items:center;gap:var(--s-2);min-height:38px;padding:var(--s-2) var(--s-2) var(--s-2) var(--s-2);border-radius:var(--r-s);background:rgba(var(--ipa2,229,113,31),.07);border:1.5px dashed rgba(var(--ipa2,229,113,31),.55);text-align:left;color:#d5e5f3;cursor:pointer}
 .yh-o .d{flex:none;width:26px;height:26px;border-radius:var(--r-s);display:grid;place-items:center;background:#0b2340;box-shadow:inset 0 0 0 1.6px var(--hc)}.yh-o .d svg.i{width:var(--ic-1);height:var(--ic-1);color:#ffd2ad}
 .yh-o.s-t{border-style:solid;border-color:rgba(63,209,139,.55);background:rgba(63,209,139,.08)}.yh-o.s-t .d{background:#3fd18b;box-shadow:none}.yh-o.s-t .d svg.i{color:#06301c}
@@ -1729,7 +1732,10 @@ html.ip .kbag{color:#86a5c0}
 .n5ol li::before{content:counter(n5);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-1);font-weight:700}
 .n5z{flex-basis:100%;display:inline-flex;align-items:center;gap:var(--s-1);font-weight:500;color:var(--ok);font-size:var(--fs-1)}
 .n5z svg.i{width:var(--ic-1);height:var(--ic-1)}
-.n5x{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2);align-items:start}
+.n5x{display:grid;grid-template-columns:1fr;gap:var(--s-2);align-items:start}
+.ilist{display:grid;gap:var(--s-2)}
+.ilist>.box,.ilist>.n5x{margin:0}
+.n5i .box-b>.n5{border:0;margin:0;background:none}
 .n5b .box-h{min-height:38px;font-size:var(--fs-2)}
 .n5b .bt{display:flex;align-items:baseline;gap:var(--s-2)}
 .n5bk{font-weight:700}.n5bl{font-family:var(--body);font-weight:400;font-size:var(--fs-1);color:var(--muted)}
@@ -2999,14 +3005,14 @@ function yolSayfa(){
   const oge=(z,h)=>{ if(z.a){ const a=z.a, ko=kapiAdim(a.id); return `<button class="yh-a s-${yhDurum(a.id)} ${si&&si.z.id===a.id?'simdi':''}" data-act="git" data-id="${a.id}" style="--hc:${hcol(h.id)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}${ko.length?`<span class="yh-m">${ko.map(muhur).join('')}</span>`:''}</span><i></i></button>`; }
     const k=z.k, dis=bagGrup(NO_ONCE[k.id],k.hat).filter(g=>!g.tek);
     return `<button class="yh-o s-${yhDurum(k.id)} ${si&&si.z.id===k.id?'simdi':''}" data-act="git" data-id="${k.id}" style="--hc:${hcol(h.id)}" data-nono><span class="d">${ic(bitti(k.id)?'check':'gate')}</span><span class="t"><b>${noKisa(k.id)}</b>${esc(k.ad)}${dis.length?`<small>Önce: ${dis.map(g=>`<em class="${g.ok?'ok':''}">${g.ad}</em>`).join(', ')}</small>`:''}</span></button>`; };
-  const kart=h=>{ const x=hs(h);
-    return `<section class="yh-as ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small>${x.ab}/${x.am} adım tamam${x.om?` · ${x.ob}/${x.om} onay noktası geçildi`:''}</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
-      <div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div></section>`; };
+  const kart=h=>{ const x=hs(h), ac=!!ui.kutu['yh-'+h.id]; // varsayılan kapalı: yalnız aşama başlığı; tıklayınca adımlar açılır
+    return `<section class="yh-as ${ac?'open':''} ${si&&si.h.id===h.id?'simdi':''}" id="yh-${h.id}" style="--hc:${hcol(h.id)}"><header><button class="yh-tg" data-act="kutu" data-id="yh-${h.id}" data-v="0" aria-expanded="${ac}"><span class="yh-ah b">${h.id}</span><div><h3>${esc(h.ad)}</h3><small>${x.ab}/${x.am} adım tamam${x.om?` · ${x.ob}/${x.om} onay noktası geçildi`:''}</small></div><span class="chev">${ic('chev')}</span></button><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
+      ${ac?`<div class="yh-ag">${h.it.filter(z=>z.a).map(z=>oge(z,h)).join('')}</div>`:''}</section>`; };
   return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Yedi aşama sırayla ilerler. Her aşamada adımlar yapılış sırasıyla numaralı (A1, A2…); onay noktası, onu tamamlayan adımın altında mühür olarak durur.</p></div><span class="yh-say num">${gec}/${K.length} onay</span></div>
     <section class="yh-ust">${ust}</section><div class="yh-ls">${H.map(kart).join('')}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();
-  const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); }
+  const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); } ui.kutu['yh-'+id]=true; ciz();
   const el=document.getElementById('yh-'+id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.remove('fx'); void el.offsetWidth; el.classList.add('fx'); } },true);
 // Onay noktası simgesi: kapı kemeri yerine onay mührü
 IC.gate='M9 12l2 2 4-4M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.9 1 2.9-2.2 2-.9 2.9-3 .2L12 21l-2.4-1.8-3-.2-.9-2.9L3.5 14l1-2.9-1-2.9 2.2-2 .9-2.9 3-.2z';
@@ -3016,7 +3022,7 @@ function sakla(){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(S)); }catch(e
 
 /* ---------- Görünüm yardımcıları ---------- */
 const ui={dil:'tr',sayfa:'genel',acik:null,asistan:false,sohbet:[],kisi:null,sheet:null,evrak:null,ehat:'A',kutu:{},frm:{},yeni:[],fx:{},zon:null,cam:{th:-.65,ph:1,tph:1,r:175,auto:true}};
-try{ const dl=localStorage.getItem('iq50-dil'); if(dl&&/^(tr|uz|ru|en)$/.test(dl)) ui.dil=dl; ui.kisi=localStorage.getItem('iq50-kisi'); ui.kutu=JSON.parse(localStorage.getItem('iq50-kutu')||'{}')||{}; }catch(e){}
+try{ const dl=localStorage.getItem('iq50-dil'); if(dl&&/^(tr|uz|ru|en)$/.test(dl)) ui.dil=dl; ui.kisi=localStorage.getItem('iq50-kisi'); ui.kutu=kutuMenu(JSON.parse(localStorage.getItem('iq50-kutu')||'{}')||{}); }catch(e){}
 const AD={kilitli:'Kilitli',acik:'Açık',devam:'Sürüyor',onayda:'Onayda',tamam:'Tamam',atlandi:'Gerekmiyor',plan:'Sonraki sürüm',kapali:'Kapalı',hazir:'Hazır',onay_bekliyor:'Onay bekliyor',gecildi:'Geçildi'};
 const PIK={kilitli:'lock',acik:'unlock',devam:'play',onayda:'clock',tamam:'check',atlandi:'skip',plan:'cal',kapali:'lock',hazir:'flag',onay_bekliyor:'clock',gecildi:'check'};
 const tarih=t=>{const d=new Date(t);return [d.getDate(),d.getMonth()+1,d.getFullYear()].map((x,i)=>i<2?String(x).padStart(2,'0'):x).join('.');};
@@ -3363,7 +3369,11 @@ function kagit(c,s){
 }
 
 /* ---------- Açılır kutu ---------- */
-function kutu(id,ik,t,sag,govde,varsay,cls){ const o=ui.kutu[id]!==undefined?ui.kutu[id]:varsay;
+/* KURAL (fabriq 2026-12-31): sayfaya veya adıma girildiğinde içi kapalı gelir; yalnız başlıklar görünür, kullanıcı gereken bölümü tek tıkla açar.
+   Açılan bölüm o sayfada/adımda açık kalır; başka sayfaya ya da başka adıma geçince yeniden kapanır. Yalnız sol menü grupları hatırlanır. */
+function kutuMenu(o){ const r={}; Object.keys(o||{}).forEach(k=>{ if(/^(ip|m)-/.test(k)) r[k]=o[k]; }); return r; }
+function kutuSifirla(){ ui.kutu=kutuMenu(ui.kutu); }
+function kutu(id,ik,t,sag,govde,varsay,cls){ varsay=false; const o=ui.kutu[id]!==undefined?ui.kutu[id]:false;
   return `<section class="box ${o?'open':''} ${cls||''}"><button class="box-h" data-act="kutu" data-id="${id}" data-v="${varsay?1:0}" aria-expanded="${!!o}">${ic(ik)}<span class="bt">${t}</span>${sag!==''&&sag!=null?`<span class="bs num">${sag}</span>`:''}<span class="chev">${ic('chev')}</span></button>${o?`<div class="box-b ${ui.fx.kutu===id?'fx':''}">${govde}</div>`:''}</section>`; }
 
 /* ---------- 5N1K: adım ve onay noktası kartı ----------
@@ -3375,9 +3385,10 @@ function n5Kurum(m){ // muhatap metni: "SEZ: … · sanayi bölgesi: …" türü
   return `<div class="n5ku">${L.map(x=>`<span class="n5kc">${ic(kurumIk(x))}<span>${esc(x)}</span></span>`).join('')}</div>`; }
 function n5Kutular(id,dayanak,n,muhatap,lab2){
   const say=/[:·→;]/.test(muhatap)?'':muhatap.split(',').filter(x=>x.trim()).length;
-  return `<div class="n5x">${kutu('n5-neden','book','<span class="n5bk">Neden</span><span class="n5bl">Dayanak</span>',teyit(n),`<p class="n5d">${esc(dayanak||'Dayanak yazılmadı.')}</p>`,false,'in n5b')}${kutu('n5-nerede','building','<span class="n5bk">Nerede</span><span class="n5bl">'+lab2+'</span>',say,n5Kurum(muhatap),false,'in n5b')}</div>`; }
+  return `<div class="n5x">${kutu('n5-neden-'+id,'book','<span class="n5bk">Neden</span><span class="n5bl">Dayanak</span>',teyit(n),`<p class="n5d">${esc(dayanak||'Dayanak yazılmadı.')}</p>`,false,'in n5b')}${kutu('n5-nerede-'+id,'building','<span class="n5bk">Nerede</span><span class="n5bl">'+lab2+'</span>',say,n5Kurum(muhatap),false,'in n5b')}</div>`; }
 function n5Zaman(girdi,durum){ const g=girdi.map(x=>esc(MOTOR.ART[x]||x));
   return (g.length?`<span class="n5l">Önce hazır olmalı:</span> ${g.join(', ')}`:`<span class="n5l">Önkoşul yok, hemen başlanabilir.</span>`)+(durum?`<span class="n5z">${durum}</span>`:''); }
+function n5Is(id,blok,sag){ return kutu('n5-is-'+id,'brief','<span class="n5bk">Ne · Kim · Nasıl · Ne zaman</span><span class="n5bl">İş tanımı</span>',sag,blok,false,'in n5b n5i'); }
 function n5Adim(a,st,sor){
   const dur=st.d==='tamam'&&st.bit?`${ic('check')}${tarih(st.bit)} tarihinde tamamlandı.`:(st.d==='devam'||st.d==='onayda')&&st.bas?`${ic('play')}${tarih(st.bas)} tarihinde başladı.`:'';
   const bl=a.belgeler.length?`<ol class="n5ol">${a.belgeler.map(b=>`<li>${esc(b)}</li>`).join('')}</ol>`:'';
@@ -3386,7 +3397,8 @@ function n5Adim(a,st,sor){
     +n5Satir('Kim','user','yapar, onaylar',`<span class="n5p">${avatar(sor,20)}<b>${esc(a.birim)}</b><small>${esc(sor.ad)}</small></span><span class="n5p">${avatar(YON,20)}<small class="n5l">Onaylayan</small><small>${esc(YON.ad)}</small></span>`)
     +n5Satir('Nasıl','list','yol',`${bl}<span class="n5l">${a.belgeler.length?'Belgeler hazırlanır, yüklenir, onaya gönderilir.':'Onaya gönderilir.'}</span>`)
     +n5Satir('Ne zaman','clock','sıra',n5Zaman(a.girdi,dur))
-    +`</div>`+n5Kutular(a.id,a.dayanak,a,a.muhatap||'','İlgili kurum'); }
+    +`</div>`; }
+function n5Liste(a,st,sor){ return n5Is(a.id,n5Adim(a,st,sor),esc(a.birim))+n5Kutular(a.id,a.dayanak,a,a.muhatap||'','İlgili kurum'); }
 function n5Kapi(k,st,sor){
   const dur=st.d==='gecildi'&&st.t?`${ic('check')}${tarih(st.t)} tarihinde geçildi.`:'';
   return `<div class="n5">`
@@ -3394,7 +3406,8 @@ function n5Kapi(k,st,sor){
     +n5Satir('Kim','user','kaydeder, onaylar',`<span class="n5p">${avatar(sor,20)}<b>${esc(sor.rol)}</b><small>${esc(sor.ad)}</small></span><span class="n5p">${avatar(YON,20)}<small class="n5l">Onaylayan</small><small>${esc(YON.ad)}</small></span>`)
     +n5Satir('Nasıl','list','yol',`<span class="n5l">Kanıt belgesi kaydedilir, kurucu yöneticisi onaylar.</span>`)
     +n5Satir('Ne zaman','clock','sıra',n5Zaman(k.girdi||[],dur))
-    +`</div>`+n5Kutular(k.id,k.dayanak,k,k.makam||'','Onay makamı'); }
+    +`</div>`; }
+function n5KapiListe(k,st,sor){ return n5Is(k.id,n5Kapi(k,st,sor),esc(sor.rol))+n5Kutular(k.id,k.dayanak,k,k.makam||'','Onay makamı'); }
 function n5Sim(a){ return `<button class="link n5sim" data-act="adimsim" data-id="${a.id}">${ic('play')}Simülasyonda göster</button>`; }
 function adimSimGit(id){ // simülasyonda bu adımın sahnesi; adres #sim/<iç kimlik>
   if(typeof simAdres==='function') return simAdres('sim/'+id);
@@ -3428,18 +3441,19 @@ function adimSatir(a){
     else if(st.d==='devam'){ if(yr){ const e=eksik(a.id); btn=`<button class="btn pri" data-act="gonder" data-id="${a.id}" ${e.length?'disabled':''}>${ic('send')}Onaya gönder</button>${e.length?`<span class="why">Eksik: ${e.join(', ')}</span>`:''}`; } else kb=rolKilit(sor,`Bu adımı ${esc(a.birim)} yürütür.`); }
     else if(st.d==='onayda'){ if(onaylar(u)) btn=`<button class="btn pri" data-act="onay" data-id="${a.id}">${ic('check')}Onayla</button><button class="btn" data-act="geri" data-id="${a.id}">${ic('undo')}Geri gönder</button>`; else kb=rolKilit(YON,'Onayı kurucu yöneticisi verir; yürüten onaylayamaz.'); }
     else if(st.d==='atlandi') btn=`<span class="why">Bu kurulumda gerekmiyor (${({ihtisas:'karma OSB',sez:'sanayi bölgesi türü seçildi',szona:'SEZ türü seçildi'})[a.kosul]||'varyant'}).</span>`;
-    const gorsel=n5Adim(a,st,sor);
+    const gorsel=n5Liste(a,st,sor);
     const ayr=(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
-    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${gorsel}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
+    h+=`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
+    h+=`<div class="ilist">${gorsel}`; // kapalı başlıklar: iş tanımı, dayanak, kurum, belgeler, bağlantılar
     h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,`<div class="docs">${a.belgeler.map((b,i)=>{const v=st.bel[i];
-      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,st.d==='devam'||st.d==='onayda'||st.d==='tamam','in');
+      return `<div class="doc ${v?'var':''}"><button class="pw" data-act="evrak" data-id="${a.id}" data-i="${i}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:a.id,i}),.1)}</button><span class="dn">${esc(b)}<small>${v?`${v.dosya} · ${tarih(v.t)}`:(EVK.get(a.id,i)?(EVK.get(a.id,i).k==='M'?'Mevzuat':'Önerilen tasarım')+' · ':'')+'yüklenmedi'}</small></span>${v?ic('check'):st.d==='devam'&&aktif&&yr?`<button class="btn sm" data-act="bel" data-id="${a.id}" data-i="${i}">${ic('upload')}Yükle</button>`:''}</div>`;}).join('')}</div>`,false,'in');
     if(a.ozel==='vaat'){const n=S.parsel.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').length;
       h+=`<div class="timer">${ic('map')}<span><b>${n}/12</b> ${DEVLET()?'arazi kullanıcısının yazılı muvafakati alındı.':'özel parselde cayma şartlı satış vaadi var.'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="arazi">Parseller</button></div>`;}
     h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
-    h+=(ayr?kutu('a-detay2','list','Bağlantılar','önkoşul, bitince açılır',ayr,false,'in'):'')+'</div>';
+    h+=(ayr?kutu('a-detay2','list','Bağlantılar','önkoşul, bitince açılır',ayr,false,'in'):'')+'</div></div>';
     if(ko.length) h+=`<div class="kapi-ek">${ko.map(kapiSatir).join('')}</div>`; // onay noktası adımın içinde, ayrı satır değil
   }
   return h+'</div>';
@@ -3449,8 +3463,8 @@ function kapiSatir(k){
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
     <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}${/^hat-/.test(ui.sayfa)?'':`<em data-nono>${noKisa(k.id)}</em>`}</span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}${open?`<small><span class="mk">${ic('gate')}Kapı</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
-    h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${n5Kapi(k,st,sor)}`;
-    const kanit=`      <div><div class="lab">Kanıt belgesi</div><div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div></div>`;
+    h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">`;
+    const kanit=kutu('k-kanit-'+k.id,'file','Kanıt belgesi',st.kanit?'1/1':'0/1',`<div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div>`,false,'in');
     const kilit=st.d==='kapali'?`<div class="lockbox">${ic('lock')}<div><b>Kapalı.</b> Önkoşul:<div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div>${tt.liste.filter(x=>!k.onkosul.includes(x)).length?`<div style="margin-top:7px">Şu an tutan:</div><div class="refs">${tt.liste.filter(x=>!k.onkosul.includes(x)).map(x=>ref(x)).join('')}</div>`:''}</div></div>`:'';
     let bag=st.d==='kapali'?'':`<div><div class="lab">Önkoşul</div><div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div></div>`;
     bag+=`<div><div class="lab">Önce geçilmesi gereken</div><div class="refs">${NO_ONCE[k.id].length?bagDugme(NO_ONCE[k.id],k.hat):'<span class="why">Yok, ilk onay noktası</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı</div><div class="refs">${bagDugme(NO_SONRA[k.id],k.hat)}</div></div>`:'');
@@ -3459,7 +3473,7 @@ function kapiSatir(k){
     if(!aktif&&st.d!=='gecildi') btn=`<span class="why">Bu hat ilk sürümde yalnız görünür.</span>`;
     else if(st.d==='hazir'){ if(yr) btn=`<button class="btn pri" data-act="kanit" data-id="${k.id}">${ic('upload')}Kanıt belgesini kaydet</button>`; else kb=rolKilit(sor,`Kanıt belgesini ${esc(sor.rol)} kaydeder.`); }
     else if(st.d==='onay_bekliyor'){ if(onaylar(u)) btn=`<button class="btn pri" data-act="gec" data-id="${k.id}">${ic('check')}Kapıyı onayla</button>`; else kb=rolKilit(YON,'Kapı kaydını kurucu yöneticisi onaylar.'); }
-    h+=`<div class="acts">${btn||(aktif?akis(st.d,AKIS_K):'')}</div>${btn&&aktif?akis(st.d,AKIS_K):''}`+kb+kanit+kilit+kutu('k-bag','list','Bağlantılar','önce, sonra',bag,false,'in')+'</div>';
+    h+=`<div class="acts">${btn||(aktif?akis(st.d,AKIS_K):'')}</div>${btn&&aktif?akis(st.d,AKIS_K):''}`+kb+kilit+`<div class="ilist">${n5KapiListe(k,st,sor)}${kanit}${kutu('k-bag-'+k.id,'list','Bağlantılar','önce, sonra',bag,false,'in')}</div>`+'</div>';
   }
   return h+'</div>';
 }
@@ -3524,7 +3538,7 @@ function atananlar(u,o){
 function kullanicilarSayfa(){
   const ne=k=>onaylar(k)?'Tüm adım ve kapıları onaylar':k.rol==='Salt okur'?'Yalnız görür':`${SABLON.adimlar.filter(a=>yurutur(k,a)).length} adım yürütür`;
   return `<div class="page-h"><span class="ico">${ic('users')}</span><div><h1>Kullanıcılar ve roller</h1><p>${ORNEK.kisiler.length} kişi · yalnız kurucunun kendi birimleri</p></div></div>
-    <div class="tbl">${ORNEK.kisiler.map(k=>`<div class="urow">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)} · ${ne(k)}</small></span>${k.id===ben().id?'<span class="pill tamam">siz</span>':`<button class="btn sm" data-act="kisi" data-id="${k.id}">${ic('eye')}Geç</button>`}</div>`).join('')}</div>
+    ${kutu('u-list','users','Kullanıcılar',ORNEK.kisiler.length,`<div class="tbl">${ORNEK.kisiler.map(k=>`<div class="urow">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)} · ${ne(k)}</small></span>${k.id===ben().id?'<span class="pill tamam">siz</span>':`<button class="btn sm" data-act="kisi" data-id="${k.id}">${ic('eye')}Geç</button>`}</div>`).join('')}</div>`,false,'pad0')}
     ${kutu('u-rol','shield','Rol yetkileri','yürüten onaylayamaz',`<div class="tbl rtw"><table class="rt"><tr><th>Rol</th><th>Yürütür</th><th>Onaylar</th><th>Menü</th></tr>
       <tr><td>Kurucu yöneticisi</td><td>—</td><td>Tüm adımlar, kapı kayıtları</td><td>Tümü + Kullanıcılar</td></tr>
       <tr><td>${SABLON.pid==='UZD'?'Kurucu heyet':'Şirket YK'}</td><td>${SABLON.adimlar.filter(a=>['Kurucu heyet','Şirket YK'].includes(a.birim)).map(a=>a.id).join(', ')}</td><td>—</td><td>Tümü</td></tr>
@@ -3590,7 +3604,11 @@ function araziSayfa(){
 }
 function kayitSayfa(){
   return `<div class="page-h"><span class="ico">${ic('list')}</span><div><h1>Kayıt</h1><p class="num">${S.olay.length} olay · silinemez, her kayıt öncekine bağlı</p></div></div>
-    <div class="log">${S.olay.slice().reverse().map(e=>`<div class="ev"><time class="num">${tarih(e.t)}</time><span>${esc(e.ne)}<small>${kimAv(e.kim)}</small></span><code>#${e.h}</code></div>`).join('')}</div>`;
+    ${kayitAylar()}`;
+}
+function kayitAylar(){ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], G=[], m={};
+  S.olay.slice().reverse().forEach(e=>{ const d=new Date(e.t), k=isNaN(d)?'?':d.getFullYear()+'-'+d.getMonth(); if(!m[k]){ m[k]={ad:isNaN(d)?'Tarihsiz':AY[d.getMonth()]+' '+d.getFullYear(),l:[]}; G.push(k); } m[k].l.push(e); });
+  return G.map(k=>kutu('ky-'+k,'cal',m[k].ad,m[k].l.length+' olay',`<div class="log">${m[k].l.map(e=>`<div class="ev"><time class="num">${tarih(e.t)}</time><span>${esc(e.ne)}<small>${kimAv(e.kim)}</small></span><code>#${e.h}</code></div>`).join('')}</div>`,false,'pad0')).join('');
 }
 
 /* ---------- Asistan (örnek; şablondan yanıtlar) ---------- */
@@ -6183,6 +6201,7 @@ function git(sayfa,acik,kaydir){
   if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
   if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
   const yeniSayfa=sayfa!==ui.sayfa;
+  if(yeniSayfa||(acik!==undefined&&acik!==ui.acik)) kutuSifirla(); // yeni sayfa / yeni adım: içi kapalı gelir
   if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
   if(yeniSayfa) ui.ipAc=null; // üst şeritte açık liste sayfa değişince kapanır (başka aşamanın listesi açık kalmasın)
   ui.sayfa=sayfa; ui.sheet=null; if(acik!==undefined) ui.acik=acik;
@@ -6212,7 +6231,7 @@ document.addEventListener('click',e=>{
   if(/^y(sec|mod|film|adim)$/.test(act)) return void anaTik(act,id);
   if(act==='ev'){ ui.anaAd=null; return git(IP?'pano':gorDj()?'ana':'akis',null); } // logo: seçili görünümün ana ekranı
   if(act==='sayfa'){ ui.bagId=null; ui.anaAd=null; return git(id,null); }
-  if(act==='ac'){ ui.acik=ui.acik===id?null:id; try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
+  if(act==='ac'){ ui.acik=ui.acik===id?null:id; kutuSifirla(); try{ delete BK.ac['k'+id]; }catch(e){} ui.fx.row=ui.acik; return ciz(),odak(); }
   if(act==='git'&&!ui.sayfa.startsWith('hat-')&&!(ui.sayfa==='kapilar'&&KAPI[id])){ ui.evrak=null; return gorAdimaGit(id); }
   if(act==='git'){ const n=dugum(id); ui.evrak=null; ui.fx.row=id; return git(ui.sayfa==='kapilar'&&KAPI[id]?'kapilar':'hat-'+n.hat.toLowerCase(),id,true); }
   if(act==='asistan'){ ui.asistan=true; ui.sohbet=[]; ui.fx.asist=1; return ciz(); }
@@ -6221,10 +6240,10 @@ document.addEventListener('click',e=>{
   if(act==='dil'){ ui.dil=id; ui.sheet=null; try{ localStorage.setItem('iq50-dil',id); }catch(e){} return ciz(); }
   if(act==='kapat'){ ui.asistan=false; ui.sheet=null; ui.evrak=null; return ciz(); }
   if(act==='evrak'){ ui.evrak=b.dataset.g?{g:b.dataset.g}:b.dataset.p!=null?{p:+b.dataset.p}:b.dataset.k?{k:b.dataset.k}:{id,i:b.dataset.i!=null?+b.dataset.i:undefined}; ui.fx.viewer=1; return ciz(); }
-  if(act==='kutu'){ const c=ui.kutu[id]!==undefined?ui.kutu[id]:b.dataset.v==='1'; ui.kutu[id]=!c; ui.fx.kutu=id; try{ localStorage.setItem('iq50-kutu',JSON.stringify(ui.kutu)); }catch(e){} return ciz(),odak(); }
+  if(act==='kutu'){ const c=ui.kutu[id]!==undefined?ui.kutu[id]:b.dataset.v==='1'; ui.kutu[id]=!c; ui.fx.kutu=id; try{ localStorage.setItem('iq50-kutu',JSON.stringify(kutuMenu(ui.kutu))); }catch(e){} return ciz(),odak(); }
   if(act==='ehat'){ ui.ehat=id; return ciz(); }
   if(act==='evgit'){ ui.ehat=id[0]; ui.bagId=id; git('evrak'); const e=document.querySelector('.evc.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
-  if(act==='islgit'){ ui.bagId=id; ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(id))) ui.kutu['isl-'+g.id]=true; }); git('isletim'); const e=document.querySelector('.isl-r.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
+  if(act==='islgit'){ ui.bagId=id; git('isletim'); ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(id))) ui.kutu['isl-'+g.id]=true; }); ciz(); const e=document.querySelector('.isl-r.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
   if(act==='zon'){ ui.zon=ui.zon===id?null:id; return ciz(); }
   if(act==='k3'){ const C=ui.cam; if(id==='ust'){C.tph=.06;C.auto=false;} else if(id==='3b'){C.tph=1;} else C.auto=!C.auto; return; }
   if(act==='kisi'){ ui.kisi=id; ui.sheet=null; try{ localStorage.setItem('iq50-kisi',id); }catch(e){}
