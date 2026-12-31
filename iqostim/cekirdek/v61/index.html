@@ -1388,8 +1388,8 @@ html.ip .side{display:flex!important;position:fixed!important;left:0;top:0!impor
 .ip-lg{display:flex;flex-direction:column;gap:8px;cursor:pointer;padding:2px 4px 16px;border-bottom:1px solid var(--ipb)}
 .ip-lg small{font-size:13px;color:#a9c4dc;padding-left:2px}
 .ip-pl{display:inline-flex;align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px}.ip-pl .iql{height:30px}
-.ip-kt{display:flex;align-items:center;gap:9px;margin:12px 0 8px;padding:6px 9px;border-radius:10px;background:rgba(var(--ipa2),.08);border:1px solid rgba(var(--ipa2),.45)}
-.ip-kti{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:7px;background:var(--ipa);color:#1d1109}
+.ip-kt{display:flex;align-items:center;gap:9px;margin:12px 0 8px;padding:5px 9px;border-radius:10px;background:rgba(var(--ipa2),.08);border:1px solid rgba(var(--ipa2),.45)}
+.ip-kti{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:7px;background:var(--ipa);color:#1d1109}
 .ip-kti svg.i{width:16px;height:16px}.ip-kt b{display:block;font-size:13.5px;line-height:1.25;color:#fff}.ip-kt small{display:block;font-size:11.5px;line-height:1.25;color:#ffb27d}
 .ip-nv{display:flex;flex-direction:column;gap:2px}
 .ip-nv hr{border:0;border-top:1px solid var(--ipb);margin:10px 4px}
@@ -1410,7 +1410,7 @@ html.ip #ipust{margin-left:var(--ipw);padding:12px 24px 0}
 html.ip #ipust:empty{display:none}
 .ip-ak{position:relative;z-index:15;display:flex;align-items:center;gap:10px;padding:4px 10px;border-radius:12px;background:rgba(14,43,74,.72);border:1px solid rgba(var(--ipa2),.45);border-top:2px solid var(--ipa)}
 .ip-akt{display:flex;align-items:center;gap:8px;padding-right:12px;border-right:1px solid var(--ipb);flex:none}
-.ip-aki{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:rgba(var(--ipa2),.2);color:var(--ipa)}
+.ip-aki{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:rgba(var(--ipa2),.2);color:var(--ipa)}
 .ip-aki svg.i{width:16px;height:16px}.ip-akt b{display:block;font-size:13.5px;line-height:1.25;color:#fff}.ip-akt small{display:block;font-size:11.5px;line-height:1.25;color:#ffb27d}
 .ip-aks{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:2px}
 .ip-ok{color:#5d7d99;flex:none}.ip-ok svg.i{width:15px;height:15px}
@@ -5475,11 +5475,10 @@ Object.assign(IC,{
 Object.assign(DIL,{
  'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
  'Kurucu yönetimi':['Ta’sischi boshqaruvi','Управление учредителя','Founder management'],
- 'Kurucunun kendi işleri':['Ta’sischining o‘z ishlari','Собственные дела учредителя','The founder’s own work'],
  'Görünümler':['Ko‘rinishlar','Виды','Views'],'Kayıtlar':['Qaydlar','Записи','Records'],'Finans ve İK':['Moliya va kadrlar','Финансы и кадры','Finance and HR'],
  'Simülasyon alanı':['Simulyatsiya maydoni','Зона симуляции','Simulation area'],'Canlı akış':['Jonli oqim','Живой поток','Live flow'],
  'Özbekistan':['O‘zbekiston','Узбекистан','Uzbekistan'],'Bildirimler':['Bildirishnomalar','Уведомления','Notifications'],
- 'Kurulum işleri':['Tashkil etish ishlari','Работы по созданию','Setup work'],'Bölgeye dönük adımlar':['Hududga oid qadamlar','Шаги по зоне','Steps for the zone'],
+ 'Kurulum yönetimi':['Tashkil etish boshqaruvi','Управление созданием','Setup management'],
  'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['tasdiq nuqtasi','точка утверждения','approval point'],'şimdi':['hozir','сейчас','now'],
  'Kurulan bölgenin nabzı':['Qurilayotgan hudud pulsi','Пульс создаваемой зоны','Pulse of the zone being built'],
  'Onayınızı bekleyenler':['Tasdig‘ingizni kutayotganlar','Ждут вашего утверждения','Awaiting your approval'],
@@ -5539,7 +5538,7 @@ function ipSide(){
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b><small>Kurucunun kendi işleri</small></span></div>`;
+    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b></span></div>`;
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
@@ -5571,7 +5570,7 @@ function ipSerit(){
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id" ${z.k?'data-nono':''}>${z.k?noKisa(z.id):z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
-  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum işleri</b><small>Bölgeye dönük adımlar</small></span></div>
+  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum yönetimi</b></span></div>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
 }

@@ -16,11 +16,10 @@ Object.assign(IC,{
 Object.assign(DIL,{
  'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
  'Kurucu yönetimi':['Ta’sischi boshqaruvi','Управление учредителя','Founder management'],
- 'Kurucunun kendi işleri':['Ta’sischining o‘z ishlari','Собственные дела учредителя','The founder’s own work'],
  'Görünümler':['Ko‘rinishlar','Виды','Views'],'Kayıtlar':['Qaydlar','Записи','Records'],'Finans ve İK':['Moliya va kadrlar','Финансы и кадры','Finance and HR'],
  'Simülasyon alanı':['Simulyatsiya maydoni','Зона симуляции','Simulation area'],'Canlı akış':['Jonli oqim','Живой поток','Live flow'],
  'Özbekistan':['O‘zbekiston','Узбекистан','Uzbekistan'],'Bildirimler':['Bildirishnomalar','Уведомления','Notifications'],
- 'Kurulum işleri':['Tashkil etish ishlari','Работы по созданию','Setup work'],'Bölgeye dönük adımlar':['Hududga oid qadamlar','Шаги по зоне','Steps for the zone'],
+ 'Kurulum yönetimi':['Tashkil etish boshqaruvi','Управление созданием','Setup management'],
  'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['tasdiq nuqtasi','точка утверждения','approval point'],'şimdi':['hozir','сейчас','now'],
  'Kurulan bölgenin nabzı':['Qurilayotgan hudud pulsi','Пульс создаваемой зоны','Pulse of the zone being built'],
  'Onayınızı bekleyenler':['Tasdig‘ingizni kutayotganlar','Ждут вашего утверждения','Awaiting your approval'],
@@ -80,7 +79,7 @@ function ipSide(){
     return `<button class="ip-ni ip-gr ${ids.includes(sy)&&!ac?'on':''}" data-act="kutu" data-id="ip-${gid}" data-v="${ac?1:0}" aria-expanded="${ac}">${ic(ik)}<span class="t">${t}</span>${ic2||''}<span class="ip-cv ${ac?'ac':''}">${ic('chev')}</span></button>`
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" data-act="sayfa" data-id="pano" role="link" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b><small>Kurucunun kendi işleri</small></span></div>`;
+    <div class="ip-kt"><span class="ip-kti">${ic('building')}</span><span><b>Kurucu yönetimi</b></span></div>`;
   if(u.rol==='Danışman') return ust+`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`;
   const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+`<div class="ip-nv">`
@@ -112,7 +111,7 @@ function ipSerit(){
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
         return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id" ${z.k?'data-nono':''}>${z.k?noKisa(z.id):z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
-  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum işleri</b><small>Bölgeye dönük adımlar</small></span></div>
+  return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum yönetimi</b></span></div>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;
 }
