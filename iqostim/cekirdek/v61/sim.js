@@ -1,125 +1,170 @@
-/* ---------- Simülasyon (eğitim): örnek kurulumu adım adım yaşatır; gerçek verilere dokunmaz ---------- */
-const SIRA=SABLON.sira.slice(); // sıra profilden okunur
-const SK0=SIMV.hedefAy/SIRA.reduce((t,i)=>t+SIMV[i][0],0);
-const HB={}; ORNEK.butce.forEach(b=>HB[b[0]]=b[2]);
-const HW={}; SIRA.forEach(i=>{HW[i[0]]=(HW[i[0]]||0)+SIMV[i][1];});
-const HEDEF_M0=SABLON.hatlar.reduce((t,h)=>t+(HB[h.id]||0),0);
-const ayarYeni=()=>({ad:ORNEK.kurulum.ad,alan:ORNEK.kurulum.alan,hedefAy:SIMV.hedefAy,butce:Math.round(HEDEF_M0)});
-const HEDEF_M=()=>SM.ayar.butce, HEDEF_A=()=>SM.ayar.hedefAy;
-const simBaz=id=>{ const o=SM.ov&&SM.ov[id]||{}, A=SM.ayar; return {s:SIMV[id][0]*SK0*A.hedefAy/SIMV.hedefAy, m:(HB[id[0]]||0)*SIMV[id][1]/HW[id[0]]*A.butce/HEDEF_M0, os:o.s, om:o.m}; };
-const SMK='iq50-sim';
-let SM; try{ SM=JSON.parse(localStorage.getItem(SMK)); }catch(e){}
-if(!SM||!SM.d) SM={i:0,d:{},sec:{},bel:{},log:[],ozet:false};
-if(!SM.ayar) SM.ayar=ayarYeni(); if(!SM.ov) SM.ov={};
-const smSakla=()=>{ try{ localStorage.setItem(SMK,JSON.stringify(SM)); }catch(e){} };
-const fx1=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:1,minimumFractionDigits:1});
-function smTop(){ let s=0,m=0,r=0,n=0,at=0; const gun=[];
-  SIRA.forEach(id=>{ const d=SM.d[id]; if(!d)return; n++;
-    if(d.s==='atla'){ at++; r+=10; return; }
-    const b=simBaz(id), o=SIMV[id][2][d.o]; s+=b.os!=null?b.os:b.s*o[3]; m+=b.om!=null?b.om:b.m*o[4]; r+=o[5]+3*d.e; });
-  SABLON.kapilar.forEach(k=>{ if(!k.onkosul.every(x=>SM.d[x]))return; const e=k.onkosul.filter(x=>SM.d[x].s==='atla'); if(e.length){ s+=2*e.length; r+=8*e.length; gun.push([k,e]); } });
-  const ort=r/Math.max(1,n);
-  return {s,m,r,n,at,gun,ort,seviye:ort<3.2?['Düşük','tamam']:ort<5?['Orta','onayda']:['Yüksek','late']};
-}
-const smDolu=id=>SM.d[id];
-function smTamam(id,o,bel){ const a=ADIM[id]; SM.d[id]={s:'tamam',o,b:bel,e:bel.filter(x=>!x).length}; }
-function smKapiLog(){ // yeni kapanan kapıları günlüğe yaz
-  SABLON.kapilar.forEach(k=>{ if(SM.k&&SM.k[k.id])return; if(!k.onkosul.every(x=>SM.d[x]))return; (SM.k=SM.k||{})[k.id]=1;
-    const e=k.onkosul.filter(x=>SM.d[x].s==='atla');
-    SM.log.unshift(e.length?`Kapı ${k.id} · ${k.ad}: şartlı geçti. ${e.join(', ')} atlandı, ${k.makam} geri çevirdi: +${2*e.length} ay, +${8*e.length} risk.`:`Kapı ${k.id} · ${k.ad}: geçildi (${k.makam}).`); }); }
-function smSonra(){ const sira=SIRA.map((x,j)=>j), n=sira.length;
-  for(let j=1;j<=n;j++){ const k=(SM.i+j)%n; if(!SM.d[SIRA[k]]){ SM.i=k; return; } }
-  SM.ozet=true; }
-function smOto(liste){ liste.forEach(id=>{ if(!SM.d[id]) smTamam(id,0,ADIM[id].belgeler.map(()=>true)); }); smKapiLog(); }
+/* ---------- Simülasyon alanı (Canlı akış ile birleşik, deneme 2026-12-31) ----------
+   fabriq: "görsel bir yer olmalı; evrakların gerçeğe yakın kopyası; önce bunu buradan al, sonra buraya getir imzalat;
+   ilkokul çocuğuna anlatır gibi" ve "canlı akış ile simülasyonu birleştir".
+   Her adım sahnelere bölünür: evrakı hazırla → her muhatap kuruma götür, imzalat → dosyaya koy (kurum yoksa yöneticiye onaylat).
+   Veriden üretilir: ADIM (birim, belgeler, dayanak, çıktı), ANE/ANK (muhatap kurumlar, Canlı akış verisi), EVK (evrakın içermesi gerekenler).
+   Evrak kopyasında uydurma değer yok: başlıklar kayıtlı listeden gelir, satırlar boş kalır. Gerçek kayıtlara dokunmaz. */
+const SMX={sira:null,i:0,s:0,d:0,play:false,t:null,from:null};
+try{ const o=JSON.parse(sessionStorage.getItem('iq-smx')||'null'); if(o){ SMX.i=o.i|0; SMX.s=o.s|0; } }catch(e){}
+const smxSakla=()=>{ try{ sessionStorage.setItem('iq-smx',JSON.stringify({i:SMX.i,s:SMX.s})); }catch(e){} };
+const smxSira=()=>SMX.sira||(SMX.sira=SABLON.hatlar.flatMap(h=>SABLON.adimlar.filter(a=>a.hat===h.id).map(a=>a.id)));
+const smxKurum=id=>((typeof ANE!=='undefined'&&ANE[id])||[]).filter(k=>ANK[k]).slice(0,3).map(k=>({k,ad:ANK[k].ad,kisa:ANK[k].k,p:ANK[k].g==='p'}));
+function smxSahneler(id){ const K=smxKurum(id), S=[{t:'hazir'}];
+  if(K.length) K.forEach((_,j)=>S.push({t:'git',j})); else S.push({t:'onay'});
+  S.push({t:'dosya'}); return S; }
+const smxBuyuk=s=>String(s).toLocaleUpperCase('tr');
+const smxIlk=s=>{ s=String(s).trim(); return s.charAt(0).toLocaleUpperCase('tr')+s.slice(1); };
+const smxCikti=a=>MOTOR.ART[a.cikti]||a.cikti||'';
+function smxKapilar(id){ const L=smxSira(), p=L.indexOf(id);
+  return SABLON.kapilar.filter(k=>k.onkosul.includes(id)&&k.onkosul.every(x=>L.indexOf(x)<=p)); }
+// Haritada yerler (yüzde): bizim ofis solda, kurumlar sağ sütunda.
+const SMX_Y={1:[50],2:[27,73],3:[16,50,84]};
+function smxYer(id,sc){ const K=smxKurum(id), n=Math.max(1,K.length), y=SMX_Y[n];
+  if(sc.t==='git') return {x:66,y:Math.min(97,y[sc.j]+(n===3?13:16))};
+  if(sc.t==='onay') return {x:66,y:66};
+  return {x:33,y:66}; }
+function smxIleri(){ const L=smxSira(), S=smxSahneler(L[SMX.i]);
+  if(SMX.s<S.length-1) SMX.s++; else if(SMX.i<L.length-1){ SMX.i++; SMX.s=0; } else return false;
+  SMX.d=0; return true; }
+function smxGeri(){ if(SMX.s>0) SMX.s--; else if(SMX.i>0){ SMX.i--; SMX.s=smxSahneler(smxSira()[SMX.i]).length-1; } SMX.d=0; }
+function smxDur(){ SMX.play=false; clearTimeout(SMX.t); }
+function smxTik(){ clearTimeout(SMX.t); if(!SMX.play) return;
+  SMX.t=setTimeout(()=>{ if(!SMX.play||ui.sayfa!=='sim'&&ui.sayfa!=='anim'){ smxDur(); return; }
+    if(!smxIleri()) smxDur(); smxSakla(); ciz(); smxTik(); },3000); }
 function simTik(act,id,b){
-  const cur=SIRA[SM.i]; let m='';
-  if(act==='simsec'){ SM.sec[id]=+b.dataset.i; }
-  else if(act==='simbel'){ const a=ADIM[id]; const l=SM.bel[id]||(SM.bel[id]=a.belgeler.map(()=>false)); l[+b.dataset.i]=!l[+b.dataset.i]; }
-  else if(act==='simdolu'){ const a=ADIM[id]; SM.bel[id]=a.belgeler.map(()=>true); if(SM.sec[id]==null) SM.sec[id]=0; m='Örnek verilerle dolduruldu.'; }
-  else if(act==='simonay'){ const a=ADIM[id]; if(SM.sec[id]==null) return;
-    const bel=SM.bel[id]||a.belgeler.map(()=>false); smTamam(id,SM.sec[id],bel); const o=SIMV[id][2][SM.sec[id]];
-    SM.log.unshift(`${id} · ${a.ad}: ${o[0]}`); smKapiLog(); smSonra(); m=`${id} tamamlandı.`; }
-  else if(act==='simatla'){ SM.d[id]={s:'atla'}; SM.log.unshift(`${id} · ${ADIM[id].ad}: atlandı (+10 risk).`); smKapiLog(); smSonra(); m=`${id} atlandı.`; }
-  else if(act==='simgeri'){ delete SM.d[id]; SM.ozet=false; m=`${id} yeniden açıldı.`; SM.k=null; smKapiLog(); }
-  else if(act==='simgit'){ SM.i=+id; SM.ozet=false; ui.sheet=null; }
-  else if(act==='simhat'){ const l=SIRA.filter(x=>x[0]===id), j=l.find(x=>!SM.d[x])||l[0]; SM.i=SIRA.indexOf(j); SM.ozet=false; }
-  else if(act==='simhatbitir'){ smOto(SIRA.filter(x=>x[0]===cur[0])); smSonra(); m=`${cur[0]} hattı örnek verilerle tamamlandı.`; }
-  else if(act==='simhepsi'){ smOto(SIRA); SM.ozet=true; m='Kalan adımlar örnek verilerle tamamlandı.'; }
-  else if(act==='simliste'){ ui.sheet='simlist'; ui.fx.sheet=1; return ciz(); }
-  else if(act==='simozet'){ SM.ozet=true; }
-  else if(act==='simdon'){ SM.ozet=false; }
-  else if(act==='simayar'){ SM.ayOpen=!SM.ayOpen; }
-  else if(act==='simoto'){ const a=ADIM[id]; SM.bel[id]=a.belgeler.map(()=>true); }
-  else if(act==='simreset'){ SM={i:0,d:{},sec:{},bel:{},log:[],ozet:false,k:null,ayar:ayarYeni(),ov:{}}; m='Simülasyon baştan başladı.'; }
-  smSakla(); if(m) toast(m); else { ciz(); }
-  window.scrollTo(0,0);
-}
-const simChip=(t,c)=>`<span class="sch ${c||''}">${t}</span>`;
-function simOpt(id,i,sec){ const o=SIMV[id][2][i], b=simBaz(id), on=sec===i;
-  const s=b.os!=null?b.os:b.s*o[3], mm=b.om!=null?b.om:b.m*o[4], rc=o[5]>=7?'late':o[5]>=4?'wait':'ok';
-  return `<button class="sopt ${on?'on':''}" data-act="simsec" data-id="${id}" data-i="${i}" data-noc><span class="sr">${on?ic('check'):''}</span><span class="sb"><b>${esc(o[0])}${i===0?'<em>önerilen</em>':''}</b>
-    <span class="sp">${ic('check')}${esc(o[1])}</span><span class="se">${ic('alert')}${esc(o[2])}</span>
-    <span class="sc">${simChip(ic('clock')+fx1(s)+' ay')}${simChip(ic('wallet')+(mm<10?fx1(mm):Math.round(mm))+' mn USD')}${simChip(ic('shield')+'risk +'+o[5],rc)}</span></span></button>`; }
-function simOnk(id){ // adımın önkoşullarından yapılmamış olanlar (engel değil, uyarı)
-  const a=ADIM[id], r=[]; a.onkosul.forEach(x=>{ if(ADIM[x]){ if(!SM.d[x]) r.push(x); } else if(KAPI[x]){ KAPI[x].onkosul.forEach(y=>{ if(!SM.d[y]&&!r.includes(y)) r.push(y); }); } }); return r; }
-function simKutular(id,sec,eks){ const a=ADIM[id], v=SIMV[id], o=sec!=null?v[2][sec]:null, onk=simOnk(id), kap=SABLON.kapilar.filter(k=>k.sonra===id);
-  const uyar=[], yap=[];
-  onk.forEach(x=>{ uyar.push(`${x} · ${esc(ADIM[x].ad)} henüz yapılmadı. Gerçekte bu adım ondan sonra başlar.`); yap.push(`<button class="btn sm" data-act="simgit" data-id="${SIRA.indexOf(x)}">${ic('chev')}Önce ${x}'e git</button>`); });
-  if(eks){ uyar.push(`${eks} belge eksik: resmî başvuruda geri çevrilme sebebi olur (risk +${eks*3}).`); yap.push(`<button class="btn sm" data-act="simoto" data-id="${id}">${ic('upload')}Eksik belgeleri örnekle ekle</button>`); }
-  if(o&&o[5]>=5){ uyar.push(`“${esc(o[0])}” seçimi: ${esc(o[2])}.`); yap.push(`<button class="btn sm" data-act="simsec" data-id="${id}" data-i="0">${ic('check')}Önerilen: ${esc(v[2][0][0])}</button>`); }
-  if(sec==null) yap.push('Aşağıdan bir seçenek seç ve onayla; beğenmezsen adımı geri al, başka seçenekle dene.');
-  if(!uyar.length) uyar.push('Şu an bir sorun görünmüyor.');
-  if(!yap.length) yap.push('Onayla ve sonraki adıma geç. Farklı bir seçenekle de deneyebilirsin.');
-  const ne=`${esc(a.birim)} birimi, ${esc(a.muhatap)} ile çalışır. Gerekli belgeler: ${a.belgeler.map(esc).join(', ')}. Dayanak: ${esc(a.dayanak)}.${kap.length?' Biterse '+kap.map(k=>k.id+' '+esc(k.ad)).join(', ')+' kapısı açılır.':''}`;
-  return `<div class="sbox"><div class="info"><h4>${ic('list')}Ne yapılır</h4><p>${ne}</p></div>
-   <div class="info ${uyar[0].startsWith('Şu an')?'ok':'bad'}"><h4>${ic('alert')}Dikkat</h4>${uyar.map(x=>`<p>${x}</p>`).join('')}</div>
-   <div class="info"><h4>${ic('flag')}Ne yapmalı</h4>${yap.map(x=>x.startsWith('<button')?x:`<p>${x}</p>`).join('')}</div></div>`; }
-function simAdim(){ const id=SIRA[SM.i], a=ADIM[id], v=SIMV[id], d=SM.d[id], sec=SM.sec[id]!=null?SM.sec[id]:(d&&d.s==='tamam'?d.o:null);
-  const bel=SM.bel[id]||(d&&d.b)||a.belgeler.map(()=>false), eks=bel.filter(x=>!x).length, h=HAT[a.hat], b=simBaz(id), ov=SM.ov[id]||{};
-  const kap=SABLON.kapilar.filter(k=>k.sonra===id);
-  const hs=SIRA.filter(x=>x[0]===h.id).map(x=>`<button class="sst ${x===id?'on':''} ${SM.d[x]?(SM.d[x].s==='atla'?'at':'ok'):''}" data-act="simgit" data-id="${SIRA.indexOf(x)}" data-noc>${x}</button>`).join('');
-  return `<div class="shs">${hs}</div><div class="scard"><div class="sh"><span class="pill ${d?(d.s==='atla'?'atlandi':'tamam'):'devam'}">${ic(d?(d.s==='atla'?'skip':'check'):'play')}${d?(d.s==='atla'?'Atlandı':'Tamamlandı'):'Sürüyor'}</span><span class="tag">Hat ${h.id} · ${esc(h.kisa)}</span>${a.teyit?'<span class="tag teyit">teyit bekliyor</span>':''}</div>
-    <h2>${id} · ${esc(a.ad)}</h2>
-    ${simKutular(id,sec,eks)}
-    <h3>Belgeler <button class="btn sm" data-act="simdolu" data-id="${id}" data-noc>${ic('upload')}Örnek verilerle doldur</button></h3>
-    <div class="sbel">${a.belgeler.map((x,i)=>`<button class="sbd ${bel[i]?'on':''}" data-act="simbel" data-id="${id}" data-i="${i}" data-noc>${ic(bel[i]?'check':'file')}<span>${esc(x)}</span></button>`).join('')}</div>
-    <h3>Nasıl yapacaksın?</h3><div class="sopts">${v[2].map((_,i)=>simOpt(id,i,sec)).join('')}</div>
-    <h3>Kendi değerlerin <small>boş bırakırsan seçeneğin değeri geçerli</small></h3>
-    <div class="sinp"><label>${ic('clock')}Süre (ay)<input type="number" step="0.1" min="0" inputmode="decimal" data-sf="s" data-id="${id}" value="${ov.s!=null?ov.s:''}" placeholder="${fx1(sec!=null?b.s*v[2][sec][3]:b.s)}"></label><label>${ic('wallet')}Maliyet (mn USD)<input type="number" step="0.1" min="0" inputmode="decimal" data-sf="m" data-id="${id}" value="${ov.m!=null?ov.m:''}" placeholder="${fx1(sec!=null?b.m*v[2][sec][4]:b.m)}"></label></div>
-    <div class="sact"><button class="btn pri" data-act="simonay" data-id="${id}" ${sec==null?'disabled':''}>${ic('check')}${d?'Seçimi güncelle':'Onayla ve devam'}</button>
-      <button class="btn" data-act="simatla" data-id="${id}">${ic('skip')}Adımı atla</button>
-      ${d?`<button class="btn" data-act="simgeri" data-id="${id}">${ic('undo')}Geri al</button>`:''}</div>
-    <div class="sact2"><button class="btn sm" data-act="simhatbitir">${ic('skip')}Bu hattı örnekle bitir</button><button class="btn sm" data-act="simhepsi">${ic('play')}Kalanı örnekle bitir</button></div></div>`; }
-function simAyar(){ const A=SM.ayar;
-  return `<div class="sset"><button class="btn sm" data-act="simayar" data-noc>${ic('layout')}Demo bölgesi: ${esc(A.ad)} · ${A.alan} ha</button>
-  ${SM.ayOpen?`<div class="sinp"><label>Bölge adı<input data-sa="ad" value="${esc(A.ad)}"></label><label>Alan (ha)<input type="number" min="1" inputmode="decimal" data-sa="alan" value="${A.alan}"></label><label>Hedef süre (ay)<input type="number" min="1" inputmode="decimal" data-sa="hedefAy" value="${A.hedefAy}"></label><label>Hedef bütçe (mn USD)<input type="number" min="1" inputmode="decimal" data-sa="butce" value="${A.butce}"></label></div>`:''}</div>`; }
-function simOzet(){ const T=smTop(), ok=SIRA.length-T.n===0;
-  const ay=T.s, aydelta=ay-HEDEF_A(), pdelta=T.m-HEDEF_M();
-  const kota=(dg,hedef)=>dg>hedef*.1?'late':dg>0?'wait':'ok';
-  const yuk=SIRA.filter(x=>SM.d[x]&&SM.d[x].s==='tamam').map(x=>[x,SIMV[x][2][SM.d[x].o][5]+3*SM.d[x].e]).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const atl=SIRA.filter(x=>SM.d[x]&&SM.d[x].s==='atla');
-  return `<div class="scard"><div class="sh"><span class="pill ${ok?'tamam':'devam'}">${ic(ok?'check':'play')}${ok?'Kurulum tamamlandı':'Kısmi sonuç'}</span></div>
-    <h2>${ok?'Bölge kuruldu':'Şimdiye kadarki sonuç'}</h2>
-    <div class="sres"><div class="${kota(aydelta,HEDEF_A())}"><b>${fx1(ay)} ay</b><span>${ic('clock')}hedef ${HEDEF_A()}: ${aydelta>0?'+':''}${fx1(aydelta)}</span></div>
-    <div class="${kota(pdelta,HEDEF_M())}"><b>${Math.round(T.m).toLocaleString('tr-TR')} mn USD</b><span>${ic('wallet')}bütçe ${Math.round(HEDEF_M()).toLocaleString('tr-TR')}</span></div>
-    <div class="${T.seviye[1]==='late'?'late':T.seviye[1]==='onayda'?'wait':'ok'}"><b>${T.seviye[0]}</b><span>${ic('shield')}risk · ${T.r} puan</span></div></div>
-    ${yuk.length?`<h3>En riskli seçimlerin</h3>${yuk.map(([x,r])=>`<button class="srow" data-act="simgit" data-id="${SIRA.indexOf(x)}">${ic('alert')}<span><b>${x} ${esc(ADIM[x].ad)}</b><small>${esc(SIMV[x][2][SM.d[x].o][0])} · risk +${r}</small></span>${ic('chev')}</button>`).join('')}`:''}
-    ${atl.length?`<h3>Atladığın adımlar</h3>${atl.map(x=>`<button class="srow" data-act="simgit" data-id="${SIRA.indexOf(x)}">${ic('skip')}<span><b>${x} ${esc(ADIM[x].ad)}</b><small>+10 risk</small></span>${ic('chev')}</button>`).join('')}`:''}
-    ${T.gun.length?`<h3>Kapı cezaları</h3>${T.gun.map(([k,e])=>`<p class="swarn">${ic('gate')}${k.id} ${esc(k.ad)}: ${e.join(', ')} eksik, +${2*e.length} ay, +${8*e.length} risk</p>`).join('')}`:''}
-    <div class="sact"><button class="btn pri" data-act="simreset">${ic('reset')}Baştan başla</button><button class="btn" data-act="simdon">${ic('list')}Adımlara dön</button></div></div>`; }
-function simSayfa(){ const T=smTop(), cur=SIRA[SM.i];
-  const hatlar=SABLON.hatlar.map(h=>{ const l=SIRA.filter(x=>x[0]===h.id), b=l.filter(x=>SM.d[x]).length;
-    return `<button class="shat ${cur[0]===h.id&&!SM.ozet?'on':''}" data-act="simhat" data-id="${h.id}" data-noc>${ic(h.ikon)}<span>${h.id}</span><small>${b}/${l.length}</small></button>`; }).join('');
-  return `<div class="page-h"><span class="ico">${ic('play')}</span><div><h1>Simülasyon</h1><p>Serbest demo · gerçek verilere dokunmaz</p></div></div>
-    <div class="smet"><div><b>${fx1(T.s)}</b><span>${ic('clock')}ay / ${HEDEF_A()}</span></div><div><b>${Math.round(T.m).toLocaleString('tr-TR')}</b><span>${ic('wallet')}mn USD</span></div><div class="${T.seviye[1]==='late'?'late':T.seviye[1]==='onayda'?'wait':'ok'}"><b>${T.seviye[0]}</b><span>${ic('shield')}risk</span></div>
-      <button class="smprg" data-act="simliste" data-noc><b>${T.n}/${SIRA.length}</b><span>${ic('list')}adımlar</span></button></div>
-    <div class="shats">${hatlar}</div>
-    ${simAyar()}
-    ${SM.ozet?simOzet():simAdim()}
-    ${!SM.ozet&&T.n?`<button class="btn sm" data-act="simozet" style="margin-top:10px">${ic('flag')}Sonucu gör</button>`:''}
-    ${SM.log.length?`<h3 class="slogh">Olay günlüğü</h3><div class="slog">${SM.log.slice(0,6).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}`; }
-function simListe(){ return `<div class="scrim" data-act="kapat"></div><div class="sheet simlist ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Adımlar"><h3>${SIRA.length} adım</h3>${SIRA.map((x,j)=>{ const d=SM.d[x]; return `<button class="urow" data-act="simgit" data-id="${j}"><span class="ava dilb">${x}</span><span class="nm">${esc(ADIM[x].ad)}<small>${d?(d.s==='atla'?'Atlandı':'Tamam · '+esc(SIMV[x][2][d.o][0])):'Bekliyor'}</small></span>${d?ic(d.s==='atla'?'skip':'check'):''}</button>`; }).join('')}</div>`; }
-
-document.addEventListener('change',e=>{ const t=e.target, sf=t.dataset&&t.dataset.sf, sa=t.dataset&&t.dataset.sa;
-  if(sf){ const o=SM.ov[t.dataset.id]||(SM.ov[t.dataset.id]={}); const v=parseFloat(String(t.value).replace(',','.')); if(t.value===''||!(v>=0)) delete o[sf]; else o[sf]=v; if(SM.d[t.dataset.id]&&SM.d[t.dataset.id].s==='tamam'){} smSakla(); ciz(); }
-  else if(sa){ const A=SM.ayar; if(sa==='ad') A.ad=(t.value||'').trim()||A.ad; else { const v=parseFloat(String(t.value).replace(',','.')); if(v>0) A[sa]=v; } smSakla(); ciz(); } });
+  if(act==='simileri'){ smxDur(); smxIleri(); }
+  else if(act==='simgeri'){ smxDur(); smxGeri(); }
+  else if(act==='simoyn'){ if(SMX.play) smxDur(); else { SMX.play=true; smxTik(); } }
+  else if(act==='simbasa'){ smxDur(); SMX.i=0; SMX.s=0; SMX.d=0; }
+  else if(act==='simhat'){ smxDur(); const j=smxSira().findIndex(x=>ADIM[x].hat===id); if(j>=0){ SMX.i=j; SMX.s=0; SMX.d=0; } }
+  else if(act==='simsah'){ smxDur(); SMX.s=+id; }
+  else if(act==='simbel'){ SMX.d=+id; }
+  else return;
+  smxSakla(); ciz(); }
+// ---- Evrakın gerçeğe yakın kopyası ----
+function smxKagit(id,sc,si){ const a=ADIM[id], K=smxKurum(id), d=Math.min(SMX.d,a.belgeler.length-1), ad=a.belgeler[d]||a.ad, ev=EVK.get(id,d);
+  const alan=ev&&ev.k!=='M'?ev.ic.split(/;\s*/).filter(Boolean).slice(0,6).map(smxIlk):['Konu','İçerik'];
+  const sat=alan.map((x,j)=>`<div class="smx-st"><i>${j+1}.</i><div><b>${esc(x)}</b><u></u>${j<2?'<u></u>':''}</div></div>`).join('');
+  const IM=`<svg class="smx-iz" width="110" height="34" viewBox="0 0 110 34"><path d="M4 26c9-20 16-20 14-5s11-16 18-9 5 12 14 2 13-9 20-2 11 4 34-4" fill="none" stroke="#2556be" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const blok=(kim,imz,muhur,taze)=>`<div class="smx-ib ${taze?'taze':''}">${imz?IM:''}${imz&&muhur?`<span class="smx-mh">${esc(smxBuyuk(muhur).slice(0,22))}</span>`:''}<span>${esc(kim)}</span><em class="${imz?'ok':'bk'}">${imz?'imzalandı':'sırada: imza bekliyor'}</em></div>`;
+  const gitI=j=>1+j, son=smxSahneler(id).length-1;
+  let ib=blok(a.birim+' (hazırlayan)',true,'',si===0);
+  if(K.length) ib+=K.map((x,j)=>blok(x.kisa+' temsilcisi',si>=gitI(j),x.kisa,si===gitI(j))).join('');
+  else ib+=blok('Kurulum yöneticisi',si>=1,'',si===1);
+  const not=ev?(ev.k==='M'?`Mevzuat: ${esc(ev.day)}. ${esc(ev.ic)}`:`Önerilen tasarım: bu evrakın şeklini mevzuat belirlemiyor.${ev.day&&ev.day!=='Öneri'?' Bağlı olduğu madde: '+esc(ev.day)+'.':''}`):`Dayanak: ${esc(a.dayanak||'')}`;
+  return `<div class="smx-kgb"><b>Evrakın görünümü</b>${a.belgeler.length>1?`<span class="smx-bs">${a.belgeler.map((_,j)=>`<button class="${j===d?'on':''}" data-act="simbel" data-id="${j}" aria-label="${j+1}. evrak">${j+1}</button>`).join('')}<small>/ ${a.belgeler.length} evrak</small></span>`:''}</div>
+   <div class="smx-kg ${si===son?'bitti':''}">
+    <div class="smx-ust"><span>Hazırlayan: ${esc(a.birim)}</span><span>No: ______ · Tarih: __.__.20__</span></div>
+    <h2>${esc(smxBuyuk(ad))}</h2><div class="smx-alt">${esc(a.ad)}</div>
+    ${sat}
+    <div class="smx-imz">${ib}</div>
+    ${si===son?`<div class="smx-dosya">${ic('check')}Dosyaya kondu</div>`:''}
+    <div class="smx-not">${not} Örnek görünüm; satırlar boş bırakıldı.</div>
+   </div>`; }
+// ---- Sahne ----
+const SMX_MK=`<svg viewBox="0 0 36 48" aria-hidden="true"><circle cx="18" cy="9" r="7" fill="#f2c9a0" stroke="#14201c" stroke-width="1.6"/><path d="M10 8c0-6 16-6 16 0" fill="#14201c"/><rect x="9" y="17" width="18" height="17" rx="5" fill="#b84a08" stroke="#14201c" stroke-width="1.6"/><path class="b1" d="M14 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/><path class="b2" d="M22 34v10" stroke="#14201c" stroke-width="3.2" stroke-linecap="round"/><path d="M27 21l6 6" stroke="#b84a08" stroke-width="4" stroke-linecap="round"/><rect x="29" y="23" width="7" height="9" rx="1" fill="#fff" stroke="#14201c" stroke-width="1.3"/></svg>`;
+function smxAnlat(id,sc){ const a=ADIM[id], K=smxKurum(id), b=a.belgeler, L=smxSira(), nx=L[L.indexOf(id)+1];
+  const bl=b.map(x=>`<b>${esc(x)}</b>`).join(', ');
+  if(sc.t==='hazir') return `${esc(a.birim)} birimi masaya oturur ve ${b.length>1?b.length+' evrak':'evrakı'} hazırlar: ${bl}. Kâğıda ne yazılacağı sağda görünüyor.`;
+  if(sc.t==='git'){ const x=K[sc.j], s=K[sc.j+1];
+    return `Evrakı al, şu kuruma götür: <b>${esc(x.ad)}</b>. Orada okusunlar, <b>imzalasınlar ve mühürlesinler</b>. İmzalı evrakı geri getir.${s?` Sonra ${esc(s.kisa)} sırada.`:''}`; }
+  if(sc.t==='onay') return `Bu adımda dışarıya gidilmez. Evrakı <b>kurulum yöneticisine</b> götür; okusun ve <b>onaylasın</b>.`;
+  const kp=smxKapilar(id);
+  return `Hepsi imzalandı. Evrakı <b>kurulum dosyasına koy</b>. Bu adımın sonucu: <b>${esc(smxCikti(a))}</b>.${kp.length?` Bununla ${kp.map(k=>`<b>${k.id}</b>`).join(', ')} geçilir.`:''}${nx?` Sıradaki adım: <b>${nx} · ${esc(ADIM[nx].ad)}</b>.`:' Kurulum tamamlandı.'}`; }
+function simSayfa(){ const L=smxSira(); SMX.i=Math.min(SMX.i,L.length-1);
+  const id=L[SMX.i], a=ADIM[id], h=HAT[a.hat], S=smxSahneler(id); SMX.s=Math.min(SMX.s,S.length-1);
+  const sc=S[SMX.s], K=smxKurum(id), n=Math.max(1,K.length), Y=SMX_Y[n], hedef=smxYer(id,sc), bas=SMX.from||hedef;
+  const bina=(x,j)=>{ const on=sc.t==='git'&&sc.j===j, ok=SMX.s>1+j||sc.t==='dosya';
+    return `<div class="smx-bn ${x.p?'p':''} ${on?'on':''}" style="top:${Y[j]}%"><div class="smx-ev">${x.p?'🏦':'🏛️'}${ok?`<span class="smx-ok">${ic('check')}</span>`:''}</div><div class="smx-ba"><b>${esc(x.kisa)}</b><small>${esc(x.ad!==x.kisa?x.ad:(x.p?'partner':'devlet kurumu'))}</small></div></div>`; };
+  const sag=K.length?K.map(bina).join(''):`<div class="smx-bn biz ${sc.t==='onay'?'on':''}" style="top:50%"><div class="smx-ev">🧑‍💼${SMX.s>1?`<span class="smx-ok">${ic('check')}</span>`:''}</div><div class="smx-ba"><b>Kurulum yöneticisi</b><small>okur, onaylar</small></div></div>`;
+  const yol=`<svg class="smx-yol" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 50H70${Y.length>1?`M70 ${Y[0]}V${Y[Y.length-1]}`:''}${Y.map(y=>`M70 ${y}H76`).join('')}" /></svg>`;
+  const kart=S.map((x,j)=>{ const t=x.t==='hazir'?['Hazırla',a.birim]:x.t==='git'?['Götür, imzalat',K[x.j].kisa]:x.t==='onay'?['Yöneticiye onaylat','Kurulum yöneticisi']:['Dosyaya koy','Sıradaki adım açılır'];
+    return `<button class="smx-kt ${j<SMX.s?'bit':j===SMX.s?'su':''}" data-act="simsah" data-id="${j}"><span class="n">${j<SMX.s?ic('check'):j+1}</span><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span></button>`; }).join('');
+  const elde=sc.t==='dosya'?smxCikti(a):(a.belgeler[Math.min(SMX.d,a.belgeler.length-1)]||a.ad);
+  return `<div class="smx">
+   <div class="smx-bar"><span class="smx-id">${id}</span><div class="smx-ad"><b>${esc(a.ad)}</b><small>${esc(h?h.ad:'')}</small></div><span class="smx-sp"></span>
+    <span class="smx-say">Adım ${SMX.i+1} / ${L.length} · Sahne ${SMX.s+1} / ${S.length}</span>
+    <button class="btn sm" data-act="simbasa" title="Baştan">↺</button>
+    <button class="btn sm" data-act="simgeri" ${SMX.i===0&&SMX.s===0?'disabled':''}>${ic('chev')}Geri</button>
+    <button class="btn pri sm smx-oyn" data-act="simoyn">${SMX.play?'❚❚ Durdur':'▶ Oynat'}</button>
+    <button class="btn sm smx-il" data-act="simileri">İleri${ic('chev')}</button></div>
+   <div class="smx-g">
+    <div class="smx-sahne">
+     <div class="smx-harita">${yol}
+      <div class="smx-bn biz ${sc.t==='hazir'||sc.t==='dosya'?'on':''}" style="top:50%;left:2%;right:auto"><div class="smx-ev">🏢${SMX.s>0?`<span class="smx-ok">${ic('check')}</span>`:''}</div><div class="smx-ba"><b>${esc(a.birim)}</b><small>bizim ofis</small></div></div>
+      ${sag}
+      <div class="smx-mk" id="smx-mk" style="left:${bas.x}%;top:${bas.y}%" data-x="${hedef.x}" data-y="${hedef.y}"><div class="smx-et"><small>elinde</small>${esc(elde)}</div>${SMX_MK}</div>
+     </div>
+     <div class="smx-kts" style="grid-template-columns:repeat(${S.length},1fr)">${kart}</div>
+    </div>
+    <div class="smx-kgw">${smxKagit(id,sc,SMX.s)}</div>
+    <div class="smx-anl"><span class="n">${SMX.s+1}</span><div>${smxAnlat(id,sc)}</div></div>
+   </div></div>`; }
+function simSonCiz(){ const m=document.getElementById('smx-mk'); if(!m) return;
+  const x=+m.dataset.x, y=+m.dataset.y, f=SMX.from; SMX.from={x,y};
+  if(!f||(f.x===x&&f.y===y)) return;
+  if(x<f.x) m.classList.add('sol');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ m.classList.add('yuru'); m.style.left=x+'%'; m.style.top=y+'%'; }));
+  m.addEventListener('transitionend',()=>m.classList.remove('yuru','sol'),{once:true}); }
+document.head.insertAdjacentHTML('beforeend',`<style id="smx-css">
+.smx{--k:#12253d;--c:#23405f;--y:#9fb6cc;color:#e8f1f8}
+.smx-bar{margin-bottom:12px;display:flex;align-items:center;gap:12px;background:var(--k);border:1px solid var(--c);border-radius:12px;padding:10px 14px}
+.smx-id{background:#b84a08;color:#fff;font-weight:700;border-radius:8px;padding:4px 10px}
+.smx-ad b{display:block;font-size:16px}.smx-ad small{color:var(--y);font-size:12px}
+.smx-sp{flex:1}.smx-say{color:var(--y);font-size:13px;white-space:nowrap}
+.smx-bar .btn[data-act=simgeri] svg{transform:rotate(180deg)}.smx-oyn{min-width:96px}
+.smx-hat{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+.smx-hc{border:1px solid var(--c);background:var(--k);color:var(--y);border-radius:8px;padding:5px 10px;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.smx-hc b{color:#e8f1f8;margin-right:6px}.smx-hc.on{border-color:#ff9a52;color:#e8f1f8;background:#2a2116}
+.smx-g{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px}
+.smx-sahne{background:linear-gradient(#11263f,#0e2036);border:1px solid var(--c);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.smx-harita{position:relative;height:430px}
+.smx-yol{position:absolute;inset:0;width:100%;height:100%}
+.smx-yol path{fill:none;stroke:#1d3756;stroke-width:22;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.smx-bn{position:absolute;right:2%;width:24%;transform:translateY(-50%);text-align:center}
+.smx-ev{position:relative;height:84px;border-radius:10px 10px 4px 4px;background:#1a3554;border:1px solid #2f557c;display:grid;place-items:center;font-size:34px;margin-top:18px;transition:box-shadow .3s}
+.smx-ev:before{content:"";position:absolute;left:-7px;right:-7px;top:-19px;height:20px;background:#24476d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.smx-bn.biz .smx-ev{background:#3a2412;border-color:#b84a08}.smx-bn.biz .smx-ev:before{background:#7a3410}
+.smx-bn.p .smx-ev{background:#173a33;border-color:#2f7c6a}.smx-bn.p .smx-ev:before{background:#24604f}
+.smx-bn.on .smx-ev{box-shadow:0 0 0 3px #ff9a52,0 0 28px rgba(255,154,82,.35)}
+.smx-ok{position:absolute;top:-10px;right:-10px;background:#1f9d55;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;border:2px solid #0e2036}
+.smx-ok svg{width:14px;height:14px;color:#fff;stroke:#fff}
+.smx-ba b{display:block;margin-top:6px;font-size:13px}.smx-ba small{display:block;color:var(--y);font-size:11px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.smx-mk{position:absolute;transform:translate(-50%,-92%);text-align:center;transition:left 1.4s ease-in-out,top 1.4s ease-in-out;z-index:2;pointer-events:none}
+.smx-mk svg{width:52px;height:70px}.smx-mk.sol svg{transform:scaleX(-1)}
+.smx-mk.yuru svg{animation:smxz .35s ease-in-out infinite}.smx-mk.sol.yuru svg{animation-name:smxzs}
+.smx-mk.yuru .b1{animation:smxb .35s ease-in-out infinite}.smx-mk.yuru .b2{animation:smxb .35s ease-in-out infinite reverse}
+@keyframes smxz{50%{transform:translateY(-3px)}}@keyframes smxzs{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-3px)}}
+@keyframes smxb{50%{transform:rotate(14deg)}}.smx-mk .b1,.smx-mk .b2{transform-origin:50% 70%;transform-box:fill-box}
+.smx-et{background:#fff;color:#0c2a44;border-radius:8px;padding:4px 9px;font:600 12px/1.3 Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);margin-bottom:4px;max-width:230px;white-space:normal}
+.smx-et small{display:block;color:#b84a08;font-size:10px}
+.smx-kts{display:grid;gap:10px}
+.smx-kt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#152b46;border:1px solid var(--c);border-radius:10px;padding:10px 12px;color:#e8f1f8;cursor:pointer;font:inherit}
+.smx-kt .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:700;font-size:13px}
+.smx-kt .n svg{width:14px;height:14px}.smx-kt b{display:block;font-size:13px}.smx-kt small{display:block;color:var(--y);font-size:11.5px}
+.smx-kt.bit .n{background:#1f9d55}.smx-kt.su{border-color:#ff9a52;background:#2a2116}.smx-kt.su .n{background:#b84a08}
+.smx-kgb{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--y);font-size:12.5px}.smx-kgb b{color:#e8f1f8}
+.smx-bs{display:flex;gap:4px;align-items:center}.smx-bs button{flex:none;display:grid;place-items:center;text-align:center;min-width:26px;width:26px;height:24px;padding:0;border-radius:6px;border:1px solid var(--c);background:var(--k);color:#e8f1f8;cursor:pointer;font:600 12px Inter}
+.smx-bs button.on{background:#b84a08;border-color:#b84a08}.smx-bs small{margin-left:4px}
+.smx-kg{position:relative;background:#fff;color:#0c2a44;border-radius:4px;padding:26px 26px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:12px/1.5 Inter,sans-serif;min-height:560px;display:flex;flex-direction:column}
+.smx-ust{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#46627a;border-bottom:1.5px solid #0c2a44;padding-bottom:6px;margin-bottom:14px}
+.smx-kg h2{text-align:center;font:700 14.5px/1.3 Archivo,Inter,sans-serif;letter-spacing:.04em;margin:0 0 4px;color:#0c2a44}
+.smx-alt{text-align:center;color:#46627a;font-size:11px;margin-bottom:14px}
+.smx-st{display:flex;gap:8px;margin:0 0 8px}.smx-st i{font-style:normal;color:#46627a;flex:none;width:16px}.smx-st div{flex:1}
+.smx-st u{display:block;border-bottom:1px dotted #9fb6cc;height:15px;text-decoration:none}
+.smx-imz{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-top:44px}
+.smx-ib{position:relative;border-top:1px solid #0c2a44;padding-top:4px;font-size:10px;color:#46627a;min-height:58px}
+.smx-ib span:not(.smx-mh){display:block}.smx-ib em{font-style:normal;font-weight:600}.smx-ib em.ok{color:#1f9d55}.smx-ib em.bk{color:#b84a08}
+.smx-iz{position:absolute;left:4px;top:-36px}
+.smx-mh{position:absolute;right:2px;top:-46px;width:62px;height:62px;border:2.5px solid rgba(37,86,190,.75);border-radius:50%;display:grid;place-items:center;color:rgba(37,86,190,.85);font:700 7.5px/1.15 Inter,sans-serif;text-align:center;padding:6px;transform:rotate(-14deg);background:rgba(255,255,255,.4)}
+.smx-ib.taze .smx-iz path{stroke-dasharray:240;stroke-dashoffset:240;animation:smxiz 1.1s .5s ease forwards}
+.smx-ib.taze .smx-mh{animation:smxmh .5s 1.4s ease both}
+@keyframes smxiz{to{stroke-dashoffset:0}}@keyframes smxmh{0%{opacity:0;transform:rotate(-14deg) scale(1.8)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+.smx-dosya{position:absolute;top:-11px;right:16px;background:#1f9d55;color:#fff;font:700 11px Inter;padding:4px 10px 4px 8px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;gap:4px;align-items:center}
+.smx-dosya svg{width:13px;height:13px;stroke:#fff}
+.smx-not{font-size:9.5px;color:#46627a;border-top:1px solid #e4f0f8;margin-top:10px;padding-top:6px}
+.smx-anl{grid-column:1/-1;background:#fbeadd;color:#3a1a05;border-radius:12px;padding:14px 72px 14px 18px;font-size:16.5px;line-height:1.5;display:flex;gap:14px;align-items:center}
+.smx-anl .n{flex:none;width:38px;height:38px;border-radius:50%;background:#b84a08;color:#fff;display:grid;place-items:center;font:700 17px Archivo,Inter,sans-serif}
+.smx-anl b{color:#3a1a05}
+@media (prefers-reduced-motion:reduce){.smx-mk{transition:none}}
+</style>`);
