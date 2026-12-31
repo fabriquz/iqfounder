@@ -91,6 +91,9 @@ function birimListe(){
 }
 const BIRIS={Hukuk:'Tescil, sözleşme, hukuki görüşler',Mali:'Bütçe, fizibilite, finansman',Muhasebe:'Para hareketlerinin kaydı ve belgeleri','İK':'Kadro, işe alım, iş sözleşmeleri',Arazi:'Arazi kullanıcıları, muvafakat, kadastro',Planlama:'Yer seçimi, izinler, planlar',Harita:'Ölçüm, sınır ve haritalar','Fen işleri':'Proje ve altyapı yapımı','Satış':'Tahsis, açık artırma, yatırımcı',Devir:'İşletmeye devir',
   'İdari işler':'Ofis, araç ve destek'};
+/* Her birimin kendi ikonu (ikon setinden); tanımsız birim genel şema ikonunu alır */
+const BIRIK={Hukuk:'gavel',Mali:'coin',Muhasebe:'book','İK':'idcard',Arazi:'pin',Planlama:'layout',Harita:'map','Fen işleri':'helmet','Satış':'tag',Devir:'key','İdari işler':'brief'};
+const birimIk=b=>BIRIK[b]&&IC[BIRIK[b]]?BIRIK[b]:'sitemap';
 function birimlerSayfa(){
   const B=birimListe();
   const veri=b=>{ const kisi=ORNEK.kisiler.filter(k=>k.birimler.includes(b)), ek=ORNEK.ekPersonel.filter(p=>p.birim===b), ad=SABLON.adimlar.filter(a=>a.birim===b);
@@ -105,7 +108,7 @@ function birimlerSayfa(){
           :`<div class="urow"><span class="ava">${ic('route')}</span><span class="nm">Kurulum adımı yok<small>${b==='Muhasebe'?'Para hareketlerini kaydeder':'Destek birimi'}</small></span>${b==='Muhasebe'?`<button class="link" data-act="sayfa" data-id="muhasebe">Muhasebe</button>`:''}</div>`)
         +(v.acik.length?`<div class="urow"><span class="ava">${ic('play')}</span><span class="nm">Açık işler<small>${v.acik.map(a=>esc(a.id+' · '+a.ad)).join(' · ')}</small></span></div>`:'');
       const n=v.kisi.length+v.ek.length;
-      return kutu('br-'+b,'sitemap',`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`<span class="gvku" title="${n} kişi">${[...v.kisi,...v.ek].slice(0,4).map(k=>avatar(k,22)).join('')}</span>${v.ad.length?gvOran(v.biten+'/'+v.ad.length):''}${v.acik.length?`<span class="gvd g-run" title="${v.acik.length} açık iş" style="width:20px;height:20px;margin-left:4px">${ic('play')}</span>`:''}`,govde,false,'pad0'); }).join('')
+      return kutu('br-'+b,birimIk(b),`${esc(b)}<small style="display:block;font-weight:400;color:var(--muted)">${esc(BIRIS[b]||'')}</small>`,`<span class="gvku" title="${n} kişi">${[...v.kisi,...v.ek].slice(0,4).map(k=>avatar(k,22)).join('')}</span>${v.ad.length?gvOran(v.biten+'/'+v.ad.length):''}${v.acik.length?`<span class="gvd g-run" title="${v.acik.length} açık iş" style="width:20px;height:20px;margin-left:4px">${ic('play')}</span>`:''}`,govde,false,'pad0'); }).join('')
     +`<div class="note">Birim sorumlusu ilk kayıtlı kişidir. Kişi ve rol değişikliği: Kullanıcılar ve roller.</div>`;
 }
 /* Muhasebe: her para hareketi bir fiş. Borç/alacak: bütçe kalemi ve banka hesabı. */
