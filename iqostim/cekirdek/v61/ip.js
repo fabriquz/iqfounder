@@ -21,28 +21,28 @@ Object.assign(DIL,{
  'Simülasyon alanı':['Simulyatsiya maydoni','Зона симуляции','Simulation area'],'Canlı akış':['Jonli oqim','Живой поток','Live flow'],
  'Özbekistan':['O‘zbekiston','Узбекистан','Uzbekistan'],'Bildirimler':['Bildirishnomalar','Уведомления','Notifications'],
  'Kurulum işleri':['Tashkil etish ishlari','Работы по созданию','Setup work'],'Bölgeye dönük adımlar':['Hududga oid qadamlar','Шаги по зоне','Steps for the zone'],
- 'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['bosqich','веха','gate'],'şimdi':['hozir','сейчас','now'],
+ 'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['tasdiq nuqtasi','точка утверждения','approval point'],'şimdi':['hozir','сейчас','now'],
  'Kurulan bölgenin nabzı':['Qurilayotgan hudud pulsi','Пульс создаваемой зоны','Pulse of the zone being built'],
  'Onayınızı bekleyenler':['Tasdig‘ingizni kutayotganlar','Ждут вашего утверждения','Awaiting your approval'],
  'Dikkat gerektirenler':['E’tibor talab qiladiganlar','Требуют внимания','Need attention'],
  'Başlanabilir':['Boshlash mumkin','Можно начать','Ready to start'],'Sırada':['Navbatda','В очереди','Queued'],
- 'geçilen kapı':['o‘tilgan bosqich','пройдено вех','gates passed'],'Sıradaki iş':['Navbatdagi ish','Следующая задача','Next task'],
+ 'geçilen kapı':['o‘tilgan tasdiq nuqtasi','пройдено точек утверждения','approval points passed'],'Sıradaki iş':['Navbatdagi ish','Следующая задача','Next task'],
  'Adımı aç':['Qadamni ochish','Открыть шаг','Open step'],'Aşamalar':['Qismlar bo‘yicha','По разделам','By section'],
  'Kurulum sayıları':['Tashkil etish ko‘rsatkichlari','Показатели создания','Setup figures'],
  'Tamamlanan adım':['Bajarilgan qadam','Выполнено шагов','Steps done'],'Süren adım':['Jarayondagi qadam','Шагов в работе','Steps in progress'],
  'Onay bekleyen adım':['Tasdiq kutayotgan qadam','Шагов на утверждении','Steps awaiting approval'],'Başlanabilir adım':['Boshlash mumkin bo‘lgan qadam','Шагов можно начать','Steps ready to start'],
- 'Geçilen kapı':['O‘tilgan bosqich','Пройдено вех','Gates passed'],'Açık risk':['Ochiq xavf','Открытые риски','Open risks'],
+ 'Geçilen kapı':['O‘tilgan tasdiq nuqtasi','Пройдено точек утверждения','Approval points passed'],'Açık risk':['Ochiq xavf','Открытые риски','Open risks'],
  'Sanayi bölgesi':['Sanoat zonasi','Промышленная зона','Industrial zone'],'şimdi burada':['hozir shu yerda','сейчас здесь','now here'],
  'adım':['qadam','шагов','steps'],'adım tamam':['qadam bajarildi','шагов выполнено','steps done'],
  'Kim olarak giriyorsunuz?':['Kim sifatida kirasiz?','Кем вы входите?','Who are you signing in as?'],
  'Görevinizi seçin; yalnız size ait ekranlar açılır.':['Lavozimingizni tanlang; faqat sizga tegishli ekranlar ochiladi.','Выберите должность; откроются только ваши экраны.','Choose your role; only your screens will open.'],
- 'Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar':['Ta’sischilar kengashi va ta’sischi kompaniya boshqaruvi: qarorlar, tasdiqlar va bosqichlar','Учредительный совет и руководство компании-учредителя: решения, утверждения и вехи','Founding board and founder company management: decisions, approvals and gates'],
+ 'Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar':['Ta’sischilar kengashi va ta’sischi kompaniya boshqaruvi: qarorlar, tasdiqlar va tasdiq nuqtalari','Учредительный совет и руководство компании-учредителя: решения, утверждения и точки утверждения','Founding board and founder company management: decisions, approvals and approval points'],
  'Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış':['Tashkil etishni olib boruvchi bo‘limlar: huquq, moliya, yer, rejalashtirish, xarita, texnik ishlar, sotuv','Отделы, ведущие создание: право, финансы, земля, планирование, картография, технические работы, продажи','Units running the setup: legal, finance, land, planning, mapping, engineering, sales'],
  'Danışman ve okuyucu':['Maslahatchi va kuzatuvchi','Консультант и наблюдатель','Consultant and viewer'],
  'Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi':['Biriktirilgan ishni bajaruvchi maslahatchi va jarayonni kuzatuvchi sherik vakili','Консультант по назначенной работе и представитель партнёра, наблюдающий за созданием','The consultant doing assigned work and the partner representative following the setup'],
  'Öteki kişiler':['Boshqa xodimlar','Другие сотрудники','Other people'],
  'Sanayi bölgesi kurulum sistemi':['Sanoat zonasini tashkil etish tizimi','Система создания промышленной зоны','Industrial zone setup system'],
- 'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, bosqichlar va hujjatlar bitta platformada','Шаги создания, вехи и документы на одной платформе','Setup steps, gates and documents on one platform'],
+ 'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, tasdiq nuqtalari va hujjatlar bitta platformada','Шаги создания, точки утверждения и документы на одной платформе','Setup steps, approval points and documents on one platform'],
  'Kurucu ve birimlerin işleri tek ekranda':['Ta’sischi va bo‘limlar ishlari bitta ekranda','Дела учредителя и отделов на одном экране','The founder’s and units’ work on one screen'],
  'Kurulum dosyası ve mevzuat dayanağı her an hazır':['Tashkil etish yig‘majildi va huquqiy asos doim tayyor','Дело о создании и правовая основа всегда под рукой','Setup dossier and legal basis always ready'],
  'Örnek kurulum · Özbekistan':['Namunaviy tashkil etish · O‘zbekiston','Пример создания · Узбекистан','Sample setup · Uzbekistan'],
@@ -86,7 +86,7 @@ function ipSide(){
   return ust+`<div class="ip-nv">`
     +nav('pano','grid','Pano')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
-    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası',`<span class="ip-c">K1–K${say.km}</span>`],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
+    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
     +grup('fn','wallet','Finans ve İK','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['ik','idcard','İnsan kaynakları'],['araclar','truck','Araçlar']])
     +(onaylar(u)?grup('ay','gear','Ayarlar','',[['kullanicilar','users','Kullanıcılar ve roller'],['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
@@ -111,7 +111,7 @@ function ipSerit(){
   const dd=h=>{ const [b,m]=ipHs(h);
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
-        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
+        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id" ${z.k?'data-nono':''}>${z.k?noKisa(z.id):z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum işleri</b><small>Bölgeye dönük adımlar</small></span></div>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;

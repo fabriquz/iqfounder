@@ -1538,6 +1538,17 @@ html.ip-gir body{overflow:hidden}
 .ip-grr .nt{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:13.5px;color:#a9c4dc}.ip-grr .nt svg.i{width:15px;height:15px}
 .ip-cik{border-top:1px solid var(--line);margin-top:6px}
 /* Sıra numaraları ve yol haritası */
+.kah{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hc);color:#fff;font-size:11.5px;font-weight:700;margin-right:8px;vertical-align:1px}
+.row.kapi .code em{white-space:nowrap;font-size:10.5px;letter-spacing:0}
+.kbag b{font-weight:600;color:#ffd2ad}.kbag b.ok{color:#8fe3b8}.kbag{white-space:normal}
+.rail .gate .l b{display:block;font-size:12px;color:var(--ink,#fff);margin-bottom:1px;white-space:nowrap}
+.yh-d .l strong{display:block;font-size:12.5px;color:#fff;margin-bottom:2px}
+.yh-d .o,.yh-kn .o{outline:2px solid var(--hc);outline-offset:3px}
+.yh-ust2{display:flex;align-items:center;gap:7px;font-size:12.5px!important;color:#a9c4dc;margin-bottom:4px}
+.yh-no{display:inline-block;font-size:13px;font-weight:700;color:#1d1109;background:var(--hc);border-radius:7px;padding:2px 8px;margin-right:9px;vertical-align:2px;color:#fff}
+.yh-rf small{font-weight:500;color:#a9c4dc;font-size:12px}
+.yh-bg+.yh-bg{margin-top:-4px}
+
 .kbag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}.kbag svg.i{width:12px;height:12px}
 html.ip .kbag{color:#86a5c0}
 .yh-say{margin-left:auto;align-self:center;font-weight:700;font-size:15px;color:#ffd2ad;background:rgba(var(--ipa2,229,113,31),.14);border:1px solid rgba(var(--ipa2,229,113,31),.45);border-radius:999px;padding:6px 14px}
@@ -2177,7 +2188,7 @@ if(SABLON.pid==='UZD'){
 const DIL = {
 // Menü ve genel
 'İşlerim':['Ishlarim','Мои задачи','My tasks'],'Genel bakış':['Umumiy ko‘rinish','Обзор','Overview'],'Genel':['Umumiy','Обзор','Home'],'Ana sayfa':['Bosh sahifa','Главная','Home'],'Şimdi sizin yapmanız gereken':['Hozir sizning vazifangiz','Что нужно сделать вам сейчас','What you need to do now'],'Bekleyen adımlar':['Kutilayotgan qadamlar','Ожидающие шаги','Pending steps'],'Eksikler':['Yetishmayotganlar','Недостающее','Missing'],
-'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Bosqichlar','Вехи','Gates'],'Kapı':['Bosqich','Веха','Gate'],
+'Kurucu yapı':['Ta’sischilar tuzilmasi','Структура учредителей','Founder structure'],'Kurucu yapı hazır':['Ta’sischilar tuzilmasi tayyor','Структура учредителей готова','Founder structure ready'],'Hatlar':['Yo‘nalishlar','Линии','Tracks'],'Kurulum':['O‘rnatish','Установка','Setup'],'Sizin yapacaklarınız':['Sizning vazifalaringiz','Ваши задачи','Your tasks'],'Takip':['Kuzatuv','Контроль','Tracking'],'Kapılar':['Tasdiq nuqtalari','Точки утверждения','Approval points'],'Kapı':['Tasdiq nuqtasi','Точка утверждения','Approval point'],
 'Parseller':['Uchastkalar','Участки','Parcels'],'Evrak':['Hujjatlar','Документы','Documents'],'Konsept proje 3B':['3D konsept loyiha','Концепт-проект 3D','3D concept design'],
 'Konsept proje':['Konsept loyiha','Концепт-проект','Concept design'],'Kayıt':['Jurnal','Журнал','Log'],'Bakanlık akışı':['Vazirlik oqimi','Поток министерства','Ministry flow'],'Özel sektör akışı':['Xususiy sektor oqimi','Поток частного сектора','Private sector flow'],'Gerek yok':['Kerak emas','Не требуется','Not needed'],'Adım öner':['Qadam taklif qilish','Предложить шаг','Suggest a step'],'Kutuları aç / kapat':['Qutilarni ochish / yopish','Открыть / закрыть блоки','Open / close boxes'],'Türkiye’de nasıl yapılıyor':['Turkiyada qanday qilinadi','Как это делается в Турции','How it is done in Türkiye'],'Özbekistan için önerilen adım':['O‘zbekiston uchun taklif etilgan qadam','Предлагаемый шаг для Узбекистана','Suggested step for Uzbekistan'],'Sürüm V101':['Versiya V101','Версия V101','Version V101'],'Kaynaklar':['Resurslar','Ресурсы','Resources'],
 'Bütçe ve harcamalar':['Byudjet va xarajatlar','Бюджет и расходы','Budget and spending'],'Banka ve hareketler':['Bank va operatsiyalar','Банк и операции','Bank and transactions'],
@@ -2197,32 +2208,32 @@ const DIL = {
 'Hazır':['Tayyor','Готова','Ready'],'Onay bekliyor':['Tasdiq kutilmoqda','Ждёт утверждения','Awaiting approval'],'Geçildi':['O‘tildi','Пройдена','Passed'],'Teyit bekliyor':['Tasdiqlanmagan','Требует проверки','Unverified'],
 'Kilitli.':['Qulflangan.','Заблокирован.','Locked.'],'Kapalı.':['Yopiq.','Закрыта.','Closed.'],
 // Ana ekran
-'Kapı geçildi':['Bosqich o‘tildi','Вех пройдено','Gates passed'],'Adım tamam':['Qadam bajarildi','Шагов готово','Steps done'],'Ay':['Oy','Мес.','Months'],'Geciken sayaç':['Kechikkan muddat','Просроченный срок','Overdue timer'],
-'Kapı hattı':['Bosqichlar yo‘li','Линия вех','Gate line'],'Para durumu':['Pul holati','Деньги','Cash position'],'Giriş':['Kirim','Приход','In'],'Çıkış':['Chiqim','Расход','Out'],
-'Bütçe kullanımı':['Byudjet sarfi','Освоение бюджета','Budget used'],'Bütçe':['Byudjet','Бюджет','Budget'],'Sıradaki kapıları ne tutuyor':['Keyingi bosqichlarni nima ushlab turibdi','Что держит ближайшие вехи','What is holding the next gates'],
+'Kapı geçildi':['Tasdiq nuqtasi o‘tildi','Точек утверждения пройдено','Approval points passed'],'Adım tamam':['Qadam bajarildi','Шагов готово','Steps done'],'Ay':['Oy','Мес.','Months'],'Geciken sayaç':['Kechikkan muddat','Просроченный срок','Overdue timer'],
+'Kapı hattı':['Tasdiq nuqtalari yo‘li','Линия точек утверждения','Approval point line'],'Para durumu':['Pul holati','Деньги','Cash position'],'Giriş':['Kirim','Приход','In'],'Çıkış':['Chiqim','Расход','Out'],
+'Bütçe kullanımı':['Byudjet sarfi','Освоение бюджета','Budget used'],'Bütçe':['Byudjet','Бюджет','Budget'],'Sıradaki kapıları ne tutuyor':['Keyingi tasdiq nuqtalarini nima ushlab turibdi','Что держит ближайшие точки утверждения','What is holding the next approval points'],
 'Kanıt belgesi kaydedilecek':['Dalil hujjati saqlanishi kerak','Нужно внести подтверждение','Evidence to be recorded'],'Yönetici onayı bekliyor':['Rahbar tasdig‘i kutilmoqda','Ждёт утверждения руководителя','Awaiting manager approval'],
-'Şimdi yapılacaklar':['Hozir bajariladigan ishlar','Что делать сейчас','Do now'],'Bekleyen kapı yok.':['Kutilayotgan bosqich yo‘q.','Ожидающих вех нет.','No gate is waiting.'],'Açık adım yok.':['Ochiq qadam yo‘q.','Открытых шагов нет.','No open steps.'],
+'Şimdi yapılacaklar':['Hozir bajariladigan ishlar','Что делать сейчас','Do now'],'Bekleyen kapı yok.':['Kutilayotgan tasdiq nuqtasi yo‘q.','Ожидающих точек утверждения нет.','No approval point is waiting.'],'Açık adım yok.':['Ochiq qadam yo‘q.','Открытых шагов нет.','No open steps.'],
 'Prototip: örnek verilerle çalışır, belge gerçekten yüklenmez.':['Prototip: namuna ma’lumotlar bilan ishlaydi, hujjat haqiqatda yuklanmaydi.','Прототип: работает на примерах, документы на самом деле не загружаются.','Prototype: runs on sample data, documents are not really uploaded.'],
 'Örnek veriye dön':['Namuna ma’lumotga qaytish','Сбросить к примеру','Reset to sample data'],
 // Adım ekranı
 'Sorumlu ve dayanak':['Mas’ul va asos','Ответственный и основание','Owner and legal basis'],'Sorumlu':['Mas’ul','Ответственный','Owner'],'Muhatap':['Qarshi tomon','Контрагент','Counterparty'],
 'Onaylayan':['Tasdiqlovchi','Утверждает','Approver'],'Dayanak':['Asos','Основание','Basis'],'Önkoşul':['Old shart','Предусловие','Prerequisite'],'Belgeler':['Hujjatlar','Документы','Documents'],
-'Yüklenmedi':['Yuklanmagan','Не загружен','Not uploaded'],'Yükle':['Yuklash','Загрузить','Upload'],'Bitince açılır':['Tugagach ochiladi','После шага откроется','Unlocks next'],'Geçilince açılır':['O‘tilgach ochiladi','После вехи откроется','Unlocks when passed'],
+'Yüklenmedi':['Yuklanmagan','Не загружен','Not uploaded'],'Yükle':['Yuklash','Загрузить','Upload'],'Bitince açılır':['Tugagach ochiladi','После шага откроется','Unlocks next'],'Geçilince açılır':['O‘tilgach ochiladi','После точки утверждения откроется','Unlocks when passed'],
 'Öneri':['Tavsiya','Рекомендация','Recommendation'],'Başlat':['Boshlash','Начать','Start'],'Onaya gönder':['Tasdiqqa yuborish','На утверждение','Send for approval'],'Onayla':['Tasdiqlash','Утвердить','Approve'],
 'Geri gönder':['Qaytarish','Вернуть','Send back'],'Asistana sor':['Yordamchidan so‘rash','Спросить ассистента','Ask assistant'],'Kanıt belgesini kaydet':['Dalil hujjatini saqlash','Внести подтверждение','Record evidence'],
-'Kapıyı onayla':['Bosqichni tasdiqlash','Утвердить веху','Approve gate'],'Bu bölüm ilk sürümde yalnız görünür.':['Bu yo‘nalish birinchi versiyada faqat ko‘rinadi.','Эта линия в первой версии только для просмотра.','This track is view-only in the first release.'],
+'Kapıyı onayla':['Tasdiq nuqtasini tasdiqlash','Утвердить точку утверждения','Approve approval point'],'Bu bölüm ilk sürümde yalnız görünür.':['Bu yo‘nalish birinchi versiyada faqat ko‘rinadi.','Эта линия в первой версии только для просмотра.','This track is view-only in the first release.'],
 'Bu kurulumda gerekmiyor (karma OSB).':['Bu loyihada kerak emas (aralash zona).','В этом проекте не требуется (смешанная зона).','Not needed in this setup (mixed zone).'],'Bu kurulumda gerekmiyor (varyant).':['Bu loyihada kerak emas.','В этом проекте не требуется.','Not needed in this setup.'],
 'Bekleyen:':['Kutilmoqda:','Ожидается:','Waiting for:'],'Risk kuralı: yer seçimi kesinleşmeden tapu devri yapılmaz. Bekleyen:':['Xavf qoidasi: joy tanlovi tasdiqlanmaguncha yer rasmiylashtirilmaydi. Kutilmoqda:','Правило риска: землю не переоформляют до утверждения площадки. Ожидается:','Risk rule: no title transfer before site selection is final. Waiting for:'],
 'Kilidi açacak iş:':['Qulfni ochadigan ish:','Что снимет блокировку:','Work that unlocks it:'],'Önkoşul:':['Old shart:','Предусловие:','Prerequisite:'],'Şu an tutan:':['Hozir ushlab turgan:','Сейчас держит:','Currently held by:'],
 'Onayı kurucu yöneticisi verir; yürüten onaylayamaz.':['Tasdiqni ta’sischi rahbari beradi; ijrochi tasdiqlay olmaydi.','Утверждает руководитель учредителя; исполнитель утвердить не может.','The founder manager approves; the person who ran the step cannot.'],
-'Kapı kaydını kurucu yöneticisi onaylar.':['Bosqich yozuvini ta’sischi rahbari tasdiqlaydi.','Запись вехи утверждает руководитель учредителя.','The founder manager approves the gate record.'],
+'Kapı kaydını kurucu yöneticisi onaylar.':['Tasdiq nuqtasi yozuvini ta’sischi rahbari tasdiqlaydi.','Запись точки утверждения утверждает руководитель учредителя.','The founder manager approves the approval point record.'],
 'Para hareketini Mali ve Muhasebe girer.':['Pul operatsiyasini Moliya va Buxgalteriya kiritadi.','Операции вносят Финансы и Бухгалтерия.','Finance and Accounting enter transactions.'],
 'Özel parselde cayma şartlı satış vaadi var.':['xususiy uchastkada voz kechish shartli dastlabki shartnoma bor.','частных участков с предв. договором с правом отказа.','private parcels have a sale promise with a withdrawal clause.'],
 'Kaba yerleşim 3B olarak incelenebilir.':['Dastlabki joylashuvni 3D ko‘rish mumkin.','Эскиз планировки можно посмотреть в 3D.','The rough layout can be viewed in 3D.'],'3B konsept':['3D konsept','3D-концепт','3D concept'],
 'Onay makamı':['Tasdiqlovchi idora','Утверждающий орган','Approving authority'],'Kanıtı kaydeden':['Dalilni kirituvchi','Вносит подтверждение','Evidence recorded by'],'Kaydı onaylayan':['Yozuvni tasdiqlovchi','Утверждает запись','Record approved by'],
 'Kanıt belgesi':['Dalil hujjati','Подтверждающий документ','Evidence document'],'Bekleniyor':['Kutilmoqda','Ожидается','Pending'],'Kaydedildi':['Saqlandi','Внесено','Recorded'],
-'Sonraki sürümde yürütülür':['Keyingi versiyada bajariladi','Будет в следующей версии','Runs in the next release'],'Adımlar ve kapılar':['Qadamlar va bosqichlar','Шаги и вехи','Steps and gates'],
-'Makam kararı gelince kaydedilir, kurucu yöneticisi onaylar.':['Idora qarori kelganda kiritiladi, ta’sischi rahbari tasdiqlaydi.','Вносится после решения органа, утверждает руководитель учредителя.','Recorded when the authority decides; the founder manager approves.'],'Tüm kapılar':['Barcha bosqichlar','Все вехи','All gates'],
+'Sonraki sürümde yürütülür':['Keyingi versiyada bajariladi','Будет в следующей версии','Runs in the next release'],'Adımlar ve kapılar':['Qadamlar va tasdiq nuqtalari','Шаги и точки утверждения','Steps and approval points'],
+'Makam kararı gelince kaydedilir, kurucu yöneticisi onaylar.':['Idora qarori kelganda kiritiladi, ta’sischi rahbari tasdiqlaydi.','Вносится после решения органа, утверждает руководитель учредителя.','Recorded when the authority decides; the founder manager approves.'],'Tüm kapılar':['Barcha tasdiq nuqtalari','Все точки утверждения','All approval points'],
 // Sayaçlar
 'Görüş yazısı bekleme süresi':['Xulosa xatini kutish muddati','Срок ожидания заключения','Opinion letter waiting period'],'Satış vaadi opsiyon bitişi':['Dastlabki shartnoma opsioni tugashi','Окончание опциона по предв. договору','Sale promise option expiry'],
 'Kurum görüşleri süresi':['Idoralar xulosasi muddati','Срок заключений ведомств','Agency opinions period'],'Yer seçimi çalışması süresi':['Joy tanlash ishlari muddati','Срок работ по выбору площадки','Site selection study period'],
@@ -2336,17 +2347,17 @@ const DIL = {
 'Platform kuruma kendisi başvurmaz; başvuruyu birim yapar.':['Platforma idoraga o‘zi murojaat qilmaydi; arizani bo‘lim beradi.','Платформа сама в орган не обращается; заявку подаёт отдел.','The platform does not apply to the authority itself; the unit does.'],
 'Platform karar vermez; gelen yazıyı siz kaydedersiniz.':['Platforma qaror bermaydi; kelgan xatni siz kiritasiz.','Платформа не принимает решений; полученное письмо вносите вы.','The platform makes no decision; you record the letter received.'],
 'Bu kural teyit bekliyor, kesin kabul etmeyin.':['Bu qoida tasdiqlanmagan, qat’iy deb qabul qilmang.','Это правило требует проверки, не считайте его окончательным.','This rule is unverified; do not treat it as final.'],
-'Şu an bekleyen kapı yok.':['Hozir kutilayotgan bosqich yo‘q.','Сейчас ожидающих вех нет.','No gate is waiting right now.'],'Bir adım veya kapı açın; ona göre yanıt veririm.':['Qadam yoki bosqichni oching; shunga qarab javob beraman.','Откройте шаг или веху, отвечу по ним.','Open a step or gate and I will answer for it.'],
+'Şu an bekleyen kapı yok.':['Hozir kutilayotgan tasdiq nuqtasi yo‘q.','Сейчас ожидающих точек утверждения нет.','No approval point is waiting right now.'],'Bir adım veya kapı açın; ona göre yanıt veririm.':['Qadam yoki tasdiq nuqtasini oching; shunga qarab javob beraman.','Откройте шаг или точку утверждения, отвечу по ним.','Open a step or approval point and I will answer for it.'],
 'Kaynak':['Manba','Источник','Source'],'Süreç durumu':['Jarayon holati','Состояние процесса','Process state'],'Bekleyen':['Kutilmoqda','Ожидается','Waiting for'],'Karar makamı':['Qaror beruvchi idora','Орган решения','Deciding authority'],
 // İşlerim, kullanıcılar
-'Onayınızı bekleyen':['Tasdig‘ingizni kutayotgan','Ждут вашего утверждения','Awaiting your approval'],'Kapı işlemi':['Bosqich amali','Действия по вехам','Gate action'],'Yapılacak':['Bajariladigan','К выполнению','To do'],'Kilitli, sırada':['Qulflangan, navbatda','Заблокировано, в очереди','Locked, up next'],
+'Onayınızı bekleyen':['Tasdig‘ingizni kutayotgan','Ждут вашего утверждения','Awaiting your approval'],'Kapı işlemi':['Tasdiq nuqtasi amali','Действия по точкам утверждения','Approval point action'],'Yapılacak':['Bajariladigan','К выполнению','To do'],'Kilitli, sırada':['Qulflangan, navbatda','Заблокировано, в очереди','Locked, up next'],
 'Salt okur: tüm ekranları görür, işlem yapmaz.':['Faqat ko‘rish: barcha ekranlarni ko‘radi, amal bajarmaydi.','Только чтение: видит все экраны, действий не выполняет.','Read-only: sees every screen, takes no action.'],
 'Onay bekleyen iş yok. Birimler adımı onaya gönderince burada görünür.':['Tasdiq kutayotgan ish yo‘q. Bo‘limlar qadamni yuborganda shu yerda ko‘rinadi.','Нет задач на утверждение. Они появятся, когда отделы отправят шаг.','Nothing awaits approval. Steps appear here when units send them.'],
 'Size düşen iş yok. Hattınız sonraki sürümde açılır.':['Sizga tegishli ish yo‘q. Yo‘nalishingiz keyingi versiyada ochiladi.','Для вас задач нет. Ваша линия откроется в следующей версии.','Nothing for you yet. Your track opens in the next release.'],
-'Yalnız kurucunun kendi birimleri':['Faqat ta’sischining o‘z bo‘limlari','Только собственные отделы учредителя','Only the founder’s own units'],'Tüm adım ve kapıları onaylar':['Barcha qadam va bosqichlarni tasdiqlaydi','Утверждает все шаги и вехи','Approves all steps and gates'],
+'Yalnız kurucunun kendi birimleri':['Faqat ta’sischining o‘z bo‘limlari','Только собственные отделы учредителя','Only the founder’s own units'],'Tüm adım ve kapıları onaylar':['Barcha qadam va tasdiq nuqtalarini tasdiqlaydi','Утверждает все шаги и точки утверждения','Approves all steps and approval points'],
 'Yalnız görür':['Faqat ko‘radi','Только просмотр','View only'],'Siz':['Siz','Вы','You'],'Geç':['O‘tish','Войти','Switch'],'Rol yetkileri':['Rol vakolatlari','Права ролей','Role permissions'],'Yürüten onaylayamaz':['Ijrochi tasdiqlay olmaydi','Исполнитель не утверждает','The runner cannot approve'],
-'Rol':['Rol','Роль','Role'],'Yürütür':['Bajaradi','Ведёт','Runs'],'Onaylar':['Tasdiqlaydi','Утверждает','Approves'],'Tüm adımlar, kapı kayıtları':['Barcha qadamlar, bosqich yozuvlari','Все шаги, записи вех','All steps, gate records'],
-'Tümü + Kullanıcılar':['Hammasi + Foydalanuvchilar','Всё + Пользователи','All + Users'],'Tümü':['Hammasi','Всё','All'],'Birimler':['Bo‘limlar','Отделы','Units'],'Kendi adımları, kapı kanıtı':['O‘z qadamlari, bosqich dalili','Свои шаги, подтверждение вех','Own steps, gate evidence'],
+'Rol':['Rol','Роль','Role'],'Yürütür':['Bajaradi','Ведёт','Runs'],'Onaylar':['Tasdiqlaydi','Утверждает','Approves'],'Tüm adımlar, kapı kayıtları':['Barcha qadamlar, tasdiq nuqtasi yozuvlari','Все шаги, записи точек утверждения','All steps, approval point records'],
+'Tümü + Kullanıcılar':['Hammasi + Foydalanuvchilar','Всё + Пользователи','All + Users'],'Tümü':['Hammasi','Всё','All'],'Birimler':['Bo‘limlar','Отделы','Units'],'Kendi adımları, kapı kanıtı':['O‘z qadamlari, tasdiq nuqtasi dalili','Свои шаги, подтверждение точек утверждения','Own steps, approval point evidence'],
 'Yalnız atandığı adım':['Faqat biriktirilgan qadam','Только назначенный шаг','Assigned step only'],'Yalnız İşlerim':['Faqat Ishlarim','Только «Мои задачи»','My tasks only'],'Tümü, işlem yok':['Hammasi, amalsiz','Всё, без действий','All, no actions'],
 'Valilik, Bakanlık, tapu ve banka kullanıcı değildir; adımlarda muhatap olarak yer alır.':['Hokimlik, Vazirlik, kadastr va bank foydalanuvchi emas; qadamlarda qarshi tomon sifatida ko‘rinadi.','Хокимият, министерство, кадастр и банк не пользователи; в шагах они указаны как контрагенты.','The governorate, ministry, land registry and bank are not users; they appear in steps as counterparties.'],
 // Konsept
@@ -2389,7 +2400,7 @@ const DIL = {
 'Evrak örneği':['Hujjat namunasi','Образец документа','Document sample'],
 // Kurulum dosyası
 'Bu pencerede yazdırma ve indirme kapalı. Platformu kendi sekmesinde açın.':['Bu oynada chop etish va yuklab olish o‘chirilgan. Platformani alohida varaqda oching.','В этом окне печать и скачивание отключены. Откройте платформу в отдельной вкладке.','Printing and downloads are off in this frame. Open the platform in its own tab.'],'Kurulum sonunda çıkar':['Tashkil etish oxirida chiqadi','Формируется в конце создания','Issued at the end of setup'],'Kurulum dosyası kurulum bitince çıkar':['Tashkil etish yig‘majildi tashkil etish tugagach chiqadi','Дело о создании формируется по завершении создания','The setup dossier is issued when setup is complete'],
-'İçinde yalnız onaylanmış evrak yer alır: onaylı adımların evrakı ve geçilen kapıların kararları. Bunlar bölgenin açıldığını gösteren evraktır. Dosya, son adım G6 İşletime devir onaylanınca oluşur; basılır ve dijital arşiv olarak saklanır.':['Unda faqat tasdiqlangan hujjatlar bo‘ladi: tasdiqlangan qadamlar hujjatlari va o‘tilgan bosqichlar qarorlari. Bular zona ochilganini ko‘rsatuvchi hujjatlardir. Yig‘majild so‘nggi qadam G6 tasdiqlangach yaratiladi; chop etiladi va raqamli arxiv sifatida saqlanadi.','В него входят только утверждённые документы: документы утверждённых шагов и решения пройденных вех. Это документы, подтверждающие открытие зоны. Дело формируется после утверждения последнего шага G6; его печатают и хранят как цифровой архив.','It holds only approved documents: those of approved steps and the decisions of passed gates. They show that the zone has opened. The dossier is created when the last step, G6, is approved; it is printed and kept as a digital archive.'],
+'İçinde yalnız onaylanmış evrak yer alır: onaylı adımların evrakı ve geçilen kapıların kararları. Bunlar bölgenin açıldığını gösteren evraktır. Dosya, son adım G6 İşletime devir onaylanınca oluşur; basılır ve dijital arşiv olarak saklanır.':['Unda faqat tasdiqlangan hujjatlar bo‘ladi: tasdiqlangan qadamlar hujjatlari va o‘tilgan tasdiq nuqtalari qarorlari. Bular zona ochilganini ko‘rsatuvchi hujjatlardir. Yig‘majild so‘nggi qadam G6 tasdiqlangach yaratiladi; chop etiladi va raqamli arxiv sifatida saqlanadi.','В него входят только утверждённые документы: документы утверждённых шагов и решения пройденных точек утверждения. Это документы, подтверждающие открытие зоны. Дело формируется после утверждения последнего шага G6; его печатают и хранят как цифровой архив.','It holds only approved documents: those of approved steps and the decisions of passed approval points. They show that the zone has opened. The dossier is created when the last step, G6, is approved; it is printed and kept as a digital archive.'],
 'Onaylı adım':['Tasdiqlangan qadam','Утверждённые шаги','Approved steps'],'Son adım':['So‘nggi qadam','Последний шаг','Last step'],'Kurulum tamamlandı':['Tashkil etish yakunlandi','Создание завершено','Setup completed'],'Onaylı evrak':['Tasdiqlangan hujjatlar','Утверждённые документы','Approved documents'],'Onaylı':['Tasdiqlangan','Утверждено','Approved'],'Onay':['Tasdiq','Утверждение','Approval'],'Karar tarihi':['Qaror sanasi','Дата решения','Decision date'],
 'Dosyadaki evrakın tamamı onaylanmıştır ve bölgenin açıldığını gösterir.':['Yig‘majilddagi barcha hujjatlar tasdiqlangan va zona ochilganini ko‘rsatadi.','Все документы дела утверждены и подтверждают открытие зоны.','Every document in the dossier is approved and shows the zone has opened.'],
 'Bu dosyadaki evrakın tamamı onaylanmıştır ve bölgenin açıldığını gösterir.':['Ushbu yig‘majilddagi barcha hujjatlar tasdiqlangan va zona ochilganini ko‘rsatadi.','Все документы этого дела утверждены и подтверждают открытие зоны.','Every document in this dossier is approved and shows the zone has opened.'],
@@ -2401,7 +2412,7 @@ const DIL = {
 'Belge kaydedilemedi: tarayıcı deposu kapalı.':['Hujjat saqlanmadi: brauzer ombori yopiq.','Документ не сохранён: хранилище браузера закрыто.','Document not saved: browser storage is off.'],
 'TASLAK':['QORALAMA','ЧЕРНОВИК','DRAFT'],'Kurulum dosyası':['Tashkil etish yig‘majildi','Дело о создании зоны','Setup dossier'],'Taslak':['Qoralama','Черновик','Draft'],'Kesin':['Yakuniy','Окончательное','Final'],
 'Yazdır (A4)':['Chop etish (A4)','Печать (A4)','Print (A4)'],'Arşivi indir (ZIP)':['Arxivni yuklab olish (ZIP)','Скачать архив (ZIP)','Download archive (ZIP)'],'Mühürle':['Muhrlash','Опечатать','Seal'],
-'Dosya durumu':['Yig‘majild holati','Статус дела','Dossier status'],'Evrak yüklü':['Yuklangan hujjatlar','Загружено документов','Documents uploaded'],'Kapı kararı':['Bosqich qarori','Решение по вехе','Gate decision'],'Kapı kararları':['Bosqich qarorlari','Решения по вехам','Gate decisions'],
+'Dosya durumu':['Yig‘majild holati','Статус дела','Dossier status'],'Evrak yüklü':['Yuklangan hujjatlar','Загружено документов','Documents uploaded'],'Kapı kararı':['Tasdiq nuqtasi qarori','Решение по точке утверждения','Approval point decision'],'Kapı kararları':['Tasdiq nuqtasi qarorlari','Решения по точкам утверждения','Approval point decisions'],
 'Parmak izi':['Raqamli iz','Цифровой отпечаток','Fingerprint'],'Parmak izi (SHA-256)':['Raqamli iz (SHA-256)','Цифровой отпечаток (SHA-256)','Fingerprint (SHA-256)'],
 'Kurulum sürüyor, eksik evrak “Bekliyor” görünür. G6 Devir tamamlanınca dosya kesinleşir ve mühürlenir.':['Tashkil etish davom etmoqda, yetishmayotgan hujjatlar “Kutilmoqda” deb ko‘rinadi. G6 Topshirish yakunlangach, yig‘majild yakuniy bo‘ladi va muhrlanadi.','Создание продолжается, недостающие документы отмечены «Ожидается». После завершения G6 «Передача» дело становится окончательным и опечатывается.','Setup is in progress; missing documents show as “Pending”. When G6 Handover is done, the dossier becomes final and is sealed.'],
 'Kurulum tamamlandı. Mühürleyin, sonra basın ve arşivi saklayın.':['Tashkil etish yakunlandi. Muhrlang, so‘ng chop eting va arxivni saqlang.','Создание завершено. Опечатайте, затем распечатайте и сохраните архив.','Setup is complete. Seal it, then print and keep the archive.'],
@@ -2417,7 +2428,7 @@ const DIL = {
 'silinemez olay kaydı':['o‘chirib bo‘lmaydigan voqealar yozuvi','неудаляемый журнал событий','tamper-proof event log'],'teslim sayfası, klasör ve ayraç etiketleri':['topshirish sahifasi, papka va ajratkich yorliqlari','лист передачи, этикетки папки и разделителей','handover page, binder and divider labels'],
 'Makam':['Organ','Орган','Authority'],'Durum':['Holat','Статус','Status'],'Bekliyor':['Kutilmoqda','Ожидается','Pending'],'Yüklü':['Yuklangan','Загружен','Uploaded'],'Gerekmedi':['Talab etilmadi','Не потребовался','Not required'],'Klasörde':['Papkada','В папке','In binder'],
 'Mevzuat':['Qonunchilik','Законодательство','Legislation'],'Önerilen tasarım':['Taklif etilgan loyiha','Предлагаемая модель','Proposed design'],'Tarih':['Sana','Дата','Date'],'Mühür':['Muhr','Печать','Seal'],'Olay':['Voqea','Событие','Event'],'Kim':['Kim','Кто','Who'],'No':['№','№','No'],'Kanıt belgesi':['Dalil hujjati','Подтверждающий документ','Evidence document'],'Karar':['Qaror','Решение','Decision'],
-'kapı kararı':['bosqich qarori','решение по вехе','gate decision'],'sonraki sürümde yürütülür':['keyingi versiyada bajariladi','выполняется в следующей версии','runs in a later version'],
+'kapı kararı':['tasdiq nuqtasi qarori','решение по точке утверждения','approval point decision'],'sonraki sürümde yürütülür':['keyingi versiyada bajariladi','выполняется в следующей версии','runs in a later version'],
 'her kayıt bir öncekine bağlı; biri değişirse sonraki mühürler tutmaz':['har bir yozuv oldingisiga bog‘langan; biri o‘zgarsa keyingi muhrlar mos kelmaydi','каждая запись связана с предыдущей; при изменении одной последующие печати не сходятся','each record is linked to the previous one; if one changes, later seals no longer match'],
 'Kurulum dosyası, işletmeye devirde teslim edilen paketin parçasıdır.':['Tashkil etish yig‘majildi foydalanishga topshirishda beriladigan to‘plamning bir qismidir.','Дело о создании входит в пакет, передаваемый при передаче в эксплуатацию.','The setup dossier is part of the package handed over to operations.'],
 'Dijital arşiv':['Raqamli arxiv','Цифровой архив','Digital archive'],'Teslim eden · kurucu firma':['Topshiruvchi · ta’sischi kompaniya','Передал · компания-учредитель','Handed over by · founding company'],'Teslim alan · işletmeci':['Qabul qiluvchi · operator','Принял · оператор','Received by · operator'],
@@ -2459,9 +2470,9 @@ const KALIP = [
 [/^Onaylı ([\d.]+)$/,['Tasdiqlangan $1','Утверждено $1','Approved $1']],
 [/^Ayraç ([A-Z])$/,['$1-ajratkich','Разделитель $1','Divider $1']],
 [/^(\d+\/\d+) evrak yüklü$/,['$1 hujjat yuklangan','$1 документов загружено','$1 documents uploaded']],
-[/^(\d+\/\d+) kapı kararı$/,['$1 bosqich qarori','$1 решений по вехам','$1 gate decisions']],
+[/^(\d+\/\d+) kapı kararı$/,['$1 tasdiq nuqtasi qarori','$1 решений по точкам утверждения','$1 approval point decisions']],
 [/^(\d+\/\d+) evrak$/,['$1 hujjat','$1 документов','$1 documents']],
-[/^(\d+) kapı kararı$/,['$1 bosqich qarori','$1 решений по вехам','$1 gate decisions']],
+[/^(\d+) kapı kararı$/,['$1 tasdiq nuqtasi qarori','$1 решений по точкам утверждения','$1 approval point decisions']],
 [/^(\d+) evrak$/,['$1 hujjat','$1 документов','$1 documents']],
 [/^(\d+) yüklü$/,['$1 yuklangan','$1 загружено','$1 uploaded']],
 [/^(\d+) gerekmedi$/,['$1 talab etilmadi','$1 не потребовалось','$1 not required']],
@@ -2495,7 +2506,7 @@ const KALIP = [
 [/^(\d+) kişi$/,['$1 kishi','$1 чел.','$1 people']],
 [/^(\d+) belge türü$/,['$1 hujjat turi','$1 видов документов','$1 document types']],
 [/^(\d+) yüklü$/,['$1 yuklangan','$1 загружено','$1 uploaded']],
-[/^(\S+) kapı kanıtı$/,['$1 bosqich dalili','подтверждение вехи $1','$1 gate evidence']],
+[/^(\S+) kapı kanıtı$/,['$1 tasdiq nuqtasi dalili','подтверждение точки утверждения $1','$1 approval point evidence']],
 [/^(\d+) ha kaba yerleşim$/,['$1 ga dastlabki joylashuv','$1 га, эскиз планировки','$1 ha rough layout']],
 [/^Plan (.+)$/,['Reja $1','План $1','Plan $1']],
 [/^harcanan (.+)$/,['sarflangan $1','израсходовано $1','spent $1']],
@@ -2507,9 +2518,9 @@ const KALIP = [
 [/^(\S+) şablonu, (.+)$/,['$1 shabloni, $2','шаблон $1, $2','$1 template, $2']],
 [/^(\S+) tamamlandı\. Kilidi açılan: (.+)\.$/,['$1 bajarildi. Ochildi: $2.','$1 завершён. Открыто: $2.','$1 completed. Unlocked: $2.']],
 [/^(\S+) tamamlandı\.$/,['$1 bajarildi.','$1 завершён.','$1 completed.']],
-[/^(\S+) kapısı geçildi\. Kilidi açılan: (.+)\.$/,['$1 bosqichi o‘tildi. Ochildi: $2.','Веха $1 пройдена. Открыто: $2.','Gate $1 passed. Unlocked: $2.']],
-[/^(\S+) kapısı geçildi\.?$/,['$1 bosqichi o‘tildi','веха $1 пройдена','gate $1 passed']],
-[/^(\S+) kapısı hazır$/,['$1 bosqichi tayyor','веха $1 готова','gate $1 ready']],
+[/^(\S+) kapısı geçildi\. Kilidi açılan: (.+)\.$/,['$1 tasdiq nuqtasi o‘tildi. Ochildi: $2.','Точка утверждения $1 пройдена. Открыто: $2.','Approval point $1 passed. Unlocked: $2.']],
+[/^(\S+) kapısı geçildi\.?$/,['$1 tasdiq nuqtasi o‘tildi','точка утверждения $1 пройдена','approval point $1 passed']],
+[/^(\S+) kapısı hazır$/,['$1 tasdiq nuqtasi tayyor','точка утверждения $1 готова','approval point $1 ready']],
 [/^(\S+) kanıt belgesi kaydedildi\.$/,['$1 dalil hujjati saqlandi.','Подтверждение $1 внесено.','$1 evidence recorded.']],
 [/^(\S+): kanıt belgesi “(.+)” kaydedildi$/,['$1: “$2” dalil hujjati kiritildi','$1: внесено подтверждение «$2»','$1: evidence “$2” recorded']],
 [/^(\S+): “(.+)” yüklendi$/,['$1: “$2” yuklandi','$1: загружен «$2»','$1: “$2” uploaded']],
@@ -2734,7 +2745,8 @@ const IMZA60=(()=>{let x=5381; for(const c of SABLON.sira.join(',')+JSON.stringi
 const ANAHTAR='iq60-'+SABLON.pid+'-'+IMZA60;
 /* ---------- Sıra numaraları ve yol haritası (deneme, 2026-12-31) ----------
    İç kimlikler (A12, D15, Ö13…) DEĞİŞMEZ: kayıt, mevzuat bağı, evrak, sayaç ve IQIndustry olayları onlarla çalışır.
-   Ekranda her aşamada yapılış sırasına göre A1, A2, A3… ve kapılar yapılış sırasına göre K1…K13 görünür.
+   Ekranda her aşamada yapılış sırasına göre A1, A2, A3…; kapılar "onay noktası" adıyla, aşama harfiyle ve aşama içinde
+   baştan sayılarak görünür: A · Onay 1, A · Onay 2, B · Onay 1… (fabriq 2026-12-31: K1–K13 ayrı aşama sanılıyordu).
    Çeviri gibi, çizimden sonra ekrandaki metinde iç kimlik görünen numaraya çevrilir (noCevir). */
 const NO={}, NO_IC={};
 (function(){
@@ -2743,11 +2755,15 @@ const NO={}, NO_IC={};
   // Kapı, son önkoşul adımından hemen sonra gelir; kapılar bu yapılış sırasına dizilir (Kapı hattı ve listeler de bu sırada).
   SABLON.kapilar.forEach(k=>{ k.pos=k.onkosul.length?Math.max(...k.onkosul.map(p=>pos[p]!==undefined?pos[p]:-1))+.5:-.5; });
   SABLON.kapilar.sort((a,b)=>a.pos-b.pos||kat(a.id)-kat(b.id));
-  SABLON.kapilar.forEach((k,i)=>{ k.no='K'+(i+1); });
+  const hs={}; SABLON.kapilar.forEach((k,i)=>{ k.sira=i+1; hs[k.hat]=(hs[k.hat]||0)+1; k.hno=hs[k.hat]; k.no=k.hat+'·'+k.hno; });
   SABLON.hatlar.forEach(h=>SABLON.adimlar.filter(a=>a.hat===h.id).forEach((a,i)=>{ a.no=h.id+(i+1); }));
-  [...SABLON.adimlar,...SABLON.kapilar].forEach(n=>{ NO[n.id]=n.no; NO_IC[n.no]=n.id; });
+  SABLON.adimlar.forEach(n=>{ NO[n.id]=n.no; NO_IC[n.no]=n.id; });
+  SABLON.kapilar.forEach(k=>{ NO[k.id]=k; });
 })();
-const no=id=>NO[id]||id;
+const ONAY={tr:'Onay',uz:'Tasdiq',ru:'Утверждение',en:'Approval'};
+const noKisa=id=>{ const k=KAPI[id]; return k?`${ONAY[ui.dil]||ONAY.tr} ${k.hno}`:(NO[id]||id); }; // aşama içinde: "Onay 1"
+const no=id=>{ const k=KAPI[id]; return k?`${k.hat} · ${noKisa(id)}`:(NO[id]||id); };             // tam: "A · Onay 1"
+const noAd=id=>{ const n=dugum(id); return n?`${no(id)} (${tx(n.ad)})`:id; };
 // Kapının doğrudan bağlı olduğu kapılar: önkoşul zinciri geriye yürünür, ilk rastlanan kapıda durulur; dolaylı olanlar atılır.
 const NO_ONCE={}, NO_SONRA={};
 (function(){
@@ -2763,15 +2779,19 @@ const NO_ONCE={}, NO_SONRA={};
 })();
 // Ekrandaki metinde iç kimliği numarayla değiştirir. Yalnız bu kurulumda açık adım ve kapılar çevrilir (ör. "A4 kâğıt" dokunulmaz).
 const NO_RE=/(^|[^0-9A-Za-zÀ-ɏ])(Ö\d{1,2}|[A-G]\d{1,2})(?![0-9A-Za-zÀ-ɏ])/g;
-const noT=s=>String(s).replace(NO_RE,(m,p,id)=>NO[id]?p+NO[id]:m);
+// Türkçe ekranda "kapı" sözcüğü "onay noktası" olur (kaynak metin ve çeviri anahtarları değişmez).
+const KAPI_SOZ={'':'onay noktası',lar:'onay noktaları','ları':'onay noktaları','ların':'onay noktalarının',dan:'onay noktasından','sı':'onay noktası','sına':'onay noktasına','sını':'onay noktasını','yı':'onay noktasını',ya:'onay noktasına','nın':'onay noktasının',da:'onay noktasında',ysa:'onay noktasıysa'};
+const KAPI_RE=/(^|[^A-Za-zçğıöşüÇĞİÖŞÜ])([Kk])apı(ların|ları|lar|dan|sına|sını|sı|yı|ya|nın|da|ysa)?(?![A-Za-zçğıöşü])/g;
+const noSoz=s=>s.replace(KAPI_RE,(m,p,K,e)=>{ const v=KAPI_SOZ[e||'']; return p+(K==='K'?v[0].toUpperCase()+v.slice(1):v); }).replace(/(· Onay \d+) onay noktası(?=[\s.,:]|$)/g,'$1');
+const noT=(s,yalnizSoz)=>{ let v=String(s); if(!yalnizSoz) v=v.replace(NO_RE,(m,p,id)=>NO[id]?p+no(id):m); return ui.dil==='tr'?noSoz(v):v; };
 const NO_SEEN=new WeakMap(), NO_AT=new WeakMap();
 function noCevir(root){
   if(!root) return;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; return !p||p.closest('script,style,pre,code,textarea,[data-nono]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
-  let n; while(n=w.nextNode()){ const v=n.nodeValue; if(NO_SEEN.get(n)===v) continue; const y=noT(v); if(y!==v) n.nodeValue=y; NO_SEEN.set(n,y); }
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; return !p||p.closest('script,style,pre,code,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+  let n; while(n=w.nextNode()){ const v=n.nodeValue; if(NO_SEEN.get(n)===v) continue; const y=noT(v,!!n.parentElement.closest('[data-nono]')); if(y!==v) n.nodeValue=y; NO_SEEN.set(n,y); }
   const els=root.querySelectorAll?root.querySelectorAll('[title],[aria-label]'):[];
-  els.forEach(e=>{ if(e.closest('[data-nono]')) return; const m=NO_AT.get(e)||{};
-    for(const a of ['title','aria-label']){ const v=e.getAttribute(a); if(!v||m[a]===v) continue; const y=noT(v); if(y!==v) e.setAttribute(a,y); m[a]=y; }
+  els.forEach(e=>{ const m=NO_AT.get(e)||{}, ys=!!e.closest('[data-nono]');
+    for(const a of ['title','aria-label']){ const v=e.getAttribute(a); if(!v||m[a]===v) continue; const y=noT(v,ys); if(y!==v) e.setAttribute(a,y); m[a]=y; }
     NO_AT.set(e,m); });
 }
 // Çizim dışında değişen yerler (bildirim, sayaç, canlı akış) için gözcü.
@@ -2780,44 +2800,51 @@ new MutationObserver(ms=>{ const s=new Set(); ms.forEach(m=>{ if(m.type==='chara
 
 Object.assign(DIL,{
  'Yol haritası':['Yo‘l xaritasi','Дорожная карта','Roadmap'],
- 'Kurulum 13 kapıdan geçer. Her aşamada adımlar yapılış sırasıyla numaralı (A1, A2…), kapılar K1–K13.':['Tashkil etish 13 bosqichdan o‘tadi. Har qismda qadamlar bajarilish tartibida raqamlangan (A1, A2…), bosqichlar K1–K13.','Создание проходит 13 вех. В каждом разделе шаги пронумерованы по порядку выполнения (A1, A2…), вехи K1–K13.','The setup passes 13 gates. In each section steps are numbered in the order they are done (A1, A2…), gates K1–K13.'],
- 'Kapı hattı':['Bosqichlar chizig‘i','Линия вех','Gate line'],'Bağlı olduğu kapı':['Bog‘liq bosqich','Зависит от вехи','Depends on gate'],
- 'Geçilince açtığı kapı':['O‘tilgach ochadigan bosqich','Открывает веху','Opens gate'],'İlk kapı':['Birinchi bosqich','Первая веха','First gate'],
- 'Bu kapıya kadar yapılan adımlar':['Shu bosqichgacha bajariladigan qadamlar','Шаги до этой вехи','Steps up to this gate'],
- 'Son kapıdan sonra':['Oxirgi bosqichdan keyin','После последней вехи','After the last gate'],'İşletime devir':['Foydalanishga topshirish','Передача в эксплуатацию','Handover to operation'],
- 'bağlı':['bog‘liq','зависит','depends'],'Aşama':['Qism','Раздел','Section'],'Onay makamı':['Tasdiqlovchi organ','Утверждающий орган','Approving authority'],
- 'Numara':['Raqam','Номер','Number'],'Aşamalar ve adım numaraları':['Qismlar va qadam raqamlari','Разделы и номера шагов','Sections and step numbers']
+ 'Kurulum 13 onay noktasından geçer. Adımlar her aşamada yapılış sırasıyla numaralı (A1, A2…); onay noktaları da aşamasının harfini taşır (A · Onay 1, A · Onay 2…).':['Tashkil etish 13 tasdiq nuqtasidan o‘tadi. Qadamlar har qismda bajarilish tartibida raqamlangan (A1, A2…); tasdiq nuqtalari ham o‘z qismi harfini oladi (A · Tasdiq 1, A · Tasdiq 2…).','Создание проходит 13 точек утверждения. Шаги в каждом разделе пронумерованы по порядку (A1, A2…); точки утверждения несут букву своего раздела (A · Утверждение 1…).','The setup passes 13 approval points. Steps are numbered in order within each section (A1, A2…); approval points carry their section letter (A · Approval 1…).'],
+ 'Onay noktası':['Tasdiq nuqtasi','Точка утверждения','Approval point'],'Onay noktaları':['Tasdiq nuqtalari','Точки утверждения','Approval points'],
+ 'Önce geçilmesi gereken':['Avval o‘tilishi kerak','Сначала нужно пройти','Must be passed first'],'Geçilince açtığı':['O‘tilgach ochadi','После прохождения открывает','Opens when passed'],
+ 'Yok, ilk onay noktası':['Yo‘q, birinchi tasdiq nuqtasi','Нет, первая точка утверждения','None, first approval point'],'Önce geçilmesi gereken onay noktası':['Avval o‘tilishi kerak bo‘lgan tasdiq nuqtasi','Сначала нужно пройти точку утверждения','Approval point to pass first'],'Geçilince açtığı onay noktası':['O‘tilgach ochiladigan tasdiq nuqtasi','Открывает точку утверждения','Opens approval point'],'Geçilince açılan adımlar':['O‘tilgach ochiladigan qadamlar','Открывает шаги','Steps it opens'],
+ 'Bu onay noktasına kadar yapılan adımlar':['Shu tasdiq nuqtasigacha bajariladigan qadamlar','Шаги до этой точки утверждения','Steps up to this approval point'],
+ 'Son onay noktasından sonra':['Oxirgi tasdiq nuqtasidan keyin','После последней точки утверждения','After the last approval point'],'İşletime devir':['Foydalanishga topshirish','Передача в эксплуатацию','Handover to operation'],
+ 'bekleniyor':['kutilmoqda','ожидается','waiting'],'geçildi':['o‘tildi','пройдена','passed'],'Önce':['Avval','Сначала','First'],'Onay makamı':['Tasdiqlovchi organ','Утверждающий орган','Approving authority'],
+ 'Aşamasında geçilir':['Qismida o‘tiladi','Проходится в разделе','Passed in section'],'Yapılış sırası':['Bajarilish tartibi','Порядок выполнения','Order of work']
 });
 
-/* Yol haritası: K1–K13 sırayla; her kapının altında ondan önce yapılan adımlar, bağlı olduğu ve açtığı kapılar. */
+/* Yol haritası: onay noktaları yapılış sırasıyla; her biri kendi aşamasının harfini taşır.
+   Her kartta önce geçilmesi gereken ve geçilince açtığı onay noktası, ondan önce yapılan adımlar. */
 const yhDurum=id=>{ const d=KAPI[id]?S.kapi[id].d:(HAT[ADIM[id].hat].aktif||bitti(id)?S.adim[id].d:'plan'); return ipDurumR[DGRUP[d]||'kilit']||'k'; };
+const hcol=h=>AKH[h]||'#5b6a64';
 function yhRef(id){ const n=dugum(id), k=!!KAPI[id];
-  return `<button class="yh-rf s-${yhDurum(id)} ${k?'kp':''}" data-act="${k?'yhgit':'git'}" data-id="${id}" title="${esc(n.ad)}"><i></i>${id}</button>`; }
+  return `<button class="yh-rf s-${yhDurum(id)} ${k?'kp':''}" data-act="${k?'yhgit':'git'}" data-id="${id}" title="${esc(n.ad)}"><i></i>${id}${k?`<small>${esc(n.ad)}</small>`:''}</button>`; }
+// Onay noktası satırındaki açık bağ: "Önce: C · Onay 2 (Kuruluş kararı çıktı) bekleniyor"
+function kapiBag(k){ const L=NO_ONCE[k.id]; if(!L.length) return '';
+  return `<span class="kbag">${ic('gate')}Önce: ${L.map(p=>`<b class="${bitti(p)?'ok':''}">${p} (${esc(KAPI[p].ad)}) ${bitti(p)?'geçildi':'bekleniyor'}</b>`).join(', ')}</span>`; }
 function yolSayfa(){
   const K=SABLON.kapilar, pos={}; SABLON.sira.forEach((id,i)=>pos[id]=i);
   const seg=K.map(()=>[]), son=[];
   SABLON.adimlar.forEach(a=>{ const j=K.findIndex(k=>k.pos>pos[a.id]); (j<0?son:seg[j]).push(a); });
   const gec=K.filter(k=>bitti(k.id)).length, si=K.find(k=>!bitti(k.id));
-  const hc=h=>AKH[h]||'#5b6a64';
-  const adimC=a=>`<button class="yh-a s-${yhDurum(a.id)}" data-act="git" data-id="${a.id}" style="--hc:${hc(a.hat)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}</span><i></i></button>`;
-  const hat=`<div class="yh-hat">${K.map((k,i)=>{ const d=yhDurum(k.id);
-    return `<button class="yh-d s-${d} ${si&&si.id===k.id?'simdi':''}" data-act="yhgit" data-id="${k.id}" title="${esc(k.ad)}"><span class="o">${d==='t'?ic('check'):''}<b>${k.id}</b></span><span class="l">${esc(k.ad)}</span></button>`; }).join('')}</div>`;
-  const leg=`<div class="yh-lg">${SABLON.hatlar.map(h=>{ const l=SABLON.adimlar.filter(a=>a.hat===h.id); return l.length?`<span style="--hc:${hc(h.id)}"><b>${h.id}</b>${esc(h.kisa)}<small>${l.length} adım</small></span>`:''; }).join('')}</div>`;
+  const adimC=a=>`<button class="yh-a s-${yhDurum(a.id)}" data-act="git" data-id="${a.id}" style="--hc:${hcol(a.hat)}"><span class="n">${a.id}</span><span class="t">${esc(a.ad)}</span><i></i></button>`;
+  const hat=`<div class="yh-hat">${K.map(k=>{ const d=yhDurum(k.id);
+    return `<button class="yh-d s-${d} ${si&&si.id===k.id?'simdi':''}" data-act="yhgit" data-id="${k.id}" title="${esc(k.ad)}" style="--hc:${hcol(k.hat)}"><span class="o"><b>${k.hat}</b></span><span class="l"><strong data-nono>${noKisa(k.id)}</strong>${esc(k.ad)}</span></button>`; }).join('')}</div>`;
+  const leg=`<div class="yh-lg">${SABLON.hatlar.map(h=>{ const l=SABLON.adimlar.filter(a=>a.hat===h.id), kk=K.filter(k=>k.hat===h.id).length; return l.length?`<span style="--hc:${hcol(h.id)}"><b>${h.id}</b>${esc(h.kisa)}<small>${l.length} adım${kk?' · '+kk+' onay':''}</small></span>`:''; }).join('')}</div>`;
   const kart=(k,i)=>{ const st=S.kapi[k.id].d, A=seg[i], on=NO_ONCE[k.id], sn=NO_SONRA[k.id];
-    return `<section class="yh-k s-${yhDurum(k.id)} ${si&&si.id===k.id?'simdi':''}" id="yh-${k.id}">
-      <div class="yh-kn"><span class="o"><b>${k.id}</b></span>${i<K.length-1?'<span class="c"></span>':''}</div>
-      <div class="yh-kb"><header><div><h3>${esc(k.ad)}</h3><small><span class="yh-ah" style="--hc:${hc(k.hat)}">${k.hat}</span>${esc(HAT[k.hat].kisa)} · Onay makamı: ${esc(k.makam)}</small></div>${pill(st)}</header>
-        <div class="yh-bg"><span class="yh-bl">${ic('gate')}Bağlı olduğu kapı</span>${on.length?on.map(yhRef).join(''):'<span class="yh-yok">İlk kapı</span>'}
-          ${sn.length?`<span class="yh-bl s">${ic('arrow')}Geçilince açtığı kapı</span>${sn.map(yhRef).join('')}`:''}</div>
-        ${A.length?`<div class="yh-al"><div class="yh-bl">Bu kapıya kadar yapılan adımlar <span>${A.filter(a=>bitti(a.id)).length}/${A.length}</span></div><div class="yh-ag">${A.map(adimC).join('')}</div></div>`:''}</div></section>`; };
-  const sonK=son.length?`<section class="yh-k son"><div class="yh-kn"><span class="o">${ic('flag')}</span></div><div class="yh-kb"><header><div><h3>Son kapıdan sonra</h3><small>İşletime devir</small></div></header>
+    return `<section class="yh-k s-${yhDurum(k.id)} ${si&&si.id===k.id?'simdi':''}" id="yh-${k.id}" style="--hc:${hcol(k.hat)}">
+      <div class="yh-kn"><span class="o"><b>${k.hat}</b></span>${i<K.length-1?'<span class="c"></span>':''}</div>
+      <div class="yh-kb"><header><div><small class="yh-ust2"><span class="yh-ah">${k.hat}</span>${esc(HAT[k.hat].kisa)} aşaması · ${k.sira}. onay noktası</small><h3><span class="yh-no">${k.id}</span>${esc(k.ad)}</h3><small>Onay makamı: ${esc(k.makam)}</small></div>${pill(st)}</header>
+        <div class="yh-bg"><span class="yh-bl">${ic('gate')}Önce geçilmesi gereken</span>${on.length?on.map(yhRef).join(''):'<span class="yh-yok">Yok, ilk onay noktası</span>'}</div>
+        ${sn.length?`<div class="yh-bg"><span class="yh-bl">${ic('arrow')}Geçilince açtığı</span>${sn.map(yhRef).join('')}</div>`:''}
+        ${A.length?`<div class="yh-al"><div class="yh-bl">Bu onay noktasına kadar yapılan adımlar <span>${A.filter(a=>bitti(a.id)).length}/${A.length}</span></div><div class="yh-ag">${A.map(adimC).join('')}</div></div>`:''}</div></section>`; };
+  const sonK=son.length?`<section class="yh-k son"><div class="yh-kn"><span class="o">${ic('flag')}</span></div><div class="yh-kb"><header><div><h3>Son onay noktasından sonra</h3><small>İşletime devir</small></div></header>
       <div class="yh-al"><div class="yh-ag">${son.map(adimC).join('')}</div></div></div></section>`:'';
-  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Kurulum 13 kapıdan geçer. Her aşamada adımlar yapılış sırasıyla numaralı (A1, A2…), kapılar K1–K13.</p></div><span class="yh-say num">${gec}/${K.length} kapı</span></div>
+  return `<div class="page-h"><span class="ico">${ic('route')}</span><div><h1>Yol haritası</h1><p>Kurulum 13 onay noktasından geçer. Adımlar her aşamada yapılış sırasıyla numaralı (A1, A2…); onay noktaları da aşamasının harfini taşır (A · Onay 1, A · Onay 2…).</p></div><span class="yh-say num">${gec}/${K.length}</span></div>
     <section class="yh-ust">${hat}${leg}</section><div class="yh-ls">${K.map(kart).join('')}${sonK}</div>`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-act="yhgit"]'); if(!b) return; e.stopImmediatePropagation();
   const id=b.dataset.id; if(ui.sayfa!=='yol'){ git('yol',null); }
   const el=document.getElementById('yh-'+id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.remove('fx'); void el.offsetWidth; el.classList.add('fx'); } },true);
+// Onay noktası simgesi: kapı kemeri yerine onay mührü
+IC.gate='M9 12l2 2 4-4M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.9 1 2.9-2.2 2-.9 2.9-3 .2L12 21l-2.4-1.8-3-.2-.9-2.9L3.5 14l1-2.9-1-2.9 2.2-2 .9-2.9 3-.2z';
 
 function yukle(){ try{ const j=localStorage.getItem(ANAHTAR); if(j){ S=JSON.parse(j); if(S&&S.adim&&SABLON.adimlar.every(x=>S.adim[x.id])&&S.kapi&&S.hareket)return; } }catch(e){} tohum(); }
 function sakla(){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(S)); }catch(e){} }
@@ -3223,15 +3250,15 @@ function adimSatir(a){
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em>${k.id}</em></span><span class="nm">${esc(k.ad)}${NO_ONCE[k.id].length?`<span class="kbag">${ic('gate')}${NO_ONCE[k.id].join(', ')} kapısına bağlı</span>`:''}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em data-nono>${noKisa(k.id)}</em></span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
     h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${yol([yolHucre('','Kanıtı kaydeden',avatar(sor,26),`${esc(sor.rol)}<small>${esc(sor.ad)}</small>`),yolHucre(kurumIk(k.makam),'Onay makamı','',esc(k.makam),'k'),yolHucre('','Kaydı onaylayan',avatar(YON,26),esc(YON.ad)),yolHucre('gate','Kapı','',esc(k.ad),'c')])}
       <div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(k.dayanak)} ${teyit(k)}</span></div>${akis(st.d,AKIS_K)}
       <div><div class="lab">Kanıt belgesi</div><div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div></div>`;
     if(st.d==='kapali') h+=`<div class="lockbox">${ic('lock')}<div><b>Kapalı.</b> Önkoşul:<div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div>${tt.liste.filter(x=>!k.onkosul.includes(x)).length?`<div style="margin-top:7px">Şu an tutan:</div><div class="refs">${tt.liste.filter(x=>!k.onkosul.includes(x)).map(x=>ref(x)).join('')}</div>`:''}</div></div>`;
     else h+=`<div><div class="lab">Önkoşul</div><div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div></div>`;
-    h+=`<div><div class="lab">Bağlı olduğu kapı</div><div class="refs">${NO_ONCE[k.id].length?NO_ONCE[k.id].map(x=>ref(x)).join(''):'<span class="why">İlk kapı</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı kapı</div><div class="refs">${NO_SONRA[k.id].map(x=>ref(x)).join('')}</div></div>`:'');
-    if(ACAR[k.id]) h+=`<div><div class="lab">Geçilince açılır</div><div class="refs">${ACAR[k.id].map(x=>ref(x)).join('')}</div></div>`;
+    h+=`<div><div class="lab">Önce geçilmesi gereken onay noktası</div><div class="refs">${NO_ONCE[k.id].length?NO_ONCE[k.id].map(x=>ref(x)).join(''):'<span class="why">Yok, ilk onay noktası</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı onay noktası</div><div class="refs">${NO_SONRA[k.id].map(x=>ref(x)).join('')}</div></div>`:'');
+    if(ACAR[k.id]) h+=`<div><div class="lab">Geçilince açılan adımlar</div><div class="refs">${ACAR[k.id].map(x=>ref(x)).join('')}</div></div>`;
     let kb='', btn='';
     if(!aktif&&st.d!=='gecildi') btn=`<span class="why">Bu hat ilk sürümde yalnız görünür.</span>`;
     else if(st.d==='hazir'){ if(yr) btn=`<button class="btn pri" data-act="kanit" data-id="${k.id}">${ic('upload')}Kanıt belgesini kaydet</button>`; else kb=rolKilit(sor,`Kanıt belgesini ${esc(sor.rol)} kaydeder.`); }
@@ -3248,7 +3275,7 @@ function ray(){
   const gec=SABLON.kapilar.filter(k=>bitti(k.id)).length;
   return kutu('ray','gate','Kapı hattı',`${gec}/${SABLON.kapilar.length} geçildi`,`<div class="rail" id="rail">${SABLON.kapilar.map((k,i)=>{
     const d=S.kapi[k.id].d, c=d==='kapali'&&sinir.includes(k.id)?'sinir':d;
-    return `<button class="gate ${c}" data-act="git" data-id="${k.id}" ${c==='sinir'||c==='hazir'||c==='onay_bekliyor'?'data-odak':''}><span class="n">${d==='gecildi'?ic('check'):k.no}</span><span class="l">${esc(k.ad)}</span></button>`;}).join('')}</div>`,true,'pad0');
+    return `<button class="gate ${c}" data-act="git" data-id="${k.id}" ${c==='sinir'||c==='hazir'||c==='onay_bekliyor'?'data-odak':''}><span class="n" style="--hc:${AKH[k.hat]}">${d==='gecildi'?ic('check'):k.hat}</span><span class="l"><b data-nono>${k.hat} · ${noKisa(k.id)}</b>${esc(k.ad)}</span></button>`;}).join('')}</div>`,true,'pad0');
 }
 function genel(){
   const tum=SABLON.adimlar, bit=tum.filter(a=>bitti(a.id)).length, akt=tum.filter(a=>HAT[a.hat].aktif);
@@ -3336,7 +3363,7 @@ const DGRUP={tamam:'tamam',gecildi:'tamam',onayda:'onay',onay_bekliyor:'onay',de
 const DLEJ=[['tamam','check','Tamam'],['onay','clock','Onay bekliyor'],['devam','play','Sürüyor'],['acik','unlock','Açık'],['kilit','lock','Kilitli'],['gerekmez','skip','Gerekmiyor']];
 function seritAkis(items){
   const say={}; items.forEach(x=>{ const g=DGRUP[x.d]||'kilit'; say[g]=(say[g]||0)+1; }); const tey=items.filter(x=>x.tey).length;
-  const seg=items.map(x=>{ const g=DGRUP[x.d]||'kilit'; return `<button class="sg s-${g} ${x.kapi?'kp':''} ${ui.acik===x.id?'on':''}" data-act="git" data-id="${x.id}" title="${x.id} · ${esc(x.ad)} · ${AD[x.d]||''}">${ic(x.kapi?'gate':DLEJ.find(l=>l[0]===g)[1])}<span>${x.id}</span></button>`; }).join('');
+  const seg=items.map(x=>{ const g=DGRUP[x.d]||'kilit'; return `<button class="sg s-${g} ${x.kapi?'kp':''} ${ui.acik===x.id?'on':''}" data-act="git" data-id="${x.id}" title="${x.id} · ${esc(x.ad)} · ${AD[x.d]||''}">${ic(x.kapi?'gate':DLEJ.find(l=>l[0]===g)[1])}<span ${x.kapi?'data-nono':''}>${x.kapi?noKisa(x.id):x.id}</span></button>`; }).join('');
   const lej=DLEJ.filter(l=>say[l[0]]||['tamam','onay','devam','acik','kilit'].includes(l[0])).map(l=>`<span class="lj s-${l[0]}"><i>${ic(l[1])}</i>${l[2]}<b class="num">${say[l[0]]||0}</b></span>`).join('')
     +`<span class="lj tey"><span class="tag teyit sm">teyit bekliyor</span>mevzuat dayanağı<b class="num">${tey}</b></span>`;
   return `<div class="serit"><div class="sgs">${seg}</div><div class="lej">${lej}</div></div>`;
@@ -5453,28 +5480,28 @@ Object.assign(DIL,{
  'Simülasyon alanı':['Simulyatsiya maydoni','Зона симуляции','Simulation area'],'Canlı akış':['Jonli oqim','Живой поток','Live flow'],
  'Özbekistan':['O‘zbekiston','Узбекистан','Uzbekistan'],'Bildirimler':['Bildirishnomalar','Уведомления','Notifications'],
  'Kurulum işleri':['Tashkil etish ishlari','Работы по созданию','Setup work'],'Bölgeye dönük adımlar':['Hududga oid qadamlar','Шаги по зоне','Steps for the zone'],
- 'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['bosqich','веха','gate'],'şimdi':['hozir','сейчас','now'],
+ 'Başlık sayfası':['Qism sahifasi','Страница раздела','Section page'],'kapı':['tasdiq nuqtasi','точка утверждения','approval point'],'şimdi':['hozir','сейчас','now'],
  'Kurulan bölgenin nabzı':['Qurilayotgan hudud pulsi','Пульс создаваемой зоны','Pulse of the zone being built'],
  'Onayınızı bekleyenler':['Tasdig‘ingizni kutayotganlar','Ждут вашего утверждения','Awaiting your approval'],
  'Dikkat gerektirenler':['E’tibor talab qiladiganlar','Требуют внимания','Need attention'],
  'Başlanabilir':['Boshlash mumkin','Можно начать','Ready to start'],'Sırada':['Navbatda','В очереди','Queued'],
- 'geçilen kapı':['o‘tilgan bosqich','пройдено вех','gates passed'],'Sıradaki iş':['Navbatdagi ish','Следующая задача','Next task'],
+ 'geçilen kapı':['o‘tilgan tasdiq nuqtasi','пройдено точек утверждения','approval points passed'],'Sıradaki iş':['Navbatdagi ish','Следующая задача','Next task'],
  'Adımı aç':['Qadamni ochish','Открыть шаг','Open step'],'Aşamalar':['Qismlar bo‘yicha','По разделам','By section'],
  'Kurulum sayıları':['Tashkil etish ko‘rsatkichlari','Показатели создания','Setup figures'],
  'Tamamlanan adım':['Bajarilgan qadam','Выполнено шагов','Steps done'],'Süren adım':['Jarayondagi qadam','Шагов в работе','Steps in progress'],
  'Onay bekleyen adım':['Tasdiq kutayotgan qadam','Шагов на утверждении','Steps awaiting approval'],'Başlanabilir adım':['Boshlash mumkin bo‘lgan qadam','Шагов можно начать','Steps ready to start'],
- 'Geçilen kapı':['O‘tilgan bosqich','Пройдено вех','Gates passed'],'Açık risk':['Ochiq xavf','Открытые риски','Open risks'],
+ 'Geçilen kapı':['O‘tilgan tasdiq nuqtasi','Пройдено точек утверждения','Approval points passed'],'Açık risk':['Ochiq xavf','Открытые риски','Open risks'],
  'Sanayi bölgesi':['Sanoat zonasi','Промышленная зона','Industrial zone'],'şimdi burada':['hozir shu yerda','сейчас здесь','now here'],
  'adım':['qadam','шагов','steps'],'adım tamam':['qadam bajarildi','шагов выполнено','steps done'],
  'Kim olarak giriyorsunuz?':['Kim sifatida kirasiz?','Кем вы входите?','Who are you signing in as?'],
  'Görevinizi seçin; yalnız size ait ekranlar açılır.':['Lavozimingizni tanlang; faqat sizga tegishli ekranlar ochiladi.','Выберите должность; откроются только ваши экраны.','Choose your role; only your screens will open.'],
- 'Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar':['Ta’sischilar kengashi va ta’sischi kompaniya boshqaruvi: qarorlar, tasdiqlar va bosqichlar','Учредительный совет и руководство компании-учредителя: решения, утверждения и вехи','Founding board and founder company management: decisions, approvals and gates'],
+ 'Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar':['Ta’sischilar kengashi va ta’sischi kompaniya boshqaruvi: qarorlar, tasdiqlar va tasdiq nuqtalari','Учредительный совет и руководство компании-учредителя: решения, утверждения и точки утверждения','Founding board and founder company management: decisions, approvals and approval points'],
  'Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış':['Tashkil etishni olib boruvchi bo‘limlar: huquq, moliya, yer, rejalashtirish, xarita, texnik ishlar, sotuv','Отделы, ведущие создание: право, финансы, земля, планирование, картография, технические работы, продажи','Units running the setup: legal, finance, land, planning, mapping, engineering, sales'],
  'Danışman ve okuyucu':['Maslahatchi va kuzatuvchi','Консультант и наблюдатель','Consultant and viewer'],
  'Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi':['Biriktirilgan ishni bajaruvchi maslahatchi va jarayonni kuzatuvchi sherik vakili','Консультант по назначенной работе и представитель партнёра, наблюдающий за созданием','The consultant doing assigned work and the partner representative following the setup'],
  'Öteki kişiler':['Boshqa xodimlar','Другие сотрудники','Other people'],
  'Sanayi bölgesi kurulum sistemi':['Sanoat zonasini tashkil etish tizimi','Система создания промышленной зоны','Industrial zone setup system'],
- 'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, bosqichlar va hujjatlar bitta platformada','Шаги создания, вехи и документы на одной платформе','Setup steps, gates and documents on one platform'],
+ 'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, tasdiq nuqtalari va hujjatlar bitta platformada','Шаги создания, точки утверждения и документы на одной платформе','Setup steps, approval points and documents on one platform'],
  'Kurucu ve birimlerin işleri tek ekranda':['Ta’sischi va bo‘limlar ishlari bitta ekranda','Дела учредителя и отделов на одном экране','The founder’s and units’ work on one screen'],
  'Kurulum dosyası ve mevzuat dayanağı her an hazır':['Tashkil etish yig‘majildi va huquqiy asos doim tayyor','Дело о создании и правовая основа всегда под рукой','Setup dossier and legal basis always ready'],
  'Örnek kurulum · Özbekistan':['Namunaviy tashkil etish · O‘zbekiston','Пример создания · Узбекистан','Sample setup · Uzbekistan'],
@@ -5518,7 +5545,7 @@ function ipSide(){
   return ust+`<div class="ip-nv">`
     +nav('pano','grid','Pano')+nav('genel','cal','Yapılacaklar',say1(n,'s'))+nav('anim','play','Canlı akış')
     +'<hr>'
-    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası',`<span class="ip-c">K1–K${say.km}</span>`],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
+    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
     +grup('fn','wallet','Finans ve İK','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['ik','idcard','İnsan kaynakları'],['araclar','truck','Araçlar']])
     +(onaylar(u)?grup('ay','gear','Ayarlar','',[['kullanicilar','users','Kullanıcılar ve roller'],['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
@@ -5543,7 +5570,7 @@ function ipSerit(){
   const dd=h=>{ const [b,m]=ipHs(h);
     return `<div class="ip-dd" role="menu"><header><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div><button class="btn sm" data-act="ipgit" data-id="${h.id}">Başlık sayfası${ic('chev')}</button></header>
       <div class="ip-ddl">${h.it.map(z=>{ const g=DGRUP[akD(z)]||'kilit', n=z.a||z.k;
-        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id">${z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
+        return `<button class="ip-ddi s-${ipDurumR[g]||'k'} ${z.k?'kp':''} ${si&&si.z.id===z.id?'simdi':''}" data-act="ipadim" data-id="${z.id}" role="menuitem"><i></i><span class="id" ${z.k?'data-nono':''}>${z.k?noKisa(z.id):z.id}</span><span class="ad">${esc(n.ad)}</span>${z.k?`<span class="ip-kp">${ic('gate')}kapı</span>`:''}${si&&si.z.id===z.id?'<em>şimdi</em>':''}</button>`; }).join('')}</div></div>`; };
   return `<div class="ip-ak"><div class="ip-akt"><span class="ip-aki">${ic('route')}</span><span><b>Kurulum işleri</b><small>Bölgeye dönük adımlar</small></span></div>
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${ac?'ac':''}" data-act="ipak" data-id="${h.id}" aria-expanded="${ac}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span><span class="ip-cv">${ic('chev')}</span></button>${ac?dd(h):''}</div>`; }).join('')}</div></div>`;

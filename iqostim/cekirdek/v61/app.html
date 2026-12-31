@@ -1538,6 +1538,17 @@ html.ip-gir body{overflow:hidden}
 .ip-grr .nt{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:13.5px;color:#a9c4dc}.ip-grr .nt svg.i{width:15px;height:15px}
 .ip-cik{border-top:1px solid var(--line);margin-top:6px}
 /* Sıra numaraları ve yol haritası */
+.kah{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hc);color:#fff;font-size:11.5px;font-weight:700;margin-right:8px;vertical-align:1px}
+.row.kapi .code em{white-space:nowrap;font-size:10.5px;letter-spacing:0}
+.kbag b{font-weight:600;color:#ffd2ad}.kbag b.ok{color:#8fe3b8}.kbag{white-space:normal}
+.rail .gate .l b{display:block;font-size:12px;color:var(--ink,#fff);margin-bottom:1px;white-space:nowrap}
+.yh-d .l strong{display:block;font-size:12.5px;color:#fff;margin-bottom:2px}
+.yh-d .o,.yh-kn .o{outline:2px solid var(--hc);outline-offset:3px}
+.yh-ust2{display:flex;align-items:center;gap:7px;font-size:12.5px!important;color:#a9c4dc;margin-bottom:4px}
+.yh-no{display:inline-block;font-size:13px;font-weight:700;color:#1d1109;background:var(--hc);border-radius:7px;padding:2px 8px;margin-right:9px;vertical-align:2px;color:#fff}
+.yh-rf small{font-weight:500;color:#a9c4dc;font-size:12px}
+.yh-bg+.yh-bg{margin-top:-4px}
+
 .kbag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}.kbag svg.i{width:12px;height:12px}
 html.ip .kbag{color:#86a5c0}
 .yh-say{margin-left:auto;align-self:center;font-weight:700;font-size:15px;color:#ffd2ad;background:rgba(var(--ipa2,229,113,31),.14);border:1px solid rgba(var(--ipa2,229,113,31),.45);border-radius:999px;padding:6px 14px}
@@ -1878,15 +1889,15 @@ function adimSatir(a){
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em>${k.id}</em></span><span class="nm">${esc(k.ad)}${NO_ONCE[k.id].length?`<span class="kbag">${ic('gate')}${NO_ONCE[k.id].join(', ')} kapısına bağlı</span>`:''}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}<em data-nono>${noKisa(k.id)}</em></span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}${open?`<small><span class="mk">${ic('gate')}Kapı</span><span class="mk">${ic(kurumIk(k.makam))}${esc(k.makam)}</span></small>`:''}</span>${pill(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
     h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">${yol([yolHucre('','Kanıtı kaydeden',avatar(sor,26),`${esc(sor.rol)}<small>${esc(sor.ad)}</small>`),yolHucre(kurumIk(k.makam),'Onay makamı','',esc(k.makam),'k'),yolHucre('','Kaydı onaylayan',avatar(YON,26),esc(YON.ad)),yolHucre('gate','Kapı','',esc(k.ad),'c')])}
       <div class="yalt"><span class="yc">${ic('book')}<small>Dayanak</small>${esc(k.dayanak)} ${teyit(k)}</span></div>${akis(st.d,AKIS_K)}
       <div><div class="lab">Kanıt belgesi</div><div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div></div>`;
     if(st.d==='kapali') h+=`<div class="lockbox">${ic('lock')}<div><b>Kapalı.</b> Önkoşul:<div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div>${tt.liste.filter(x=>!k.onkosul.includes(x)).length?`<div style="margin-top:7px">Şu an tutan:</div><div class="refs">${tt.liste.filter(x=>!k.onkosul.includes(x)).map(x=>ref(x)).join('')}</div>`:''}</div></div>`;
     else h+=`<div><div class="lab">Önkoşul</div><div class="refs">${k.onkosul.map(x=>ref(x)).join('')}</div></div>`;
-    h+=`<div><div class="lab">Bağlı olduğu kapı</div><div class="refs">${NO_ONCE[k.id].length?NO_ONCE[k.id].map(x=>ref(x)).join(''):'<span class="why">İlk kapı</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı kapı</div><div class="refs">${NO_SONRA[k.id].map(x=>ref(x)).join('')}</div></div>`:'');
-    if(ACAR[k.id]) h+=`<div><div class="lab">Geçilince açılır</div><div class="refs">${ACAR[k.id].map(x=>ref(x)).join('')}</div></div>`;
+    h+=`<div><div class="lab">Önce geçilmesi gereken onay noktası</div><div class="refs">${NO_ONCE[k.id].length?NO_ONCE[k.id].map(x=>ref(x)).join(''):'<span class="why">Yok, ilk onay noktası</span>'}</div></div>`+(NO_SONRA[k.id].length?`<div><div class="lab">Geçilince açtığı onay noktası</div><div class="refs">${NO_SONRA[k.id].map(x=>ref(x)).join('')}</div></div>`:'');
+    if(ACAR[k.id]) h+=`<div><div class="lab">Geçilince açılan adımlar</div><div class="refs">${ACAR[k.id].map(x=>ref(x)).join('')}</div></div>`;
     let kb='', btn='';
     if(!aktif&&st.d!=='gecildi') btn=`<span class="why">Bu hat ilk sürümde yalnız görünür.</span>`;
     else if(st.d==='hazir'){ if(yr) btn=`<button class="btn pri" data-act="kanit" data-id="${k.id}">${ic('upload')}Kanıt belgesini kaydet</button>`; else kb=rolKilit(sor,`Kanıt belgesini ${esc(sor.rol)} kaydeder.`); }
@@ -1903,7 +1914,7 @@ function ray(){
   const gec=SABLON.kapilar.filter(k=>bitti(k.id)).length;
   return kutu('ray','gate','Kapı hattı',`${gec}/${SABLON.kapilar.length} geçildi`,`<div class="rail" id="rail">${SABLON.kapilar.map((k,i)=>{
     const d=S.kapi[k.id].d, c=d==='kapali'&&sinir.includes(k.id)?'sinir':d;
-    return `<button class="gate ${c}" data-act="git" data-id="${k.id}" ${c==='sinir'||c==='hazir'||c==='onay_bekliyor'?'data-odak':''}><span class="n">${d==='gecildi'?ic('check'):k.no}</span><span class="l">${esc(k.ad)}</span></button>`;}).join('')}</div>`,true,'pad0');
+    return `<button class="gate ${c}" data-act="git" data-id="${k.id}" ${c==='sinir'||c==='hazir'||c==='onay_bekliyor'?'data-odak':''}><span class="n" style="--hc:${AKH[k.hat]}">${d==='gecildi'?ic('check'):k.hat}</span><span class="l"><b data-nono>${k.hat} · ${noKisa(k.id)}</b>${esc(k.ad)}</span></button>`;}).join('')}</div>`,true,'pad0');
 }
 function genel(){
   const tum=SABLON.adimlar, bit=tum.filter(a=>bitti(a.id)).length, akt=tum.filter(a=>HAT[a.hat].aktif);
@@ -1991,7 +2002,7 @@ const DGRUP={tamam:'tamam',gecildi:'tamam',onayda:'onay',onay_bekliyor:'onay',de
 const DLEJ=[['tamam','check','Tamam'],['onay','clock','Onay bekliyor'],['devam','play','Sürüyor'],['acik','unlock','Açık'],['kilit','lock','Kilitli'],['gerekmez','skip','Gerekmiyor']];
 function seritAkis(items){
   const say={}; items.forEach(x=>{ const g=DGRUP[x.d]||'kilit'; say[g]=(say[g]||0)+1; }); const tey=items.filter(x=>x.tey).length;
-  const seg=items.map(x=>{ const g=DGRUP[x.d]||'kilit'; return `<button class="sg s-${g} ${x.kapi?'kp':''} ${ui.acik===x.id?'on':''}" data-act="git" data-id="${x.id}" title="${x.id} · ${esc(x.ad)} · ${AD[x.d]||''}">${ic(x.kapi?'gate':DLEJ.find(l=>l[0]===g)[1])}<span>${x.id}</span></button>`; }).join('');
+  const seg=items.map(x=>{ const g=DGRUP[x.d]||'kilit'; return `<button class="sg s-${g} ${x.kapi?'kp':''} ${ui.acik===x.id?'on':''}" data-act="git" data-id="${x.id}" title="${x.id} · ${esc(x.ad)} · ${AD[x.d]||''}">${ic(x.kapi?'gate':DLEJ.find(l=>l[0]===g)[1])}<span ${x.kapi?'data-nono':''}>${x.kapi?noKisa(x.id):x.id}</span></button>`; }).join('');
   const lej=DLEJ.filter(l=>say[l[0]]||['tamam','onay','devam','acik','kilit'].includes(l[0])).map(l=>`<span class="lj s-${l[0]}"><i>${ic(l[1])}</i>${l[2]}<b class="num">${say[l[0]]||0}</b></span>`).join('')
     +`<span class="lj tey"><span class="tag teyit sm">teyit bekliyor</span>mevzuat dayanağı<b class="num">${tey}</b></span>`;
   return `<div class="serit"><div class="sgs">${seg}</div><div class="lej">${lej}</div></div>`;
