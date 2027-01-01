@@ -57,7 +57,7 @@ function ekSatirlar(a,i,v,aktif,yr,u){ const c=ekCins(a,i), mu=ekMuhatap(a)||'il
   const dug=()=>{ if(!acik) return ''; const is=ekIs(a,i,v), kimse=is.kim==='onay'?YON:birimKisi(a.birim), izin=is.kim==='onay'?onaylar(u):v.k===4?yr||onaylar(u):yr;
     if(!izin) return `<span class="ek-kim">${avatar(kimse,22)}<span>${esc(kimse.ad)} yapar</span></span>`;
     if(v.k===0) return D('ekornek','eye','Örneği aç',1);
-    if(v.k===1) return v.imza==='bek'?D('ekimza','pen','İmzala',1):D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle',1);
+    if(v.k===1) return v.imza==='bek'?D('ekimza','pen','İmzala',1):eks?D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle',1):D('ekduz','eye','Gör')+D('ekimzagonder','send','İmzaya gönder',1);
     if(v.k===2) return c==='ic'?D('ekyukle','upload','İmzalı kopyayı yükle',1):v.ver?D('ekyukle','upload',c==='gelen'?'Gelen evrakı yükle':'Cevabı yükle',1):D('ekver','send','Kuruma verildi',1);
     if(v.k===3) return D('ekgeri','undo','Geri gönder')+D('ekonay','check','Onayla',1);
     if(v.k===4) return D('ekdosya','folder','Dosyaya koy',1);
@@ -66,6 +66,7 @@ function ekSatirlar(a,i,v,aktif,yr,u){ const c=ekCins(a,i), mu=ekMuhatap(a)||'il
     const sag=r==='y'?`<span class="ek-bit">${ic('check')}${j===4&&v.dosya?esc(v.dosya.no):bit[j]?tarih(bit[j]):'Bitti'}</span>`:r==='s'?dug():'';
     return `<div class="ek-sr ${r}"><i>${ic(r==='y'?'check':d[0])}</i><div class="ek-st2"><b>${j+1}. ${EKN[j]}${r==='s'&&durum[j]?`<em>${esc(durum[j])}</em>`:''}</b><span>${esc(r==='y'?bitne[j]:ne[j])}</span></div>${sag?`<span class="ek-a">${sag}</span>`:''}</div>`; }).join(''); }
 function ekAkis(a,st,aktif,yr,u){
+  yr=yr||onaylar(u);
   const L=a.belgeler.map((_,i)=>ekDurum(a,i)), n=L.length, i=ekSec(a,L,u,yr), v=L[i], c=ekCins(a,i);
   const e=st.d==='devam'||st.d==='onayda'?eksik(a.id).filter(x=>!/belge eksik/.test(x)):[];
   const gec=L.map((x,j)=>x.k===2&&x.ver&&ekGun(x.ver)>=10?`${ic('clock')}«${esc(a.belgeler[j])}» ${ekGun(x.ver)} gündür kurumda`:'').filter(Boolean);
@@ -113,7 +114,7 @@ function ekA4(a,i,mini){ const v=ekDurum(a,i), c=ekCins(a,i), al=(S.ev[ekKey(a.i
     +(oto.filter(x=>x.lab==='İlgi').length?`<div><b>İlgi:</b> ${oto.filter(x=>x.lab==='İlgi').map(x=>x.bek?`<span class="bos">${esc(x.kay)}</span>`:V(x.v)).join(', ')}</div>`:'')
     +`<div class="sg"><div>${V(YON.ad)}<br><small>${v.imza&&v.imza!=='bek'?'İmzalandı · '+tarih(v.imza):'İmza bekleniyor'}</small></div><div class="qr">${ic('qr')}<small>QR</small></div></div><span class="wm">${dnVar(a.id)||dnEv(a.id,i)?'ÖRNEK':'TASLAK'}</span></div>`;
   return mini?a4.replace(/ data-ekv="[^"]*"/g,''):a4; }
-function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM[E.id], i=E.i, v=ekDurum(a,i), c=ekCins(a,i), u=ben(), yr=yurutur(u,a)&&S.adim[a.id].d!=='kilitli'&&v.k<=1&&v.imza!=='bek';
+function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM[E.id], i=E.i, v=ekDurum(a,i), c=ekCins(a,i), u=ben(), yr=ekYapar(u,a)&&S.adim[a.id].d!=='kilitli'&&v.k<=1&&v.imza!=='bek';
   const al=(S.ev[ekKey(a.id,i)]||{}).alan||{}, K=S.kunye||{}, oto=ekOto(a,i), ice=ekIcerik(a,i), eks=ekEksik(a,i);
   const dnA=key=>key.startsWith('a:')?dnAlanVar(a.id,i,key.slice(2)):key.startsWith('k:')&&dnKunyeVar(key.slice(2)), dnT='<span class="dn-tg">ÖRNEK</span>'; /* deneme.js: örnek bilgi işareti */
   const alan=(l,val,kay,key,dis)=>`<div class="ek-f ${ekBos(val)?'w':''} ${!ekBos(val)&&dnA(key)?'dn-f':''}"><i>${ic(ekBos(val)?'pen':'check')}</i><div><b>${esc(l)}${!ekBos(val)&&dnA(key)?dnT:''}</b>${dis?`<span>${esc(val)}</span>`:`<input data-ekf="${esc(key)}" value="${esc(val||'')}" placeholder="Girin" ${yr?'':'disabled'}>`}</div>${kay?`<em>${esc(kay)}</em>`:''}</div>`;
@@ -130,7 +131,9 @@ function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM
   </div></div>`; }
 
 /* ---------- İşlemler ---------- */
-function ekBaslat(a,t){ const st=S.adim[a.id]; if(st.d==='acik'&&yurutur(ben(),a)) M.bas(a.id,t); }
+/* Evrakta birimin işini birim de, kurucu yöneticisi de yapabilir (fabriq 2027-01-01: tek kişiyle deneyen ekranda tıkanmasın; kişi değiştirme yalnız girişte) */
+function ekYapar(u,a){ return yurutur(u,a)||onaylar(u); }
+function ekBaslat(a,t){ const st=S.adim[a.id]; if(st.d==='acik'&&ekYapar(ben(),a)) M.bas(a.id,t); }
 function ekBitir(a,t){ // adımın bütün evrakı dosyadaysa adım kendiliğinden tamamlanır (motor aynı: gonder + onay)
   if(!a.belgeler.every((_,i)=>ekDurum(a,i).k>=5)) return '';
   const st=S.adim[a.id]; if(st.d==='devam'&&!eksik(a.id).length) M.gonder(a.id,t);
@@ -156,7 +159,8 @@ function ekTik(act,id,b){ const a=ADIM[id], t=bugun(); if(act==='ekkapat'){ ui.e
   if(act==='ekyukle') return ekYukleSec(a,i);
   if(act==='ekonay'){ if(!onaylar(ben())) return; const x=v(); x.k=4; x.onay=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” onaylandı`,id); sakla(); return toast('Onaylandı. Kurulum dosyasına konabilir.'); }
   if(act==='ekgeri'){ if(!onaylar(ben())) return; const x=v(); x.k=1; delete x.imza; delete x.ver; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzeltme için geri gönderildi`,id); sakla(); return toast('Düzeltme için geri gönderildi.'); }
-  if(act==='ekdosya'){ const x=v(); x.k=5; x.dosya={t,no:`${a.id}-${i+1}`}; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” kurulum dosyasına kondu`,id); const m=ekBitir(a,t); sakla(); return toast('Kurulum dosyasına kondu.'+m); }
+  if(act==='ekdosya'){ const x=v(); x.k=5; x.dosya={t,no:`${a.id}-${i+1}`}; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” kurulum dosyasına kondu`,id); const m=ekBitir(a,t); const sn=a.belgeler.findIndex((_,j)=>ekDurum(a,j).k<5); if(sn>=0) ui.ekSec[id]=sn; // sıradaki evraka geç
+    sakla(); return toast('Kurulum dosyasına kondu.'+(sn>=0?` Sırada: ${a.belgeler[sn]}.`:'')+m); }
 }
 /* Düzenle penceresinde yazarken: kayıt + önizleme anında (yeniden çizmeden, imleç kaybolmaz) */
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.ekf; if(!f||!ui.ed) return; const a=ADIM[ui.ed.id]; if(!a) return;
