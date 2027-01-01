@@ -78,16 +78,25 @@ function ulkeTus(){
   b.title='Platform bu ülke için çalışıyor. Ülke giriş ekranında seçilir.'; b.setAttribute('aria-label','Ülke: '+u.ad);
   const r=document.documentElement; r.style.setProperty('--ul-serit',ulkeSerit(u)); r.dataset.ulke=u.kod;
 }
-// Giriş ekranındaki küçük düğme (dil düğmesinin yanında)
-const ulkeGirisTus=()=>{ const u=ulkeSimdi(); return `<button class="btn ul-gt" data-act="ulkesec" aria-label="Ülke değiştir">${bayrak(u.kod)}<span>${esc(u.ad)}</span>${ic('chev')}</button>`; };
+/* Giriş ekranında kıta ve ülke seçimi (fabriq 2027-01-01: "kıta ve ülke seçimi"): iki düğme yan yana; kıta seçilince o kıtanın ülkeleri açılır. */
+const ULKE_KITA=[{id:'asya',ad:'Asya',ul:['uz','kz','kg','az','ge','mn','id']},{id:'avrupa',ad:'Avrupa',ul:['tr','al']},{id:'od',ad:'Orta Doğu',ul:['iq','qa','sa','ye']},{id:'afrika',ad:'Afrika',ul:['eg','tn','gh','ci','ng','rw','ly','sd','so']}]
+ .map(k=>Object.assign({},k,{ul:k.ul.filter(x=>ULKE_HAZIR.some(u=>u.kod===x))})).filter(k=>k.ul.length);
+const ulkeKita=()=>ULKE_KITA.find(k=>k.id===ui.ulKita)||ULKE_KITA.find(k=>k.ul.includes(ulkeSimdi().kod))||ULKE_KITA[0];
+const ulkeGirisTus=()=>{ const u=ulkeSimdi(), k=ulkeKita();
+  return `<div class="ul-ks"><button class="ul-kb" data-act="ulkekitasec" aria-label="Kıta seç">${ic('globe')}<span><small>Kıta</small><b>${esc(k.ad)}</b></span>${ic('chev')}</button>`
+   +`<button class="ul-kb" data-act="ulkesec" aria-label="Ülke seç">${k.ul.includes(u.kod)?bayrak(u.kod):ic('flag')}<span><small>Ülke</small><b>${k.ul.includes(u.kod)?esc(u.ad):'Ülke seçin'}</b></span>${ic('chev')}</button></div>`; };
+const ulkeYer=act=>{ const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
+  return r?`top:${Math.round(r.bottom+6)}px;left:${Math.max(8,Math.min(Math.round(r.left),innerWidth-270))}px;min-width:${Math.max(200,Math.round(r.width))}px`:'top:64px;right:16px'; };
+function ulkeKitaSheet(){
+  const k=ulkeKita();
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Kıta seç" style="${ulkeYer('ulkekitasec')}">${ULKE_KITA.map(x=>`<button class="ul-r ${x.id===k.id?'on':''}" data-act="ulkekita" data-id="${x.id}" aria-pressed="${x.id===k.id}">${ic('globe')}<span class="nm">${esc(x.ad)}</span><small class="ul-n">${x.ul.length}</small></button>`).join('')}</div>`;
+}
 function ulkeSheet(){
-  // fabriq 2026-12-31: sade ve kompakt; düğmenin altında küçük açılır liste, her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
-  const su=ulkeSimdi(), b=[...document.querySelectorAll('[data-act="ulkesec"]')].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
-  const yer=r?`top:${Math.round(r.bottom+6)}px;right:${Math.max(8,Math.round(innerWidth-r.right))}px`:'top:64px;right:16px';
-  const ilk=['uz','tr'], L=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
+  // Seçili kıtanın ülkeleri: her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
+  const su=ulkeSimdi(), k=ulkeKita(), L=k.ul.map(x=>ULKE_HAZIR.find(u=>u.kod===x)).filter(Boolean).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
   const hz=L.map(x=>{ const on=x.pid===su.pid;
     return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod)}<span class="nm">${esc(x.ad)}</span>${on?ic('check'):''}</button>`; }).join('');
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke değiştir" style="${yer}">${hz}</div>`;
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke seç" style="${ulkeYer('ulkesec')}">${hz}</div>`;
 }
 // Ülkeye geç: profil seçimi saklanır, sayfa yeni profille yeniden kurulur; açık adım ve simülasyon adresi bırakılır (adımlar ülkeye göre farklı).
 function ulkeGec(kod,adres){
@@ -108,6 +117,8 @@ function ulkeAdres(h){
 }
 function ulkeOlay(act,id){
   if(act==='ulkesec'){ ui.sheet=ui.sheet==='ulke'?null:'ulke'; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ulkekitasec'){ ui.sheet=ui.sheet==='kita'?null:'kita'; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ulkekita'){ ui.ulKita=id; ui.sheet='ulke'; ui.fx.sheet=1; ciz(); return true; }
   if(act==='ulke'){ ulkeGec(id); return true; }
   return false;
 }
@@ -181,6 +192,13 @@ setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; session
 .ul-tus>svg.i{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;transform:rotate(90deg)}
 .ip-grr .tr{display:flex;align-items:center;gap:var(--s-2);padding:0;border:0;min-height:0}.ul-gt{display:inline-flex;align-items:center;gap:var(--s-2)}.ul-gt>svg.i{width:var(--ic-1);height:var(--ic-1);transform:rotate(90deg)}
 .ul-scr{position:fixed;inset:0;z-index:69;background:transparent}
+.ul-ks{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.ul-kb{display:inline-flex;align-items:center;gap:var(--s-3);min-width:220px;min-height:52px;padding:0 var(--s-4);border-radius:var(--r);border:1.5px solid var(--ipb);background:rgba(16,41,74,.72);color:#eaf4fb;text-align:left}
+.ul-kb:hover{border-color:rgba(var(--ipa2),.6)}.ul-kb>svg.i:first-child{width:var(--ic-2);height:var(--ic-2);color:var(--ipa)}
+.ul-kb .ul-b{width:30px;height:22px;border-radius:3px}.ul-kb span{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.ul-kb small{font-size:var(--fs-1);color:#a9c4dc}.ul-kb b{font-size:var(--fs-4);color:#fff;font-weight:600;white-space:nowrap}
+.ul-kb>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:#a9c4dc;transform:rotate(90deg)}
+.ul-r .ul-n{font-size:var(--fs-1);color:#9fc0da}.ul-r>svg.i:first-child{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;stroke-width:2}
 .ul-dd{position:fixed;z-index:70;min-width:200px;max-height:70vh;overflow:auto;padding:var(--s-1);background:#0e2440;border:1px solid rgba(120,180,230,.22);border-radius:var(--r-s);box-shadow:0 10px 28px rgba(0,0,0,.38)}
 .ul-r{display:flex;align-items:center;gap:var(--s-2);width:100%;min-height:32px;padding:0 var(--s-2);border-radius:var(--r-s);text-align:left;color:#e3eef8;font-size:var(--fs-2)}
 .ul-r:hover{background:rgba(120,180,230,.12)}.ul-r.on{color:#ff9a52;font-weight:600}

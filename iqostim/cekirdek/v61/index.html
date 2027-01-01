@@ -1714,6 +1714,13 @@ html.ip-gir body{overflow:hidden}
 /* Temizlik turu (2027-01-01): tek giriş (1 Ülke, 2 Kim), onay noktaları kutusu, Deneme grubu, gösterge ülke, Evrak'ta kurulum dosyası */
 .ip-gc{width:min(820px,100%);display:flex;flex-direction:column;gap:var(--s-3)}
 .ip-grr .ip-gc .card{width:100%;padding:var(--s-4) var(--s-5) var(--s-4)}.ip-grr .ip-gc .sub{margin:0 0 var(--s-3)}
+.ip-k4g{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.ip-k4{display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-4);border:1.5px solid var(--ipb);border-radius:var(--r);background:rgba(16,41,74,.72);color:#eaf4fb;text-align:left;min-height:96px}
+button.ip-k4{cursor:pointer;align-items:center}button.ip-k4:hover{border-color:rgba(var(--ipa2),.7);background:rgba(var(--ipa2),.1)}
+.ip-k4 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ip-k4 .tx b{font-size:var(--fs-4);color:#fff}.ip-k4 .tx small{font-size:var(--fs-2);color:#a9c4dc}
+.ip-k4>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:var(--ipa);flex:none}
+.ip-k4.bi{grid-column:auto}.ip-bs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
+.ip-bc{min-height:36px;padding:0 var(--s-3);border-radius:var(--r-s);background:rgba(120,180,230,.14);color:#eaf4fb;font-size:var(--fs-3)}.ip-bc:hover{background:var(--ipa);color:#1d1109}
 .ip-us{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ipa)}
 .ip-un{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ipa);color:#1d1109;font-size:var(--fs-2);letter-spacing:0}
 .ip-ulr{display:flex;gap:var(--s-2);flex-wrap:wrap}
@@ -2394,6 +2401,8 @@ const ULKE_PROFIL_PID=[];
  const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi',TRD:'OSB yönetimi',GE:'Bölge yöneticisi',AL:'Geliştirici',TN:'Bölge yönetimi',EG:'Bölge yönetimi',IQ:'Bölge yönetimi',SA:'Bölge yönetimi',QA:'Bölge yönetimi',RW:'Geliştirici',NG:'Bölge yönetim şirketi',GH:'Geliştirici',CI:'Bölge yönetimi'};
  const HEYAD={TRD:'Müteşebbis heyet'};
  const ALAN=['ad','birim','muhatap','dayanak','sure','ucret','not'];
+ // Birimler her ülkede aynı (fabriq 2027-01-01): bazı profillerde aynı işe başka birim adı verilmişti; standart ada çevrilir.
+ const BSTD={'Yapım':'Fen işleri','Teknik':'Fen işleri','Proje':'Fen işleri','Çevre':'Planlama','Yönetim':'Devir','İşletme':'Devir','İşletim':'Devir'}, bStd=b=>BSTD[b]||b;
  Object.entries(ULKE_PROFIL_VERI).forEach(([pid,v])=>{
   const dz={}, kapali=new Set(U.kapali);
   (v.kapali||[]).forEach(k=>kapali.add(k.id));
@@ -2402,6 +2411,7 @@ const ULKE_PROFIL_PID=[];
    const o={}; ['girdi','cikti'].forEach(f=>{ if(u[f]) o[f]=u[f].slice?u[f].slice():u[f]; });
    if(!a){ if(o.girdi||o.cikti) dz[id]=o; return; }
    ALAN.forEach(f=>{ if(a[f]!==undefined) o[f]=a[f]; });
+   if(o.birim) o.birim=bStd(o.birim);
    o.muhatap=o.muhatap||''; o.belgeler=(a.belgeler||[]).slice(); o.dayanak=o.dayanak||'Teyit bekliyor'; o.teyit=a.teyit===undefined?true:!!a.teyit; o.kosul=KOS(a.kosul);
    dz[id]=o; });
   dz.gate={};
@@ -2416,7 +2426,7 @@ const ULKE_PROFIL_PID=[];
   (v.ek_adim||[]).forEach((e,i)=>{
    const hat=/^[A-H]$/.test(e.hat||'')?e.hat:((ADIM[e.sonra]||{}).hat||'G'), id=hat+pid+(i+1);
    const once=ADIM[e.sonra]&&!kapali.has(e.sonra)?e.sonra:null;
-   const n={id,hat,ad:e.ad,birim:e.birim||'Kurucu heyet',muhatap:e.muhatap||'',belgeler:(e.belgeler||[]).slice(),dayanak:e.dayanak||'Teyit bekliyor',teyit:e.teyit===undefined?false:!!e.teyit,
+   const n={id,hat,ad:e.ad,birim:bStd(e.birim||'Kurucu heyet'),muhatap:e.muhatap||'',belgeler:(e.belgeler||[]).slice(),dayanak:e.dayanak||'Teyit bekliyor',teyit:e.teyit===undefined?false:!!e.teyit,
     girdi:once?[(dz[once]&&dz[once].cikti)||ADIM[once].cikti]:[],cikti:'ek_'+id,oneri:[],kosul:KOS(e.kosul),not:e.not,ek:true};
    if(!ADIM[id]){ KAT.push(n); ADIM[id]=n; }
    MOTOR.ART['ek_'+id]=e.ad;
@@ -7002,24 +7012,23 @@ function ipPano(){
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
 function ipGiris(){
-  const K=ORNEK.kisiler, kis=k=>`<button class="ip-gp ${k.id==='ka'?'on':''}" data-act="ipgir" data-id="${k.id}">${ic('user')}<b>${esc(k.ad)}</b><span>${esc(k.gorev||k.rol)}</span></button>`;
-  const grp=(ik,t,p,ana,oteki,hedef,cl='')=>ana.length?`<div class="ip-gk ${cl}"><span class="ip-gki">${ic(ik)}</span><div><b>${t}</b><p>${p}</p><div class="ip-gpp">${ana.map(kis).join('')}</div>${oteki.length?`<details class="ip-go"><summary>${ic('chev')}Öteki kişiler <span>${oteki.length}</span></summary><div class="ip-gpp">${oteki.map(kis).join('')}</div></details>`:''}</div><span class="ip-gh">açılır<b>${hedef}</b></span></div>`:'';
-  const bkn=K.filter(k=>k.rol==='Bakanlık'), yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dan=K.filter(k=>k.rol==='Danışman'), oku=K.filter(k=>k.rol==='Salt okur');
-  const su=ulkeSimdi(), ilk=['uz','tr'], UL=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
-  const on=UL.slice(0,2); if(!on.some(x=>x.pid===su.pid)) on.push(su);
-  const kut=x=>`<button class="ip-ul ${x.pid===su.pid?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${x.pid===su.pid}">${bayrak(x.kod)}<span><b>${esc(x.ad)}</b><small>${ulkeSay(x.pid).hn} aşama</small></span>${x.pid===su.pid?ic('check'):''}</button>`;
-  const ulke=`<div class="ip-us"><span class="ip-un">1</span><b>Ülke</b></div><div class="ip-ulr">${on.map(kut).join('')}${UL.length>on.length?`<button class="ip-ul m" data-act="ulkesec">${ic('globe')}<span><b>Öteki ülkeler</b><small>${UL.length-on.length} ülke daha</small></span>${ic('chev')}</button>`:''}</div>`;
+  /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
+     Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
+     Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
+  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
+  const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
+  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Biriminizi seçin</small><span class="ip-bs">${bir.map(k=>`<button class="ip-bc" data-act="ipgir" data-id="${k.id}">${esc(k.rol)}</button>`).join('')}</span></span></div>`;
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
-      <div class="ip-gc">${ulke}
-      <div class="ip-us"><span class="ip-un">2</span><b>Kim olarak giriyorsunuz?</b></div>
-      <div class="card"><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
-        ${grp('building','Bakanlık','Program ofisi: bütün bölgeler, yeni bölge açma, eski bölgeleri ekleme',bkn,[],'Bakanlık ana sayfası','bk')}
-        ${grp('building','Kurucu yönetimi','Kurucu heyet ve direksiya: kararlar, onaylar ve onay noktaları',yon,[],'Bölgenin sıradaki adımı')}
-        ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'Kendi işiniz')}
-        ${grp('eye','Danışman','Atanan işi yapan dış uzman',dan.concat(oku),[],'İşlerim')}
-        <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div></div>`;
+      <div class="ip-gc">${ulkeGirisTus()}
+      <div class="ip-k4g">
+        ${kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
+        ${kart(yon,'building','Kurucu yönetimi',`${esc(HEYAD())} · ${esc(DIRAD())}: kararlar ve onaylar`)}
+        ${birK}
+        ${kart(dan,'eye','Danışman','Size atanan işler')}
+      </div>
+      <p class="nt">${ic('alert')}Örnek kurulum: karta basınca parola sormadan girersiniz.</p></div></div></div>`;
 }
 
 /* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.
@@ -7162,16 +7171,25 @@ function ulkeTus(){
   b.title='Platform bu ülke için çalışıyor. Ülke giriş ekranında seçilir.'; b.setAttribute('aria-label','Ülke: '+u.ad);
   const r=document.documentElement; r.style.setProperty('--ul-serit',ulkeSerit(u)); r.dataset.ulke=u.kod;
 }
-// Giriş ekranındaki küçük düğme (dil düğmesinin yanında)
-const ulkeGirisTus=()=>{ const u=ulkeSimdi(); return `<button class="btn ul-gt" data-act="ulkesec" aria-label="Ülke değiştir">${bayrak(u.kod)}<span>${esc(u.ad)}</span>${ic('chev')}</button>`; };
+/* Giriş ekranında kıta ve ülke seçimi (fabriq 2027-01-01: "kıta ve ülke seçimi"): iki düğme yan yana; kıta seçilince o kıtanın ülkeleri açılır. */
+const ULKE_KITA=[{id:'asya',ad:'Asya',ul:['uz','kz','kg','az','ge','mn','id']},{id:'avrupa',ad:'Avrupa',ul:['tr','al']},{id:'od',ad:'Orta Doğu',ul:['iq','qa','sa','ye']},{id:'afrika',ad:'Afrika',ul:['eg','tn','gh','ci','ng','rw','ly','sd','so']}]
+ .map(k=>Object.assign({},k,{ul:k.ul.filter(x=>ULKE_HAZIR.some(u=>u.kod===x))})).filter(k=>k.ul.length);
+const ulkeKita=()=>ULKE_KITA.find(k=>k.id===ui.ulKita)||ULKE_KITA.find(k=>k.ul.includes(ulkeSimdi().kod))||ULKE_KITA[0];
+const ulkeGirisTus=()=>{ const u=ulkeSimdi(), k=ulkeKita();
+  return `<div class="ul-ks"><button class="ul-kb" data-act="ulkekitasec" aria-label="Kıta seç">${ic('globe')}<span><small>Kıta</small><b>${esc(k.ad)}</b></span>${ic('chev')}</button>`
+   +`<button class="ul-kb" data-act="ulkesec" aria-label="Ülke seç">${k.ul.includes(u.kod)?bayrak(u.kod):ic('flag')}<span><small>Ülke</small><b>${k.ul.includes(u.kod)?esc(u.ad):'Ülke seçin'}</b></span>${ic('chev')}</button></div>`; };
+const ulkeYer=act=>{ const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
+  return r?`top:${Math.round(r.bottom+6)}px;left:${Math.max(8,Math.min(Math.round(r.left),innerWidth-270))}px;min-width:${Math.max(200,Math.round(r.width))}px`:'top:64px;right:16px'; };
+function ulkeKitaSheet(){
+  const k=ulkeKita();
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Kıta seç" style="${ulkeYer('ulkekitasec')}">${ULKE_KITA.map(x=>`<button class="ul-r ${x.id===k.id?'on':''}" data-act="ulkekita" data-id="${x.id}" aria-pressed="${x.id===k.id}">${ic('globe')}<span class="nm">${esc(x.ad)}</span><small class="ul-n">${x.ul.length}</small></button>`).join('')}</div>`;
+}
 function ulkeSheet(){
-  // fabriq 2026-12-31: sade ve kompakt; düğmenin altında küçük açılır liste, her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
-  const su=ulkeSimdi(), b=[...document.querySelectorAll('[data-act="ulkesec"]')].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null;
-  const yer=r?`top:${Math.round(r.bottom+6)}px;right:${Math.max(8,Math.round(innerWidth-r.right))}px`:'top:64px;right:16px';
-  const ilk=['uz','tr'], L=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
+  // Seçili kıtanın ülkeleri: her satırda küçük bayrak ve ülke adı. Başlık, kart, sayı yok.
+  const su=ulkeSimdi(), k=ulkeKita(), L=k.ul.map(x=>ULKE_HAZIR.find(u=>u.kod===x)).filter(Boolean).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
   const hz=L.map(x=>{ const on=x.pid===su.pid;
     return `<button class="ul-r ${on?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${on}">${bayrak(x.kod)}<span class="nm">${esc(x.ad)}</span>${on?ic('check'):''}</button>`; }).join('');
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke değiştir" style="${yer}">${hz}</div>`;
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd" role="listbox" aria-label="Ülke seç" style="${ulkeYer('ulkesec')}">${hz}</div>`;
 }
 // Ülkeye geç: profil seçimi saklanır, sayfa yeni profille yeniden kurulur; açık adım ve simülasyon adresi bırakılır (adımlar ülkeye göre farklı).
 function ulkeGec(kod,adres){
@@ -7192,6 +7210,8 @@ function ulkeAdres(h){
 }
 function ulkeOlay(act,id){
   if(act==='ulkesec'){ ui.sheet=ui.sheet==='ulke'?null:'ulke'; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ulkekitasec'){ ui.sheet=ui.sheet==='kita'?null:'kita'; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ulkekita'){ ui.ulKita=id; ui.sheet='ulke'; ui.fx.sheet=1; ciz(); return true; }
   if(act==='ulke'){ ulkeGec(id); return true; }
   return false;
 }
@@ -7265,6 +7285,13 @@ setTimeout(()=>{ let k=''; try{ k=sessionStorage.getItem('ul-yeni')||''; session
 .ul-tus>svg.i{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;transform:rotate(90deg)}
 .ip-grr .tr{display:flex;align-items:center;gap:var(--s-2);padding:0;border:0;min-height:0}.ul-gt{display:inline-flex;align-items:center;gap:var(--s-2)}.ul-gt>svg.i{width:var(--ic-1);height:var(--ic-1);transform:rotate(90deg)}
 .ul-scr{position:fixed;inset:0;z-index:69;background:transparent}
+.ul-ks{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.ul-kb{display:inline-flex;align-items:center;gap:var(--s-3);min-width:220px;min-height:52px;padding:0 var(--s-4);border-radius:var(--r);border:1.5px solid var(--ipb);background:rgba(16,41,74,.72);color:#eaf4fb;text-align:left}
+.ul-kb:hover{border-color:rgba(var(--ipa2),.6)}.ul-kb>svg.i:first-child{width:var(--ic-2);height:var(--ic-2);color:var(--ipa)}
+.ul-kb .ul-b{width:30px;height:22px;border-radius:3px}.ul-kb span{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.ul-kb small{font-size:var(--fs-1);color:#a9c4dc}.ul-kb b{font-size:var(--fs-4);color:#fff;font-weight:600;white-space:nowrap}
+.ul-kb>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:#a9c4dc;transform:rotate(90deg)}
+.ul-r .ul-n{font-size:var(--fs-1);color:#9fc0da}.ul-r>svg.i:first-child{width:var(--ic-1);height:var(--ic-1);color:#9fc0da;stroke-width:2}
 .ul-dd{position:fixed;z-index:70;min-width:200px;max-height:70vh;overflow:auto;padding:var(--s-1);background:#0e2440;border:1px solid rgba(120,180,230,.22);border-radius:var(--r-s);box-shadow:0 10px 28px rgba(0,0,0,.38)}
 .ul-r{display:flex;align-items:center;gap:var(--s-2);width:100%;min-height:32px;padding:0 var(--s-2);border-radius:var(--r-s);text-align:left;color:#e3eef8;font-size:var(--fs-2)}
 .ul-r:hover{background:rgba(120,180,230,.12)}.ul-r.on{color:#ff9a52;font-weight:600}
@@ -7280,6 +7307,7 @@ function katman(){
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
   if(IP&&!ipGirdi()) h+=ipGiris();
   if(ui.sheet==='ulke') h+=ulkeSheet();
+  if(ui.sheet==='kita') h+=ulkeKitaSheet();
   if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
     h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${dsGercek(ui.evrak)||(c.exk&&EVK.ex(c.exk)&&EVK.ex(c.exk).form?'':kagit(c,s))}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.ex(c.exk)}):c.ev)}</div></div>`; }
   if(ui.ed) h+=ekPencere();

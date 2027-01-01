@@ -214,24 +214,23 @@ function ipPano(){
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
 function ipGiris(){
-  const K=ORNEK.kisiler, kis=k=>`<button class="ip-gp ${k.id==='ka'?'on':''}" data-act="ipgir" data-id="${k.id}">${ic('user')}<b>${esc(k.ad)}</b><span>${esc(k.gorev||k.rol)}</span></button>`;
-  const grp=(ik,t,p,ana,oteki,hedef,cl='')=>ana.length?`<div class="ip-gk ${cl}"><span class="ip-gki">${ic(ik)}</span><div><b>${t}</b><p>${p}</p><div class="ip-gpp">${ana.map(kis).join('')}</div>${oteki.length?`<details class="ip-go"><summary>${ic('chev')}Öteki kişiler <span>${oteki.length}</span></summary><div class="ip-gpp">${oteki.map(kis).join('')}</div></details>`:''}</div><span class="ip-gh">açılır<b>${hedef}</b></span></div>`:'';
-  const bkn=K.filter(k=>k.rol==='Bakanlık'), yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dan=K.filter(k=>k.rol==='Danışman'), oku=K.filter(k=>k.rol==='Salt okur');
-  const su=ulkeSimdi(), ilk=['uz','tr'], UL=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
-  const on=UL.slice(0,2); if(!on.some(x=>x.pid===su.pid)) on.push(su);
-  const kut=x=>`<button class="ip-ul ${x.pid===su.pid?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${x.pid===su.pid}">${bayrak(x.kod)}<span><b>${esc(x.ad)}</b><small>${ulkeSay(x.pid).hn} aşama</small></span>${x.pid===su.pid?ic('check'):''}</button>`;
-  const ulke=`<div class="ip-us"><span class="ip-un">1</span><b>Ülke</b></div><div class="ip-ulr">${on.map(kut).join('')}${UL.length>on.length?`<button class="ip-ul m" data-act="ulkesec">${ic('globe')}<span><b>Öteki ülkeler</b><small>${UL.length-on.length} ülke daha</small></span>${ic('chev')}</button>`:''}</div>`;
+  /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
+     Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
+     Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
+  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
+  const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
+  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Biriminizi seçin</small><span class="ip-bs">${bir.map(k=>`<button class="ip-bc" data-act="ipgir" data-id="${k.id}">${esc(k.rol)}</button>`).join('')}</span></span></div>`;
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
-      <div class="ip-gc">${ulke}
-      <div class="ip-us"><span class="ip-un">2</span><b>Kim olarak giriyorsunuz?</b></div>
-      <div class="card"><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
-        ${grp('building','Bakanlık','Program ofisi: bütün bölgeler, yeni bölge açma, eski bölgeleri ekleme',bkn,[],'Bakanlık ana sayfası','bk')}
-        ${grp('building','Kurucu yönetimi','Kurucu heyet ve direksiya: kararlar, onaylar ve onay noktaları',yon,[],'Bölgenin sıradaki adımı')}
-        ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'Kendi işiniz')}
-        ${grp('eye','Danışman','Atanan işi yapan dış uzman',dan.concat(oku),[],'İşlerim')}
-        <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div></div>`;
+      <div class="ip-gc">${ulkeGirisTus()}
+      <div class="ip-k4g">
+        ${kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
+        ${kart(yon,'building','Kurucu yönetimi',`${esc(HEYAD())} · ${esc(DIRAD())}: kararlar ve onaylar`)}
+        ${birK}
+        ${kart(dan,'eye','Danışman','Size atanan işler')}
+      </div>
+      <p class="nt">${ic('alert')}Örnek kurulum: karta basınca parola sormadan girersiniz.</p></div></div></div>`;
 }
 
 /* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.

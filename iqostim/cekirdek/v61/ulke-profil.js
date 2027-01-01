@@ -11,6 +11,8 @@ const ULKE_PROFIL_PID=[];
  const DIRAD={KZ:'Yönetim şirketi',KG:'Yönetim şirketi',AZ:'Yönetici kuruluş',MN:'Park yönetimi',ID:'Bölge işletmecisi',TRD:'OSB yönetimi',GE:'Bölge yöneticisi',AL:'Geliştirici',TN:'Bölge yönetimi',EG:'Bölge yönetimi',IQ:'Bölge yönetimi',SA:'Bölge yönetimi',QA:'Bölge yönetimi',RW:'Geliştirici',NG:'Bölge yönetim şirketi',GH:'Geliştirici',CI:'Bölge yönetimi'};
  const HEYAD={TRD:'Müteşebbis heyet'};
  const ALAN=['ad','birim','muhatap','dayanak','sure','ucret','not'];
+ // Birimler her ülkede aynı (fabriq 2027-01-01): bazı profillerde aynı işe başka birim adı verilmişti; standart ada çevrilir.
+ const BSTD={'Yapım':'Fen işleri','Teknik':'Fen işleri','Proje':'Fen işleri','Çevre':'Planlama','Yönetim':'Devir','İşletme':'Devir','İşletim':'Devir'}, bStd=b=>BSTD[b]||b;
  Object.entries(ULKE_PROFIL_VERI).forEach(([pid,v])=>{
   const dz={}, kapali=new Set(U.kapali);
   (v.kapali||[]).forEach(k=>kapali.add(k.id));
@@ -19,6 +21,7 @@ const ULKE_PROFIL_PID=[];
    const o={}; ['girdi','cikti'].forEach(f=>{ if(u[f]) o[f]=u[f].slice?u[f].slice():u[f]; });
    if(!a){ if(o.girdi||o.cikti) dz[id]=o; return; }
    ALAN.forEach(f=>{ if(a[f]!==undefined) o[f]=a[f]; });
+   if(o.birim) o.birim=bStd(o.birim);
    o.muhatap=o.muhatap||''; o.belgeler=(a.belgeler||[]).slice(); o.dayanak=o.dayanak||'Teyit bekliyor'; o.teyit=a.teyit===undefined?true:!!a.teyit; o.kosul=KOS(a.kosul);
    dz[id]=o; });
   dz.gate={};
@@ -33,7 +36,7 @@ const ULKE_PROFIL_PID=[];
   (v.ek_adim||[]).forEach((e,i)=>{
    const hat=/^[A-H]$/.test(e.hat||'')?e.hat:((ADIM[e.sonra]||{}).hat||'G'), id=hat+pid+(i+1);
    const once=ADIM[e.sonra]&&!kapali.has(e.sonra)?e.sonra:null;
-   const n={id,hat,ad:e.ad,birim:e.birim||'Kurucu heyet',muhatap:e.muhatap||'',belgeler:(e.belgeler||[]).slice(),dayanak:e.dayanak||'Teyit bekliyor',teyit:e.teyit===undefined?false:!!e.teyit,
+   const n={id,hat,ad:e.ad,birim:bStd(e.birim||'Kurucu heyet'),muhatap:e.muhatap||'',belgeler:(e.belgeler||[]).slice(),dayanak:e.dayanak||'Teyit bekliyor',teyit:e.teyit===undefined?false:!!e.teyit,
     girdi:once?[(dz[once]&&dz[once].cikti)||ADIM[once].cikti]:[],cikti:'ek_'+id,oneri:[],kosul:KOS(e.kosul),not:e.not,ek:true};
    if(!ADIM[id]){ KAT.push(n); ADIM[id]=n; }
    MOTOR.ART['ek_'+id]=e.ad;

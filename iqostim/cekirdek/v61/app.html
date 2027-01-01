@@ -1714,6 +1714,13 @@ html.ip-gir body{overflow:hidden}
 /* Temizlik turu (2027-01-01): tek giriş (1 Ülke, 2 Kim), onay noktaları kutusu, Deneme grubu, gösterge ülke, Evrak'ta kurulum dosyası */
 .ip-gc{width:min(820px,100%);display:flex;flex-direction:column;gap:var(--s-3)}
 .ip-grr .ip-gc .card{width:100%;padding:var(--s-4) var(--s-5) var(--s-4)}.ip-grr .ip-gc .sub{margin:0 0 var(--s-3)}
+.ip-k4g{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.ip-k4{display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-4);border:1.5px solid var(--ipb);border-radius:var(--r);background:rgba(16,41,74,.72);color:#eaf4fb;text-align:left;min-height:96px}
+button.ip-k4{cursor:pointer;align-items:center}button.ip-k4:hover{border-color:rgba(var(--ipa2),.7);background:rgba(var(--ipa2),.1)}
+.ip-k4 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ip-k4 .tx b{font-size:var(--fs-4);color:#fff}.ip-k4 .tx small{font-size:var(--fs-2);color:#a9c4dc}
+.ip-k4>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:var(--ipa);flex:none}
+.ip-k4.bi{grid-column:auto}.ip-bs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
+.ip-bc{min-height:36px;padding:0 var(--s-3);border-radius:var(--r-s);background:rgba(120,180,230,.14);color:#eaf4fb;font-size:var(--fs-3)}.ip-bc:hover{background:var(--ipa);color:#1d1109}
 .ip-us{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ipa)}
 .ip-un{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ipa);color:#1d1109;font-size:var(--fs-2);letter-spacing:0}
 .ip-ulr{display:flex;gap:var(--s-2);flex-wrap:wrap}
@@ -2663,6 +2670,7 @@ function katman(){
   if(ui.sheet==='dil') h+=`<div class="scrim" data-act="kapat"></div><div class="sheet ${ui.fx.sheet?'fx':''}" role="dialog" aria-label="Dil"><h3>Dil</h3>${DILLER.map(l=>`<button class="urow" data-act="dil" data-id="${l[0]}" data-noc><span class="ava dilb">${l[2]}</span><span class="nm">${l[1]}</span>${l[0]===ui.dil?ic('check'):''}</button>`).join('')}</div>`;
   if(IP&&!ipGirdi()) h+=ipGiris();
   if(ui.sheet==='ulke') h+=ulkeSheet();
+  if(ui.sheet==='kita') h+=ulkeKitaSheet();
   if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
     h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${dsGercek(ui.evrak)||(c.exk&&EVK.ex(c.exk)&&EVK.ex(c.exk).form?'':kagit(c,s))}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.ex(c.exk)}):c.ev)}</div></div>`; }
   if(ui.ed) h+=ekPencere();
