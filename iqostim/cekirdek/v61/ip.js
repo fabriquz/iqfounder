@@ -93,7 +93,7 @@ function ipSide(){
     +'<hr>'
     +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
-    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı']]):'')
+    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı'],['deneme','flask','Sıfırlama']]):'')
     +`</div><div class="ip-alt">${nav('sim','flask','Simülasyon alanı')}<div class="ip-sr">Sürüm V101</div></div>`);
 }
 
@@ -110,7 +110,7 @@ function ipUst(){
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
-  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
+  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
 
 /* Üst şerit: bölgeye dönük kurulum işleri, A–G */

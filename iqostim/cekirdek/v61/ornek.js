@@ -102,3 +102,37 @@ if(SABLON.pid!=='TR'){
     ['2026-08-27','bas','B7'],['2026-09-10','bel','B7',0]
   ];
 }
+/* ---------- Boş başlangıç ve örnek kişiler (deneme, 2027-01-01) ----------
+   fabriq: "demo verileri sıfırla" → kurulum boş başlar: örnek senaryo, para hareketi ve parsel yok.
+   Örnek parseller yalnız adımda "Örnekle doldur / Sonuna kadar götür" ile, ÖRNEK işaretli gelir (deneme.js).
+   fabriq: "tüm ülkelerde hep Kerem var" → örnek kişi adları seçili ülkeye uygun; ekranda ad ile birlikte rol adı görünür.
+   Sıra: ka, yk, hk, ml, mh, ik, ar, pl, hr, fn, st, dn, so, ardından 3 ek personel. Adlar kurgusaldır. */
+ORNEK.senaryo=[]; ORNEK.hareketler=[];
+ORNEK.dnParsel=ORNEK.parseller.map((p,i)=>Object.assign({},p,{no:'Ö-'+String(i+1).padStart(2,'0'),malik:p.d==='hazine'?p.malik:'Örnek arazi kullanıcısı '+(i+1),d:p.d==='hazine'?'hazine':'pazarlik'}));
+ORNEK.parseller=[];
+const ORNEK_AD={
+ UZ:['Jahongir Tursunov','Dilnoza Rahimova','Sardor Aliyev','Bekzod Yusupov','Gulnora Ahmedova','Malika Sobirova','Aziz Rahimov','Nodira Karimova','Timur Ergashev','Rustam Qodirov','Nilufar Usmonova','Sherzod Nazarov','Feruza Hasanova','Ulug‘bek Azimov','Zarina Ismoilova','Jamshid Karimov'],
+ KG:['Nurlan Asanov','Aizada Bekova','Bakyt Osmonov','Ulan Sydykov','Gulzat Abdyldaeva','Aibek Jumabaev','Kanat Isakov','Nazgul Mamatova','Erlan Sultanov','Talant Kadyrov','Cholpon Temirova','Azamat Usenov','Aigul Sadykova','Mirlan Bakirov','Elmira Tashieva','Daniyar Omurzakov'],
+ KZ:['Nurlan Serikbayev','Aigerim Zhakupova','Yerlan Abenov','Daniyar Seitkali','Gulnar Tulegenova','Asel Nurpeisova','Marat Bekov','Dana Ospanova','Arman Kassymov','Timur Zhunusov','Saule Akhmetova','Bauyrzhan Utegenov','Aliya Sarsenova','Kairat Omarov','Madina Ibraeva','Yerzhan Kaliyev'],
+ AZ:['Elvin Məmmədov','Leyla Hüseynova','Rəşad Quliyev','Orxan Babayev','Günel İsmayılova','Nigar Cəfərova','Tural Həsənov','Aynur Rzayeva','Kamran Abbasov','Fuad Nəsirov','Səbinə Kazımova','Emin Vəliyev','Lalə Ağayeva','Vüsal Əhmədov','Aytən Salmanova','Ramil Mustafayev'],
+ GE:['Giorgi Beridze','Nino Kapanadze','Levan Tsintsadze','Davit Gogitidze','Tamar Surmanidze','Ana Diasamidze','Irakli Khalvashi','Mariam Bolkvadze','Zurab Nakashidze','Lasha Katamadze','Eka Shervashidze','Nika Putkaradze','Salome Dzneladze','Tornike Vasadze','Keti Jorbenadze','Giga Chkhaidze'],
+ MN:['Batbayar Dorj','Oyuntsetseg Ganbaatar','Enkhtuvshin Bold','Ganzorig Batsukh','Narantuya Sodnom','Sarangerel Tumur','Tsogt Erdene','Bolormaa Altangerel','Temuulen Bat-Ochir','Munkh-Erdene Purev','Solongo Dashdorj','Erdenebat Baatar','Altantsetseg Nyam','Gantulga Chuluun','Uyanga Davaa','Bilguun Tserendorj'],
+ ID:['Budi Santoso','Siti Rahmawati','Agus Setiawan','Hendra Gunawan','Rina Wulandari','Putri Maharani','Andi Pratama','Nur Aini','Rizky Hidayat','Wahyu Saputra','Indah Permata','Fajar Nugroho','Sri Handayani','Bayu Kurniawan','Ratna Sari','Yusuf Ramadhan'],
+ SA:['Abdullah Al-Harbi','Noura Al-Qahtani','Fahad Al-Otaibi','Khalid Al-Ghamdi','Reem Al-Shehri','Sara Al-Dosari','Turki Al-Mutairi','Hessa Al-Zahrani','Faisal Al-Anazi','Saad Al-Shammari','Lama Al-Subaie','Nawaf Al-Juhani','Maha Al-Rashidi','Majed Al-Malki','Dana Al-Omari','Bandar Al-Asmari'],
+ QA:['Mohammed Al-Kuwari','Maryam Al-Sulaiti','Hamad Al-Marri','Jassim Al-Mohannadi','Aisha Al-Naimi','Fatima Al-Emadi','Ali Al-Hajri','Noor Al-Kaabi','Salem Al-Dosari','Khalifa Al-Mannai','Hind Al-Baker','Nasser Al-Khater','Latifa Al-Obaidli','Rashid Al-Mansoori','Moza Al-Jaber','Sultan Al-Sada'],
+ IQ:['Ahmed Al-Jubouri','Zainab Al-Tamimi','Mustafa Al-Rubaie','Haider Al-Saadi','Noor Al-Obaidi','Shahad Al-Khafaji','Ali Al-Dulaimi','Rusul Al-Hashimi','Omar Al-Azzawi','Hussein Al-Janabi','Maryam Al-Karkhi','Yasir Al-Shammari','Huda Al-Bayati','Karrar Al-Musawi','Sara Al-Ani','Ammar Al-Zubaidi'],
+ EG:['Ahmed Mostafa','Mona Abdel Aziz','Mohamed Hassan','Karim Fathy','Dina Sayed','Nourhan Adel','Tarek Mahmoud','Yasmin Farouk','Amr Samir','Hossam Ibrahim','Rania Fouad','Sherif Kamal','Heba Nabil','Walid Ashraf','Salma Reda','Islam Gamal'],
+ TN:['Mohamed Ben Salah','Amira Jaziri','Karim Mejri','Sami Gharbi','Ines Ben Amor','Rim Hammami','Walid Chaabane','Sonia Belhadj','Anis Jlassi','Hatem Dridi','Leila Mansouri','Youssef Ayari','Nesrine Khelifi','Mehdi Saidi','Olfa Bouzid','Bilel Ferchichi'],
+ LY:['Ali Al-Werfalli','Fatima Al-Obeidi','Mohamed Al-Misrati','Khaled Al-Zawi','Amal Al-Tarhouni','Huda Al-Fitouri','Osama Al-Kikli','Salma Al-Sharif','Tarek Al-Barghathi','Ahmed Al-Shibani','Nadia Al-Tajouri','Faraj Al-Mansouri','Sara Al-Jaziri','Adel Al-Fakhri','Rabia Al-Hassi','Mahmoud Al-Tabuli'],
+ SD:['Mohamed Osman','Amna Elhassan','Ahmed Babiker','Hassan Elamin','Sara Abdelrahim','Mawahib Idris','Omer Elnour','Hiba Ali','Khalid Elsheikh','Mutasim Yousif','Nahid Elfadil','Tariq Hamid','Rayan Abdalla','Musab Siddig','Salma Elkhatim','Abubakr Adam'],
+ YE:['Abdulrahman Al-Hamdani','Arwa Al-Ansi','Mohammed Al-Sharabi','Fuad Al-Ahmadi','Amal Al-Maqtari','Bushra Al-Aghbari','Saleh Al-Sanabani','Rasha Al-Haddad','Nabil Al-Qadhi','Adel Al-Shaibani','Samira Al-Eryani','Hamza Al-Hubaishi','Nada Al-Kibsi','Tawfiq Al-Absi','Huda Al-Dailami','Waleed Al-Junaid'],
+ SO:['Abdirahman Warsame','Fadumo Hassan','Mohamed Abdi','Ahmed Farah','Hodan Ali','Amina Yusuf','Abdullahi Nur','Sahra Omar','Hassan Dahir','Ibrahim Jama','Ubah Aden','Mukhtar Ismail','Ifrah Mohamud','Bashir Osman','Khadija Elmi','Yasin Guled'],
+ RW:['Jean Bosco Habimana','Aline Uwase','Eric Niyonzima','Patrick Mugisha','Claudine Mukamana','Diane Uwimana','Emmanuel Nsengiyumva','Grace Umutoni','Olivier Hakizimana','Theogene Ndayisaba','Josiane Mukeshimana','Fabrice Twagirayezu','Clarisse Uwera','Innocent Bizimana','Sandrine Umuhoza','Kevin Iradukunda'],
+ NG:['Chinedu Okafor','Aisha Bello','Oluwaseun Adeyemi','Emeka Nwosu','Ngozi Eze','Fatima Abubakar','Tunde Olawale','Funmilayo Ogunleye','Ibrahim Musa','Kelechi Obi','Zainab Sani','Segun Adebayo','Amaka Okonkwo','Yusuf Garba','Blessing Etim','Abdullahi Danjuma'],
+ GH:['Kwame Mensah','Akosua Boateng','Kofi Asante','Yaw Owusu','Abena Darko','Efua Ansah','Kwabena Osei','Ama Agyeman','Kojo Appiah','Nana Adjei','Esi Quaye','Kwesi Tetteh','Adwoa Sarpong','Samuel Ofori','Gifty Amponsah','Emmanuel Addo'],
+ CI:['Koffi Kouassi','Aminata Koné','Yao N’Guessan','Ibrahim Diabaté','Mariam Coulibaly','Adjoua Kouamé','Serge Bamba','Awa Dosso','Jean-Marc Yapi','Brou Konan','Fatou Diomandé','Arsène Kouadio','Christelle Aka','Moussa Cissé','Aya Kra','Didier Assi'],
+ AL:['Arben Kola','Elira Dervishi','Gentian Leka','Ervin Gjoka','Anila Marku','Blerina Hysa','Altin Çela','Klodiana Basha','Ilir Prifti','Dritan Murati','Jonida Kraja','Besnik Shala','Erjona Tafaj','Kristi Mema','Brunilda Zeqiri','Sokol Dedja']
+};
+(function(){ const L=ORNEK_AD[/^UZ/.test(SABLON.pid)?'UZ':SABLON.pid]; // Türkiye profillerinde (TR, TRD) Türkçe adlar olduğu gibi kalır
+  ORNEK.kisiler.forEach(k=>{ k.orn=true; }); if(!L) return;
+  ORNEK.kisiler.forEach((k,i)=>{ if(L[i]) k.ad=L[i]; }); ORNEK.ekPersonel.forEach((p,i)=>{ if(L[13+i]) p.ad=L[13+i]; }); })();

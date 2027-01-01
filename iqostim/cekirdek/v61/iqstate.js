@@ -21,11 +21,11 @@ async function iqsIstek(g){
   }catch(e){ IQS.hata='sunucu'; return false; }
   finally{ IQS.mesgul=false; IQS.ilk=true; if(ui.sayfa==='iqstate') ciz(); }
 }
-function iqsDevir(){ const st=S.adim.G6; return st&&st.d==='tamam'&&Number.isInteger(S.devirParsel)?{parcels:S.devirParsel,at:st.bit}:null; }
+function iqsDevir(){ const st=S.adim.G6; return st&&st.d==='tamam'&&!dnVar('G6')&&Number.isInteger(S.devirParsel)?{parcels:S.devirParsel,at:st.bit}:null; }
 // Geçilen kapıları ve devri sunucuya yazar. Kurulum kaydı yoksa sunucu bir şey yapmaz.
 function iqsEsitle(){
   if(!IQS.d||!IQS.d.kurulum) return;
-  const kapilar=SABLON.kapilar.filter(k=>S.kapi[k.id].d==='gecildi'&&S.kapi[k.id].t).map(k=>({gate:k.id,at:S.kapi[k.id].t}));
+  const kapilar=SABLON.kapilar.filter(k=>S.kapi[k.id].d==='gecildi'&&S.kapi[k.id].t&&!dnVar(k.id)) /* örnek onay noktası IQIndustry'ye gitmez (deneme.js) */.map(k=>({gate:k.id,at:S.kapi[k.id].t}));
   const devir=iqsDevir();
   return iqsIstek(Object.assign({is:'esitle',kapilar},devir?{devir}:{}));
 }

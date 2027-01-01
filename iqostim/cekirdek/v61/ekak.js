@@ -48,7 +48,7 @@ function ekDugme(a,i,v,aktif,yr,u){
   if(!aktif||S.adim[a.id].d==='kilitli'||v.k>=5) return '';
   const D=(act,ik,t,pri)=>`<button class="btn sm ${pri?'pri':''}" data-act="${act}" data-id="${a.id}" data-i="${i}">${ic(ik)}${t}</button>`;
   const is=ekIs(a,i,v), kimse=is.kim==='onay'?YON:birimKisi(a.birim), izin=is.kim==='onay'?onaylar(u):v.k===4?yr||onaylar(u):yr;
-  if(!izin) return `<span class="ek-kim">${avatar(kimse,20)}${ben().id===kimse.id?'':`<button class="link" data-act="kisi" data-id="${kimse.id}" data-kal="1">${esc(kimse.ad.split(' ')[0])} olarak geç</button>`}</span>`;
+  if(!izin) return `<span class="ek-kim">${avatar(kimse,20)}${ben().id===kimse.id?'':`<button class="link" data-act="kisi" data-id="${kimse.id}" data-kal="1">${esc(kimse.ad.split(' ')[0])} (${esc(kimse.rol)}) olarak geç</button>`}</span>`;
   const c=ekCins(a,i);
   if(v.k===0) return D('ekornek','eye','Örneği aç',1)+D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle');
   if(v.k===1) return v.imza==='bek'?D('ekimza','pen','İmzala',1)+D('ekduz','eye','Gör'):D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle',1);
@@ -72,7 +72,7 @@ function ekAkis(a,st,aktif,yr,u){
     +`<div class="ek-st">${top}</div><div class="ek-l">`
     +a.belgeler.map((b,i)=>{ const v=L[i], c=ekCins(a,i);
       return `<div class="ek-r" id="ek-${a.id}-${i}"><button class="ek-th" data-act="ekornek" data-id="${a.id}" data-i="${i}" aria-label="Örnek: ${esc(b)}">${kagit(evrakCtx({id:a.id,i}),.14)}</button>
-        <div class="ek-n"><b><span class="num">${i+1}</span> · ${esc(b)}</b><small><span class="ek-c" title="${EKCINS[c][1]}">${ic(EKCINS[c][0])}${EKCINS[c][1]}</span>${ekAlt(a,i,v)}</small></div>
+        <div class="ek-n"><b><span class="num">${i+1}</span> · ${esc(b)}</b><small><span class="ek-c" title="${EKCINS[c][1]}">${ic(EKCINS[c][0])}${EKCINS[c][1]}</span>${dnEv(a.id,i)?'<span class="dn-tg">ÖRNEK</span>':''}${ekAlt(a,i,v)}</small></div>
         ${ekNokta(v.k)}<span class="ek-a">${ekDugme(a,i,v,aktif,yr,u)}</span></div>`; }).join('')
     +`</div></div>`; }
 
@@ -99,20 +99,21 @@ function ekEksik(a,i){ const v=S.ev&&S.ev[ekKey(a.id,i)], al=(v&&v.alan)||{}, K=
   return o.concat(c); }
 function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM[E.id], i=E.i, v=ekDurum(a,i), c=ekCins(a,i), u=ben(), yr=yurutur(u,a)&&S.adim[a.id].d!=='kilitli'&&v.k<=1&&v.imza!=='bek';
   const al=(S.ev[ekKey(a.id,i)]||{}).alan||{}, K=S.kunye||{}, oto=ekOto(a,i), ice=ekIcerik(a,i), eks=ekEksik(a,i);
-  const alan=(l,val,kay,key,dis)=>`<div class="ek-f ${ekBos(val)?'w':''}"><i>${ic(ekBos(val)?'pen':'check')}</i><div><b>${esc(l)}</b>${dis?`<span>${esc(val)}</span>`:`<input data-ekf="${esc(key)}" value="${esc(val||'')}" placeholder="Girin" ${yr?'':'disabled'}>`}</div>${kay?`<em>${esc(kay)}</em>`:''}</div>`;
-  const sol=`<h4>${ic('db')}Platform doldurdu</h4>`+oto.filter(x=>!x.kun||!ekBos(x.v)).filter(x=>!x.bek).map(x=>`<div class="ek-f"><i>${ic('check')}</i><div><b>${esc(x.lab)}</b><span>${esc(x.v)}</span></div><em>${esc(x.kay)}</em></div>`).join('')
+  const dnA=key=>key.startsWith('a:')?dnAlanVar(a.id,i,key.slice(2)):key.startsWith('k:')&&dnKunyeVar(key.slice(2)), dnT='<span class="dn-tg">ÖRNEK</span>'; /* deneme.js: örnek bilgi işareti */
+  const alan=(l,val,kay,key,dis)=>`<div class="ek-f ${ekBos(val)?'w':''} ${!ekBos(val)&&dnA(key)?'dn-f':''}"><i>${ic(ekBos(val)?'pen':'check')}</i><div><b>${esc(l)}${!ekBos(val)&&dnA(key)?dnT:''}</b>${dis?`<span>${esc(val)}</span>`:`<input data-ekf="${esc(key)}" value="${esc(val||'')}" placeholder="Girin" ${yr?'':'disabled'}>`}</div>${kay?`<em>${esc(kay)}</em>`:''}</div>`;
+  const sol=`<h4>${ic('db')}Platform doldurdu</h4>`+oto.filter(x=>!x.kun||!ekBos(x.v)).filter(x=>!x.bek).map(x=>`<div class="ek-f ${x.anah&&dnKunyeVar(x.anah)?'dn-f':''}"><i>${ic('check')}</i><div><b>${esc(x.lab)}${x.anah&&dnKunyeVar(x.anah)?dnT:''}</b><span>${esc(x.v)}</span></div><em>${esc(x.kay)}</em></div>`).join('')
     +(oto.some(x=>x.bek)?`<h4>${ic('clock')}Onay bekleniyor</h4>`+oto.filter(x=>x.bek).map(x=>`<div class="ek-f w"><i>${ic('clock')}</i><div><b>${esc(x.lab)}</b><span>Onay gelince kendiliğinden yazılır</span></div><em>${esc(x.kay)}</em></div>`).join(''):'')
     +(oto.some(x=>x.kun&&ekBos(x.v))?`<h4>${ic('db')}Bir kez girin</h4>`+oto.filter(x=>x.kun&&ekBos(x.v)).map(x=>alan(x.lab,'',x.kay,'k:'+x.anah)).join(''):'')
     +(ice.length?`<h4>${ic('list')}Evrakın içeriği</h4>`+ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return alan(l,val,k&&al[l]==null?'Künye · '+k.kay:'','a:'+l); }).join(''):'');
   const V=x=>ekBos(x)?`<span class="bos">girilecek</span>`:`<mark>${esc(x)}</mark>`, O=l=>{ const x=oto.find(y=>y.lab===l); return x?x.v:''; };
   const konu=c==='gelen'?`${a.belgeler[i]} için başvuru`:a.belgeler[i];
-  const VK=(k,l)=>`<span data-ekv="k:${k}">${V(O(l))}</span>`;
+  const VK=(k,l)=>`<span data-ekv="k:${k}" class="${dnKunyeVar(k)?'dnv':''}">${V(O(l))}</span>`;
   const a4=`<div class="a4"><div class="hd">${VK('kurucu','Kurucu')}<span>${esc(a.birim)}</span></div><div class="f"><span>Sayı: ${V(`${a.id}-${String(i+1).padStart(2,'0')}/${ekYil()}`)}</span><span>${V(tarih(bugun()))}</span></div>`
     +(c!=='ic'?`<div class="to">${V(O('Muhatap'))}</div>`:'')+`<div><b>Konu:</b> ${esc(konu)}</div>`
     +`<div>${VK('bolge','Bölge')} kuruluş işlemleri kapsamında${O('Dayanak')?`, ${V(O('Dayanak'))} gereği`:''} ${c==='gelen'?'aşağıdaki bilgilerle evrakın düzenlenmesini arz ederiz.':'düzenlenmiştir.'}</div>`
-    +(ice.length?`<ol>${ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return `<li><b>${esc(l)}:</b> <span data-ekv="${esc('a:'+l)}">${V(val)}</span></li>`; }).join('')}</ol>`:'')
+    +(ice.length?`<ol>${ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return `<li><b>${esc(l)}:</b> <span data-ekv="${esc('a:'+l)}" class="${dnAlanVar(a.id,i,l)?'dnv':''}">${V(val)}</span></li>`; }).join('')}</ol>`:'')
     +(oto.filter(x=>x.lab==='İlgi').length?`<div><b>İlgi:</b> ${oto.filter(x=>x.lab==='İlgi').map(x=>x.bek?`<span class="bos">${esc(x.kay)}</span>`:V(x.v)).join(', ')}</div>`:'')
-    +`<div class="sg"><div>${V(YON.ad)}<br><small>${v.imza&&v.imza!=='bek'?'İmzalandı · '+tarih(v.imza):'İmza bekleniyor'}</small></div><div class="qr">${ic('qr')}<small>QR</small></div></div><span class="wm">TASLAK</span></div>`;
+    +`<div class="sg"><div>${V(YON.ad)}<br><small>${v.imza&&v.imza!=='bek'?'İmzalandı · '+tarih(v.imza):'İmza bekleniyor'}</small></div><div class="qr">${ic('qr')}<small>QR</small></div></div><span class="wm">${dnVar(a.id)||dnEv(a.id,i)?'ÖRNEK':'TASLAK'}</span></div>`;
   const btn=yr?`<button class="btn" data-act="ekkaydet" data-id="${a.id}" data-i="${i}">Kaydet</button><button class="btn pri" data-act="ekimzagonder" data-id="${a.id}" data-i="${i}" ${eks.length?'disabled':''}>${ic('send')}İmzaya gönder</button>`:v.imza==='bek'&&onaylar(u)?`<button class="btn pri" data-act="ekimza" data-id="${a.id}" data-i="${i}">${ic('pen')}İmzala</button>`:'';
   return `<div class="scrim" data-act="ekkapat"></div><div class="ek-w0"><div class="ek-win" role="dialog" aria-label="Evrakı düzenle">
     <div class="ek-wh"><span class="ek-wi">${ic('pen')}</span><div><b>${c==='gelen'?'Başvuruyu düzenle':'Düzenle'} · ${esc(a.belgeler[i])}</b><small>${a.id} · ${i+1}. evrak · ${EKCINS[c][1]}${c==='gelen'?' · evrakı '+esc(ekMuhatap(a))+' verir, başvuruyu platform düzenler':''}</small></div><span style="flex:1"></span>${ekNokta(v.k)}<button class="btn sm" data-act="ekkapat" aria-label="Kapat">${ic('x')}</button></div>

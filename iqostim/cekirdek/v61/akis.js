@@ -37,7 +37,7 @@ const akTey=n=>/^Öneri/.test(n.dayanak||'')?'':teyit(n);
 const AKDL={tamam:['check','Tamamlandı'],devam:['play','Sürüyor'],acik:['unlock','Açık'],kilit:['lock','Sırada']};
 // Adımın bütün işi kartın içinde: başlat, belge yükle, onaya gönder, onayla, kapı kanıtı. Sayfa değişmez.
 function akRef(id){ const L=akHatlar(); for(const h of L){ const i=h.it.findIndex(z=>z.id===id); if(i>=0){ const z=h.it[i], g=DGRUP[akD(z)]||'kilit'; return `<button class="ak-rf t-${AKTR[g]||'k'}" data-act="akgit" data-id="${h.id}" data-i="${i}" title="${esc((z.a||z.k).ad)}">${ic(z.k?'gate':g==='tamam'?'check':'lock')}${id}</button>`; } } return `<span class="ak-rf">${id}</span>`; }
-function akRol(k,ne){ return `<div class="ak-rol">${avatar(k,18)}<span>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} olarak geç</button>`}</span></div>`; }
+function akRol(k,ne){ return `<div class="ak-rol">${avatar(k,18)}<span>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} (${esc(k.rol)}) olarak geç</button>`}</span></div>`; }
 function akAdim(x){
   const d=akD(x), g=DGRUP[d]||'kilit', u=ben();
   const bas=(ik,ust,ad)=>`<div class="ak-ah"><span class="ak-ai ${x.k?'kp':''} s-${g}">${ic(ik)}</span><div class="ak-an"><small>${ust}</small><b>${esc(ad)}</b></div><span class="ak-tlw">${akIsik(g,1)}<small>${AD[d]||''}</small></span></div>`;

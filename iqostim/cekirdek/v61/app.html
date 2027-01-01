@@ -1906,7 +1906,7 @@ const yurutur=(u,a)=>u.birimler.includes(a.birim)||(u.atanan||[]).includes(a.id)
 const onaylar=u=>u.rol===YONETICI;                                               // onay yetkisi ayrı: yürüten onaylayamaz
 const bas2=u=>u.ad.split(' ').map(x=>x[0]).join('');
 const kimAd=u=>`${u.ad} · ${u.rol}`;
-const izinli=(sy,u)=>u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama'||sy==='iqstate')?onaylar(u):true;
+const izinli=(sy,u)=>u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama'||sy==='iqstate'||sy==='deneme')?onaylar(u):true;
 
 /* ---------- Süreç motoru ---------- */
 let S;
@@ -1985,7 +1985,8 @@ const ANAHTAR='iq60-'+SABLON.pid+'-'+IMZA60;
 /*SIRA*/
 /*GORSEL*/
 /*EKAK*/
-function yukle(){ try{ const j=localStorage.getItem(ANAHTAR); if(j){ S=JSON.parse(j); if(S&&S.adim&&SABLON.adimlar.every(x=>S.adim[x.id])&&S.kapi&&S.hareket)return; } }catch(e){} tohum(); }
+/*DENEME*/
+function yukle(){ dnIlkTemizlik(); try{ const j=localStorage.getItem(ANAHTAR); if(j){ S=JSON.parse(j); if(S&&S.adim&&SABLON.adimlar.every(x=>S.adim[x.id])&&S.kapi&&S.hareket)return; } }catch(e){} tohum(); }
 function sakla(){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(S)); }catch(e){} }
 
 /* ---------- Görünüm yardımcıları ---------- */
@@ -2123,7 +2124,7 @@ function adimSimGit(id){ // simülasyonda bu adımın sahnesi; adres #sim/<iç k
 /* ---------- Satırlar ---------- */
 function akis(d,l){ return gvAkis(d,l); } // görsel anlatım: ikonlu durum akışı (gorsel.js)
 const AKIS_A=['kilitli','acik','devam','onayda','tamam'], AKIS_K=['kapali','hazir','onay_bekliyor','gecildi'];
-const rolKilit=(k,ne)=>`<div class="lockbox role">${avatar(k,22)}<div>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} olarak geç</button>`}</div></div>`;
+const rolKilit=(k,ne)=>`<div class="lockbox role">${avatar(k,22)}<div>${ne}${ben().id===k.id?'':` <button class="link" data-act="kisi" data-id="${k.id}" data-kal="1">${esc(k.ad)} (${esc(k.rol)}) olarak geç</button>`}</div></div>`;
 function kilitKutu(id){ const n=dugum(id), bek=n.onkosul.filter(x=>!bitti(x)), tt=tutan(id).liste.filter(x=>!bek.includes(x));
   return `<div class="lockbox">${ic('lock')}<div><b>Kilitli.</b> ${id==='B5'&&dugum(id).girdi.includes('yer_kesin')&&!bitti('Ö4')?'Risk kuralı: yer seçimi kesinleşmeden tapu devri yapılmaz. ':''}${id==='B5'&&!dugum(id).girdi.includes('yer_kesin')?'Mülkiyet şartı: tapu, talepten önce kurucuya geçer (YSY m.6/1-c, teyit bekliyor). ':''}<div class="gvkl"><span class="gvkt" title="Bekleyen">${ic('clock')}</span><div class="refs">${bek.map(x=>ref(x)).join('')}</div>${tt.length?`<span class="gvo">${ic('arrow')}</span><span class="gvkt" title="Kilidi açacak iş">${ic('key')}</span><div class="refs">${tt.map(x=>ref(x)).join('')}</div>`:''}</div></div></div>`; }
 function adimBag(a){ // biten (ya da belgesi yüklenen) adımın evrak ve işletim bağı
@@ -2136,7 +2137,7 @@ function adimSatir(a){
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
   const alt=d==='kilitli'?`${ic('lock')}<span data-nono>${[...new Set(bek.map(x=>KAPI[x]?bagAd(x,a.hat):no(x)))].join(', ')} bekleniyor</span>`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${a.teyit?gvTeyit():''}${ko.map(k=>muhur(k)).join('')}${open&&d==='kilitli'?`<small>${alt}</small>`:''}</span>
+    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${dnEtiket(a.id)}${a.teyit?gvTeyit():''}${ko.map(k=>muhur(k)).join('')}${open&&d==='kilitli'?`<small>${alt}</small>`:''}</span>
     ${gec?`<span class="gvgec wide-only" title="${-gec.kalan} gün gecikme">${ic('clock')}${-gec.kalan}</span>`:''}${gvBelMini(a,st)}<span class="gvra">${avatar(sor,22)}</span>${gvDurum(d)}<span class="chev">${ic('chev')}</span></button>`+(open?adimBag(a):'');
   if(open){
     let kb='', btn='';
@@ -2150,8 +2151,8 @@ function adimSatir(a){
     const ayr=(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
     const ev=a.belgeler.length>0; // evrak akışı (ekak.js): adımın ana akışı Örnek → Düzenle → Takip → Onay → Kurulum dosyası; adım durumu evraktan
-    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${ekAkis(a,st,aktif,yr,u)}`
-      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}`;
+    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${aktif?dnSerit(a.id):''}${ekAkis(a,st,aktif,yr,u)}`
+      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
     sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=`<div class="ilist">${gorsel}`; // kapalı başlıklar: iş tanımı, dayanak, kurum, belgeler, bağlantılar
     if(!ev) h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,gvBelgeler(a,st,aktif,yr),false,'in'); // evrak akışı varken belgeler akışın içinde (tek giriş)
@@ -2166,7 +2167,7 @@ function adimSatir(a){
 function kapiSatir(k){
   const st=S.kapi[k.id], aktif=HAT[k.hat].aktif, open=ui.acik===k.id, tt=tutan(k.id), u=ben(), sor=birimKisi(ADIM[k.sonra].birim), yr=u.birimler.includes(ADIM[k.sonra].birim);
   let h=`<div class="row kapi d-${st.d} ${open?'open':''} ${ui.yeni.includes(k.id)?'yeni':''}" id="r-${k.id}"><button class="row-h" data-act="ac" data-id="${k.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}${/^hat-/.test(ui.sayfa)?'':`<em data-nono>${noKisa(k.id)}</em>`}</span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${kapiBag(k)}</span>${gvDurum(st.d)}<span class="chev">${ic('chev')}</span></button>`;
+    <span class="code ik">${ic(st.d==='gecildi'?'check':'gate')}${/^hat-/.test(ui.sayfa)?'':`<em data-nono>${noKisa(k.id)}</em>`}</span><span class="nm">${ui.sayfa==='kapilar'?`<span class="kah" style="--hc:${AKH[k.hat]}">${k.hat}</span>`:''}${esc(k.ad)}${dnEtiket(k.id)}${kapiBag(k)}</span>${gvDurum(st.d)}<span class="chev">${ic('chev')}</span></button>`;
   if(open){
     h+=`<div class="row-b ${ui.fx.row===k.id?'fx':''}">`;
     const kanit=kutu('k-kanit-'+k.id,'file','Kanıt belgesi',st.kanit?'1/1':'0/1',`<div class="docs"><div class="doc ${st.kanit?'var':''}"><button class="pw" data-act="evrak" data-id="${k.id}" aria-label="Örnek görüntü">${kagit(evrakCtx({id:k.id}),.1)}</button><span class="dn">${esc(k.kanit)}<small>${st.kanit?'Kaydedildi · '+tarih(st.kanit):TURAD[evrakTur(k.kanit)]+' · bekleniyor'}</small></span>${st.kanit?ic('check'):''}</div></div>`,false,'in');
@@ -2178,7 +2179,7 @@ function kapiSatir(k){
     if(!aktif&&st.d!=='gecildi') btn=`<span class="why">Bu hat ilk sürümde yalnız görünür.</span>`;
     else if(st.d==='hazir'){ if(yr) btn=`<button class="btn pri" data-act="kanit" data-id="${k.id}">${ic('upload')}Kanıt belgesini kaydet</button>`; else kb=rolKilit(sor,`Kanıt belgesini ${esc(sor.rol)} kaydeder.`); }
     else if(st.d==='onay_bekliyor'){ if(onaylar(u)) btn=`<button class="btn pri" data-act="gec" data-id="${k.id}">${ic('check')}Kapıyı onayla</button>`; else kb=rolKilit(YON,'Kapı kaydını kurucu yöneticisi onaylar.'); }
-    h+=`<div class="acts">${btn||(aktif?akis(st.d,AKIS_K):'')}</div>${btn&&aktif?akis(st.d,AKIS_K):''}`+kb+kilit+`<div class="ilist">${gvKapiListe(k,st,sor)}${kanit}${kutu('k-bag-'+k.id,'list','Bağlantılar','önce, sonra',bag,false,'in')}</div>`+'</div>';
+    h+=`<div class="acts">${btn||(aktif?akis(st.d,AKIS_K):'')}</div>${btn&&aktif?akis(st.d,AKIS_K):''}`+kb+kilit+(aktif?dnSerit(k.id):'')+`<div class="ilist">${gvKapiListe(k,st,sor)}${kanit}${kutu('k-bag-'+k.id,'list','Bağlantılar','önce, sonra',bag,false,'in')}</div>`+'</div>';
   }
   return h+'</div>';
 }
@@ -2224,7 +2225,7 @@ function genel(){
     <div class="stats num">${st.join('')}</div></section>
     <div class="ana">${sutun('ac-now','play','Şimdi sizin yapmanız gereken',benim.length||'',simdi,'Bekleyen işiniz yok',4)}${sutun('','clock','Bekleyen adımlar',bek.length,bek,'Bekleyen adım yok',4)}${sutun('','alert','Eksikler',eks.length,eks,'Eksik yok',4)}</div>
     ${ray()}
-    <div class="foot"><span>Prototip: örnek verilerle çalışır, belge gerçekten yüklenmez.</span><button class="link" data-act="sifirla">Örnek veriye dön</button></div>`;
+    <div class="foot"><span>Kurulum boş başlar. Her adımı içindeki Deneme şeridiyle örnek bilgiyle deneyebilirsiniz.</span></div>`;
 }
 function isler(u){ const o={onay:[],kap:[],yap:[],bek:[]};
   SABLON.adimlar.forEach(a=>{ if(!HAT[a.hat].aktif)return; const d=S.adim[a.id].d;
@@ -2246,7 +2247,7 @@ function atananlar(u,o){
 function kullanicilarSayfa(){
   const ne=k=>onaylar(k)?'Tüm adım ve kapıları onaylar':k.rol==='Salt okur'?'Yalnız görür':`${SABLON.adimlar.filter(a=>yurutur(k,a)).length} adım yürütür`;
   return `<div class="page-h"><span class="ico">${ic('users')}</span><div><h1>Kullanıcılar ve roller</h1><p>${ORNEK.kisiler.length} kişi · yalnız kurucunun kendi birimleri</p></div></div>
-    ${kutu('u-list','users','Kullanıcılar',ORNEK.kisiler.length,`<div class="tbl">${ORNEK.kisiler.map(k=>`<div class="urow">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)} · ${ne(k)}</small></span>${k.id===ben().id?'<span class="pill tamam">siz</span>':`<button class="btn sm" data-act="kisi" data-id="${k.id}">${ic('eye')}Geç</button>`}</div>`).join('')}</div>`,false,'pad0')}
+    ${kutu('u-list','users','Kullanıcılar',ORNEK.kisiler.length,`<div class="tbl">${ORNEK.kisiler.map(k=>`<div class="urow">${avatar(k,30,k.id===ben().id)}<span class="nm">${esc(k.ad)}<small>${esc(k.rol)} · ${ne(k)}${k.orn?' · örnek kişi':''}</small></span>${k.id===ben().id?'<span class="pill tamam">siz</span>':`<button class="btn sm" data-act="kisi" data-id="${k.id}">${ic('eye')}Geç</button>`}</div>`).join('')}</div>`,false,'pad0')}
     ${kutu('u-rol','shield','Rol yetkileri','yürüten onaylayamaz',`<div class="tbl rtw"><table class="rt"><tr><th>Rol</th><th>Yürütür</th><th>Onaylar</th><th>Menü</th></tr>
       <tr><td>Kurucu yöneticisi</td><td>—</td><td>Tüm adımlar, kapı kayıtları</td><td>Tümü + Kullanıcılar</td></tr>
       <tr><td>${SABLON.pid!=='TR'?'Kurucu heyet':'Şirket YK'}</td><td>${SABLON.adimlar.filter(a=>['Kurucu heyet','Şirket YK'].includes(a.birim)).map(a=>a.id).join(', ')}</td><td>—</td><td>Tümü</td></tr>
@@ -2303,7 +2304,7 @@ const DEVLET=()=>SABLON.pid!=='TR';
 const PAD=new Proxy({pazarlik:'Pazarlık sürüyor',vaat:'Satış vaadi, cayma şartlı',hazine:'Hazine: başvuru bekliyor',karar:'Hazine: satış kararı',tapu:'Tapu kurucuda'},{get:(o,k)=>DEVLET()?({pazarlik:'Muvafakat bekleniyor',vaat:'Yazılı muvafakat alındı',hazine:'Devlet arazisi: hokimlik kararı bekliyor',karar:'Devlet arazisi: karar çıktı'})[k]||o[k]:o[k]});
 function araziSayfa(){
   const P=S.parsel, top=P.reduce((s,p)=>s+p.alan,0), bag=P.filter(p=>p.d!=='pazarlik'&&p.d!=='hazine').reduce((s,p)=>s+p.alan,0);
-  const sira=[[0,1,2,3],[4,5,6,7],[8,9,10,11,12]];
+  const sira=P.length===13?[[0,1,2,3],[4,5,6,7],[8,9,10,11,12]]:Array.from({length:Math.ceil(P.length/5)},(_,r)=>P.slice(r*5,r*5+5).map((_,j)=>r*5+j)); // boş başlangıçta parsel yok (deneme: örnek parseller adımdan gelir)
   return `<div class="page-h"><span class="ico">${ic('map')}</span><div><h1>${DEVLET()?'Arazi kullanıcıları ve devlet arazisi':'Arazi ve parseller'}</h1><p class="num">${P.length} parsel · ${top.toFixed(0)} ha · ${bag.toFixed(1)} ha ${DEVLET()?'muvafakatli':'bağlandı'}</p></div></div>
     <div class="plot" aria-label="Şematik parsel yerleşimi">${sira.map(r=>`<div class="pr">${r.map(i=>`<div class="pc p-${P[i].d}" style="flex:${P[i].alan}"><span>${P[i].no}</span><small class="num">${P[i].alan} ha</small></div>`).join('')}</div>`).join('')}</div>
     <div class="legend">${DEVLET()?'<span><i style="background:var(--ok-soft);outline:1px solid var(--ok)"></i>Muvafakat alındı</span><span><i style="background:var(--wait-soft);outline:1px solid var(--wait)"></i>Muvafakat bekleniyor</span><span><i style="background:var(--run-soft);outline:1px solid var(--run)"></i>Devlet arazisi</span>':'<span><i style="background:var(--ok-soft);outline:1px solid var(--ok)"></i>Satış vaadi</span><span><i style="background:var(--wait-soft);outline:1px solid var(--wait)"></i>Pazarlık</span><span><i style="background:var(--run-soft);outline:1px solid var(--run)"></i>Hazine</span><span><i style="background:var(--ok)"></i>Tapu kurucuda</span>'}<span>Şematik gösterim</span></div>
@@ -2533,7 +2534,8 @@ function ciz(){
   $('#bottom').innerHTML=bn('sayfa','islerim','brief','İşlerim',sy==='islerim')+bn('sayfa','ana','home','Ana sayfa',sy==='ana')+bn('sayfa','sim','play','Simülasyon',sy==='sim')+bn('menu','','menu','Menü',['genel','akis','anim','isletim','dosya','kapilar','yol','riskler','arazi','evrak','konsept','kayit','kullanicilar','uyarlama','iqstate','butce','kasa','ik','araclar'].includes(sy));
   if(IP){ ipUst(); } /* üst çubuk + bir altında A–G şeridi (ipUst) */
   ulkeTus(); /* üst çubukta bayraklı ülke düğmesi (ulke.js) */
-  $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?simSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  $('#main').innerHTML=IP&&sy==='pano'?ipPano():kurVar(sy)?kurSayfa(sy):hid&&HAT[hid]?hatSayfa(hid):sy==='sim'?simSayfa():sy==='kapilar'?kapilarSayfa():sy==='yol'?yolSayfa():sy==='arazi'?araziSayfa():sy==='kayit'?kayitSayfa():sy==='islerim'?islerimSayfa():sy==='kullanicilar'?kullanicilarSayfa():sy==='uyarlama'?uyarlamaSayfa():sy==='iqstate'?iqstateSayfa():sy==='deneme'?denemeSayfa():sy==='akis'?akisSayfa():sy==='ana'?anaSayfa():sy==='anim'?simSayfa():sy==='isletim'?isletimSayfa():sy==='riskler'?riskSayfa():sy==='evrak'?evrakSayfa():sy==='dosya'?dosyaSayfa():sy==='konsept'?konseptSayfa():sy==='butce'?butceSayfa():sy==='kasa'?kasaSayfa():sy==='ik'?ikSayfa():sy==='araclar'?araclarSayfa():genel();
+  if(sy!=='sim'&&sy!=='anim'&&sy!=='deneme'&&dnListe().length) $('#main').insertAdjacentHTML('afterbegin',dnBant()); // örnek varken üstte ince şerit (deneme.js)
   $('#main').toggleAttribute('data-nono',sy==='uyarlama'); // ülke uyarlaması kataloğun iç kimlikleriyle çalışır
   $('#layer').innerHTML=asistan()+katman()+(ui.toast?`<div class="toast ${ui.fx.toast?'fx':''}" role="status">${esc(ui.toast)}</div>`:'');
   ui.fx={};
@@ -2548,7 +2550,7 @@ let hYaz='',hEski='';
 // Geçmiş: her sayfa ve adım açılışı tarayıcı geçmişine yazılır. Tarayıcının Geri tuşu ve üst çubuktaki "Geri" düğmesi
 // bir önceki yere (sayfa, açık adım, saatte açık kart) döner; önceden Geri tuşu platformdan çıkarıyordu.
 // Adımdan adıma (kartta İleri/Geri) geçiş yeni kayıt açmaz, yerinde güncellenir.
-const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı'};
+const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı',deneme:'Deneme ve sıfırlama'};
 /*KURUCU*/
 let gYol=[], gSon=null, gDon=false;
 const yerH=()=>ui.ed&&ADIM[ui.ed.id]?'adim/'+ui.ed.id+'/evrak/'+(ui.ed.i+1):ui.sayfa==='sim'?'sim/'+smxSira()[SMX.i]:ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:IP&&/^hat-/.test(ui.sayfa)&&ui.acik&&ADIM[ui.acik]?'adim/'+ui.acik:ui.sayfa; // açık adımın adresi paylaşılabilir
@@ -2637,9 +2639,10 @@ document.addEventListener('click',e=>{
   if(act==='hareket'){ const F=ui.frm, tutar=parseFloat(String(F.tutar||'').replace(',','.'));
     if(!(tutar>0)||!(F.ad||'').trim()) return toast('Tutar ve açıklama gerekli.');
     M.hareket({t,tur:F.tur||'cikis',tutar,ad:F.ad.trim(),hesap:F.hesap||'h1',kalem:F.kalem||'A'},t); ui.frm={}; sakla(); return toast('Para hareketi kaydedildi.'); }
-  if(act==='sifirla'){ tohum(); sakla(); ui.acik=null; return toast('Örnek veriye dönüldü.'); }
+  if(act==='sifirla') return void git('deneme',null); // eski "Örnek veriye dön" kalktı: sıfırlama Deneme ve sıfırlama sayfasında
   if(act==='adimsim') return adimSimGit(id);
   if(/^ek(ornek|duz|kaydet|imzagonder|imza|ver|yukle|onay|geri|dosya|kapat)$/.test(act)) return ekTik(act,id,b);
+  if(/^dn(doldur|gotur|zincir|kaldir|temizle|sifirla|onay)$/.test(act)) return dnTik(act,id,b);
   if(act.startsWith('sim')) return simTik(act,id,b);
   if(act.startsWith('bk')) return bkTik(act,id,b);
   if(act.startsWith('ds')) return dsTik(act,id,b);
