@@ -60,7 +60,7 @@ function arsSatir(a,i,b){ const k=arsK(a,i), ad=a.belgeler[i], d=arsDurum(a,i,S,
       :dt==='uygulanmadi'?`<input data-arf="not" class="gen" value="${esc(eski)}" placeholder="Kısa gerekçe (ör. bu bölgede arazi devletindi, muvafakat gerekmedi)">`
       :dt==='kayip'?`<span class="ar-k">Kaydedince kuruma talep yazısı hazırlanır; suret gelince buradan yüklenir.</span>`:'';
     return `<div class="ar-ev n ed">${sol}<span class="ar-ne ar-frm"><span class="ar-chs">${ch}</span>${det}${dt&&!(dt==='icinde'&&!diger.length)?tus('kaydet','Kaydet','check','o'):''}${tus('vazgec','Vazgeç')}</span></div>`; }
-  if(d==='g'&&v.t==='dosya') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span>${esc(v.dosya)} · ${dsBoy(v.boyut||0)} ${arsMeta(v)}</span>${kl?'':tus('meta','Bilgi')+tus('sil','','x','x')}</div>`;
+  if(d==='g'&&v.t==='dosya') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span>${v.dn?'<span class="dn-tg" title="Deneme için üretilmiş örnek belge">ÖRNEK</span> ':''}${esc(v.dosya)} · ${dsBoy(v.boyut||0)} ${arsMeta(v)}</span>${tus('evac','Aç','eye','o')}${kl?'':tus('meta','Bilgi')+tus('sil','','x','x')}</div>`;
   if(d==='g'&&v.t==='link') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Resmî yayın${v.no?': <b>'+esc(v.no)+(v.tarih?', '+tarih(v.tarih):'')+'</b>':''} · ${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}" target="_blank" rel="noopener">aç ↗</a>`:''} ${v.liste?'<span class="ar-k">bakanlık listesinden geldi</span>':''}</span>${kl?'':tus('link','Değiştir')+tus('sil','','x','x')}</div>`;
   if(d==='g') { const ic2=v.tur==='icinde'&&v.ic?((x)=>{ const [id,j]=x.split('|'); return ADIM[id]?` → ${id} «${ADIM[id].belgeler[+j]||''}»`:''; })(v.ic):'';
     return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Dayanak: <b>${ARS_DAY[v.tur]}</b>${esc(ic2)}${v.not?' · '+esc(v.not):''}</span>${kl?'':tus('day','Değiştir')+tus('sil','','x','x')}</div>`; }
@@ -83,20 +83,20 @@ function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatl
   const say=(n,t,cl)=>`<div class="ar-sy ${cl}"><b>${n}</b><span>${t}</span></div>`;
   const kalan=c.n+c.y, yetki=ben().rol==='Bakanlık'||ben().rol===YONETICI;
   let bit;
-  if(dur==='kayit') bit=`<div class="ar-yol"><div><b>1</b>Bakanlık uzmanı teyit eder</div><div><b>2</b>Bölge dosyası mühürlenir</div><div><b>3</b>${isl?'Dosya kapanır, işletime devredilir':'Kalan adımdan kuruluma geçilir'}</div></div>
+  if(dur==='kayit') bit=`<div class="ar-yol"><div><b>1</b>Bakanlık uzmanı teyit eder</div><div><b>2</b><span>Mühür: <strong>kurulum dosyası</strong> açılır<small class="ar-k" style="display:block">yazdır (A4) · arşivi indir (ZIP)</small></span></div><div><b>3</b>${isl?'Dosya kapanır, işletime devredilir':'Kalan adımdan kuruluma geçilir; adımlar bittikçe dosyanın yeni sürümü çıkar'}</div></div>
       ${kalan?`<p class="ar-not">${c.n?`${c.n} evrak boş`:''}${c.n&&c.y?', ':''}${c.y?`${c.y} öneri onay bekliyor`:''}. Hepsi karara bağlanınca teyide gönderilir.</p>`:''}
       <button class="bk-btn b1 ar-big" data-ar="gonder" ${kalan?'disabled':''}>${ic('send')}Kaydı teyide gönder</button>`;
   else if(dur==='teyit') bit=`<p class="ar-not">${ic('clock')}Teyit bekliyor · gönderen ${esc(S.ars.gon.kim)}, ${tarih(S.ars.gon.t)}</p>
       ${yetki?`<button class="bk-btn b1 ar-big" data-ar="muhur">${ic('stamp')}Teyit et ve mühürle</button><button class="bk-btn ar-big" data-ar="geri">${ic('undo')}Düzeltmeye geri gönder</button>`:'<p class="ar-not">Teyidi bakanlık uzmanı yapar.</p>'}`;
   else bit=`<p class="ar-not ok">${ic('stamp')}Mühürlendi · ${esc(S.ars.tey.kim)}, ${tarih(S.ars.tey.t)}</p>
       <p class="ar-not">${isl?'Dosya kapandı. Günlük işletme IQPark’ta yürür.':'Geçmiş adımlar tamam sayıldı; kurulum kalan adımdan sürer.'}${c.r?` ${c.r} kayıp evrakın sureti gelince buradan yüklenir.`:''}</p>
-      ${isl?'':`<button class="bk-btn b1 ar-big" data-ar="kurulum">${ic('play')}Kuruluma geç</button>`}<button class="bk-btn ar-big" data-ar="dosya">${ic('folder')}Bölge dosyasını aç</button>`;
+      ${isl?'':`<button class="bk-btn b1 ar-big" data-ar="kurulum">${ic('play')}Kuruluma geç</button>`}<button class="bk-btn ar-big" data-ar="dosya">${ic('print')}Kurulum dosyasını aç: yazdır · ZIP</button>`;
   const ust=ben().rol==='Bakanlık'?`<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button>`:'';
   return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
       <fieldset class="bk-fs"><legend>Dijital arşiv</legend>${menu}</fieldset>
       <div class="bk-alt">${ic('folder')}Kurulmuş bölge: süreç yürütülmez. Adımlar yalnız evrak rafıdır.</div></aside>
     <main class="bk-mn"><header class="bk-ust">${ust}<h1 class="ar-h1">/ ${esc(bknDurum(b).ad)} · Dijital arşiv</h1>
-        <span class="bk-ul ul-gos">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
+        ${arsBdTus(c,dur)}<span class="bk-ul ul-gos">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="ar-ic"><div class="ar-orta">
         <section class="ar-bas"><div><h2>${esc(bknDurum(b).ad)} <span class="ar-tag ${isl?'':'k'}">${etk}</span>${dur==='muhur'?'<span class="ar-tag m">Mühürlü</span>':''}</h2><p>${esc(alt)}</p></div>
           <div class="ar-say">${say(c.g,'kayıtlı','g')}${say(c.y,'öneri onayda','y')}${say(c.r,'suret istenecek','r')}${say(c.n,'boş','n')}</div></section>
@@ -111,7 +111,7 @@ function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatl
           <div class="ar-lj"><i class="g">${ic('layers')}</i><span><b>Başka evrakın içinde</b><small>hangi evrak, hangi ek</small></span></div>
           <div class="ar-lj"><i class="g">${ic('ban')}</i><span><b>Bu bölgede uygulanmadı</b><small>kısa gerekçe</small></span></div>
           <div class="ar-lj"><i class="r">${ic('alert')}</i><span><b>Olmalıydı, kayıp</b><small>kuruma talep yazısı, gelince yükle</small></span></div></section>
-        <section class="ar-kt"><h4>Kayıt bitince</h4>${bit}</section>
+        ${arsSaklaKart()}<section class="ar-kt"><h4>Kayıt bitince</h4>${bit}</section>${arsDenemeKart()}
       </div></div></main>
     <datalist id="ar-kurum">${[...new Set(L.map(a=>a.muhatap).join(', ').split(/,\s*/).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
     ${arsUi.talep?arsTalepHtml():''}`; }
@@ -133,7 +133,7 @@ function arsKapa(){ document.documentElement.classList.remove('ar-acik'); }
 function arsEvYaz(k,v){ S.ars.ev[k]=v; if(S.ars.durum==='muhur') arsAdimaIsle(k); sakla(); }
 function arsAdimaIsle(k){ const [id,j]=k.split('|'), st=S.adim[id]; if(!st||st.d!=='tamam') return; const v=S.ars.ev[k], kt=arsKt()||bugun();
   if(!v){ delete st.bel[+j]; return; }
-  st.bel[+j]=Object.assign({t:v.tarih||kt,ars:1},v.t==='dosya'?{dosya:v.dosya,tur:v.tur,boyut:v.boyut,iz:v.iz}:v.t==='link'?{dosya:'',link:v.url}:{dosya:'',day:arsDayMetin(v),kayip:v.tur==='kayip'?1:0}); }
+  st.bel[+j]=Object.assign({t:v.tarih||kt,ars:1},v.dn?{dn:1}:{},v.t==='dosya'?{dosya:v.dosya,tur:v.tur,boyut:v.boyut,iz:v.iz}:v.t==='link'?{dosya:'',link:v.url}:{dosya:'',day:arsDayMetin(v),kayip:v.tur==='kayip'?1:0}); }
 function arsYukle(k){ const f=document.createElement('input'); f.type='file'; f.accept='.pdf,image/*'; f.style.display='none';
   f.onchange=async()=>{ const x=f.files&&f.files[0]; f.remove(); if(!x) return; const [id,j]=k.split('|');
     try{ const buf=await x.arrayBuffer(), iz=await dsSha(buf), tur=x.type||(/\.pdf$/i.test(x.name)?'application/pdf':'');
@@ -170,6 +170,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-ar]'); if
   if(!t.closest('#ars')) return; e.preventDefault(); const k=t.dataset.k; arsUi.msg='';
   if(a==='hat'){ arsUi.hat=t.dataset.id; arsUi.ed=null; arsCiz(); const el=document.getElementById('ars'); if(el) el.scrollTop=0; return; }
   if(a==='yukle') return arsYukle(k);
+  if(typeof arsEkTik==='function'&&arsEkTik(a,k,t)) return;
   if(a==='link'||a==='day'||a==='meta'){ arsUi.ed=k; arsUi.mod=a; arsUi.dt=null; return arsCiz(); }
   if(a==='dt'){ arsUi.dt=t.dataset.id; return arsCiz(); }
   if(a==='vazgec'){ arsUi.ed=null; arsUi.mod=null; arsUi.dt=null; return arsCiz(); }
