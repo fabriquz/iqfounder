@@ -1721,6 +1721,7 @@ button.ip-k4{cursor:pointer;align-items:center}button.ip-k4:hover{border-color:r
 .ip-k4>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:var(--ipa);flex:none}
 .ip-k4.bi{grid-column:auto}.ip-bs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .ip-bc{min-height:36px;padding:0 var(--s-3);border-radius:var(--r-s);background:rgba(120,180,230,.14);color:#eaf4fb;font-size:var(--fs-3)}.ip-bc:hover{background:var(--ipa);color:#1d1109}
+.ip-bs2{flex-direction:column;align-items:stretch}.ip-bs2 .ip-bc{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s-2) var(--s-3);text-align:left}.ip-bs2 .ip-bc b{font-size:var(--fs-3);color:inherit}.ip-bs2 .ip-bc small{font-size:var(--fs-2);color:#a9c4dc}.ip-bs2 .ip-bc:hover small{color:#3a2110}
 .ip-us{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ipa)}
 .ip-un{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ipa);color:#1d1109;font-size:var(--fs-2);letter-spacing:0}
 .ip-ulr{display:flex;gap:var(--s-2);flex-wrap:wrap}
@@ -1884,7 +1885,9 @@ html.bk-acik body{overflow:hidden}
 .bk-alt{margin-top:auto;display:flex;gap:8px;color:#9fb5c8;font-size:12px;line-height:1.45}
 .bk-mn{min-width:0}
 .bk-ust{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid rgba(140,185,225,.18);position:sticky;top:0;background:#0b1b2e;z-index:2}
-.bk-ust h1{flex:1;margin:0;font-size:18px;color:#fff}
+.bk-ust h1{flex:1;margin:0;font-size:18px;color:#fff}.dvs-c{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 7px;border-radius:6px;background:rgba(95,168,224,.14);color:#7cc4f0;font-size:11.5px;font-weight:500;vertical-align:middle;white-space:nowrap}.dvs-c svg{width:12px;height:12px}
+.dvs-k small{margin-left:8px;color:#7cc4f0;font-weight:500}.dvs-s{font-size:13px}.dvs-s li small{margin-left:0;color:inherit;font-weight:400}.dvs-s>span{opacity:.8}.dvs-s ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.dvs-s li em{font-style:normal;font-weight:600;color:#7cc4f0;margin-right:6px}.dvs-s li small{opacity:.75}.dvs-s li p{margin:2px 0 0;opacity:.85;font-size:12.5px}
+.bk-h1s{display:block;font-size:12.5px;font-weight:400;color:#a9c4dc;margin-top:2px}
 .bk-btn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1px solid rgba(140,185,225,.35);background:none;color:#dfe9f2}
 .bk-btn.b1{background:#b84a08;border-color:#b84a08;color:#fff}.bk-btn.b1:hover{background:#d2590f}
 .bk-btn.b2{border-color:#ff9a52;color:#ff9a52}.bk-btn.b2:hover{background:rgba(255,154,82,.1)}
@@ -2371,7 +2374,7 @@ function adimSatir(a){
   const sy=aktif?sayaclar(a.id):[], gec=sy.find(x=>x.kalan<0), bek=a.onkosul.filter(x=>!bitti(x));
   const alt=d==='kilitli'?`${ic('lock')}<span data-nono>${[...new Set(bek.map(x=>KAPI[x]?bagAd(x,a.hat):no(x)))].join(', ')} bekleniyor</span>`:`<span class="mk">${avatar(sor,15)}${esc(a.birim)}</span>${a.belgeler.length?`<span class="mk num">${ic('file')}${a.belgeler.length}</span>`:''}`;
   let h=`<div class="row d-${d} ${open?'open':''} ${ui.yeni.includes(a.id)?'yeni':''}" id="r-${a.id}"><button class="row-h" data-act="ac" data-id="${a.id}" aria-expanded="${open}">
-    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${dnEtiket(a.id)}${a.teyit?gvTeyit():''}${ko.map(k=>muhur(k)).join('')}${open&&d==='kilitli'?`<small>${alt}</small>`:''}</span>
+    <span class="code ik">${ic(d==='tamam'?'check':konuIk(a.ad,HAT[a.hat].ikon))}<em>${a.id}</em></span><span class="nm">${esc(a.ad)}${dnEtiket(a.id)}${dsChip(a)}${a.teyit?gvTeyit():''}${ko.map(k=>muhur(k)).join('')}${open&&d==='kilitli'?`<small>${alt}</small>`:''}</span>
     ${gec?`<span class="gvgec wide-only" title="${-gec.kalan} gün gecikme">${ic('clock')}${-gec.kalan}</span>`:''}${gvBelMini(a,st)}<span class="gvra">${avatar(sor,22)}</span>${gvDurum(d)}<span class="chev">${ic('chev')}</span></button>`+(open?adimBag(a):'');
   if(open){
     let kb='', btn='';
@@ -2386,8 +2389,8 @@ function adimSatir(a){
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
     const ev=a.belgeler.length>0; // evrak akışı (ekak.js): adımın ana akışı Örnek → Düzenle → Takip → Onay → Kurulum dosyası; adım durumu evraktan
     const uy=adimUyari(a,st,aktif); // adımın başında: gecikme, eksik, onay noktası, açık risk (uyari.js)
-    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${st.d==='kilitli'?kb:''}${!aktif?`<div class="acts">${btn}</div>`:''}${ekAkis(a,st,aktif,yr,u)}`
-      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
+    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${dsSatir(a)}${st.d==='kilitli'?kb:''}${!aktif?`<div class="acts">${btn}</div>`:''}${ekAkis(a,st,aktif,yr,u)}`
+      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${dsSatir(a)}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
     sy.filter(x=>x.kalan>=0).forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     const bag=ayr?kutu('a-detay2','route','Bağlantılar','',gvZincir(a),false,'in'):'';
     const ozel=(a.ozel==='vaat'?gvParsel():'')+islAdimSatir(a)+(a.ozel==='devir'?islDevir()+iqsDevirSatir(a):'')
@@ -2718,6 +2721,7 @@ function menuHtml(){ return ipSide(); } /* eski sol menü (Yapılacaklar, Görü
 /*ISLETIM*/
 /*RISK*/
 /*UYARI*/
+/*DEVSIS*/
 /*DOSYA*/
 /*IQSTATE*/
 /*AKIS*/

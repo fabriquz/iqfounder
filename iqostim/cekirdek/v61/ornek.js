@@ -80,6 +80,10 @@ if(SABLON.pid!=='TR'){
   Object.assign(K('yk'),{rol:'Kurucu heyet',birimler:['Kurucu heyet'],gorev:UZB?'Kurucu heyet üyesi (hokimlik temsilcisi)':'Kurucu heyet üyesi (yerel yönetim temsilcisi)'});
   Object.assign(K('ka'),{gorev:UZB?'Direksiya direktörü':((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'Bölge yönetimi')+' başkanı'});
   Object.assign(K('so'),{rol:'Bakanlık',gorev:UZB?'MIIT program ofisi':'Bakanlık program ofisi'}); /* temizlik 42: bakanlık rolü, girişte en üstte */
+  /* İki sahip (fabriq 2027-01-02, PF-41 m.6, m.7, m.13): SEZ'ler MIIT'e, sanayi bölgeleri vilayet hokimliklerine bağlı; MIIT hepsini koordine eder.
+     Hokimlik girişi de Bakanlık rolüdür (aynı izinler: izler, şirket kaydını görmez); kap/vil ile ana sayfa kendi vilayetinin sanayi bölgelerine süzülür. */
+  if(UZB){ Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
+    ORNEK.kisiler.push({ id:'hm', ad:'Dilshod Yusupov', rol:'Bakanlık', kap:'hokimlik', vil:'Semerkant', birimler:[], gorev:'Semerkant vilayeti hokimliği · sanayi bölgeleri', bas:'2026-06-15' }); }
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
     { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },

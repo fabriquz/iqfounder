@@ -217,15 +217,18 @@ function ipGiris(){
   /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
      Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
      Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
-  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
+  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
   const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
   const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Biriminizi seçin</small><span class="ip-bs">${bir.map(k=>`<button class="ip-bc" data-act="ipgir" data-id="${k.id}">${esc(k.rol)}</button>`).join('')}</span></span></div>`;
+  /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
+     Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
+  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ip-bc" data-act="ipgir" data-id="${hok.id}"><b>${esc(hok.vil)} hokimliği</b><small>Vilayetin sanayi bölgeleri</small></button></span></span></div>`:'';
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="ip-gc">${ulkeGirisTus()}
       <div class="ip-k4g">
-        ${kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
+        ${hok?devK:kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
         ${kart(yon,'building','Kurucu yönetimi',`${esc(HEYAD())} · ${esc(DIRAD())}: kararlar ve onaylar`)}
         ${birK}
         ${kart(dan,'eye','Danışman','Size atanan işler')}
