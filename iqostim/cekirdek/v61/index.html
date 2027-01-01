@@ -6993,7 +6993,8 @@ function ipOlay(act,id){
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
-    if(KISI[id].rol==='Bakanlık'&&(!ia||ia==='bakanlik'||ia==='pano')){ ciz(); bknAc(); return true; }
+    /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */
+    if(KISI[id].rol==='Bakanlık'){ ciz(); bknAc(); return true; }
     if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }
   if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); return true; }
   return false;
