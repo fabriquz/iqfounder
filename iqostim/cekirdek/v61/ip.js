@@ -64,6 +64,10 @@ const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).inne
 function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
 /* Sıra (fabriq 2027-01-01): site → platforma gir → giriş (1 Ülke, 2 Kim) → bakanlık ana sayfası ya da bölge. Platform her açılışta girişle başlar;
    yalnız platformun kendi yenilemeleri (bölge değiştirme, ülke seçimi, ülke uyarlaması) girişi atlar: onlar önce 'ip-ic' bırakır. */
+/* Geri zinciri (fabriq 2027-01-01 "geriye basınca siteyi açıyor"): giriş ekranı tarayıcı geçmişinde kendi yerini alır (#giris).
+   Girişte seçilen ekran onun üstüne eklenir; Geri: bölge → Bakanlık ana sayfası → giriş → site. */
+function ipGecmisGiris(){ try{ history.replaceState({iq:'giris'},'','#giris'); history.pushState({iq:1},'','#giris'); }catch(e){} gYol.length=0; gSon=null; }
+function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); }
 function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
 try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
@@ -252,10 +256,11 @@ function ipOlay(act,id){
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
+    ipGecmisGiris();
     /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */
     if(KISI[id].rol==='Bakanlık'){ ciz(); bknAc(); return true; }
     if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }
-  if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); return true; }
+  if(act==='ipcik'){ ipCikis(); try{ history.replaceState({iq:'giris'},'','#giris'); }catch(e){} return true; }
   return false;
 }
 // Açık A–G listesi: dışına tıklayınca kapanır.

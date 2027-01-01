@@ -167,10 +167,10 @@ function bknCsvOku(txt){ const sat=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filt
 function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.createElement('div'); el.id='bkn'; document.body.appendChild(el); }
   el.innerHTML=bknSayfa(); }
 function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
-  try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} }
+  try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} gYol.length=0; gSon=null; }
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
 /* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
-function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.replaceState(null,'','#'+(h||'sirada')); }catch(e){} if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
+function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
   try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); ipIcYenile(); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);

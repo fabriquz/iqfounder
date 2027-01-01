@@ -2831,7 +2831,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
-window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); bknKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/);
+  if(IP&&h==='giris'){ if(ipGirdi()) ipCikis(); return; } // Geri giriş ekranına döndü: oturum kapanır, ülke ve rol yeniden seçilir
+  if(IP&&h==='bakanlik'){ if(ipGirdi()&&ben().rol==='Bakanlık') bknAc(); return; }
+  if(IP&&!ipGirdi()) return; // giriş ekranındayken İleri tuşu bölge adresine geçse de giriş kalır
+  if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); bknKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}

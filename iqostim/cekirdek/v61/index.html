@@ -6852,6 +6852,10 @@ const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).inne
 function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
 /* Sıra (fabriq 2027-01-01): site → platforma gir → giriş (1 Ülke, 2 Kim) → bakanlık ana sayfası ya da bölge. Platform her açılışta girişle başlar;
    yalnız platformun kendi yenilemeleri (bölge değiştirme, ülke seçimi, ülke uyarlaması) girişi atlar: onlar önce 'ip-ic' bırakır. */
+/* Geri zinciri (fabriq 2027-01-01 "geriye basınca siteyi açıyor"): giriş ekranı tarayıcı geçmişinde kendi yerini alır (#giris).
+   Girişte seçilen ekran onun üstüne eklenir; Geri: bölge → Bakanlık ana sayfası → giriş → site. */
+function ipGecmisGiris(){ try{ history.replaceState({iq:'giris'},'','#giris'); history.pushState({iq:1},'','#giris'); }catch(e){} gYol.length=0; gSon=null; }
+function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); }
 function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
 try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
@@ -7040,10 +7044,11 @@ function ipOlay(act,id){
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
+    ipGecmisGiris();
     /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */
     if(KISI[id].rol==='Bakanlık'){ ciz(); bknAc(); return true; }
     if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }
-  if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); return true; }
+  if(act==='ipcik'){ ipCikis(); try{ history.replaceState({iq:'giris'},'','#giris'); }catch(e){} return true; }
   return false;
 }
 // Açık A–G listesi: dışına tıklayınca kapanır.
@@ -7648,10 +7653,10 @@ function bknCsvOku(txt){ const sat=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filt
 function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.createElement('div'); el.id='bkn'; document.body.appendChild(el); }
   el.innerHTML=bknSayfa(); }
 function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
-  try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} }
+  try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} gYol.length=0; gSon=null; }
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
 /* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
-function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.replaceState(null,'','#'+(h||'sirada')); }catch(e){} if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
+function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
   try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); ipIcYenile(); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);
@@ -7791,7 +7796,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{ const r=e.target.closest('[data-rkc]'); if(r) return rkDegis(r.dataset.rkc,r.dataset.id,e.target.value); const b=e.target.closest('[data-uyc]'); if(b) uyTik('uyc-'+b.dataset.uyc,b.dataset.id,b,e.target.value); });
 document.addEventListener('input',e=>{ const f=e.target.dataset&&e.target.dataset.f; if(f) ui.frm[f]=e.target.value; });
-window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/); if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); bknKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.hash.slice(1)), m=h.match(/^adim\/(.+)$/);
+  if(IP&&h==='giris'){ if(ipGirdi()) ipCikis(); return; } // Geri giriş ekranına döndü: oturum kapanır, ülke ve rol yeniden seçilir
+  if(IP&&h==='bakanlik'){ if(ipGirdi()&&ben().rol==='Bakanlık') bknAc(); return; }
+  if(IP&&!ipGirdi()) return; // giriş ekranındayken İleri tuşu bölge adresine geçse de giriş kalır
+  if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); bknKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
