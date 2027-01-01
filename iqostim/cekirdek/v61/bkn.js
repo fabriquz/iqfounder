@@ -76,16 +76,16 @@ function bknListeSekme(){ const v=bknVeri(), f=bknUi.lf||{q:'',il:'',tur:''};
   const R=v.bolgeler.filter(b=>(!f.il||b.il===f.il)&&(!f.tur||b.tur===f.tur)&&(!q||[b.ad,b.ady,b.il,b.kb].join(' ').toLocaleLowerCase('tr').includes(q)));
   const iller=[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'tr'));
   const turS=v.turler.filter(t=>v.bolgeler.some(b=>b.tur===t.kod));
-  const say=v.turler.map(t=>{ const n=v.bolgeler.filter(b=>b.tur===t.kod&&b.du!=='kapatildi'&&b.du!=='birlesti').length, sm=(v.sayim||[]).filter(x=>x.tur===t.kod).sort((x,y)=>(y.tarih||'').localeCompare(x.tarih||''))[0];
+  const say=v.turler.map(t=>{ const n=v.bolgeler.filter(b=>b.tur===t.kod&&b.du!=='kapatildi'&&b.du!=='birlesti').length, sm=(v.sayim||[]).filter(x=>x.tur===t.kod&&typeof x.sayi==='number').sort((x,y)=>(y.tarih||'').localeCompare(x.tarih||''))[0];
     return n||sm?`<span title="${sm?esc('Resmî sayı: '+sm.sayi+' ('+(sm.tarih||'')+')'):''}">${esc(t.ad)} <b>${n}${sm?'/'+sm.sayi:''}</b></span>`:''; }).filter(Boolean).join(' · ');
   const sat=b=>{ const ek=E.has(b.id), ku=b.ku||b.kn;
     return `<tr class="${ek?'ek':''}"><td><b>${esc(b.ad||b.ady||'')}</b>${b.ady&&b.ady!==b.ad?`<small>${esc(b.ady)}</small>`:''}</td><td>${esc(bknTurAd(v,b.tur))}</td><td>${esc(b.il||'—')}</td>
       <td>${esc([b.kb,b.kt].filter(Boolean).join(' · ')||'—')}</td><td>${ku&&/^https:\/\//.test(ku)?`<a href="${esc(ku)}" target="_blank" rel="noopener">Kaynak ↗</a>`:'—'}</td>
-      <td>${b.du&&b.du!=='faal'?`<span class="bk-t tk">${esc({kapatildi:'Kapatıldı',birlesti:'Birleşti',kuruluyor:'Kuruluyor'}[b.du]||b.du)}</span>`:''}${ek?'<span class="bk-t te">Eklendi</span>':b.te?'<span class="bk-t tb">Teyit bekliyor</span>':'<span class="bk-t ty">Kararı okundu</span>'}</td>
+      <td>${b.du&&b.du!=='faal'?`<span class="bk-t tk">${esc({kapatildi:'Kapatıldı',birlesti:'Birleşti',kuruluyor:'Kuruluyor',askida:'Askıda',bilinmiyor:'Durumu bilinmiyor'}[b.du]||b.du)}</span>`:''}${ek?'<span class="bk-t te">Eklendi</span>':b.te?'<span class="bk-t tb">Teyit bekliyor</span>':'<span class="bk-t ty">Kararı okundu</span>'}</td>
       <td>${ek?'':`<button class="bk-sec" data-bk="lsec" data-id="${esc(b.id)}">Seç</button>`}</td></tr>`; };
   return `<div class="bk-ara"><input data-bkl="q" value="${esc(f.q)}" placeholder="Bölge adı, il veya karar ile arayın"><select data-bkl="il"><option value="">İl: tümü</option>${iller.map(i=>`<option ${f.il===i?'selected':''}>${esc(i)}</option>`).join('')}</select><select data-bkl="tur"><option value="">Tür: tümü</option>${turS.map(t=>`<option value="${esc(t.kod)}" ${f.tur===t.kod?'selected':''}>${esc(t.ad)}</option>`).join('')}</select></div>
     <div class="bk-tw"><table class="bk-tb"><thead><tr><th>Bölge</th><th>Tür</th><th>İl</th><th>Kuruluş belgesi</th><th>Kaynak</th><th>Durum</th><th></th></tr></thead><tbody>${R.slice(0,300).map(sat).join('')||'<tr><td colspan="7" class="bk-bos">Aramaya uyan bölge yok.</td></tr>'}</tbody></table></div>
-    ${R.length>300?`<p class="nt">${R.length} bölgeden ilk 300'ü görünüyor; il, tür veya adla daraltın.</p>`:''}<p class="nt">Listede: ${say||'—'}. Güncelleme ${esc(v.guncel||'')}. Resmî sayının altındaki kısım henüz listede yok; bakanlık envanteriyle veya elle tamamlanır.</p>`; }
+    ${R.length>300?`<p class="nt">${R.length} bölgeden ilk 300'ü görünüyor; il, tür veya adla daraltın.</p>`:''}<p class="nt bk-ozet">Listede: ${say||'—'}. Güncelleme ${esc(v.guncel||'')}. Resmî sayının altındaki kısım henüz listede yok; bakanlık envanteriyle veya elle tamamlanır.</p>`; }
 function bknExcelSekme(){ const r=bknUi.csv;
   return `<p class="nt">Bakanlığın bölge envanterini Excel'de “CSV UTF-8” olarak kaydedip yükleyin. Sütunlar: ad; tür; il; alan_ha; kuruluş_belgesi; kuruluş_tarihi; durum (kurulum / işletme).</p>
     <div class="bk-xl"><button class="bk-btn" data-bk="sablon">${ic('file')}Şablonu indir</button><label class="bk-btn b2">${ic('plus')}CSV dosyası seç<input type="file" accept=".csv,text/csv" data-bkcsv hidden></label></div>
@@ -96,7 +96,7 @@ function bknElleSekme(){ const p=bknUi.on||{}, vil=SABLON.pid==='UZD'?`<select d
     <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
     <div class="iki"><label>İl / vilayet${vil}</label><label>Tür<select data-bkf="tur"><option value="">Seçin</option>${turler.map(t=>`<option ${t===ta?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
     <div class="iki"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc([p.kb,p.kt].filter(Boolean).join(', '))}" placeholder="Karar sayısı ve tarihi"></label></div>
-    <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme" ${p.du&&p.du!=='kuruluyor'?'checked':''}>İşletmede</label></div>
+    <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme" ${p.du==='faal'?'checked':''}>İşletmede</label></div>
     <p class="nt">${ic('shield')}Yeni kanunun isteyip eski kuruluşta olmayanlar eksik sayılmaz, “kazanılmış hak” olarak görünür.</p>
     <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve bölgeyi aç</button></footer>`; }
 function bknForm(){ const sk=bknUi.sek||(bknVeri()?'liste':'elle'), t=(k,a)=>`<button class="bk-ch ${sk===k?'on':''}" data-bk="sek" data-id="${k}">${a}</button>`;
