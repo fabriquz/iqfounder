@@ -124,7 +124,7 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */

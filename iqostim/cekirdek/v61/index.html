@@ -1946,6 +1946,59 @@ button.bk-li{cursor:pointer}button.bk-li:hover span{color:#ff9a52}.bk-li span{mi
 .bk-rd{display:flex;align-items:center;gap:var(--s-4);font-size:var(--fs-2)}.bk-rd span{color:#9fb5c8;font-size:var(--fs-1)}.bk-rd label{flex-direction:row;align-items:center;gap:var(--s-2);color:#dfe9f2;font-size:var(--fs-2)}
 .bk-frm .nt{display:flex;gap:var(--s-2);font-size:var(--fs-1);color:#9fb5c8;margin:0;line-height:var(--lh)}.bk-frm .nt.bk-ozet{display:block}.bk-ozet span{white-space:nowrap}
 .bk-frm footer{display:flex;justify-content:flex-end;gap:var(--s-2)}
+.bk-frm .iki.uc{grid-template-columns:110px 1fr 170px}
+
+/* Dijital arşiv (arsiv.js): kurulmuş bölge için ayrı tam ekran; süreç yok, evrak rafı */
+#ars{display:none}
+html.ar-acik #ars{display:grid;grid-template-columns:248px 1fr;position:fixed;inset:0;z-index:900;background:#0b1b2e;color:#e6eef5;overflow:auto;font-size:var(--fs-3)}
+html.ar-acik body{overflow:hidden}
+#ars .bk-sm{position:sticky;top:0;height:100vh;min-height:0}
+.ar-as{display:flex;align-items:center;gap:var(--s-2);width:100%;padding:var(--s-2) var(--s-2);border-radius:var(--r-s);border:0;background:none;color:#c9d7e4;font:inherit;font-size:var(--fs-2);cursor:pointer;text-align:left}
+.ar-as:hover{background:rgba(255,154,82,.08)}.ar-as.on{background:rgba(255,154,82,.14);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 #ff9a52}
+.ar-as i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#1b3654;display:grid;place-items:center;font-size:var(--fs-1);font-weight:800;flex:none}.ar-as.on i{background:#b84a08;color:#fff}
+.ar-as span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ar-as small{font-size:var(--fs-1);color:#9fb5c8;min-width:38px;text-align:right}
+.ar-bar{width:50px;height:6px;border-radius:3px;background:#24425f;overflow:hidden;display:flex;flex:none}.ar-bar u{display:block;height:100%}
+.ar-bar u.g,.ar-d.g{background:#30a46c}.ar-bar u.y,.ar-d.y{background:#f5c400}.ar-bar u.r,.ar-d.r{background:#e5484d}
+.ar-h1{font-size:var(--fs-3)!important;font-weight:700}
+.ar-ic{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s-4);padding:var(--s-4) var(--s-6) 40px;align-items:start}
+.ar-orta{display:flex;flex-direction:column;gap:var(--s-3);min-width:0}
+.ar-sag{display:flex;flex-direction:column;gap:var(--s-3);position:sticky;top:70px}
+.ar-bas{display:flex;align-items:center;gap:var(--s-4);background:linear-gradient(165deg,rgba(29,68,112,.6),rgba(9,33,62,.75));border:1px solid rgba(140,185,225,.22);border-radius:var(--r);padding:var(--s-3) var(--s-4)}
+.ar-bas>div:first-child{flex:1;min-width:0}.ar-bas h2{margin:0;font-size:var(--fs-6);color:#fff;display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ar-bas p{margin:var(--s-1) 0 0;font-size:var(--fs-2);color:#9fb5c8}
+.ar-tag{font-size:var(--fs-1);font-weight:800;letter-spacing:.3px;border-radius:var(--r-s);padding:3px var(--s-2);background:rgba(48,164,108,.16);color:#5fd39a;border:1px solid rgba(48,164,108,.5);text-transform:uppercase}
+.ar-tag.k{background:rgba(124,196,240,.12);color:#7cc4f0;border-color:rgba(124,196,240,.5)}.ar-tag.m{background:rgba(255,154,82,.14);color:#ff9a52;border-color:rgba(255,154,82,.5)}
+.ar-say{display:flex;gap:var(--s-2)}.ar-sy{border:1px solid rgba(140,185,225,.25);border-radius:var(--r-s);padding:var(--s-2) var(--s-2);text-align:center;min-width:88px}
+.ar-sy b{display:block;font-size:var(--fs-6);color:#fff}.ar-sy span{font-size:var(--fs-1);color:#9fb5c8}.ar-sy.g b{color:#5fd39a}.ar-sy.y b{color:#f5c400}.ar-sy.r b{color:#ff6b6e}
+.ar-bil{margin:0;font-size:var(--fs-2);color:#c9d6e3;background:#0f2338;border:1px dashed rgba(140,185,225,.35);border-radius:var(--r-s);padding:var(--s-2) var(--s-3);line-height:var(--lh)}.ar-bil b{color:#ff9a52}
+.ar-msg{margin:0;display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);color:#5fd39a}.ar-msg svg{width:16px;height:16px}
+.ar-ah{display:flex;align-items:center;gap:var(--s-2)}.ar-ah h2{margin:0;font-size:var(--fs-4);color:#fff}.ar-sp{flex:1}
+.ar-k{font-size:var(--fs-1);color:#8ea6bb}
+.ar-adim{background:#10263d;border:1px solid rgba(140,185,225,.2);border-radius:var(--r);padding:var(--s-2) var(--s-3)}.ar-adim.yk{opacity:.7}
+.ar-adim h3{display:flex;align-items:center;gap:var(--s-2);margin:0 0 var(--s-1);font-size:var(--fs-3);color:#fff}.ar-adim h3 span{flex:1;min-width:0}
+.ar-adim h3 em{font-style:normal;font-size:var(--fs-1);border:1.5px solid #ff9a52;color:#ff9a52;border-radius:var(--r);padding:1px var(--s-2);flex:none}
+.ar-ev{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-2);border-radius:var(--r-s);border-left:4px solid #3b5673;background:#0d2135;margin-top:var(--s-1);min-height:40px}
+.ar-ev.g{border-left-color:#30a46c}.ar-ev.y{border-left-color:#f5c400}.ar-ev.r{border-left-color:#e5484d}.ar-ev.ed{border-left-color:#ff9a52;background:#11294a}
+.ar-ad{width:260px;flex:none;font-weight:600;font-size:var(--fs-2);color:#e6eef5}
+.ar-ne{flex:1;min-width:0;display:block;font-size:var(--fs-2);line-height:var(--lh);color:#c9d6e3}.ar-ne .ar-d,.ar-ne .ar-pdf{display:inline-block;margin-right:var(--s-2);vertical-align:middle}.ar-ne .ar-k{margin-left:var(--s-2)}.ar-ne .ar-alt{display:block;margin-left:var(--s-4)}
+.ar-ne.ar-frm,.ar-ne.ar-uc{display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.ar-ne b{color:#fff}.ar-ne a{color:#7cc4f0;text-decoration:none}
+.ar-d{width:10px;height:10px;border-radius:50%;flex:none}
+.ar-pdf{background:#fff;color:#8a2b12;font-weight:800;font-size:10px;border-radius:3px;padding:2px var(--s-1)}
+.ar-s{display:inline-flex;align-items:center;gap:var(--s-1);font:inherit;font-size:var(--fs-1);border:1px solid rgba(140,185,225,.35);border-radius:var(--r-s);padding:var(--s-1) var(--s-2);background:none;color:#dfe9f2;cursor:pointer;white-space:nowrap}
+.ar-s:hover{border-color:#ff9a52}.ar-s svg{width:13px;height:13px}.ar-s.o{border-color:#ff9a52;color:#ff9a52}.ar-s.yb{border-color:#c9a000;color:#f5c400;font-weight:700;font-size:var(--fs-2);padding:var(--s-2) var(--s-3)}
+.ar-s.x{padding:var(--s-1) var(--s-2);color:#9fb5c8}.ar-s.on{border-color:#7cc4f0;color:#7cc4f0}
+.ar-frm input,.ar-frm select{font:inherit;font-size:var(--fs-1);color:#fff;background:#0b1b2e;border:1px solid rgba(140,185,225,.35);border-radius:var(--r-s);padding:var(--s-1) var(--s-2);width:120px}
+.ar-frm input.gen{flex:1;min-width:220px}.ar-frm select{width:auto;max-width:280px}.ar-frm input[type=date]{width:140px}.ar-frm .hata{border-color:#e5484d}
+.ar-chs{display:flex;gap:var(--s-2);flex-wrap:wrap;width:100%}.ar-ch{font:inherit;font-size:var(--fs-1);border:1px solid rgba(140,185,225,.35);border-radius:var(--r);padding:var(--s-1) var(--s-3);background:none;color:#dfe9f2;cursor:pointer}
+.ar-ch.on{border-color:#ff9a52;color:#ff9a52;background:rgba(255,154,82,.1)}.ar-ch.kr.on{border-color:#e5484d;color:#ff6b6e;background:rgba(229,72,77,.1)}
+.ar-kt{background:linear-gradient(165deg,rgba(29,68,112,.6),rgba(9,33,62,.75));border:1px solid rgba(140,185,225,.2);border-radius:var(--r);padding:var(--s-3)}
+.ar-kt h4{margin:0 0 var(--s-2);font-size:var(--fs-1);letter-spacing:.6px;text-transform:uppercase;color:#9fb5c8}
+.ar-lj{display:flex;gap:var(--s-2);align-items:flex-start;margin-bottom:var(--s-2);font-size:var(--fs-2)}.ar-lj span{display:flex;flex-direction:column}.ar-lj small{font-size:var(--fs-1);color:#8ea6bb}
+.ar-lj i{width:24px;height:24px;border-radius:var(--r-s);display:grid;place-items:center;flex:none}.ar-lj i svg{width:14px;height:14px}
+.ar-lj i.y{background:rgba(245,196,0,.15);color:#f5c400}.ar-lj i.g{background:rgba(48,164,108,.15);color:#5fd39a}.ar-lj i.r{background:rgba(229,72,77,.15);color:#ff6b6e}
+.ar-yol div{display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-2);margin-bottom:var(--s-2)}.ar-yol b{width:22px;height:22px;border-radius:50%;background:#1b3654;display:grid;place-items:center;font-size:var(--fs-1);flex:none}
+.ar-not{display:flex;gap:var(--s-2);align-items:flex-start;font-size:var(--fs-1);color:#9fb5c8;margin:var(--s-2) 0;line-height:var(--lh)}.ar-not svg{width:15px;height:15px;flex:none;margin-top:1px}.ar-not.ok{color:#5fd39a}
+.ar-big{width:100%;justify-content:center;margin-top:var(--s-2);padding:var(--s-2)}.ar-big:disabled{opacity:.45;cursor:not-allowed}
+.ar-tl textarea{font:var(--fs-2)/1.55 Inter,system-ui,sans-serif;color:#fff;background:#0b1b2e;border:1px solid rgba(140,185,225,.35);border-radius:var(--r-s);padding:var(--s-2);resize:vertical}
 
 .bk-frm.gen{width:1040px}
 .bk-frm .bk-fl{margin:0}
@@ -6242,7 +6295,7 @@ function dsVeri(){
       G.push({kp:1,id:k.id,ad:k.ad,muhatap:k.makam,onay:st.t,r:[{no:h.id+'-'+String(++n).padStart(2,'0'),ad:k.kanit,day:dsDay(EVK.kapi(k.id),k.dayanak),t:st.t,dosya:st.dosya||'',boyut:st.boyut,fiz:st.iz,tur:st.tur,k:dsKey(k.id,'k'),ref:k.id}]}); };
     hatAdim(h.id).forEach(a=>{ const st=S.adim[a.id];
       if(st.d==='tamam') G.push({id:a.id,ad:a.ad,muhatap:a.muhatap,onay:st.bit,r:a.belgeler.map((b,i)=>{ const v=st.bel[i];
-        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),t:st.bit,dosya:v?v.dosya:'',boyut:v&&v.boyut,fiz:v&&v.iz,tur:v&&v.tur,k:dsKey(a.id,i),ref:a.id}; })});
+        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),t:st.bit,dosya:v?v.dosya:'',boyut:v&&v.boyut,fiz:v&&v.iz,tur:v&&v.tur,k:dsKey(a.id,i),ref:a.id,arsn:v&&v.ars&&!v.iz?(v.link?'Resmî yayın: '+v.link:v.day?(v.kayip?'Kayıp, suret istendi: ':'Evrak yok · dayanak: ')+v.day:''):''}; })});
       SABLON.kapilar.filter(k=>k.sonra===a.id&&!kul.has(k.id)).forEach(kapiEkle); });
     SABLON.kapilar.filter(k=>k.hat===h.id&&!kul.has(k.id)).forEach(kapiEkle);
     return {h,G,top:G.reduce((t,g)=>t+g.r.length,0),adim:G.filter(g=>!g.kp).length,kapi:G.filter(g=>g.kp).length}; }).filter(b=>b.top);
@@ -6297,7 +6350,7 @@ function dsKagitlar(D){
       <div class="ds-band"><span class="ds-ayr">${b.h.id}</span><div><h2>${esc(b.h.ad)}</h2><p class="num">${b.adim} onaylı adım · ${b.kapi} kapı kararı · ${b.top} evrak</p></div></div>
       <table class="ds-t"><tr><th>No</th><th>Evrak</th><th>Dayanak</th><th>Onay</th><th>Klasörde</th></tr>
       ${b.G.map(g=>`<tr class="ad ${g.kp?'kp':''}"><td class="no">${g.id}</td><td colspan="4">${esc(g.ad)}${g.kp?' · kapı kararı':''} <small>· ${esc(g.muhatap)}</small></td></tr>`
-        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}${dnVar(x.ref)?' <b style="font-size:7pt;letter-spacing:.08em;color:#6b7aa0;border:1px dashed #6b7aa0;border-radius:3px;padding:0 3px">ÖRNEK</b>':''}<br>${x.fiz?`<span class="ds-dsy">${esc(x.dosya)} · ${dsBoy(x.boyut||0)} · ${x.fiz.slice(0,12)}</span>`:'<span class="ds-d yok" style="font-size:7.4pt">Dosya yüklenmemiş</span>'}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
+        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}${dnVar(x.ref)?' <b style="font-size:7pt;letter-spacing:.08em;color:#6b7aa0;border:1px dashed #6b7aa0;border-radius:3px;padding:0 3px">ÖRNEK</b>':''}<br>${x.fiz?`<span class="ds-dsy">${esc(x.dosya)} · ${dsBoy(x.boyut||0)} · ${x.fiz.slice(0,12)}</span>`:(x.arsn?`<span class="ds-dsy">${esc(x.arsn)}</span>`:'<span class="ds-d yok" style="font-size:7.4pt">Dosya yüklenmemiş</span>')}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
       </table>${alt('Ayraç '+b.h.id+' · '+esc(b.h.kisa))}</section>`;
     b.G.forEach(g=>g.r.filter(x=>x.fiz).forEach(x=>{ h+=`<section class="ds-s ds-bp" id="ds-b-${x.no}"><div class="ds-bh"><span class="ds-ayr" style="width:9mm;height:9mm;font-size:10pt;border-radius:2mm">${b.h.id}</span><div><b>${x.no} · ${esc(x.ad)}</b><br>${g.id} · ${esc(g.ad)}</div><code>${esc(x.dosya)} · SHA-256 ${x.fiz.slice(0,16)}</code></div><div class="ds-bimg" data-zip="${esc(dsZipAd(b,x))}">${dsGorHtml(x.k,false)}</div></section>`; })); });
   h+=`<section class="ds-s" id="ds-Z">${wm}${ust('Ayraç Z')}
@@ -6922,7 +6975,7 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
@@ -7525,7 +7578,7 @@ const bknBu=()=>bknListe().find(b=>b.id===BOLGE_AKTIF)||{id:BOLGE_AKTIF,ad:'Böl
 function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, onay bekleyen
   let s=null; if(b.id===BOLGE_AKTIF) s=S; else try{ s=JSON.parse(localStorage.getItem(bolgeAnahtar(b.id))||'null'); }catch(e){}
   const o={bas:false,yuzde:0,bit:0,top:0,onay:0,eksik:0,gecik:0,asama:null,sira:null,ad:b.ad,ornek:false};
-  if(!s||!s.adim){ o.top=SABLON.adimlar.length; o.bit=SABLON.adimlar.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length; o.yuzde=Math.round(o.bit*100/o.top); return o; }
+  if(!s||!s.adim){ if(b.tip==='dijital'){ o.asama={id:'▤',kisa:'Dijital arşiv',c:'#7cc4f0'}; return o; } o.top=SABLON.adimlar.length; o.bit=SABLON.adimlar.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length; o.yuzde=Math.round(o.bit*100/o.top); return o; }
   const kb=s.kunye&&s.kunye.bolge&&s.kunye.bolge.v; if(kb) o.ad=kb;
   o.ornek=!!(s.dn&&Object.keys(s.dn).length);
   /* sayım bölge ekranındakiyle aynı: gerekmeyen (atlanan) adım bitmiş sayılır */
@@ -7544,6 +7597,10 @@ function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, ona
   const n=sira.find(a=>s.adim[a.id].d==='devam')||sira.find(a=>s.adim[a.id].d==='onayda')||sira.find(a=>s.adim[a.id].d==='acik');
   if(n){ const h=SABLON.hatlar.find(x=>x.id===n.hat)||{}; o.asama={id:n.hat,kisa:h.kisa||h.ad||n.hat,c:AKH[n.hat]||'#5b6a64'}; o.sira=n; }
   else if(o.top&&o.bit===o.top&&o.bas) o.asama={id:'✓',kisa:'Tamamlandı',c:'#30a46c'};
+  /* Dijital arşiv (arsiv.js): mühürlenene kadar kartta arşiv ilerlemesi; süreç yürümez */
+  if(b.tip==='dijital'&&(!s.ars||s.ars.durum!=='muhur')&&typeof arsSay==='function'){ const c=arsSay(s,b);
+    o.top=c.top; o.bit=c.g; o.yuzde=c.top?Math.round(c.g*100/c.top):0; o.bas=!!s.ars; o.onay=s.ars&&s.ars.durum==='teyit'?1:0; o.eksik=0; o.gecik=0; o.sira=null;
+    o.asama={id:'▤',kisa:s.ars&&s.ars.durum==='teyit'?'Arşiv teyit bekliyor':'Dijital arşiv',c:'#7cc4f0'}; }
   return o; }
 const BKN_TUR=['Serbest ekonomik bölge','Sanayi bölgesi','Küçük sanayi bölgesi','Teknopark','İhtisas bölgesi','Diğer'];
 let bknUi={sec:'ulke',bs:'',kurum:'',form:false};
@@ -7582,7 +7639,7 @@ function bknSayfa(){
   const sy=(k,n,t)=>`<button class="bk-sy ${sec===k?'on':''}" data-bk="sec" data-id="${k}" title="Panoları bu gruba süz"><b>${n}</b><span>${t}</span></button>`;
   const bs=A.find(x=>x.b.id===bknUi.bs);
   const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
-    const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · kayıtlı':'Dijitalleştirme'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
+    const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · dijital arşiv':'Dijital arşiv'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
     return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
   const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>Bütün ülke</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
   const H=SABLON.hatlar;
@@ -7614,8 +7671,8 @@ function bknSayfa(){
     const kr=e.K.length?`<div class="bk-ls">${e.K.sort((a,b)=>b.gun-a.gun).map(k=>`<button class="bk-li" data-bk="gir" data-id="${esc(b.id)}" data-h="adim/${k.a.id}"><span>${esc(k.kurum)} · ${k.a.id} «${esc(k.ad)}»</span><b class="${bknGunC(k.gun)}">${k.gun} gün</b></button>`).join('')}</div>`:'<p class="bk-pb">Kurumda bekleyen evrak yok.</p>';
     const ol=(s&&s.olay||[]).filter(o=>o.kim!=='Motor').slice(-6).reverse();
     const son=ol.length?`<div class="bk-ls">${ol.map(o=>`<div class="bk-li"><span>${esc(o.ne)}</span><small>${esc(String(o.t||'').slice(0,10))}</small></div>`).join('')}</div>`:'<p class="bk-pb">Henüz hareket yok.</p>';
-    const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak':'Dijitalleştiriliyor'):'Kuruluyor',b.karar?'Kuruluş: '+b.karar:''].filter(Boolean).join(' · ');
-    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">Bütün ülke</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">Bölgeye gir ${ic('chev')}</button></section>`,
+    const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak · dijital arşiv':'Dijital arşiv'):'Kuruluyor',b.karar||b.kb?'Kuruluş: '+(b.kb?[b.kb,b.kt?tarih(b.kt):''].filter(Boolean).join(', '):b.karar):''].filter(Boolean).join(' · ');
+    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">Bütün ülke</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">${b.tip==='dijital'&&b.ars!=='kuruluma'?'Arşivi aç':'Bölgeye gir'} ${ic('chev')}</button></section>`,
       bknPn('Aşamalar · tamamlanan adım','',`<div class="bk-cbl">${bknCubuk(ah,100)}</div>`),bknPn('Sıradaki iş ve onay bekleyenler','',sira),bknPn('Evrak durumu','',ev),
       bknPn('Kurumda bekleyenler','',kr),bknPn('Son hareketler','',son)];
   }
@@ -7627,7 +7684,7 @@ function bknSayfa(){
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
         <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
-        <div class="bk-say">${sy('ulke',v?faal:'—','ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijitalleştiriliyor')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
+        <div class="bk-say">${sy('ulke',v?faal:'—','ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijital arşivde')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
         ${serit}
         <div class="bk-gr">${P.join('')}</div>
         <p class="bk-dip">Kıyaslama, sıralama ve tavsiye IQIndustry'de; bu sayfa yalnız ölçer ve gösterir.</p>
@@ -7662,10 +7719,10 @@ function bknElleSekme(){ const p=bknUi.on||{}, vil=SABLON.pid==='UZD'?`<select d
   return `${p.id?`<div class="bk-kay">${ic('file')}<span>Listeden: <b>${esc(p.ad||p.ady||'')}</b> · kaynak ${p.ku||p.kn?`<a href="${esc(p.ku||p.kn)}" target="_blank" rel="noopener">aç ↗</a>`:'yok'}${p.te?' · teyit bekliyor':''}</span><button data-bk="lbos">Temizle</button></div>`:''}
     <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
     <div class="iki"><label>İl / vilayet${vil}</label><label>Tür<select data-bkf="tur"><option value="">Seçin</option>${turler.map(t=>`<option ${t===ta?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
-    <div class="iki"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc([p.kb,p.kt].filter(Boolean).join(', '))}" placeholder="Karar sayısı ve tarihi"></label></div>
+    <div class="iki uc"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc(p.kb||'')}" placeholder="Karar sayısı"></label><label>Kuruluş tarihi<input data-bkf="kt" type="date" value="${esc(p.kt||'')}"></label></div>
     <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme" ${p.du==='faal'?'checked':''}>İşletmede</label></div>
     <p class="nt">${ic('shield')}Yeni kanunun isteyip eski kuruluşta olmayanlar eksik sayılmaz, “kazanılmış hak” olarak görünür.</p>
-    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve bölgeyi aç</button></footer>`; }
+    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve arşive başla</button></footer>`; }
 function bknForm(){ const sk=bknUi.sek||(bknVeri()?'liste':'elle'), t=(k,a)=>`<button class="bk-ch ${sk===k?'on':''}" data-bk="sek" data-id="${k}">${a}</button>`;
   return `<div class="bk-ort" data-bk="kapat"></div><div class="bk-frm ${sk==='liste'?'gen':''}" role="dialog" aria-label="Mevcut bölgeyi ekle">
     <header><b>Mevcut bölgeyi ekle</b><button data-bk="kapat" aria-label="Kapat">${ic('x')}</button></header>
@@ -7676,22 +7733,24 @@ function bknCsvOku(txt){ const sat=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filt
   const bol=l=>{ const o=[]; let c='',t=false; for(const ch of l){ if(ch==='"'){ t=!t; continue; } if(ch===ay&&!t){ o.push(c.trim()); c=''; } else c+=ch; } o.push(c.trim()); return o; };
   const bas=/^\s*"?ad"?\s*[;,]/i.test(sat[0])?1:0, L=bknListe(); let n=0;
   sat.slice(bas).forEach((l,i)=>{ const [ad,tur,il,alan,kb,kt,du]=bol(l); if(!ad) return;
-    L.push({id:'b'+Date.now().toString(36)+i,olus:bugun(),ad,tur:tur||'',vilayet:il||'',alan:alan||'',karar:[kb,kt].filter(Boolean).join(', '),tip:'dijital',isletme:/işlet|islet/i.test(du||''),kaynak:'Bakanlık envanteri'}); n++; });
+    L.push({id:'b'+Date.now().toString(36)+i,olus:bugun(),ad,tur:tur||'',vilayet:il||'',alan:alan||'',karar:[kb,kt].filter(Boolean).join(', '),kb:kb||'',kt:arsTarihOku(kt),tip:'dijital',isletme:/işlet|islet/i.test(du||''),kaynak:'Bakanlık envanteri'}); n++; });
   bknYaz(L); return n; }
 function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.createElement('div'); el.id='bkn'; document.body.appendChild(el); }
   el.innerHTML=bknSayfa(); }
-function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
+function bknAc(){ if(typeof arsKapa==='function') arsKapa(); bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
   try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} gYol.length=0; gSon=null; }
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
 /* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
-function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
+function bknGir(id,h){ const hb=bknListe().find(x=>x.id===id); if(!h&&hb&&hb.tip==='dijital'&&hb.ars!=='kuruluma') h='arsiv';
+  if(id===BOLGE_AKTIF&&h==='arsiv'){ try{ history.pushState({iq:1},'','#arsiv'); }catch(e){} gYol.length=0; gSon=null; return void arsAc(); }
+  if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
   try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); ipIcYenile(); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);
   try{ localStorage.setItem(bolgeAnahtar(id)+'|bos1','1'); }catch(e){} bknGir(id); }
 /* Bölge ekranında üst çubuğun başında: ‹ Bakanlık ana sayfası / bölge adı */
 function bknKirinti(){ const b=bknBu(), d=bknDurum(b);
-  return `<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button><span class="bk-kad">/ ${esc(d.ad)}${b.tip==='dijital'?' · Dijitalleştirme':''}</span>`; }
+  return `<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button><span class="bk-kad">/ ${esc(d.ad)}</span>${b.tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:''}`; }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if(!t) return; const a=t.dataset.bk;
   if(a==='ac'){ e.preventDefault(); bknAc(); return; }
   if(!t.closest('#bkn')) return;
@@ -7710,16 +7769,210 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='kaydet'){ const v=k=>((document.querySelector(`[data-bkf="${k}"]`)||{}).value||'').trim(); const ad=v('ad');
     if(!ad){ const f=document.querySelector('[data-bkf="ad"]'); if(f){ f.classList.add('hata'); f.focus(); } return; }
     const isl=(document.querySelector('input[name="bkd"]:checked')||{}).value==='isletme';
-    const o=bknUi.on; return bknYeni(Object.assign({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:v('karar'),tip:'dijital',isletme:isl},o?{lid:o.id,kaynak:o.ku||o.kn||'',teyit:o.te?0:1}:{})); }
+    const o=bknUi.on, kb=v('karar'), kt=v('kt'); return bknYeni(Object.assign({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:[kb,kt].filter(Boolean).join(', '),kb,kt,tip:'dijital',isletme:isl},o?{lid:o.id,kaynak:o.ku||o.kn||'',teyit:o.te?0:1}:{})); }
 });
 document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.bkl; if(!k||!e.target.closest('#bkn')) return; bknUi.lf=Object.assign({q:'',il:'',tur:''},bknUi.lf,{[k]:e.target.value});
   const pos=e.target.selectionStart; bknCiz(); const n=document.querySelector(`[data-bkl="${k}"]`); if(n){ n.focus(); if(k==='q'&&n.setSelectionRange) n.setSelectionRange(pos,pos); } });
 document.addEventListener('change',e=>{ const f=e.target.closest&&e.target.closest('[data-bkcsv]'); if(!f||!f.files||!f.files[0]) return; const r=new FileReader();
-  r.onload=()=>{ const n=bknCsvOku(String(r.result||'')); bknUi.csv=n?`${n} bölge eklendi. Ana sayfada “Eski bölgeler” altında görünür.`:'Dosyada bölge satırı bulunamadı.'; bknCiz(); }; r.readAsText(f.files[0],'utf-8'); });
+  r.onload=()=>{ const n=bknCsvOku(String(r.result||'')); bknUi.csv=n?`${n} bölge eklendi. Ana sayfada “dijital arşivde” kutusunda görünür.`:'Dosyada bölge satırı bulunamadı.'; bknCiz(); }; r.readAsText(f.files[0],'utf-8'); });
 /* Bölgenin ilk açılışında bakanlıkta girilen ad künyeye geçer (künye boşsa) */
 function bknKunye(){ const b=bknBu(); if(!b||b.tip!=='dijital'||!b.ad) return; S.kunye=S.kunye||{}; if(!S.kunye.bolge){ S.kunye.bolge={v:b.ad,kay:'Bakanlık kaydı'}; sakla(); } }
 /* Temizlik turu (1, 2): bakanlık ana sayfası yalnız girişte Bakanlık rolüyle açılır; öteki roller ve girişsiz açılış bakanlık sayfasını görmez */
-function bknBasla(h0){ bknKunye(); if((!h0||h0==='bakanlik')&&ipGirdi()&&ben().rol==='Bakanlık') bknAc(); }
+function bknBasla(h0){ bknKunye(); if((!h0||h0==='bakanlik')&&ipGirdi()&&ben().rol==='Bakanlık') return bknAc();
+  if(h0==='arsiv'||(!h0&&ipGirdi()&&bknBu().tip==='dijital'&&bknBu().ars!=='kuruluma')) arsAc(); }
+/* ---------- Dijital arşiv (2027-01-01) ----------
+   fabriq: "Mevcut bölgeyi ekle" kurulum sürecini açmaz; kurulmuş bölge için ayrı ekran. Süreç yürümez, adımlar evrak rafıdır.
+   Her evrak için: taranmış/PDF yükle, resmî yayın bağlantısı ver ya da evrak yoksa dayanağını yaz.
+   Dayanak türleri: o dönem istenmiyordu · başka evrakın içinde · bu bölgede uygulanmadı · olmalıydı, kayıp (kuruma talep yazısı).
+   Dönem önerisi: adımın dayandığı kanun bölgenin kuruluş tarihinden sonra çıktıysa platform "o dönem istenmiyordu" önerir, kullanıcı onaylar.
+   Kayıt bitince: bakanlık uzmanı teyit eder → mühür: adımlar "tamam" olur (kuruluş tarihiyle), evraklar kurulum dosyasına girer.
+   İşletmedeyse dosya kapanır; kurulumu sürüyorsa "henüz yapılmadı" işaretli adımlardan kuruluma geçilir.
+   Kayıt S.ars'ta (bölgenin kendi kaydı); dosyalar kurulum dosyasıyla aynı depoda (dsKey). Adım kimlikleri değişmez. */
+const ARS_KANUN={UZD:[ // yürürlük tarihleri: iqostim/kaynaklar/mevzuat-uz (03 envanter, 04 Şehircilik) ve sablon.js dayanak metni
+  [/(O‘RQ|ZRU)-604\b/,'2020-02-17','O‘RQ-604'],[/VMQ-134\b/,'2020-03-09','VMQ-134'],[/O‘RQ-676\b/,'2021-02-22','O‘RQ-676'],
+  [/VMQ-579\b/,'2021-09-17','VMQ-579'],[/VMQ-200\b/,'2022-04-20','VMQ-200'],[/PF-153\b/,'2022-06-13','PF-153'],
+  [/O‘RQ-1036\b/,'2025-02-24','O‘RQ-1036'],[/PF-41\b/,'2025-03-04','PF-41'],[/PQ-243\b/,'2025-08-04','PQ-243'],[/PF-68\b/,'2026-04-24','PF-68']]};
+const ARS_DAY={donem:'O dönem istenmiyordu',icinde:'Başka evrakın içinde',uygulanmadi:'Bu bölgede uygulanmadı',kayip:'Olmalıydı, kayıp'};
+let arsUi={hat:null,ed:null,mod:null,dt:null,talep:null,msg:''};
+const arsB=()=>bknBu();
+const arsAcik=()=>document.documentElement.classList.contains('ar-acik');
+function arsTarihOku(s){ s=String(s||''); let m=s.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0]; m=s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''; }
+const arsKt=(b=arsB())=>b.kt||arsTarihOku(b.karar);
+function arsVaryant(b=arsB(),s=S){ const v=Object.assign({},s&&s.varyant||{});
+  if(SABLON.pid==='UZD'&&b.tur){ const sez=/serbest ekonomik|erkin iqtisodiy/i.test(b.tur); v.sez=sez; v.szona=!sez; }
+  return v; }
+function arsAdimlar(b=arsB(),s=S){ const v=arsVaryant(b,s); return SABLON.sira.map(id=>ADIM[id]).filter(a=>a&&(!a.kosul||v[a.kosul])); }
+const arsK=(a,i)=>a.id+'|'+i;
+/* Dönem önerisi: dayanağındaki bütün mevzuat biliniyor ve hepsi kuruluştan sonra çıkmışsa */
+function arsDonem(a,b=arsB()){ const T=ARS_KANUN[SABLON.pid], kt=arsKt(b); if(!T||!kt) return null;
+  const tum=[...new Set((a.dayanak||'').match(/(O‘RQ|ZRU|PF|PQ|VMQ|UP|KK)-\d+/g)||[])]; if(!tum.length) return null;
+  const bul=tum.map(k=>T.find(x=>x[0].test(k))); if(bul.some(x=>!x)) return null;
+  if(!bul.every(x=>x[1]>kt)) return null;
+  const e=bul.sort((x,y)=>x[1].localeCompare(y[1]))[0]; return {kod:e[2],t:e[1],kisa:`${e[2]} ${tarih(e[1])}'de çıktı · kuruluş ${tarih(kt)}`,metin:`${e[2]} ${tarih(e[1])} tarihinde çıktı; bölge ${tarih(kt)} tarihinde kuruldu.`}; }
+function arsDurum(a,i,s=S,b=arsB()){ const x=s.ars||{}; if((x.yok||{})[a.id]) return 'yok'; const v=(x.ev||{})[arsK(a,i)];
+  if(v) return v.t==='day'&&v.tur==='kayip'?'r':'g'; return arsDonem(a,b)?'y':'n'; }
+function arsSay(s=S,b=arsB()){ const o={g:0,y:0,r:0,n:0,top:0}; if(!s||!s.adim) return o;
+  arsAdimlar(b,s).forEach(a=>a.belgeler.forEach((_,i)=>{ const d=arsDurum(a,i,s,b); if(d==='yok') return; o[d]++; o.top++; })); return o; }
+/* İlk açılış: arşiv kaydı kurulur; bakanlık listesinden gelen kuruluş kararı resmî yayın olarak hazır gelir */
+function arsHazirla(){ if(S.ars) return; const b=arsB(); S.ars={ev:{},yok:{},durum:'kayit',acilis:bugun()};
+  const kr=arsAdimlar().find(a=>['bolge_karari','kengash_karari'].includes(a.cikti));
+  if(kr&&b.kaynak&&/^https:\/\//.test(b.kaynak)) S.ars.ev[arsK(kr,0)]={t:'link',url:b.kaynak,no:b.kb||'',tarih:arsKt(b),kurum:'',kim:'Bakanlık listesi',ts:bugun(),liste:1};
+  kayit(bugun(),kimAd(ben()),'Dijital arşiv açıldı','ARS'); sakla(); }
+const arsGoster=a=>`${a.id}`;
+function arsDayMetin(v){ if(!v||v.t!=='day') return ''; return ARS_DAY[v.tur]+(v.not?': '+v.not:''); }
+function arsOzet(v){ if(!v) return ''; if(v.t==='dosya') return `${v.dosya} · ${dsBoy(v.boyut||0)}`; if(v.t==='link') return 'Resmî yayın: '+(v.url||''); return 'Evrak yok · dayanak: '+arsDayMetin(v); }
+/* ---- Satırlar ---- */
+function arsMeta(v){ const m=[v.no?'sayı '+v.no:'',v.tarih?tarih(v.tarih):'',v.kurum||''].filter(Boolean).join(' · '); return m?`<span class="ar-k">${esc(m)}</span>`:''; }
+function arsSatir(a,i,b){ const k=arsK(a,i), ad=a.belgeler[i], d=arsDurum(a,i,S,b), v=(S.ars.ev||{})[k], ed=arsUi.ed===k, kl=S.ars.durum!=='kayit'; /* teyitte ve mühürde kayıt kilitli; yalnız kayıp evrakın sureti yüklenir */
+  const sol=`<span class="ar-ad">${esc(ad)}</span>`;
+  const tus=(x,t,ikon,cl='')=>`<button class="ar-s ${cl}" data-ar="${x}" data-k="${esc(k)}">${ikon?ic(ikon):''}${t}</button>`;
+  const uc=()=>tus('yukle','Taranmış / PDF yükle','upload')+tus('link','Resmî yayın bağlantısı','route')+tus('day','Evrak yok: dayanağı yaz','scale');
+  if(d==='yok') return `<div class="ar-ev n yk">${sol}<span class="ar-ne"><span class="ar-k">Kurulumda yapılacak</span></span></div>`;
+  if(ed&&arsUi.mod==='meta'&&v) return `<div class="ar-ev g ed">${sol}<span class="ar-ne ar-frm"><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span><b>${esc(v.dosya)}</b>
+      <input data-arf="no" value="${esc(v.no||'')}" placeholder="Sayı"><input data-arf="tarih" type="date" value="${esc(v.tarih||'')}" title="Evrak tarihi"><input data-arf="kurum" value="${esc(v.kurum||'')}" placeholder="Veren kurum" list="ar-kurum">
+      ${tus('kaydet','Kaydet','check','o')}${tus('vazgec','Sonra')}</span></div>`;
+  if(ed&&arsUi.mod==='link') return `<div class="ar-ev n ed">${sol}<span class="ar-ne ar-frm"><input data-arf="url" class="gen" value="${esc(v&&v.url||'')}" placeholder="https://lex.uz/..."><input data-arf="no" value="${esc(v&&v.no||'')}" placeholder="Sayı"><input data-arf="tarih" type="date" value="${esc(v&&v.tarih||'')}" title="Yayın tarihi">
+      ${tus('kaydet','Kaydet','check','o')}${tus('vazgec','Vazgeç')}</span></div>`;
+  if(ed&&arsUi.mod==='day'){ const dn=arsDonem(a,b), dt=arsUi.dt||(v&&v.t==='day'?v.tur:dn?'donem':'');
+    const ch=Object.entries(ARS_DAY).map(([x,t])=>`<button class="ar-ch ${dt===x?'on':''} ${x==='kayip'?'kr':''}" data-ar="dt" data-id="${x}" data-k="${esc(k)}">${t}</button>`).join('');
+    const ust=(S.ars.ev||{}), diger=arsAdimlar().flatMap(x=>x.belgeler.map((n,j)=>({k:arsK(x,j),ad:`${x.id} · ${n}`,v:ust[arsK(x,j)]}))).filter(x=>x.k!==k&&x.v&&(x.v.t==='dosya'||x.v.t==='link'));
+    const eski=v&&v.t==='day'&&v.tur===dt?v.not||'':'';
+    const det=dt==='donem'?`<input data-arf="not" class="gen" value="${esc(eski||(dn?dn.metin:''))}" placeholder="Hangi mevzuat, hangi tarih">`
+      :dt==='icinde'?(diger.length?`<select data-arf="ic"><option value="">Hangi evrakın içinde?</option>${diger.map(x=>`<option value="${esc(x.k)}" ${v&&v.ic===x.k?'selected':''}>${esc(x.ad)}</option>`).join('')}</select><input data-arf="not" value="${esc(eski)}" placeholder="Hangi ek, hangi sayfa">`:`<span class="ar-k">Önce içinde bulunduğu evrakı yükleyin ya da bağlantısını verin.</span>`)
+      :dt==='uygulanmadi'?`<input data-arf="not" class="gen" value="${esc(eski)}" placeholder="Kısa gerekçe (ör. bu bölgede arazi devletindi, muvafakat gerekmedi)">`
+      :dt==='kayip'?`<span class="ar-k">Kaydedince kuruma talep yazısı hazırlanır; suret gelince buradan yüklenir.</span>`:'';
+    return `<div class="ar-ev n ed">${sol}<span class="ar-ne ar-frm"><span class="ar-chs">${ch}</span>${det}${dt&&!(dt==='icinde'&&!diger.length)?tus('kaydet','Kaydet','check','o'):''}${tus('vazgec','Vazgeç')}</span></div>`; }
+  if(d==='g'&&v.t==='dosya') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span>${esc(v.dosya)} · ${dsBoy(v.boyut||0)} ${arsMeta(v)}</span>${kl?'':tus('meta','Bilgi')+tus('sil','','x','x')}</div>`;
+  if(d==='g'&&v.t==='link') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Resmî yayın${v.no?': <b>'+esc(v.no)+(v.tarih?', '+tarih(v.tarih):'')+'</b>':''} · ${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}" target="_blank" rel="noopener">aç ↗</a>`:''} ${v.liste?'<span class="ar-k">bakanlık listesinden geldi</span>':''}</span>${kl?'':tus('link','Değiştir')+tus('sil','','x','x')}</div>`;
+  if(d==='g') { const ic2=v.tur==='icinde'&&v.ic?((x)=>{ const [id,j]=x.split('|'); return ADIM[id]?` → ${id} «${ADIM[id].belgeler[+j]||''}»`:''; })(v.ic):'';
+    return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Dayanak: <b>${ARS_DAY[v.tur]}</b>${esc(ic2)}${v.not?' · '+esc(v.not):''}</span>${kl?'':tus('day','Değiştir')+tus('sil','','x','x')}</div>`; }
+  if(d==='r') return `<div class="ar-ev r">${sol}<span class="ar-ne"><span class="ar-d r"></span>Olmalıydı, elde yok → <b>kurumdan suret istenecek</b>${v.talep?` <span class="ar-k">talep yazısı ${tarih(v.talep)}</span>`:''}</span>${tus('talep','Talep yazısı','file','o')}${tus('yukle','Suret geldi: yükle','upload')}${kl?'':tus('sil','','x','x')}</div>`;
+  if(d==='y'){ const dn=arsDonem(a,b); return `<div class="ar-ev y">${sol}<span class="ar-ne"><span class="ar-d y"></span>Öneri: <b>o dönem istenmiyordu</b><small class="ar-k ar-alt">${esc(dn.kisa)}</small></span>${tus('onayla','Onayla','check','o')}${tus('yukle','Yükle','upload')}${tus('day','Başka dayanak')}</div>`; }
+  return `<div class="ar-ev n">${sol}<span class="ar-ne ar-uc">${uc()}</span></div>`; }
+function arsAdimKart(a,b){ const yok=!!(S.ars.yok||{})[a.id], isl=!!b.isletme, mh=S.ars.durum!=='kayit';
+  return `<section class="ar-adim ${yok?'yk':''}"><h3><em>${esc(arsGoster(a))}</em><span>${esc(a.ad)}</span>${!isl&&!mh?`<button class="ar-s ${yok?'on':''}" data-ar="yok" data-id="${a.id}" title="Bu adım geçmişte yapılmadı; kuruluma geçince yapılacak">${yok?ic('check'):''}Henüz yapılmadı</button>`:''}</h3>
+    ${a.belgeler.map((_,i)=>arsSatir(a,i,b)).join('')}</section>`; }
+/* ---- Sayfa ---- */
+function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatlar.filter(h=>L.some(a=>a.hat===h.id)), c=arsSay(), kt=arsKt(b);
+  if(!arsUi.hat||!H.some(h=>h.id===arsUi.hat)){ const ilk=H.find(h=>L.some(a=>a.hat===h.id&&a.belgeler.some((_,i)=>['n','y','r'].includes(arsDurum(a,i,S,b))))); arsUi.hat=(ilk||H[0]||{}).id; }
+  const hs=h=>{ const o={g:0,y:0,r:0,n:0,top:0}; L.filter(a=>a.hat===h.id).forEach(a=>a.belgeler.forEach((_,i)=>{ const d=arsDurum(a,i,S,b); if(d!=='yok'){ o[d]++; o.top++; } })); return o; };
+  const bar=o=>`<span class="ar-bar">${['g','y','r'].map(x=>o.top&&o[x]?`<u class="${x}" style="width:${o[x]*100/o.top}%"></u>`:'').join('')}</span>`;
+  const menu=H.map(h=>{ const o=hs(h); return `<button class="ar-as ${arsUi.hat===h.id?'on':''}" data-ar="hat" data-id="${h.id}"><i>${h.id}</i><span>${esc(h.kisa||h.ad)}</span>${bar(o)}<small>${o.g}/${o.top}</small></button>`; }).join('');
+  const hh=HAT[arsUi.hat]||{}, HL=L.filter(a=>a.hat===arsUi.hat), ho=hs(hh);
+  const dur=S.ars.durum, isl=!!b.isletme, u=ulkeSimdi();
+  const etk=isl?'İşletmede · kazanılmış hak':'Kurulumu sürüyor';
+  const alt=[b.tur,b.vilayet,b.kb||b.karar?'Kuruluş: '+[b.kb||'',kt?tarih(kt):''].filter(Boolean).join(', '):'',b.kaynak&&/lex\.uz/.test(b.kaynak)?'kaynak lex.uz':''].filter(Boolean).join(' · ');
+  const say=(n,t,cl)=>`<div class="ar-sy ${cl}"><b>${n}</b><span>${t}</span></div>`;
+  const kalan=c.n+c.y, yetki=ben().rol==='Bakanlık'||ben().rol===YONETICI;
+  let bit;
+  if(dur==='kayit') bit=`<div class="ar-yol"><div><b>1</b>Bakanlık uzmanı teyit eder</div><div><b>2</b>Bölge dosyası mühürlenir</div><div><b>3</b>${isl?'Dosya kapanır, işletime devredilir':'Kalan adımdan kuruluma geçilir'}</div></div>
+      ${kalan?`<p class="ar-not">${c.n?`${c.n} evrak boş`:''}${c.n&&c.y?', ':''}${c.y?`${c.y} öneri onay bekliyor`:''}. Hepsi karara bağlanınca teyide gönderilir.</p>`:''}
+      <button class="bk-btn b1 ar-big" data-ar="gonder" ${kalan?'disabled':''}>${ic('send')}Kaydı teyide gönder</button>`;
+  else if(dur==='teyit') bit=`<p class="ar-not">${ic('clock')}Teyit bekliyor · gönderen ${esc(S.ars.gon.kim)}, ${tarih(S.ars.gon.t)}</p>
+      ${yetki?`<button class="bk-btn b1 ar-big" data-ar="muhur">${ic('stamp')}Teyit et ve mühürle</button><button class="bk-btn ar-big" data-ar="geri">${ic('undo')}Düzeltmeye geri gönder</button>`:'<p class="ar-not">Teyidi bakanlık uzmanı yapar.</p>'}`;
+  else bit=`<p class="ar-not ok">${ic('stamp')}Mühürlendi · ${esc(S.ars.tey.kim)}, ${tarih(S.ars.tey.t)}</p>
+      <p class="ar-not">${isl?'Dosya kapandı. Günlük işletme IQPark’ta yürür.':'Geçmiş adımlar tamam sayıldı; kurulum kalan adımdan sürer.'}${c.r?` ${c.r} kayıp evrakın sureti gelince buradan yüklenir.`:''}</p>
+      ${isl?'':`<button class="bk-btn b1 ar-big" data-ar="kurulum">${ic('play')}Kuruluma geç</button>`}<button class="bk-btn ar-big" data-ar="dosya">${ic('folder')}Bölge dosyasını aç</button>`;
+  const ust=ben().rol==='Bakanlık'?`<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button>`:'';
+  return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
+      <fieldset class="bk-fs"><legend>Dijital arşiv</legend>${menu}</fieldset>
+      <div class="bk-alt">${ic('folder')}Kurulmuş bölge: süreç yürütülmez. Adımlar yalnız evrak rafıdır.</div></aside>
+    <main class="bk-mn"><header class="bk-ust">${ust}<h1 class="ar-h1">/ ${esc(bknDurum(b).ad)} · Dijital arşiv</h1>
+        <span class="bk-ul ul-gos">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
+      <div class="ar-ic"><div class="ar-orta">
+        <section class="ar-bas"><div><h2>${esc(bknDurum(b).ad)} <span class="ar-tag ${isl?'':'k'}">${etk}</span>${dur==='muhur'?'<span class="ar-tag m">Mühürlü</span>':''}</h2><p>${esc(alt)}</p></div>
+          <div class="ar-say">${say(c.g,'kayıtlı','g')}${say(c.y,'öneri onayda','y')}${say(c.r,'suret istenecek','r')}${say(c.n,'boş','n')}</div></section>
+        ${dur==='kayit'?`<p class="ar-bil">Her evrak için iki yol: <b>evrakı yükle</b> (taranmış / PDF) ya da <b>evrak yoksa dayanağını yaz</b>.${kt?` Bölge ${tarih(kt)} tarihinde kuruldu; dayanağı sonradan çıkan kanunlar için “o dönem istenmiyordu” önerisi hazır.`:' Kuruluş tarihi girilmediği için dönem önerisi yapılamıyor.'}</p>`:''}
+        ${arsUi.msg?`<p class="ar-msg">${ic('check')}${esc(arsUi.msg)}</p>`:''}
+        <div class="ar-ah"><h2>${esc(hh.id)} · ${esc(hh.kisa||hh.ad||'')}</h2><span class="ar-k">${ho.top} evrak</span><span class="ar-sp"></span>${ho.y&&dur!=='muhur'?`<button class="ar-s yb" data-ar="toplu">${ic('check')}Bu aşamadaki ${ho.y} öneriyi onayla</button>`:''}</div>
+        ${HL.map(a=>arsAdimKart(a,b)).join('')}
+      </div>
+      <div class="ar-sag">
+        <section class="ar-kt"><h4>Evrak yoksa dayanak</h4>
+          <div class="ar-lj"><i class="y">${ic('scale')}</i><span><b>O dönem istenmiyordu</b><small>kanun ve yürürlük tarihi otomatik</small></span></div>
+          <div class="ar-lj"><i class="g">${ic('layers')}</i><span><b>Başka evrakın içinde</b><small>hangi evrak, hangi ek</small></span></div>
+          <div class="ar-lj"><i class="g">${ic('ban')}</i><span><b>Bu bölgede uygulanmadı</b><small>kısa gerekçe</small></span></div>
+          <div class="ar-lj"><i class="r">${ic('alert')}</i><span><b>Olmalıydı, kayıp</b><small>kuruma talep yazısı, gelince yükle</small></span></div></section>
+        <section class="ar-kt"><h4>Kayıt bitince</h4>${bit}</section>
+      </div></div></main>
+    <datalist id="ar-kurum">${[...new Set(L.map(a=>a.muhatap).join(', ').split(/,\s*/).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+    ${arsUi.talep?arsTalepHtml():''}`; }
+/* Kuruma suret talep yazısı */
+function arsTalepMetin(k){ const [id,j]=k.split('|'), a=ADIM[id], b=arsB(), kt=arsKt(b), u=ben();
+  return `Kime: ${a.muhatap||'İlgili kurum'}\nKonu: “${a.belgeler[+j]}” evrakının onaylı suretinin verilmesi hk.\n\n${bknDurum(b).ad} (${[b.tur,b.vilayet].filter(Boolean).join(', ')}) ${[b.kb,kt?tarih(kt):''].filter(Boolean).join(', ')||'kuruluş kararı'} ile kurulmuştur. Bölgenin kuruluş evrakları dijital arşive alınmaktadır. ${a.id} «${a.ad}» adımına ait “${a.belgeler[+j]}” evrakının onaylı suretinin tarafımıza verilmesini rica ederiz.\n\nTarih: ${tarih(bugun())}\n${u.ad}, ${u.gorev||u.rol}`; }
+function arsTalepHtml(){ const k=arsUi.talep; return `<div class="bk-ort" data-ar="tkapat"></div><div class="bk-frm ar-tl" role="dialog" aria-label="Talep yazısı">
+    <header><b>Kuruma talep yazısı</b><button data-ar="tkapat" aria-label="Kapat">${ic('x')}</button></header>
+    <textarea data-arf="talep" rows="12">${esc(arsTalepMetin(k))}</textarea>
+    <footer><button class="bk-btn" data-ar="tkapat">Kapat</button><button class="bk-btn" data-ar="tkopya">${ic('file')}Kopyala</button><button class="bk-btn b1" data-ar="tyaz">${ic('print')}Yazdır</button></footer></div>`; }
+/* ---- Aç / kapa ---- */
+function arsCiz(){ let el=document.getElementById('ars'); if(!el){ el=document.createElement('div'); el.id='ars'; document.body.appendChild(el); }
+  const y=el.querySelector('.ar-orta')?el.scrollTop:0; el.innerHTML=arsSayfa(); el.scrollTop=y; }
+function arsAc(){ if(arsB().tip!=='dijital'){ arsKapa(); return false; } if(typeof bknKapa==='function') bknKapa();
+  arsUi.ed=null; arsUi.msg=''; arsCiz(); document.documentElement.classList.add('ar-acik'); const el=document.getElementById('ars'); if(el) el.scrollTop=0;
+  try{ if(location.hash!=='#arsiv') history.replaceState(null,'','#arsiv'); }catch(e){} return true; }
+function arsKapa(){ document.documentElement.classList.remove('ar-acik'); }
+/* ---- İşlemler ---- */
+function arsEvYaz(k,v){ S.ars.ev[k]=v; if(S.ars.durum==='muhur') arsAdimaIsle(k); sakla(); }
+function arsAdimaIsle(k){ const [id,j]=k.split('|'), st=S.adim[id]; if(!st||st.d!=='tamam') return; const v=S.ars.ev[k], kt=arsKt()||bugun();
+  if(!v){ delete st.bel[+j]; return; }
+  st.bel[+j]=Object.assign({t:v.tarih||kt,ars:1},v.t==='dosya'?{dosya:v.dosya,tur:v.tur,boyut:v.boyut,iz:v.iz}:v.t==='link'?{dosya:'',link:v.url}:{dosya:'',day:arsDayMetin(v),kayip:v.tur==='kayip'?1:0}); }
+function arsYukle(k){ const f=document.createElement('input'); f.type='file'; f.accept='.pdf,image/*'; f.style.display='none';
+  f.onchange=async()=>{ const x=f.files&&f.files[0]; f.remove(); if(!x) return; const [id,j]=k.split('|');
+    try{ const buf=await x.arrayBuffer(), iz=await dsSha(buf), tur=x.type||(/\.pdf$/i.test(x.name)?'application/pdf':'');
+      await DEPO.koy(dsKey(id,+j),{blob:x,ad:x.name,tur,boyut:x.size,iz}); if(typeof DS_IMG!=='undefined') delete DS_IMG[dsKey(id,+j)];
+      const o=S.ars.ev[k]||{}; arsEvYaz(k,{t:'dosya',dosya:x.name,tur,boyut:x.size,iz,no:o.no||'',tarih:o.tarih||'',kurum:o.kurum||'',kim:ben().ad,ts:bugun()});
+      kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${ADIM[id].belgeler[+j]}” yüklendi`,id); sakla();
+      arsUi.ed=k; arsUi.mod='meta'; arsUi.msg=''; arsCiz(); }catch(e){ arsUi.msg='Belge kaydedilemedi: tarayıcı deposu kapalı.'; arsCiz(); } };
+  document.body.appendChild(f); f.click(); }
+const arsF=n=>((document.querySelector(`#ars [data-arf="${n}"]`)||{}).value||'').trim();
+function arsKaydet(k){ const [id,j]=k.split('|'), a=ADIM[id], o=S.ars.ev[k];
+  if(arsUi.mod==='meta'&&o){ Object.assign(o,{no:arsF('no'),tarih:arsF('tarih'),kurum:arsF('kurum')}); arsEvYaz(k,o); }
+  else if(arsUi.mod==='link'){ const url=arsF('url'); if(!/^https:\/\/\S+$/.test(url)){ const e=document.querySelector('#ars [data-arf="url"]'); if(e){ e.classList.add('hata'); e.focus(); } return; }
+    arsEvYaz(k,{t:'link',url,no:arsF('no'),tarih:arsF('tarih'),kim:ben().ad,ts:bugun()}); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${a.belgeler[+j]}” resmî yayın bağlantısıyla kaydedildi`,id); }
+  else if(arsUi.mod==='day'){ const dn=arsDonem(a), dt=arsUi.dt||(o&&o.t==='day'?o.tur:dn?'donem':''); if(!dt) return;
+    const not=arsF('not'), icv=arsF('ic');
+    if((dt==='uygulanmadi'||dt==='donem')&&!not){ const e=document.querySelector('#ars [data-arf="not"]'); if(e){ e.classList.add('hata'); e.focus(); } return; }
+    if(dt==='icinde'&&!icv){ const e=document.querySelector('#ars [data-arf="ic"]'); if(e){ e.classList.add('hata'); e.focus(); } return; }
+    arsEvYaz(k,{t:'day',tur:dt,not,ic:dt==='icinde'?icv:'',kim:ben().ad,ts:bugun()}); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${a.belgeler[+j]}” evrak yok, dayanak: ${ARS_DAY[dt]}`,id);
+    sakla(); if(dt==='kayip'){ arsUi.ed=null; arsUi.talep=k; return arsCiz(); } }
+  arsUi.ed=null; arsUi.mod=null; arsUi.dt=null; arsCiz(); }
+function arsOnayla(a,i){ const dn=arsDonem(a); if(!dn) return; S.ars.ev[arsK(a,i)]={t:'day',tur:'donem',not:dn.metin,oneri:1,kim:ben().ad,ts:bugun()}; }
+function arsMuhur(){ const t=bugun(), b=arsB(), kt=arsKt(b)||t, yok=S.ars.yok||{};
+  Object.assign(S.varyant,arsVaryant(b));
+  SABLON.adimlar.forEach(a=>{ if(a.kosul&&!S.varyant[a.kosul]) S.adim[a.id].d='atlandi'; });
+  arsAdimlar(b).forEach(a=>{ if(yok[a.id]) return; const st=S.adim[a.id]; st.d='tamam'; st.bas=st.bas||kt; st.bit=kt; st.ars=1; a.belgeler.forEach((_,i)=>arsAdimaIsle(arsK(a,i))); });
+  let d=true; while(d){ d=false; SABLON.kapilar.forEach(k=>{ const st=S.kapi[k.id]; if(st.d!=='gecildi'&&k.onkosul.every(bitti)){ st.d='gecildi'; st.t=kt; st.ars=1; d=true; } }); }
+  degerlendir(t);
+  S.ars.durum='muhur'; S.ars.tey={kim:ben().ad,t};
+  kayit(t,kimAd(ben()),`Dijital arşiv teyit edildi ve mühürlendi${b.isletme?'; dosya kapandı':''}`,'ARS'); sakla();
+  const L=bknListe(), x=L.find(z=>z.id===b.id); if(x){ x.ars='muhur'; bknYaz(L); }
+  if(typeof iqsEsitle==='function') try{ iqsEsitle(); }catch(e){} }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-ar]'); if(!t) return; const a=t.dataset.ar;
+  if(a==='ac'){ e.preventDefault(); try{ history.pushState({iq:1},'','#arsiv'); }catch(x){} return void arsAc(); }
+  if(!t.closest('#ars')) return; e.preventDefault(); const k=t.dataset.k; arsUi.msg='';
+  if(a==='hat'){ arsUi.hat=t.dataset.id; arsUi.ed=null; arsCiz(); const el=document.getElementById('ars'); if(el) el.scrollTop=0; return; }
+  if(a==='yukle') return arsYukle(k);
+  if(a==='link'||a==='day'||a==='meta'){ arsUi.ed=k; arsUi.mod=a; arsUi.dt=null; return arsCiz(); }
+  if(a==='dt'){ arsUi.dt=t.dataset.id; return arsCiz(); }
+  if(a==='vazgec'){ arsUi.ed=null; arsUi.mod=null; arsUi.dt=null; return arsCiz(); }
+  if(a==='kaydet') return arsKaydet(k);
+  if(a==='sil'){ const [id,j]=k.split('|'); delete S.ars.ev[k]; if(S.ars.durum==='muhur') arsAdimaIsle(k); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${ADIM[id].belgeler[+j]}” kaydı kaldırıldı`,id); sakla(); return arsCiz(); }
+  if(a==='onayla'){ const [id,j]=k.split('|'); arsOnayla(ADIM[id],+j); sakla(); return arsCiz(); }
+  if(a==='toplu'){ const b=arsB(); let n=0; arsAdimlar().filter(x=>x.hat===arsUi.hat).forEach(x=>x.belgeler.forEach((_,i)=>{ if(arsDurum(x,i,S,b)==='y'){ arsOnayla(x,i); n++; } }));
+    kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${arsUi.hat} aşamasında ${n} dönem önerisi onaylandı`,'ARS'); sakla(); arsUi.msg=`${n} öneri onaylandı.`; return arsCiz(); }
+  if(a==='yok'){ const id=t.dataset.id; S.ars.yok=S.ars.yok||{}; if(S.ars.yok[id]) delete S.ars.yok[id]; else S.ars.yok[id]=1; sakla(); return arsCiz(); }
+  if(a==='talep'){ arsUi.talep=k; return arsCiz(); }
+  if(a==='tkapat'){ arsUi.talep=null; return arsCiz(); }
+  if(a==='tkopya'||a==='tyaz'){ const k2=arsUi.talep, tx=(document.querySelector('#ars [data-arf="talep"]')||{}).value||arsTalepMetin(k2), v=S.ars.ev[k2]; if(v){ v.talep=bugun(); sakla(); }
+    if(a==='tkopya'){ try{ navigator.clipboard.writeText(tx).catch(()=>{}); }catch(x){} arsUi.talep=null; arsUi.msg='Talep yazısı kopyalandı.'; return arsCiz(); }
+    const w=window.open('','_blank'); if(w){ w.document.write(`<pre style="font:14px/1.6 Inter,system-ui,sans-serif;white-space:pre-wrap;max-width:700px;margin:40px auto">${esc(tx)}</pre>`); w.document.close(); w.print(); } return; }
+  if(a==='gonder'){ const c=arsSay(); if(c.n||c.y) return; S.ars.durum='teyit'; S.ars.gon={kim:ben().ad,t:bugun()}; kayit(bugun(),kimAd(ben()),'Dijital arşiv teyide gönderildi','ARS'); sakla(); arsUi.msg='Kayıt teyide gönderildi.'; return arsCiz(); }
+  if(a==='geri'){ S.ars.durum='kayit'; kayit(bugun(),kimAd(ben()),'Dijital arşiv düzeltmeye geri gönderildi','ARS'); sakla(); return arsCiz(); }
+  if(a==='muhur'){ arsMuhur(); arsUi.msg='Bölge dosyası mühürlendi.'; return arsCiz(); }
+  if(a==='kurulum'){ const L=bknListe(), x=L.find(z=>z.id===BOLGE_AKTIF); if(x){ x.ars='kuruluma'; bknYaz(L); } arsKapa(); try{ history.pushState({iq:1},'','#sirada'); }catch(x){} return void siradakiGit(); }
+  if(a==='dosya'){ arsKapa(); try{ history.pushState({iq:1},'','#dosya'); }catch(x){} return void git('dosya',null); }
+});
+document.addEventListener('input',e=>{ const f=e.target.closest&&e.target.closest('#ars [data-arf]'); if(f) f.classList.remove('hata'); });
 
 let gYol=[], gSon=null, gDon=false;
 const yerH=()=>ui.ed&&ADIM[ui.ed.id]?'adim/'+ui.ed.id+'/evrak/'+(ui.ed.i+1):ui.sayfa==='sim'?'sim/'+smxSira()[SMX.i]:ui.sayfa==='ana'&&ui.anaAd?'adim/'+ui.anaAd:IP&&/^hat-/.test(ui.sayfa)&&ui.acik&&ADIM[ui.acik]?'adim/'+ui.acik:ui.sayfa; // açık adımın adresi paylaşılabilir
@@ -7828,7 +8081,7 @@ window.addEventListener('hashchange',()=>{ const h=decodeURIComponent(location.h
   if(IP&&h==='giris'){ if(ipGirdi()) ipCikis(); return; } // Geri giriş ekranına döndü: oturum kapanır, ülke ve rol yeniden seçilir
   if(IP&&h==='bakanlik'){ if(ipGirdi()&&ben().rol==='Bakanlık') bknAc(); return; }
   if(IP&&!ipGirdi()) return; // giriş ekranındayken İleri tuşu bölge adresine geçse de giriş kalır
-  if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); bknKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
+  if(h===hYaz) return; if(h&&h===hEski){ try{ history.replaceState(null,'','#'+hYaz); }catch(e){} return; } if(ekAdres(h)) return; ui.ed=null; if(m) return void gorAdimaGit(m[1]); if(simAdres(h)) return; if(h==='bakanlik') return void bknAc(); if(h==='arsiv'){ if(arsAc()) return; } bknKapa(); arsKapa(); if(/^ulke/.test(h)) return void adresGit(h); if(h&&h!==ui.sayfa) git(/^(gorunum|adim)$/.test(h)?'ana':h,null); });
 yukle();
 if(!KISI[ui.kisi]) ui.kisi=YON.id;
 let h0=''; try{ h0=decodeURIComponent(location.hash.slice(1)); }catch(e){}
@@ -7839,10 +8092,11 @@ function adresGit(h){ if(!h) return false; if(ekAdres(h)) return true; const m=h
   if(simAdres(h)) return true;
   if(ulkeAdres(h)) return true; /* #ulke, #ulke/tr: ülke seçimi */
   if(h==='bakanlik'){ bknAc(); return true; }
+  if(h==='arsiv'&&bknBu().tip==='dijital') return true; /* dijital arşiv: bknBasla açar */
   if(Object.prototype.hasOwnProperty.call(SAYAD,h)||/^hat-[a-h]$/.test(h)){ git(h,null); return true; }
   return false; }
 let ilkAdres=h0; // rol girişi sonrası da aynı ekrana dönmek için
-if(!(h0&&h0!=='bakanlik'&&adresGit(h0))) git(IP?'pano':'ana',null);
+if(!(h0&&h0!=='bakanlik'&&adresGit(h0))) git(IP?'pano':'ana',null); if(h0==='arsiv') git(IP?'pano':'ana',null); /* arşivin altında bölge ekranı hazır durur */
 bknBasla(h0); /* açılış: bakanlık ana sayfası */
 iqsBasla();
 window.__iq={get S(){return S;},get SABLON(){return SABLON;},ADIM,sakla:()=>sakla(),dsKaydet,M,tutan,degerlendir,ui,MISS,ciz};

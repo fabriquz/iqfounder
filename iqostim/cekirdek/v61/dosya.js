@@ -188,7 +188,7 @@ function dsVeri(){
       G.push({kp:1,id:k.id,ad:k.ad,muhatap:k.makam,onay:st.t,r:[{no:h.id+'-'+String(++n).padStart(2,'0'),ad:k.kanit,day:dsDay(EVK.kapi(k.id),k.dayanak),t:st.t,dosya:st.dosya||'',boyut:st.boyut,fiz:st.iz,tur:st.tur,k:dsKey(k.id,'k'),ref:k.id}]}); };
     hatAdim(h.id).forEach(a=>{ const st=S.adim[a.id];
       if(st.d==='tamam') G.push({id:a.id,ad:a.ad,muhatap:a.muhatap,onay:st.bit,r:a.belgeler.map((b,i)=>{ const v=st.bel[i];
-        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),t:st.bit,dosya:v?v.dosya:'',boyut:v&&v.boyut,fiz:v&&v.iz,tur:v&&v.tur,k:dsKey(a.id,i),ref:a.id}; })});
+        return {no:h.id+'-'+String(++n).padStart(2,'0'),ad:b,day:dsDay(EVK.get(a.id,i),a.dayanak),t:st.bit,dosya:v?v.dosya:'',boyut:v&&v.boyut,fiz:v&&v.iz,tur:v&&v.tur,k:dsKey(a.id,i),ref:a.id,arsn:v&&v.ars&&!v.iz?(v.link?'Resmî yayın: '+v.link:v.day?(v.kayip?'Kayıp, suret istendi: ':'Evrak yok · dayanak: ')+v.day:''):''}; })});
       SABLON.kapilar.filter(k=>k.sonra===a.id&&!kul.has(k.id)).forEach(kapiEkle); });
     SABLON.kapilar.filter(k=>k.hat===h.id&&!kul.has(k.id)).forEach(kapiEkle);
     return {h,G,top:G.reduce((t,g)=>t+g.r.length,0),adim:G.filter(g=>!g.kp).length,kapi:G.filter(g=>g.kp).length}; }).filter(b=>b.top);
@@ -243,7 +243,7 @@ function dsKagitlar(D){
       <div class="ds-band"><span class="ds-ayr">${b.h.id}</span><div><h2>${esc(b.h.ad)}</h2><p class="num">${b.adim} onaylı adım · ${b.kapi} kapı kararı · ${b.top} evrak</p></div></div>
       <table class="ds-t"><tr><th>No</th><th>Evrak</th><th>Dayanak</th><th>Onay</th><th>Klasörde</th></tr>
       ${b.G.map(g=>`<tr class="ad ${g.kp?'kp':''}"><td class="no">${g.id}</td><td colspan="4">${esc(g.ad)}${g.kp?' · kapı kararı':''} <small>· ${esc(g.muhatap)}</small></td></tr>`
-        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}${dnVar(x.ref)?' <b style="font-size:7pt;letter-spacing:.08em;color:#6b7aa0;border:1px dashed #6b7aa0;border-radius:3px;padding:0 3px">ÖRNEK</b>':''}<br>${x.fiz?`<span class="ds-dsy">${esc(x.dosya)} · ${dsBoy(x.boyut||0)} · ${x.fiz.slice(0,12)}</span>`:'<span class="ds-d yok" style="font-size:7.4pt">Dosya yüklenmemiş</span>'}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
+        +g.r.map(x=>`<tr><td class="no">${x.no}</td><td>${esc(x.ad)}${dnVar(x.ref)?' <b style="font-size:7pt;letter-spacing:.08em;color:#6b7aa0;border:1px dashed #6b7aa0;border-radius:3px;padding:0 3px">ÖRNEK</b>':''}<br>${x.fiz?`<span class="ds-dsy">${esc(x.dosya)} · ${dsBoy(x.boyut||0)} · ${x.fiz.slice(0,12)}</span>`:(x.arsn?`<span class="ds-dsy">${esc(x.arsn)}</span>`:'<span class="ds-d yok" style="font-size:7.4pt">Dosya yüklenmemiş</span>')}</td><td class="dy">${dayH(x.day)}</td><td class="du">${durH(x)}</td><td class="kg"><span class="ds-k"></span></td></tr>`).join('')).join('')}
       </table>${alt('Ayraç '+b.h.id+' · '+esc(b.h.kisa))}</section>`;
     b.G.forEach(g=>g.r.filter(x=>x.fiz).forEach(x=>{ h+=`<section class="ds-s ds-bp" id="ds-b-${x.no}"><div class="ds-bh"><span class="ds-ayr" style="width:9mm;height:9mm;font-size:10pt;border-radius:2mm">${b.h.id}</span><div><b>${x.no} · ${esc(x.ad)}</b><br>${g.id} · ${esc(g.ad)}</div><code>${esc(x.dosya)} · SHA-256 ${x.fiz.slice(0,16)}</code></div><div class="ds-bimg" data-zip="${esc(dsZipAd(b,x))}">${dsGorHtml(x.k,false)}</div></section>`; })); });
   h+=`<section class="ds-s" id="ds-Z">${wm}${ust('Ayraç Z')}

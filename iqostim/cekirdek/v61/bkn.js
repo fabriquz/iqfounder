@@ -11,7 +11,7 @@ const bknBu=()=>bknListe().find(b=>b.id===BOLGE_AKTIF)||{id:BOLGE_AKTIF,ad:'Böl
 function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, onay bekleyen
   let s=null; if(b.id===BOLGE_AKTIF) s=S; else try{ s=JSON.parse(localStorage.getItem(bolgeAnahtar(b.id))||'null'); }catch(e){}
   const o={bas:false,yuzde:0,bit:0,top:0,onay:0,eksik:0,gecik:0,asama:null,sira:null,ad:b.ad,ornek:false};
-  if(!s||!s.adim){ o.top=SABLON.adimlar.length; o.bit=SABLON.adimlar.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length; o.yuzde=Math.round(o.bit*100/o.top); return o; }
+  if(!s||!s.adim){ if(b.tip==='dijital'){ o.asama={id:'▤',kisa:'Dijital arşiv',c:'#7cc4f0'}; return o; } o.top=SABLON.adimlar.length; o.bit=SABLON.adimlar.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length; o.yuzde=Math.round(o.bit*100/o.top); return o; }
   const kb=s.kunye&&s.kunye.bolge&&s.kunye.bolge.v; if(kb) o.ad=kb;
   o.ornek=!!(s.dn&&Object.keys(s.dn).length);
   /* sayım bölge ekranındakiyle aynı: gerekmeyen (atlanan) adım bitmiş sayılır */
@@ -30,6 +30,10 @@ function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, ona
   const n=sira.find(a=>s.adim[a.id].d==='devam')||sira.find(a=>s.adim[a.id].d==='onayda')||sira.find(a=>s.adim[a.id].d==='acik');
   if(n){ const h=SABLON.hatlar.find(x=>x.id===n.hat)||{}; o.asama={id:n.hat,kisa:h.kisa||h.ad||n.hat,c:AKH[n.hat]||'#5b6a64'}; o.sira=n; }
   else if(o.top&&o.bit===o.top&&o.bas) o.asama={id:'✓',kisa:'Tamamlandı',c:'#30a46c'};
+  /* Dijital arşiv (arsiv.js): mühürlenene kadar kartta arşiv ilerlemesi; süreç yürümez */
+  if(b.tip==='dijital'&&(!s.ars||s.ars.durum!=='muhur')&&typeof arsSay==='function'){ const c=arsSay(s,b);
+    o.top=c.top; o.bit=c.g; o.yuzde=c.top?Math.round(c.g*100/c.top):0; o.bas=!!s.ars; o.onay=s.ars&&s.ars.durum==='teyit'?1:0; o.eksik=0; o.gecik=0; o.sira=null;
+    o.asama={id:'▤',kisa:s.ars&&s.ars.durum==='teyit'?'Arşiv teyit bekliyor':'Dijital arşiv',c:'#7cc4f0'}; }
   return o; }
 const BKN_TUR=['Serbest ekonomik bölge','Sanayi bölgesi','Küçük sanayi bölgesi','Teknopark','İhtisas bölgesi','Diğer'];
 let bknUi={sec:'ulke',bs:'',kurum:'',form:false};
@@ -68,7 +72,7 @@ function bknSayfa(){
   const sy=(k,n,t)=>`<button class="bk-sy ${sec===k?'on':''}" data-bk="sec" data-id="${k}" title="Panoları bu gruba süz"><b>${n}</b><span>${t}</span></button>`;
   const bs=A.find(x=>x.b.id===bknUi.bs);
   const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
-    const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · kayıtlı':'Dijitalleştirme'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
+    const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · dijital arşiv':'Dijital arşiv'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
     return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
   const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>Bütün ülke</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
   const H=SABLON.hatlar;
@@ -100,8 +104,8 @@ function bknSayfa(){
     const kr=e.K.length?`<div class="bk-ls">${e.K.sort((a,b)=>b.gun-a.gun).map(k=>`<button class="bk-li" data-bk="gir" data-id="${esc(b.id)}" data-h="adim/${k.a.id}"><span>${esc(k.kurum)} · ${k.a.id} «${esc(k.ad)}»</span><b class="${bknGunC(k.gun)}">${k.gun} gün</b></button>`).join('')}</div>`:'<p class="bk-pb">Kurumda bekleyen evrak yok.</p>';
     const ol=(s&&s.olay||[]).filter(o=>o.kim!=='Motor').slice(-6).reverse();
     const son=ol.length?`<div class="bk-ls">${ol.map(o=>`<div class="bk-li"><span>${esc(o.ne)}</span><small>${esc(String(o.t||'').slice(0,10))}</small></div>`).join('')}</div>`:'<p class="bk-pb">Henüz hareket yok.</p>';
-    const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak':'Dijitalleştiriliyor'):'Kuruluyor',b.karar?'Kuruluş: '+b.karar:''].filter(Boolean).join(' · ');
-    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">Bütün ülke</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">Bölgeye gir ${ic('chev')}</button></section>`,
+    const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak · dijital arşiv':'Dijital arşiv'):'Kuruluyor',b.karar||b.kb?'Kuruluş: '+(b.kb?[b.kb,b.kt?tarih(b.kt):''].filter(Boolean).join(', '):b.karar):''].filter(Boolean).join(' · ');
+    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">Bütün ülke</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">${b.tip==='dijital'&&b.ars!=='kuruluma'?'Arşivi aç':'Bölgeye gir'} ${ic('chev')}</button></section>`,
       bknPn('Aşamalar · tamamlanan adım','',`<div class="bk-cbl">${bknCubuk(ah,100)}</div>`),bknPn('Sıradaki iş ve onay bekleyenler','',sira),bknPn('Evrak durumu','',ev),
       bknPn('Kurumda bekleyenler','',kr),bknPn('Son hareketler','',son)];
   }
@@ -113,7 +117,7 @@ function bknSayfa(){
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
         <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
-        <div class="bk-say">${sy('ulke',v?faal:'—','ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijitalleştiriliyor')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
+        <div class="bk-say">${sy('ulke',v?faal:'—','ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijital arşivde')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
         ${serit}
         <div class="bk-gr">${P.join('')}</div>
         <p class="bk-dip">Kıyaslama, sıralama ve tavsiye IQIndustry'de; bu sayfa yalnız ölçer ve gösterir.</p>
@@ -148,10 +152,10 @@ function bknElleSekme(){ const p=bknUi.on||{}, vil=SABLON.pid==='UZD'?`<select d
   return `${p.id?`<div class="bk-kay">${ic('file')}<span>Listeden: <b>${esc(p.ad||p.ady||'')}</b> · kaynak ${p.ku||p.kn?`<a href="${esc(p.ku||p.kn)}" target="_blank" rel="noopener">aç ↗</a>`:'yok'}${p.te?' · teyit bekliyor':''}</span><button data-bk="lbos">Temizle</button></div>`:''}
     <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
     <div class="iki"><label>İl / vilayet${vil}</label><label>Tür<select data-bkf="tur"><option value="">Seçin</option>${turler.map(t=>`<option ${t===ta?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
-    <div class="iki"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc([p.kb,p.kt].filter(Boolean).join(', '))}" placeholder="Karar sayısı ve tarihi"></label></div>
+    <div class="iki uc"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc(p.kb||'')}" placeholder="Karar sayısı"></label><label>Kuruluş tarihi<input data-bkf="kt" type="date" value="${esc(p.kt||'')}"></label></div>
     <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme" ${p.du==='faal'?'checked':''}>İşletmede</label></div>
     <p class="nt">${ic('shield')}Yeni kanunun isteyip eski kuruluşta olmayanlar eksik sayılmaz, “kazanılmış hak” olarak görünür.</p>
-    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve bölgeyi aç</button></footer>`; }
+    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve arşive başla</button></footer>`; }
 function bknForm(){ const sk=bknUi.sek||(bknVeri()?'liste':'elle'), t=(k,a)=>`<button class="bk-ch ${sk===k?'on':''}" data-bk="sek" data-id="${k}">${a}</button>`;
   return `<div class="bk-ort" data-bk="kapat"></div><div class="bk-frm ${sk==='liste'?'gen':''}" role="dialog" aria-label="Mevcut bölgeyi ekle">
     <header><b>Mevcut bölgeyi ekle</b><button data-bk="kapat" aria-label="Kapat">${ic('x')}</button></header>
@@ -162,22 +166,24 @@ function bknCsvOku(txt){ const sat=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filt
   const bol=l=>{ const o=[]; let c='',t=false; for(const ch of l){ if(ch==='"'){ t=!t; continue; } if(ch===ay&&!t){ o.push(c.trim()); c=''; } else c+=ch; } o.push(c.trim()); return o; };
   const bas=/^\s*"?ad"?\s*[;,]/i.test(sat[0])?1:0, L=bknListe(); let n=0;
   sat.slice(bas).forEach((l,i)=>{ const [ad,tur,il,alan,kb,kt,du]=bol(l); if(!ad) return;
-    L.push({id:'b'+Date.now().toString(36)+i,olus:bugun(),ad,tur:tur||'',vilayet:il||'',alan:alan||'',karar:[kb,kt].filter(Boolean).join(', '),tip:'dijital',isletme:/işlet|islet/i.test(du||''),kaynak:'Bakanlık envanteri'}); n++; });
+    L.push({id:'b'+Date.now().toString(36)+i,olus:bugun(),ad,tur:tur||'',vilayet:il||'',alan:alan||'',karar:[kb,kt].filter(Boolean).join(', '),kb:kb||'',kt:arsTarihOku(kt),tip:'dijital',isletme:/işlet|islet/i.test(du||''),kaynak:'Bakanlık envanteri'}); n++; });
   bknYaz(L); return n; }
 function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.createElement('div'); el.id='bkn'; document.body.appendChild(el); }
   el.innerHTML=bknSayfa(); }
-function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
+function bknAc(){ if(typeof arsKapa==='function') arsKapa(); bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
   try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} gYol.length=0; gSon=null; }
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
 /* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
-function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
+function bknGir(id,h){ const hb=bknListe().find(x=>x.id===id); if(!h&&hb&&hb.tip==='dijital'&&hb.ars!=='kuruluma') h='arsiv';
+  if(id===BOLGE_AKTIF&&h==='arsiv'){ try{ history.pushState({iq:1},'','#arsiv'); }catch(e){} gYol.length=0; gSon=null; return void arsAc(); }
+  if(id===BOLGE_AKTIF){ bknKapa(); try{ history.pushState({iq:1},'','#'+(h||'sirada')); }catch(e){} gYol.length=0; gSon=null; if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
   try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); ipIcYenile(); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);
   try{ localStorage.setItem(bolgeAnahtar(id)+'|bos1','1'); }catch(e){} bknGir(id); }
 /* Bölge ekranında üst çubuğun başında: ‹ Bakanlık ana sayfası / bölge adı */
 function bknKirinti(){ const b=bknBu(), d=bknDurum(b);
-  return `<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button><span class="bk-kad">/ ${esc(d.ad)}${b.tip==='dijital'?' · Dijitalleştirme':''}</span>`; }
+  return `<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button><span class="bk-kad">/ ${esc(d.ad)}</span>${b.tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:''}`; }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if(!t) return; const a=t.dataset.bk;
   if(a==='ac'){ e.preventDefault(); bknAc(); return; }
   if(!t.closest('#bkn')) return;
@@ -196,13 +202,14 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='kaydet'){ const v=k=>((document.querySelector(`[data-bkf="${k}"]`)||{}).value||'').trim(); const ad=v('ad');
     if(!ad){ const f=document.querySelector('[data-bkf="ad"]'); if(f){ f.classList.add('hata'); f.focus(); } return; }
     const isl=(document.querySelector('input[name="bkd"]:checked')||{}).value==='isletme';
-    const o=bknUi.on; return bknYeni(Object.assign({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:v('karar'),tip:'dijital',isletme:isl},o?{lid:o.id,kaynak:o.ku||o.kn||'',teyit:o.te?0:1}:{})); }
+    const o=bknUi.on, kb=v('karar'), kt=v('kt'); return bknYeni(Object.assign({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:[kb,kt].filter(Boolean).join(', '),kb,kt,tip:'dijital',isletme:isl},o?{lid:o.id,kaynak:o.ku||o.kn||'',teyit:o.te?0:1}:{})); }
 });
 document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.bkl; if(!k||!e.target.closest('#bkn')) return; bknUi.lf=Object.assign({q:'',il:'',tur:''},bknUi.lf,{[k]:e.target.value});
   const pos=e.target.selectionStart; bknCiz(); const n=document.querySelector(`[data-bkl="${k}"]`); if(n){ n.focus(); if(k==='q'&&n.setSelectionRange) n.setSelectionRange(pos,pos); } });
 document.addEventListener('change',e=>{ const f=e.target.closest&&e.target.closest('[data-bkcsv]'); if(!f||!f.files||!f.files[0]) return; const r=new FileReader();
-  r.onload=()=>{ const n=bknCsvOku(String(r.result||'')); bknUi.csv=n?`${n} bölge eklendi. Ana sayfada “Eski bölgeler” altında görünür.`:'Dosyada bölge satırı bulunamadı.'; bknCiz(); }; r.readAsText(f.files[0],'utf-8'); });
+  r.onload=()=>{ const n=bknCsvOku(String(r.result||'')); bknUi.csv=n?`${n} bölge eklendi. Ana sayfada “dijital arşivde” kutusunda görünür.`:'Dosyada bölge satırı bulunamadı.'; bknCiz(); }; r.readAsText(f.files[0],'utf-8'); });
 /* Bölgenin ilk açılışında bakanlıkta girilen ad künyeye geçer (künye boşsa) */
 function bknKunye(){ const b=bknBu(); if(!b||b.tip!=='dijital'||!b.ad) return; S.kunye=S.kunye||{}; if(!S.kunye.bolge){ S.kunye.bolge={v:b.ad,kay:'Bakanlık kaydı'}; sakla(); } }
 /* Temizlik turu (1, 2): bakanlık ana sayfası yalnız girişte Bakanlık rolüyle açılır; öteki roller ve girişsiz açılış bakanlık sayfasını görmez */
-function bknBasla(h0){ bknKunye(); if((!h0||h0==='bakanlik')&&ipGirdi()&&ben().rol==='Bakanlık') bknAc(); }
+function bknBasla(h0){ bknKunye(); if((!h0||h0==='bakanlik')&&ipGirdi()&&ben().rol==='Bakanlık') return bknAc();
+  if(h0==='arsiv'||(!h0&&ipGirdi()&&bknBu().tip==='dijital'&&bknBu().ars!=='kuruluma')) arsAc(); }
