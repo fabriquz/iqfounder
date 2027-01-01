@@ -79,7 +79,7 @@ if(SABLON.pid!=='TR'){
   const K=id=>ORNEK.kisiler.find(k=>k.id===id);
   Object.assign(K('yk'),{rol:'Kurucu heyet',birimler:['Kurucu heyet'],gorev:UZB?'Kurucu heyet üyesi (hokimlik temsilcisi)':'Kurucu heyet üyesi (yerel yönetim temsilcisi)'});
   Object.assign(K('ka'),{gorev:UZB?'Direksiya direktörü':((MOTOR.PROFILLER[SABLON.pid]||{}).dirad||'Bölge yönetimi')+' başkanı'});
-  Object.assign(K('so'),{gorev:UZB?'MIIT temsilcisi':'Bakanlık temsilcisi'});
+  Object.assign(K('so'),{rol:'Bakanlık',gorev:UZB?'MIIT program ofisi':'Bakanlık program ofisi'}); /* temizlik 42: bakanlık rolü, girişte en üstte */
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
     { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },

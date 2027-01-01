@@ -71,10 +71,11 @@ const ulkeSerit=u=>{ const r=u.renk, p=100/r.length; return 'linear-gradient(90d
 function ulkeTus(){
   const kp=$('#who'); if(!kp) return;
   let b=$('#btn-ulke');
-  if(!b){ b=document.createElement('button'); b.id='btn-ulke'; b.className='btn ul-tus'; b.dataset.act='ulkesec'; kp.parentNode.insertBefore(b,kp); }
+  /* Temizlik turu (10): içeride ülke yalnız gösterilir; ülke girişte seçilir */
+  if(!b){ b=document.createElement('span'); b.id='btn-ulke'; b.className='btn ul-tus ul-gos'; kp.parentNode.insertBefore(b,kp); }
   const u=ulkeSimdi(), s=ulkeSay(u.pid);
   b.innerHTML=`${bayrak(u.kod)}<span class="t"><b>${esc(u.ad)}</b></span>`; /* fabriq: düğmede yalnız ülke adı (bayrakla) */
-  b.title='Platform hangi ülke için çalışıyor?'; b.setAttribute('aria-label','Ülke değiştir');
+  b.title='Platform bu ülke için çalışıyor. Ülke giriş ekranında seçilir.'; b.setAttribute('aria-label','Ülke: '+u.ad);
   const r=document.documentElement; r.style.setProperty('--ul-serit',ulkeSerit(u)); r.dataset.ulke=u.kod;
 }
 // Giriş ekranındaki küçük düğme (dil düğmesinin yanında)
@@ -102,7 +103,7 @@ function ulkeAdres(h){
   const k=(m[1]||'').toLowerCase(), x=ULKE_HAZIR.find(u=>u.kod===k);
   if(x&&x.pid!==SABLON.pid) return ulkeGec(k,'ulke/'+k);
   git(IP?'pano':'ana',null);
-  if(!(IP&&!ipGirdi())){ ui.sheet='ulke'; ui.fx.sheet=1; ciz(); }
+  if(!IP){ ui.sheet='ulke'; ui.fx.sheet=1; ciz(); } /* IQPark kalıbında ülke kutusu yalnız girişte */
   return true;
 }
 function ulkeOlay(act,id){

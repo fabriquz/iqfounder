@@ -59,7 +59,7 @@ function bknSayfa(){
       <div class="bk-alt">${ic('alert')}Bir bölgeye basınca o bölgenin kurulum ekranı açılır. Ekran her bölge için aynıdır.</div></aside>
     <main class="bk-mn"><header class="bk-ust"><h1>Bakanlık ana sayfası</h1>
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
-        <span class="bk-ul">${esc(u.ad||'')}</span><span class="bk-ul">${ic('user')}Bakanlık program ofisi</span></header>
+        <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
         <div class="bk-say">${sy(L.length,'bölge')}${sy(kur,'kuruluyor')}${sy(dj,'dijitalleştiriliyor')}${sy(isl,'işletmede, kayıtlı')}${sy(onay,'onay bekliyor')}</div>
         <div class="bk-fl">${ch('hepsi','Tümü',L.length)}${ch('kurulum','Kuruluyor',kur)}${ch('dijital','Eski bölgeler',dj+isl)}</div>
@@ -105,4 +105,5 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
 });
 /* Bölgenin ilk açılışında bakanlıkta girilen ad künyeye geçer (künye boşsa) */
 function bknKunye(){ const b=bknBu(); if(!b||b.tip!=='dijital'||!b.ad) return; S.kunye=S.kunye||{}; if(!S.kunye.bolge){ S.kunye.bolge={v:b.ad,kay:'Bakanlık kaydı'}; sakla(); } }
-function bknBasla(h0){ bknKunye(); if(!h0||h0==='bakanlik') bknAc(); }
+/* Temizlik turu (1, 2): bakanlık ana sayfası yalnız girişte Bakanlık rolüyle açılır; öteki roller ve girişsiz açılış bakanlık sayfasını görmez */
+function bknBasla(h0){ bknKunye(); if((!h0||h0==='bakanlik')&&ipGirdi()&&ben().rol==='Bakanlık') bknAc(); }

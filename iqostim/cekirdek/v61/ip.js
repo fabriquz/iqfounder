@@ -71,9 +71,22 @@ const ipHs=h=>{ const ad=h.it.filter(z=>z.a), b=ad.filter(z=>bitti(z.id)).length
 function ipSimdi(){ const L=gorSira(); return L[gorSimdi(L)]; }
 const ipDurumR={tamam:'t',gerekmez:'t',devam:'d',onay:'o',acik:'a',kilit:'k'};
 
-/* Sol menü: kurucunun kendi işleri */
+/* Sol menü: kurucunun kendi işleri
+   Temizlik turu (fabriq 2027-01-01 "hepsini yap"): 21 sayfa → 14. Yol haritası Ana sayfada (onay noktaları kutusu),
+   heyet tek sayfa, kullanıcılar Kadro'da, Kurulum dosyası Evrak'ta, Konsept proje D7 adımında, demirbaş Finans'ta,
+   Ülke uyarlaması ve IQIndustry bağlantısı menüde yok (yönetici aracı, adresle açılır). Eski adresler uyari.js yonlen'de.
+   Yetki: her kişi yalnız kendi ekranlarını görür (ipGrupIzin); izinli() aynı tabloyu kullanır. */
+function ipGrupIzin(u){
+  if(onaylar(u)||['Kurucu heyet','Şirket YK'].includes(u.rol)) return {kh:1,dr:1,fn:1,ikg:1,ky:1};
+  if(u.rol==='Bakanlık') return {kh:1,dr:1,ky:1}; /* bakanlık bölgeyi izler; şirketin banka, kadro, muhasebe kaydını görmez */
+  if(u.rol==='Salt okur') return {ky:1};
+  const b=u.birimler||[], o={ky:1};
+  if(b.some(x=>['Mali','Muhasebe'].includes(x))) o.fn=1;
+  if(b.includes('İK')) o.ikg=1;
+  return o; }
+function sayfaGrup(sy){ return {heyet:'kh',kararlar:'kh',firma:'dr',birimler:'dr',kullanicilar:'ikg',butce:'fn',kasa:'fn',muhasebe:'fn',araclar:'fn',ik:'ikg',evrak:'ky',dosya:'ky',kayit:'ky',arazi:'ky',konsept:'ky'}[sy]||null; }
 function ipSide(){
-  const sy=ui.sayfa, u=ben(), n=isler(u).n, say=ipSayi();
+  const sy=ui.sayfa, u=ben(), n=isler(u).n, G=ipGrupIzin(u);
   const nav=(id,ik,t,c='')=>`<button class="ip-ni ${sy===id?'on':''}" data-act="sayfa" data-id="${id}">${ic(ik)}<span class="t">${t}</span>${c}</button>`;
   const say1=(v,cl='')=>v?`<span class="ip-bd ${cl}">${v}</span>`:'';
   const grup=(gid,ik,t,ic2,ici)=>{ const ids=ici.map(x=>x[0]), ac=ui.kutu['ip-'+gid]!==undefined?ui.kutu['ip-'+gid]:ids.includes(sy);
@@ -82,18 +95,18 @@ function ipSide(){
   const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>`;
   const kc=h=>`<fieldset class="ip-fs ip-fs-k"><legend>Kurucu yönetimi</legend>${h}</fieldset>`; /* sol menünün tamamı kurucu yönetimi */
   if(u.rol==='Danışman') return ust+kc(`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`);
+  const orta=[
+    G.kh?nav('heyet','users',HEYAD(),`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`):'',
+    G.dr?grup('dr','building',DIRAD(),'',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`]]):'',
+    G.fn?grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')],['araclar','truck','Araçlar ve demirbaş']]):'',
+    G.ikg?nav('ik','idcard','İnsan kaynakları'):''].join('');
+  const alt=`<fieldset class="ip-fs ip-fs-d"><legend>Deneme</legend>${nav('sim','flask','Simülasyon alanı')}${onaylar(u)?nav('deneme','undo','Sıfırlama'):''}</fieldset>`;
   return ust+kc(`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')+nav('yol','route','Yol haritası',`<span class="ip-c">${say.kb}/${say.km}</span>`) /* Yapılacaklar kalktı (fabriq 2027-01-01): bölge açılınca sıradaki adım açılır */
+    +nav('pano','home','Ana sayfa')
+    +(orta?'<hr>'+orta:'')
     +'<hr>'
-    +grup('kh','users',HEYAD(),'',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
-    +grup('dr','building',DIRAD(),'',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
-    +grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')]])
-    +grup('ikg','idcard','İnsan kaynakları','',[['ik','idcard','Kadro ve açık pozisyonlar'],['araclar','truck','Araçlar ve demirbaş']])
-    +'<hr>'
-    /* Takip kalktı (fabriq 2027-01-01): riskler adımın içinde, İşletime hazırlık devir aşamasında, Kurulum dosyası Kayıtlar'da, kapılar Yol haritasında */
-    +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['dosya','brief','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
-    +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı'],['deneme','flask','Sıfırlama']]):'')
-    +`</div><div class="ip-alt">${nav('sim','flask','Simülasyon alanı')}<div class="ip-sr">Sürüm V101</div></div>`);
+    +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak ve kurulum dosyası'],['kayit','list','Kayıt'],['arazi','map','Parseller']])
+    +`</div><div class="ip-alt">${alt}</div>`);
 }
 
 /* Üst çubuk: yer, bildirim, dil, kişi */
@@ -103,11 +116,11 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=bknKirinti()+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
-  const as=$('#btn-asistan'); if(as&&as.closest('.top')){ document.body.appendChild(as); as.classList.add('ip-as'); as.title='Asistan'; as.setAttribute('aria-label','Asistan'); }
+  const as=$('#btn-asistan'); if(as) as.hidden=true; /* Asistan kalktı (temizlik 14): sorduğu sorular adımın Ayrıntılar kutusunda; düğme DOM'da gizli durur (ciz ona yazıyor) */
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
   const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
@@ -124,11 +137,7 @@ function ipSerit(){
     <div class="ip-aks">${H.map((h,i)=>{ const [b,m]=ipHs(h), p=m?Math.round(b*100/m):0, ac=ui.ipAc===h.id;
       return `${i?`<span class="ip-ok">${ic('chev')}</span>`:''}<div class="ip-akw"><button class="ip-akb ${hon===h.id?'on':''} ${si&&si.h.id===h.id?'simdi':''} ${m&&b===m?'bt':''} " data-act="ipgit" data-id="${h.id}" title="${esc(h.ad)} · ${b}/${m}"><span class="ip-akn" style="--p:${p};--hc:${h.c}">${h.id}</span><span class="ip-akl">${esc(h.kisa)}</span></button></div>`; /* hapçığa basınca doğrudan aşama sayfası; açılır liste kalktı */ }).join('')}</div></fieldset>`; /* başlık üstte ortada, çerçeve aşamaları kapsar */
 }
-function ipSekme(){
-  return ''; // fabriq 2026-12-31: Dijital ve Saat görünümü tamamen kalktı
-  if(!IPS.includes(ui.sayfa)) return '';
-  return `<div class="ip-tabs" role="tablist">${[['pano','home','Ana sayfa'],['ana','cube','Dijital görünüm'],['akis','clock','Saat görünümü']].map(([id,i,t])=>`<button role="tab" class="${ui.sayfa===id?'on':''}" aria-selected="${ui.sayfa===id}" data-act="sayfa" data-id="${id}">${ic(i)}${t}</button>`).join('')}</div>`;
-}
+function ipSekme(){ return ''; } // Dijital ve Saat görünümü sekmeleri tamamen kalktı (fabriq 2026-12-31; kod temizlik turu 46)
 
 /* Ana sayfa: aşama ağı (ipAg), sayılar, sıradaki iş */
 function ipAg(){
@@ -179,31 +188,42 @@ function ipPano(){
   const u=ben(), o=isler(u), say=ipSayi(), H=akHatlar(), si=ipSimdi(), ra=rkAcik(), on=o.onay.length+o.kap.length;
   const sn=si&&(si.z.a||si.z.k), snH=si&&si.h, yz=say.am?Math.round(say.ab*100/say.am):0;
   // Sağ sütun (fabriq 2026-12-31): kompakt, sade, oval hapçıklar
-  const kpi=[['check','%'+yz,'Kurulum','ok'],['gate',`${say.kb}/${say.km}`,'Onay',''],['clock',on,'Onayınızda',on?'ac':''],
+  const kpi=[['gate',`${say.kb}/${say.km}`,'Onay',''],['clock',on,'Onayınızda',on?'ac':''],
     ['play',say.g.devam,'Süren',''],['unlock',say.g.acik,'Başlanabilir',''],['alert',ra,'Açık risk',ra?'rk':'']];
-  const hp=`<div class="ip-hp">${kpi.map(([i,v,t,c])=>`<div class="${c}" title="${i==='gate'?'Geçilen onay noktası':t}"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+  const oac=!!ui.kutu['ip-onay'];
+  const hp=`<div class="ip-hp">${kpi.map(([i,v,t,c])=>i==='gate'?`<button class="${c} ${oac?'on':''}" data-act="kutu" data-id="ip-onay" data-v="${oac?1:0}" title="Onay noktalarını aç"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></button>`:`<div class="${c}" title="${t}"><i>${ic(i)}</i><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+  /* Yol haritası Ana sayfaya birleşti (temizlik 17, 21): sağdaki A–H listesi yerine onay noktaları kutusu, varsayılan kapalı */
+  const HS=SABLON.hatlar.map(h=>h.id), K=SABLON.kapilar.slice().sort((a,b)=>(HS.indexOf(a.hat)-HS.indexOf(b.hat))||((a.hno||0)-(b.hno||0))), onk=`<div class="ip-asl ip-onk"><button class="ip-onh" data-act="kutu" data-id="ip-onay" data-v="${oac?1:0}" aria-expanded="${oac}">${ic('gate')}<b>Onay noktaları</b><span>${say.kb}/${say.km}</span><span class="ip-cv ${oac?'ac':''}">${ic('chev')}</span></button>${oac?`<div class="ip-onl">${K.map(k=>`<button class="s-${yhDurum(k.id)}" data-act="git" data-id="${k.id}" style="--hc:${hcol(k.hat)}"><span class="h">${k.hat}</span><span class="n"><b>${noKisa(k.id)}</b>${esc(k.ad)}</span><span class="d">${ic(bitti(k.id)?'check':'gate')}</span></button>`).join('')}</div>`:''}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
         ${sn?`<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button>`:''}
         ${hp}
-        <div class="ip-asl"><header><b>Aşamalar</b><span>${say.ab}/${say.am} adım</span></header>${H.map(h=>{ const [b,m]=ipHs(h); return `<button data-act="ipgit" data-id="${h.id}" style="--hc:${h.c}"><span class="h">${h.id}</span><span class="n">${esc(h.kisa)}</span><span class="b"><i style="width:${m?b*100/m:0}%"></i></span><span class="c">${b}/${m}</span></button>`; }).join('')}</div>
+        ${onk}
       </aside></div></section>`;
 }
 
-/* Giriş: kim olarak giriyorsunuz? */
+/* Giriş (temizlik turu 1–8, 42; fabriq 2027-01-01): tek giriş. 1) Ülke, 2) Kim olarak giriyorsunuz?
+   Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
+   Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
 function ipGiris(){
   const K=ORNEK.kisiler, kis=k=>`<button class="ip-gp ${k.id==='ka'?'on':''}" data-act="ipgir" data-id="${k.id}">${ic('user')}<b>${esc(k.ad)}</b><span>${esc(k.gorev||k.rol)}</span></button>`;
-  const grp=(ik,t,p,ana,oteki,gid)=>`<div class="ip-gk"><span class="ip-gki">${ic(ik)}</span><div><b>${t}</b><p>${p}</p><div class="ip-gpp">${ana.map(kis).join('')}</div>${oteki.length?`<details class="ip-go"><summary>${ic('chev')}Öteki kişiler <span>${oteki.length}</span></summary><div class="ip-gpp">${oteki.map(kis).join('')}</div></details>`:''}</div></div>`;
-  const yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dis=K.filter(k=>['Danışman','Salt okur'].includes(k.rol));
+  const grp=(ik,t,p,ana,oteki,hedef,cl='')=>ana.length?`<div class="ip-gk ${cl}"><span class="ip-gki">${ic(ik)}</span><div><b>${t}</b><p>${p}</p><div class="ip-gpp">${ana.map(kis).join('')}</div>${oteki.length?`<details class="ip-go"><summary>${ic('chev')}Öteki kişiler <span>${oteki.length}</span></summary><div class="ip-gpp">${oteki.map(kis).join('')}</div></details>`:''}</div><span class="ip-gh">açılır<b>${hedef}</b></span></div>`:'';
+  const bkn=K.filter(k=>k.rol==='Bakanlık'), yon=K.filter(k=>['ka','yk'].includes(k.id)), bir=K.filter(k=>k.birimler.length&&k.id!=='yk'), dan=K.filter(k=>k.rol==='Danışman'), oku=K.filter(k=>k.rol==='Salt okur');
+  const su=ulkeSimdi(), ilk=['uz','tr'], UL=[...ULKE_HAZIR].sort((a,b)=>((ilk.indexOf(a.kod)+1||9)-(ilk.indexOf(b.kod)+1||9))||a.ad.localeCompare(b.ad,'tr'));
+  const on=UL.slice(0,2); if(!on.some(x=>x.pid===su.pid)) on.push(su);
+  const kut=x=>`<button class="ip-ul ${x.pid===su.pid?'on':''}" data-act="ulke" data-id="${x.kod}" aria-pressed="${x.pid===su.pid}">${bayrak(x.kod)}<span><b>${esc(x.ad)}</b><small>${ulkeSay(x.pid).hn} aşama</small></span>${x.pid===su.pid?ic('check'):''}</button>`;
+  const ulke=`<div class="ip-us"><span class="ip-un">1</span><b>Ülke</b></div><div class="ip-ulr">${on.map(kut).join('')}${UL.length>on.length?`<button class="ip-ul m" data-act="ulkesec">${ic('globe')}<span><b>Öteki ülkeler</b><small>${UL.length-on.length} ülke daha</small></span>${ic('chev')}</button>`:''}</div>`;
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
-      <ul><li>${ic('route')}Kurulum adımları, kapılar ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul>
-      <div class="org">${ic('building')}<span><b>Örnek kurulum · ${esc(ulkeSimdi().ad)}</b><small>Kapalı devre kurulum platformu</small></span></div></div></div>
-    <div class="ip-grr"><div class="tr">${ulkeGirisTus()}<button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
-      <div class="card"><h1>Kim olarak giriyorsunuz?</h1><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
-        ${grp('building','Kurucu yönetimi','Kurucu heyet ve kurucu firmanın yönetimi: kararlar, onaylar ve kapılar',yon,[],'y')}
-        ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'b')}
-        ${grp('eye','Danışman ve okuyucu','Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi',dis,[],'d')}
-        <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div>`;
+      <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
+    <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
+      <div class="ip-gc">${ulke}
+      <div class="ip-us"><span class="ip-un">2</span><b>Kim olarak giriyorsunuz?</b></div>
+      <div class="card"><p class="sub">Görevinizi seçin; yalnız size ait ekranlar açılır.</p>
+        ${grp('building','Bakanlık','Program ofisi: bütün bölgeler, yeni bölge açma, eski bölgeleri ekleme',bkn,[],'Bakanlık ana sayfası','bk')}
+        ${grp('building','Kurucu yönetimi','Kurucu heyet ve direksiya: kararlar, onaylar ve onay noktaları',yon,[],'Bölgenin sıradaki adımı')}
+        ${grp('users','Birimler','Kurulumu yürüten birimler: hukuk, mali, arazi, planlama, harita, fen işleri, satış',bir.slice(0,3),bir.slice(3),'Kendi işiniz')}
+        ${grp('eye','Danışman','Atanan işi yapan dış uzman',dan.concat(oku),[],'İşlerim')}
+        <p class="nt">${ic('alert')}Örnek kurulum: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.</p></div></div></div></div>`;
 }
 
 /* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.
@@ -227,8 +247,10 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
-  if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres=''; if(!(ia&&ia!=='pano'&&adresGit(ia))) git(KISI[id].rol==='Danışman'?'islerim':'pano',null); return true; }
-  if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; ciz(); window.scrollTo(0,0); return true; }
+  if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
+    if(KISI[id].rol==='Bakanlık'&&(!ia||ia==='bakanlik'||ia==='pano')){ ciz(); bknAc(); return true; }
+    if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }
+  if(act==='ipcik'){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); return true; }
   return false;
 }
 // Açık A–G listesi: dışına tıklayınca kapanır.

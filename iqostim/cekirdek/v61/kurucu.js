@@ -50,19 +50,20 @@ const kurSat=(ik,ad,alt,sag)=>`<div class="urow"><span class="ava">${ic(ik)}</sp
 
 function heyetSayfa(){
   const L=heyetListe(), a1=ADIM.A1;
-  return `<div class="page-h"><span class="ico">${ic('users')}</span><div><h1>Heyet üyeleri</h1><p class="num">${L.length} kişi · ${esc(HEYAD())} · hokimlik ve MIIT temsilcileri</p></div></div>`
+  const K=heyetAdim(), kb=K.filter(a=>bitti(a.id)).length;
+  return `<div class="page-h"><span class="ico">${ic('users')}</span><div><h1>${esc(HEYAD())}</h1><p class="num">${L.length} üye · ${kb}/${K.length} karar alındı · hokimlik ve MIIT temsilcileri</p></div></div>`
     +kutu('kh-uye','users','Üyeler',L.length,L.map(x=>{ const u=x.u, ad=u?u.ad:x.ad;
       return `<div class="urow">${avatar(u||{ad},30)}<span class="nm">${esc(ad)}<small>${esc(x.gorev)} · ${esc(x.kurum)}${u?'':' · platform kullanıcısı değil'}</small></span><span class="pill">${ic(/imza/i.test(x.yetki)?'pen':/tutanak/i.test(x.yetki)?'file':/oy/i.test(x.yetki)?'hands':'user')}${esc(x.yetki)}</span></div>`; }).join(''),true,'pad0')
     +(a1?kutu('kh-kur','stamp','Heyetin kuruluşu',`${a1.belgeler.filter((_,i)=>S.adim.A1.bel[i]).length}/${a1.belgeler.length}`,kurSat('route',esc(a1.ad),'Kuruluş adımı',ref('A1')+pill(S.adim.A1.d))+kurBelgeler('A1'),true,'pad0'):'')
-    +`<div class="note">Heyet platformda kararlarını kaydeder; hokimlik ve bakanlık kurum olarak muhataptır. Başkan ve sekreter görevleri örnek, kurgusal.</div>`;
+    +kararlarKutu() /* Heyet kararları aynı sayfada (temizlik 23) */
+    +`<div class="note">Heyet platformda kararlarını kaydeder; hokimlik ve bakanlık kurum olarak muhataptır. Başkan ve sekreter görevleri örnek, kurgusal. Karar numarası, karar alınınca (adım onaylanınca) sırayla verilir; kararın belgesi adımın evrakıdır.</div>`;
 }
-function kararlarSayfa(){
+function kararlarSayfa(){ return heyetSayfa(); } /* eski adres: #kararlar → heyet sayfası (uyari.js yonlen) */
+function kararlarKutu(){
   const L=heyetAdim(), biten=L.filter(a=>bitti(a.id)).sort((x,y)=>(S.adim[x.id].bit||'')<(S.adim[y.id].bit||'')?-1:1);
   const no=id=>{ const i=biten.findIndex(a=>a.id===id); return i<0?null:i+1; };
-  return `<div class="page-h"><span class="ico">${ic('stamp')}</span><div><h1>Heyet kararları</h1><p class="num">${L.length} karar · ${biten.length} alındı · ${L.length-biten.length} bekliyor</p></div></div>`
-    +kutu('kk-list','list','Karar defteri',`${biten.length}/${L.length}`,L.map(a=>{ const st=S.adim[a.id], n=no(a.id);
-      return `<div class="urow"><span class="ava num" style="font-weight:700">${n?'№ '+n:'—'}</span><span class="nm">${esc(a.ad)}<small>${n?`alındı · ${tarih(st.bit)}`:'henüz alınmadı'} · muhatap: ${esc(a.muhatap)}</small></span>${ref(a.id)}${pill(st.d)}<button class="pw" data-act="evrak" data-id="${a.id}" data-i="0" aria-label="${esc(a.belgeler[0])}">${kagit(evrakCtx({id:a.id,i:0}),.09)}</button></div>`; }).join(''),true,'pad0')
-    +`<div class="note">Karar numarası, karar alınınca (adım onaylanınca) sırayla verilir. Kararın belgesi adımın evrakıdır.</div>`;
+  return kutu('kk-list','list','Karar defteri',`${biten.length}/${L.length}`,L.map(a=>{ const st=S.adim[a.id], n=no(a.id);
+      return `<div class="urow"><span class="ava num" style="font-weight:700">${n?'№ '+n:'—'}</span><span class="nm">${esc(a.ad)}<small>${n?`alındı · ${tarih(st.bit)}`:'henüz alınmadı'} · muhatap: ${esc(a.muhatap)}</small></span>${ref(a.id)}${pill(st.d)}<button class="pw" data-act="evrak" data-id="${a.id}" data-i="0" aria-label="${esc(a.belgeler[0])}">${kagit(evrakCtx({id:a.id,i:0}),.09)}</button></div>`; }).join(''),true,'pad0');
 }
 function firmaSayfa(){
   const d=ADIM.A13, f=finans(), dir=KISI.ka, ml=KISI.ml, hk=KISI.hk, uzd=SABLON.pid!=='TR';
@@ -70,16 +71,14 @@ function firmaSayfa(){
   return `<div class="page-h"><span class="ico">${ic('building')}</span><div><h1>${esc(ORNEK.kurucu)}</h1><p class="num">${esc(DIRAD())} · kurucu firma · ${bir.length} birim · ${ORNEK.kisiler.length+ORNEK.ekPersonel.length} kişi</p></div></div>`
     +kutu('fr-kart','building','Firma bilgisi','',[
       kurSat('flag','Hukuki biçim',uzd?'Hokimlik yanında devlet kurumu (sanayi bölgesi direksiyası) · VMQ-134 m.9':'Anonim şirket'),
-      kurSat('users','Kurucu',esc(HEYAD()),`<button class="link" data-act="sayfa" data-id="heyet">Heyet üyeleri</button>`),
+      kurSat('users','Kurucu',esc(HEYAD()),`<button class="link" data-act="sayfa" data-id="heyet">${esc(HEYAD())}</button>`),
       kurSat('user','Direktör',dir?`${esc(dir.ad)} · ${esc(dir.gorev)}`:'—'),
-      kurSat('stamp','Kuruluş adımı',d?esc(d.ad):'—',d?ref('A13')+pill(S.adim.A13.d):'')
+      kurSat('stamp','Kuruluş adımı',d?`${esc(d.ad)} · kuruluş belgeleri ${d.belgeler.filter((_,i)=>S.adim.A13.bel[i]).length}/${d.belgeler.length}, adımda`:'—',d?ref('A13')+pill(S.adim.A13.d):'')
     ].join(''),true,'pad0')
-    +(d?kutu('fr-bel','file','Kuruluş belgeleri',`${d.belgeler.filter((_,i)=>S.adim.A13.bel[i]).length}/${d.belgeler.length}`,kurBelgeler('A13'),true,'pad0'):'')
     +kutu('fr-yet','key','Yetkililer',3,[
       dir&&`<div class="urow">${avatar(dir,30)}<span class="nm">${esc(dir.ad)}<small>${esc(dir.gorev)}</small></span><span class="pill">${ic('pen')}Birinci imza</span></div>`,
       ml&&`<div class="urow">${avatar(ml,30)}<span class="nm">${esc(ml.ad)}<small>${esc(ml.gorev)}</small></span><span class="pill">${ic('coin')}Ödemede ikinci imza</span></div>`,
       hk&&`<div class="urow">${avatar(hk,30)}<span class="nm">${esc(hk.ad)}<small>${esc(hk.gorev)}</small></span><span class="pill">${ic('hands')}Sözleşme parafı</span></div>`].filter(Boolean).join(''),true,'pad0')
-    +kutu('fr-hes','bank','Banka hesapları',ORNEK.hesaplar.length,ORNEK.hesaplar.map(h=>kurSat('bank',esc(h.ad),`${esc(h.tur)} · <code>${esc(h.iban)}</code>`,`<span class="num">${h.pasif?'—':para(f.hb[h.id])}</span>`)).join(''),false,'pad0')
     +`<div class="note">Yetki dağılımı örnek, kurgusal. Firmanın birimleri, finansı, muhasebesi ve İK'sı soldaki menüde bu firmanın altındadır.</div>`;
 }
 /* Birimler: kişilerin birimleri + adımların yürüten birimleri + idari işler */

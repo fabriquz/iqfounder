@@ -7,7 +7,7 @@
 
 /* Sıradaki adım: kişinin kendi işi (onay, onay noktası, yapılacak), yoksa kurulumun sıradaki adımı */
 function siradakiId(){ const u=ben();
-  if(u.rol!=='Danışman'&&u.rol!=='Salt okur'){ const o=isler(u), l=[...o.onay,...o.kap,...o.yap]; if(l.length) return l[0].id; }
+  if(u.rol!=='Danışman'&&!okur(u)){ const o=isler(u), l=[...o.onay,...o.kap,...o.yap]; if(l.length) return l[0].id; }
   const si=ipSimdi(); return si&&!SABLON.adimlar.every(a=>bitti(a.id))?si.z.id:null; }
 function adimAc(id,kaydir){ const n=dugum(id); if(!n) return git('pano',null); ui.evrak=null; ui.ipAc=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,kaydir!==false); }
 function siradakiGit(){ if(ben().rol==='Danışman') return git('islerim',null); const id=siradakiId(); return id?adimAc(id):git('pano',null); }
@@ -28,7 +28,11 @@ function yonlen(sy){
   if(sy==='islerim'&&ben().rol!=='Danışman') return siradakiGit;
   if(sy==='riskler') return rkGit;
   if(sy==='isletim') return ()=>islGit(null);
-  if(sy==='kapilar') return ()=>git('yol',null);
+  /* Temizlik turu (fabriq 2027-01-01): birleşen sayfaların eski adresleri yeni yerlerine */
+  if(sy==='kapilar'||sy==='yol') return ()=>{ ui.kutu['ip-onay']=true; git('pano',null); };
+  if(sy==='kararlar') return ()=>{ ui.kutu['kk-list']=true; git('heyet',null); };
+  if(sy==='kullanicilar') return ()=>{ ui.kutu['u-list']=true; git('ik',null); };
+  if(sy==='anim') return ()=>git('sim',null);
   return null; }
 
 /* Adımın başında uyarılar: geciken süre, eksik, bekleyen onay noktası, açık risk. Sarı = dikkat. */
