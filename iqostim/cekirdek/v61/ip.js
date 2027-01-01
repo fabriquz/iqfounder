@@ -62,6 +62,10 @@ const IPS=['pano','ana','akis']; // sekmeli üç ekran
 let IPLOGO='';
 const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).innerHTML||'IQFounder');
 function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
+/* Sıra (fabriq 2027-01-01): site → platforma gir → giriş (1 Ülke, 2 Kim) → bakanlık ana sayfası ya da bölge. Platform her açılışta girişle başlar;
+   yalnız platformun kendi yenilemeleri (bölge değiştirme, ülke seçimi, ülke uyarlaması) girişi atlar: onlar önce 'ip-ic' bırakır. */
+function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
+try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
   const A=SABLON.adimlar, K=SABLON.kapilar, g={tamam:0,devam:0,onay:0,acik:0,kilit:0,gerekmez:0};
   A.forEach(a=>{ const x=DGRUP[akD({id:a.id,a})]||'kilit'; g[x]=(g[x]||0)+1; });

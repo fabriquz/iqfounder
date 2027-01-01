@@ -95,7 +95,7 @@ function ulkeGec(kod,adres){
   if(x.pid===SABLON.pid){ ui.sheet=null; ciz(); return true; }
   const h=adres||(/^(adim|sim)\//.test(yerH())?ui.sayfa:yerH());
   try{ localStorage.setItem('iq60-profil',x.pid); sessionStorage.setItem('ul-yeni',x.kod); history.replaceState(null,'','#'+h); }catch(e){}
-  location.reload(); return true;
+  ipIcYenile(); location.reload(); return true;
 }
 // Adres #ulke ve #ulke/<kod> (adresGit buradan çağırır)
 function ulkeAdres(h){

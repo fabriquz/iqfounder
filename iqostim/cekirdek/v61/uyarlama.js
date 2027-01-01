@@ -154,7 +154,7 @@ function uyarlamaSayfa(){
 }
 function uyTik(act,id,b,val){
   const T=UY.t||(uyBaslat(),UY.t), a=act.replace(/^uyc-/,'uyc:');
-  if(a==='uyprofil'){ try{ localStorage.setItem('iq60-profil',id); }catch(e){} location.hash='uyarlama'; return location.reload(); }
+  if(a==='uyprofil'){ try{ localStorage.setItem('iq60-profil',id); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
   if(a==='uyac'){ UY.ac[id]=!UY.ac[id]; }
   else if(a==='uykita'){ UY.kita=id; const k=KITA.find(x=>x.id===id); if(k&&!k.ul.includes(UY.ul)) UY.ul=(k.ul.find(x=>(uyUl(x)||{}).hazir)||k.ul[0]); }
   else if(a==='uyulke'){ UY.ul=id; UY.kita=uyKitaOf(id); }
@@ -168,7 +168,7 @@ function uyTik(act,id,b,val){
   else if(a==='uyayu'||a==='uyaas'){ const bid=b.dataset.b, l=MOTOR.blokAdimlari(MOTOR.etkin(SABLON.pid,T),bid); uyTasi(l,l.indexOf(id),a==='uyayu'?-1:1); T.adimSira[bid]=l; }
   else if(a==='uyc:makam'){ T.makam[id]=val; }
   else if(a==='uykaydet'){ if(uyHata().length) return toast('Eksik girdi var, kaydedilemedi.');
-    try{ localStorage.setItem('iq60-uyarlama-'+SABLON.pid,JSON.stringify(T)); }catch(e){} location.hash='uyarlama'; return location.reload(); }
-  else if(a==='uysifirla'){ try{ localStorage.removeItem('iq60-uyarlama-'+SABLON.pid); }catch(e){} location.hash='uyarlama'; return location.reload(); }
+    try{ localStorage.setItem('iq60-uyarlama-'+SABLON.pid,JSON.stringify(T)); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
+  else if(a==='uysifirla'){ try{ localStorage.removeItem('iq60-uyarlama-'+SABLON.pid); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
   ciz();
 }

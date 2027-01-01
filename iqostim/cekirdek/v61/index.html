@@ -5492,7 +5492,7 @@ function uyarlamaSayfa(){
 }
 function uyTik(act,id,b,val){
   const T=UY.t||(uyBaslat(),UY.t), a=act.replace(/^uyc-/,'uyc:');
-  if(a==='uyprofil'){ try{ localStorage.setItem('iq60-profil',id); }catch(e){} location.hash='uyarlama'; return location.reload(); }
+  if(a==='uyprofil'){ try{ localStorage.setItem('iq60-profil',id); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
   if(a==='uyac'){ UY.ac[id]=!UY.ac[id]; }
   else if(a==='uykita'){ UY.kita=id; const k=KITA.find(x=>x.id===id); if(k&&!k.ul.includes(UY.ul)) UY.ul=(k.ul.find(x=>(uyUl(x)||{}).hazir)||k.ul[0]); }
   else if(a==='uyulke'){ UY.ul=id; UY.kita=uyKitaOf(id); }
@@ -5506,8 +5506,8 @@ function uyTik(act,id,b,val){
   else if(a==='uyayu'||a==='uyaas'){ const bid=b.dataset.b, l=MOTOR.blokAdimlari(MOTOR.etkin(SABLON.pid,T),bid); uyTasi(l,l.indexOf(id),a==='uyayu'?-1:1); T.adimSira[bid]=l; }
   else if(a==='uyc:makam'){ T.makam[id]=val; }
   else if(a==='uykaydet'){ if(uyHata().length) return toast('Eksik girdi var, kaydedilemedi.');
-    try{ localStorage.setItem('iq60-uyarlama-'+SABLON.pid,JSON.stringify(T)); }catch(e){} location.hash='uyarlama'; return location.reload(); }
-  else if(a==='uysifirla'){ try{ localStorage.removeItem('iq60-uyarlama-'+SABLON.pid); }catch(e){} location.hash='uyarlama'; return location.reload(); }
+    try{ localStorage.setItem('iq60-uyarlama-'+SABLON.pid,JSON.stringify(T)); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
+  else if(a==='uysifirla'){ try{ localStorage.removeItem('iq60-uyarlama-'+SABLON.pid); }catch(e){} location.hash='uyarlama'; ipIcYenile(); return location.reload(); }
   ciz();
 }
 
@@ -6803,6 +6803,10 @@ const IPS=['pano','ana','akis']; // sekmeli üç ekran
 let IPLOGO='';
 const ipLogo=()=>IPLOGO||(IPLOGO=(document.querySelector('.top .logo')||{}).innerHTML||'IQFounder');
 function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e){ return true; } }
+/* Sıra (fabriq 2027-01-01): site → platforma gir → giriş (1 Ülke, 2 Kim) → bakanlık ana sayfası ya da bölge. Platform her açılışta girişle başlar;
+   yalnız platformun kendi yenilemeleri (bölge değiştirme, ülke seçimi, ülke uyarlaması) girişi atlar: onlar önce 'ip-ic' bırakır. */
+function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
+try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
   const A=SABLON.adimlar, K=SABLON.kapilar, g={tamam:0,devam:0,onay:0,acik:0,kilit:0,gerekmez:0};
   A.forEach(a=>{ const x=DGRUP[akD({id:a.id,a})]||'kilit'; g[x]=(g[x]||0)+1; });
@@ -7122,7 +7126,7 @@ function ulkeGec(kod,adres){
   if(x.pid===SABLON.pid){ ui.sheet=null; ciz(); return true; }
   const h=adres||(/^(adim|sim)\//.test(yerH())?ui.sayfa:yerH());
   try{ localStorage.setItem('iq60-profil',x.pid); sessionStorage.setItem('ul-yeni',x.kod); history.replaceState(null,'','#'+h); }catch(e){}
-  location.reload(); return true;
+  ipIcYenile(); location.reload(); return true;
 }
 // Adres #ulke ve #ulke/<kod> (adresGit buradan çağırır)
 function ulkeAdres(h){
@@ -7509,7 +7513,7 @@ function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
 /* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
 function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.replaceState(null,'','#'+(h||'sirada')); }catch(e){} if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
-  try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); location.reload(); }
+  try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); ipIcYenile(); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);
   try{ localStorage.setItem(bolgeAnahtar(id)+'|bos1','1'); }catch(e){} bknGir(id); }
