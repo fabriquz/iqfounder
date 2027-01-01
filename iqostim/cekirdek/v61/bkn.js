@@ -32,38 +32,91 @@ function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, ona
   else if(o.top&&o.bit===o.top&&o.bas) o.asama={id:'✓',kisa:'Tamamlandı',c:'#30a46c'};
   return o; }
 const BKN_TUR=['Serbest ekonomik bölge','Sanayi bölgesi','Küçük sanayi bölgesi','Teknopark','İhtisas bölgesi','Diğer'];
-let bknUi={filtre:'hepsi',form:false};
-function bknKart(b){ const d=bknDurum(b), dj=b.tip==='dijital';
-  const nokta=!d.bas?'g':d.onay?'s':'y';
-  const et=dj?(b.isletme?`<span class="bk-et e3">${ic('shield')}İşletmede · kazanılmış hak</span>`:`<span class="bk-et e2">Dijitalleştiriliyor</span>`):`<span class="bk-et e1">Kuruluyor</span>`;
-  const alt=[b.vilayet,b.tur,b.alan?b.alan+' ha':''].filter(Boolean).join(' · ')||'Vilayet ve tür hazırlık sorularından gelecek';
-  const is=dj&&!d.bas?`${ic('file')}Kuruluş geçmişi A–H evrakıyla girilecek`:d.sira?`<span class="bk-hc" style="--hc:${d.asama.c}">${d.asama.id}</span>${esc(d.sira.ad)}`:d.asama?esc(d.asama.kisa):'Başlanmadı · A Kurucu';
-  return `<button class="bk-kr ${b.id===BOLGE_AKTIF?'on':''}" data-bk="gir" data-id="${esc(b.id)}" title="${esc(d.ad)} ekranını aç">
-    <div class="t"><span class="bk-d ${nokta}"></span><b>${esc(d.ad)}</b>${d.ornek?'<span class="dn-tg sm">ÖRNEK</span>':''}</div>
-    <div class="m">${esc(alt)}</div>${et}
-    <div class="bk-bar ${dj?'b2':''}"><i style="width:${d.yuzde}%"></i></div>
-    <div class="bk-bs"><span>%${d.yuzde}</span><span>${d.bit}/${d.top} adım</span>${d.onay?`<span class="bk-on">${d.onay} onay bekliyor</span>`:''}</div>
-    ${d.eksik||d.gecik?`<div class="bk-uy">${d.eksik?`<span>${ic('alert')}${d.eksik} adımda eksik</span>`:''}${d.gecik?`<span>${ic('clock')}${d.gecik} gecikme</span>`:''}</div>`:''}
-    <div class="x">${is}</div>
-    ${dj&&b.karar?`<div class="k">${ic('file')}Kuruluş: ${esc(b.karar)}</div>`:''}</button>`; }
+let bknUi={sec:'ulke',bs:'',kurum:'',form:false};
+/* Ana sayfa = üstte seçim, ortada ölçüm (fabriq 2027-01-01 "uygula"). Sayı kutuları seçicidir: basılan kutu şeridi ve
+   platform panolarını o gruba süzer. Şeritte "Bütün ülke" veya bir bölge seçilir; bölge seçilince ortadaki panolar o bölgenin olur.
+   Ülke panoları resmî listeden (MEVCUT_BOLGE). Yalnız ölçüm ve gösterim; kıyaslama, sıralama ve tavsiye IQIndustry'de. */
+function bknSt(b){ if(b.id===BOLGE_AKTIF) return S; try{ return JSON.parse(localStorage.getItem(bolgeAnahtar(b.id))||'null'); }catch(e){ return null; } }
+function bknEvrak(s){ const o={haz:0,kurum:0,onay:0,dosya:0,K:[],is:[]}; if(!s||!s.adim) return o;
+  SABLON.adimlar.forEach(a=>{ const st=s.adim[a.id]; if(!st||['atlandi','kilitli'].includes(st.d)) return;
+    if(st.d==='devam'&&st.bas) o.is.push({a,gun:ekGun(st.bas),ne:'adım sürüyor'});
+    a.belgeler.forEach((ad,i)=>{ const v=(s.ev||{})[ekKey(a.id,i)]||(st.d==='tamam'?{k:5}:(st.bel||[])[i]?{k:3}:{k:0});
+      if(v.k>=4) o.dosya++; else if(v.k===3) o.onay++;
+      else if(v.k===2&&v.ver&&ekCins(a,i)!=='ic'){ o.kurum++; o.K.push({kurum:ekMuhatap(a)||'İlgili kurum',a,ad,gun:ekGun(v.ver)}); }
+      else if(v.k>=1||st.d==='devam') o.haz++; }); });
+  return o; }
+const bknGunC=g=>g>=14?'k':g>=7?'s':'';
+const bknPn=(t,sag,govde,alt,gen)=>`<section class="bk-pn ${gen||''}"><h3><span>${t}</span>${sag?`<em>${sag}</em>`:''}</h3>${govde}${alt?`<p class="bk-pa">${alt}</p>`:''}</section>`;
+const bknCubuk=(R,mx,renk)=>R.map(r=>`<${r.bk?'button':'div'} class="bk-cb" ${r.bk||''} title="${esc(r.t||r.ad)}"><span>${esc(r.ad)}</span><i><u style="width:${mx?Math.max(r.n?3:0,Math.round(r.n*100/mx)):0}%;${renk?'background:'+renk:''}"></u></i><b>${r.yz?'%':''}${r.n}${r.ek||''}</b></${r.bk?'button':'div'}>`).join('');
+function bknUlkePano(v){ if(!v||!v.bolgeler.length){ const y=`<p class="bk-pb">${esc(ulkeSimdi().ad||'')} için resmî liste henüz hazır değil.</p>`; return [bknPn('Ülkedeki bölgeler · türe göre','',y),bknPn('Ülkedeki bölgeler · vilayete göre','',y)]; }
+  const F=v.bolgeler.filter(b=>b.du!=='kapatildi'&&b.du!=='birlesti');
+  const T=v.turler.map(t=>({ad:t.ad,n:F.filter(b=>b.tur===t.kod).length,bk:`data-bk="ltur" data-id="${esc(t.kod)}"`,t:t.ad+': listeyi aç'})).filter(r=>r.n).sort((a,b)=>b.n-a.n);
+  const sm=v.turler.map(t=>{ const x=(v.sayim||[]).filter(y=>y.tur===t.kod&&typeof y.sayi==='number').sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''))[0];
+    return x?`${esc(t.ad)} ${F.filter(b=>b.tur===t.kod).length}/${x.sayi}`:''; }).filter(Boolean).slice(0,4).join(' · ');
+  const I={}; F.forEach(b=>{ const k=b.il||'İl belirtilmemiş'; I[k]=(I[k]||0)+1; });
+  const IL=Object.entries(I).sort((a,b)=>b[1]-a[1]), mx=IL.length?IL[0][1]:1, ust=IL.slice(0,14);
+  const isi=ust.map(([il,n])=>`<button class="bk-il ${n/mx>.45?'ko':''}" data-bk="lil" data-id="${esc(il)}" style="--o:${Math.round(25+75*n/mx)}%" title="${esc(il)}: listeyi aç"><b>${n}</b><span>${esc(il)}</span></button>`).join('')
+    +(IL.length>14?`<button class="bk-il bk-il2" data-bk="mevcut">${IL.length-14} il daha · listeyi aç</button>`:'');
+  return [bknPn('Ülkedeki bölgeler · türe göre',`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,sm?'Resmî sayıyla: '+sm:'Bir türe basınca liste o türe süzülür.'),
+    bknPn('Ülkedeki bölgeler · vilayete göre','koyu = çok',`<div class="bk-isi">${isi}</div>`)]; }
 function bknSayfa(){
-  const L=bknListe(), D=L.map(b=>[b,bknDurum(b)]);
-  const kur=L.filter(b=>b.tip!=='dijital').length, dj=L.filter(b=>b.tip==='dijital'&&!b.isletme).length, isl=L.filter(b=>b.tip==='dijital'&&b.isletme).length;
-  const onay=D.reduce((t,[,d])=>t+d.onay,0);
-  const F={hepsi:L, kurulum:L.filter(b=>b.tip!=='dijital'), dijital:L.filter(b=>b.tip==='dijital')}[bknUi.filtre]||L;
-  const sy=(n,t)=>`<div class="bk-sy"><b>${n}</b><span>${t}</span></div>`;
-  const ch=(k,t,n)=>`<button class="bk-ch ${bknUi.filtre===k?'on':''}" data-bk="filtre" data-id="${k}">${t} <em>${n}</em></button>`;
+  const L=bknListe(), v=bknVeri(), A=L.map(b=>{ const s=bknSt(b); return {b,s,d:bknDurum(b),e:bknEvrak(s)}; });
+  const G={ulke:()=>true,kurulum:x=>x.b.tip!=='dijital',dijital:x=>x.b.tip==='dijital',onay:x=>x.d.onay>0,kurum:x=>x.e.kurum>0,gecik:x=>x.d.gecik>0};
+  const sec=G[bknUi.sec]?bknUi.sec:'ulke', X=A.filter(G[sec]);
+  const faal=v?v.bolgeler.filter(b=>b.du!=='kapatildi'&&b.du!=='birlesti').length:0;
+  const top=(f)=>A.reduce((t,x)=>t+f(x),0);
+  const sy=(k,n,t)=>`<button class="bk-sy ${sec===k?'on':''}" data-bk="sec" data-id="${k}" title="Panoları bu gruba süz"><b>${n}</b><span>${t}</span></button>`;
+  const bs=A.find(x=>x.b.id===bknUi.bs);
+  const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
+    const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · kayıtlı':'Dijitalleştirme'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
+    return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
+  const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>Bütün ülke</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
+  const H=SABLON.hatlar;
+  let P;
+  if(!bs){
+    const as=H.map(h=>({h,n:X.filter(x=>x.d.asama&&x.d.asama.id===h.id).length})), amx=Math.max(1,...as.map(x=>x.n));
+    const asama=`<div class="bk-dk">${as.map(({h,n})=>`<div title="${esc(h.ad||h.kisa||h.id)}: ${n} kurulum"><b>${n||''}</b><i style="height:${Math.round(n*100/amx)}%"></i><span>${h.id}</span></div>`).join('')}</div>`;
+    const K={}; X.forEach(x=>x.e.K.forEach(k=>{ K[k.kurum]=(K[k.kurum]||0)+1; }));
+    const KR=Object.entries(K).sort((a,b)=>b[1]-a[1]).map(([ad,n])=>({ad,n,bk:`data-bk="lkurum" data-id="${esc(ad)}"`,t:ad+': evrakları göster'}));
+    let kurum=KR.length?`<div class="bk-cbl">${bknCubuk(KR.slice(0,6),KR[0].n,'#5fa8e0')}</div>`:'<p class="bk-pb">Kurumda bekleyen evrak yok.</p>';
+    if(bknUi.kurum&&K[bknUi.kurum]){ const Z=[]; X.forEach(x=>x.e.K.filter(k=>k.kurum===bknUi.kurum).forEach(k=>Z.push({x,k})));
+      kurum+=`<div class="bk-ls"><h4>${esc(bknUi.kurum)}</h4>${Z.sort((a,b)=>b.k.gun-a.k.gun).map(({x,k})=>`<button class="bk-li" data-bk="gir" data-id="${esc(x.b.id)}" data-h="adim/${k.a.id}"><span>${esc(x.d.ad)} · ${k.a.id} «${esc(k.ad)}»</span><b class="${bknGunC(k.gun)}">${k.gun} gün</b></button>`).join('')}</div>`; }
+    const U=[]; X.forEach(x=>{ x.e.K.forEach(k=>U.push({x,a:k.a,ne:`${k.a.id} «${k.ad}» · ${k.kurum}`,gun:k.gun})); x.e.is.forEach(k=>U.push({x,a:k.a,ne:`${k.a.id} ${k.a.ad}`,gun:k.gun})); });
+    const uzun=U.sort((a,b)=>b.gun-a.gun).slice(0,6);
+    const bek=uzun.length?`<div class="bk-ls">${uzun.map(u=>`<button class="bk-li" data-bk="gir" data-id="${esc(u.x.b.id)}" data-h="adim/${u.a.id}"><span>${esc(u.x.d.ad)} · ${esc(u.ne)}</span><b class="${bknGunC(u.gun)}">${u.gun} gün</b></button>`).join('')}</div>`:'<p class="bk-pb">Bekleyen iş yok.</p>';
+    const D=[[0,20],[20,40],[40,60],[60,80],[80,101]].map(([a,b])=>({ad:`%${a}–${Math.min(b,100)}`,n:X.filter(x=>x.d.yuzde>=a&&x.d.yuzde<b).length})), dmx=Math.max(1,...D.map(x=>x.n));
+    const dag=`<div class="bk-dk g5">${D.map(r=>`<div><b>${r.n||''}</b><i style="height:${Math.round(r.n*100/dmx)}%"></i><span>${r.ad}</span></div>`).join('')}</div>`;
+    P=[...bknUlkePano(v),bknPn('Platformdaki kurulumlar · aşamaya göre','',asama,'Her çubuk: o aşamada çalışan kurulum sayısı.'),
+      bknPn('Kurumda bekleyen evrak · kuruma göre','',kurum,KR.length?'Bir kuruma basınca o kurumdaki evraklar listelenir.':''),bknPn('En uzun bekleyen işler','',bek,uzun.length?'Basınca bölgenin o adımı açılır.':''),bknPn('İlerleme dağılımı · kurulum sayısı','',dag)];
+  } else {
+    const {b,s,d,e}=bs;
+    const ah=H.map(h=>{ const T=SABLON.adimlar.filter(a=>a.hat===h.id&&(!s||!s.adim||s.adim[a.id]));
+      const bit=s&&s.adim?T.filter(a=>['tamam','atlandi'].includes(s.adim[a.id].d)).length:T.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length;
+      return {ad:`${h.id} · ${h.kisa||h.ad||''}`,n:T.length?Math.round(bit*100/T.length):0,yz:1}; });
+    const onl=s&&s.adim?SABLON.adimlar.filter(a=>s.adim[a.id]&&s.adim[a.id].d==='onayda'):[];
+    const sira=`<div class="bk-ls">${d.sira?`<button class="bk-li" data-bk="gir" data-id="${esc(b.id)}" data-h="adim/${d.sira.id}"><span><em>Sıradaki iş</em>${d.sira.id} ${esc(d.sira.ad)}</span>${ic('chev')}</button>`:`<p class="bk-pb">${d.asama?esc(d.asama.kisa):'Başlanmadı'}</p>`}
+      ${onl.map(a=>`<button class="bk-li" data-bk="gir" data-id="${esc(b.id)}" data-h="adim/${a.id}"><span><em>Onay bekliyor</em>${a.id} ${esc(a.ad)}</span><b class="s">onayda</b></button>`).join('')}</div>`;
+    const ev=`<div class="bk-en">${[['Hazırlanıyor',e.haz],['Kurumda',e.kurum],['Onay bekliyor',e.onay],['Dosyada',e.dosya]].map(([t,n])=>`<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
+    const kr=e.K.length?`<div class="bk-ls">${e.K.sort((a,b)=>b.gun-a.gun).map(k=>`<button class="bk-li" data-bk="gir" data-id="${esc(b.id)}" data-h="adim/${k.a.id}"><span>${esc(k.kurum)} · ${k.a.id} «${esc(k.ad)}»</span><b class="${bknGunC(k.gun)}">${k.gun} gün</b></button>`).join('')}</div>`:'<p class="bk-pb">Kurumda bekleyen evrak yok.</p>';
+    const ol=(s&&s.olay||[]).filter(o=>o.kim!=='Motor').slice(-6).reverse();
+    const son=ol.length?`<div class="bk-ls">${ol.map(o=>`<div class="bk-li"><span>${esc(o.ne)}</span><small>${esc(String(o.t||'').slice(0,10))}</small></div>`).join('')}</div>`:'<p class="bk-pb">Henüz hareket yok.</p>';
+    const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak':'Dijitalleştiriliyor'):'Kuruluyor',b.karar?'Kuruluş: '+b.karar:''].filter(Boolean).join(' · ');
+    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">Bütün ülke</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">Bölgeye gir ${ic('chev')}</button></section>`,
+      bknPn('Aşamalar · tamamlanan adım','',`<div class="bk-cbl">${bknCubuk(ah,100)}</div>`),bknPn('Sıradaki iş ve onay bekleyenler','',sira),bknPn('Evrak durumu','',ev),
+      bknPn('Kurumda bekleyenler','',kr),bknPn('Son hareketler','',son)];
+  }
   const u=ulkeSimdi();
   return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
       <fieldset class="bk-fs"><legend>Bakanlık</legend><button class="bk-mi on" data-bk="ana">${ic('home')}Ana sayfa</button></fieldset>
-      <div class="bk-alt">${ic('alert')}Bir bölgeye basınca o bölgenin kurulum ekranı açılır. Ekran her bölge için aynıdır.</div></aside>
+      <div class="bk-alt">${ic('alert')}Bir bölgeyi seçince panolar o bölgenin olur; "Bölgeye gir" kurulum ekranını açar. Ekran her bölge için aynıdır.</div></aside>
     <main class="bk-mn"><header class="bk-ust"><h1>Bakanlık ana sayfası</h1>
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
         <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
-        <div class="bk-say">${sy(L.length,'bölge')}${sy(kur,'kuruluyor')}${sy(dj,'dijitalleştiriliyor')}${sy(isl,'işletmede, kayıtlı')}${sy(onay,'onay bekliyor')}</div>
-        <div class="bk-fl">${ch('hepsi','Tümü',L.length)}${ch('kurulum','Kuruluyor',kur)}${ch('dijital','Eski bölgeler',dj+isl)}</div>
-        <div class="bk-kg">${F.map(bknKart).join('')||'<p class="bk-bos">Bu grupta bölge yok.</p>'}</div>
+        <div class="bk-say">${sy('ulke',v?faal:'—','ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijitalleştiriliyor')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
+        ${serit}
+        <div class="bk-gr">${P.join('')}</div>
+        <p class="bk-dip">Kıyaslama, sıralama ve tavsiye IQIndustry'de; bu sayfa yalnız ölçer ve gösterir.</p>
       </div></main>
     ${bknUi.form?bknForm():''}`; }
 /* Mevcut bölgeyi ekle: 1) ülke listesinden seç (resmî kaynaklı hazır liste) 2) bakanlık envanteri (Excel/CSV) 3) elle */
@@ -128,10 +181,13 @@ function bknKirinti(){ const b=bknBu(), d=bknDurum(b);
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if(!t) return; const a=t.dataset.bk;
   if(a==='ac'){ e.preventDefault(); bknAc(); return; }
   if(!t.closest('#bkn')) return;
-  if(a==='gir') return bknGir(t.dataset.id);
-  if(a==='filtre'){ bknUi.filtre=t.dataset.id; return bknCiz(); }
+  if(a==='gir') return bknGir(t.dataset.id,t.dataset.h);
+  if(a==='sec'){ bknUi.sec=bknUi.sec===t.dataset.id?'ulke':t.dataset.id; bknUi.bs=''; bknUi.kurum=''; return bknCiz(); }
+  if(a==='bsec'){ bknUi.bs=t.dataset.id; return bknCiz(); }
+  if(a==='lkurum'){ bknUi.kurum=bknUi.kurum===t.dataset.id?'':t.dataset.id; return bknCiz(); }
+  if(a==='ltur'||a==='lil'){ bknUi.lf={q:'',il:a==='lil'?t.dataset.id:'',tur:a==='ltur'?t.dataset.id:''}; bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
   if(a==='yeni'){ const n=bknListe().length+1; return bknYeni({ad:'Bölge '+n,tip:'kurulum'}); }
-  if(a==='mevcut'){ bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
+  if(a==='mevcut'){ if(!t.classList.contains('bk-il2')) bknUi.lf=null; bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
   if(a==='sek'){ bknUi.sek=t.dataset.id; return bknCiz(); }
   if(a==='lsec'){ const v=bknVeri(); bknUi.on=v&&v.bolgeler.find(b=>b.id===t.dataset.id)||null; bknUi.sek='elle'; return bknCiz(); }
   if(a==='lbos'){ bknUi.on=null; return bknCiz(); }
