@@ -1,6 +1,7 @@
 /* IQFounder v53 — çeviri sözlüğü. Anahtar Türkçe metin; değer [Özbekçe, Rusça, İngilizce].
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
 const DIL = {
+'Giriş noktası':['Kirish nuqtasi','Точка входа','Entry point'],'Çıkış noktası':['Chiqish nuqtasi','Точка выхода','Exit point'],'Kurulum tamamlanır':['O‘rnatish yakunlanadi','Установка завершается','Setup is complete'],
 // 5N1K adım kartı
 // Görsel anlatım (gorsel.js)
 'Kanıt':['Dalil','Доказательство','Evidence'],'Hemen':['Darhol','Сразу','Now'],'Sizden iş yok':['Sizdan ish yo‘q','Для вас задач нет','Nothing for you'],'Süreci en çok tutan:':['Jarayonni eng ko‘p ushlab turgan:','Больше всего задерживает:','Holding the process most:'],'muvafakat':['rozilik','согласие','consent'],'satış vaadi':['sotish va’dasi','обещание продажи','sale promise'],
@@ -287,6 +288,7 @@ const DIL = {
 };
 // Kalıplar: [düzenli ifade, [Özbekçe, Rusça, İngilizce]]; $n grupları da çevrilir.
 const KALIP = [
+[/^([A-H]) aşaması buradan başlar$/,['$1 bosqichi shu yerdan boshlanadi','Этап $1 начинается здесь','Stage $1 starts here']],
 [/^(\S+) tarihinde başladı\.$/,['$1 da boshlandi.','Начато $1.','Started on $1.']],
 [/^Belge kaydedildi: (.+)$/,['Hujjat saqlandi: $1','Документ сохранён: $1','Document saved: $1']],
 [/^(\d+) dosya$/,['$1 fayl','$1 файлов','$1 files']],

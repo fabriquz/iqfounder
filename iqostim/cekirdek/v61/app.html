@@ -1890,6 +1890,35 @@ html.bk-acik body{overflow:hidden}
 .bk-kir{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,154,82,.55);color:#ff9a52;background:rgba(255,154,82,.08);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .bk-kir:hover{background:rgba(255,154,82,.16)}
 .bk-kad{font-size:13px;font-weight:700;margin:0 10px 0 6px;white-space:nowrap;opacity:.9}
+
+/* ---------- Durak hattı (hat sayfaları): adım numarası satırın dışında, giriş → adımlar → çıkış ---------- */
+.rows.dh{position:relative;padding-left:76px}
+.dh-i{position:relative}
+.dh-i::before{content:"";position:absolute;left:-46px;top:calc(-1 * var(--s-3));bottom:calc(-1 * var(--s-3));width:3px;background:var(--cizgi,#c7ced3);border-radius:2px}
+.dh-i.s-tamam::before{background:var(--ok-d,var(--ok))}
+.dh-no{position:absolute;left:-72px;top:2px;width:56px;height:46px;border-radius:23px;display:grid;place-items:center;z-index:1;cursor:pointer;font:inherit;font-family:var(--display);font-size:var(--fs-5);font-weight:800;letter-spacing:.01em;line-height:1;background:var(--gri,#edf0f2);color:var(--y-gri,#97a0a8);border:2px solid var(--cizgi,#c7ced3);transition:box-shadow .15s}
+.dh-i.s-tamam .dh-no{background:var(--ok-d,var(--ok));color:#fff;border-color:var(--ok-d,var(--ok))}
+.dh-i.s-devam .dh-no{background:var(--run-d,var(--run));color:#fff;border-color:var(--run-d,var(--run))}
+.dh-i.s-onay .dh-no{background:var(--apr-d,var(--apr));color:#fff;border-color:var(--apr-d,var(--apr))}
+.dh-i.s-acik .dh-no{background:var(--kart,#fff);color:var(--ink);border:3px solid var(--run)}
+.dh-i.s-gerekmez .dh-no{background:transparent;color:var(--faint);border-style:dashed}
+.dh-no:hover{box-shadow:0 0 0 3px var(--accent-soft,rgba(255,154,82,.2))}
+.dh-i.on .dh-no{box-shadow:0 0 0 3px var(--accent)}
+.rows.dh .code.ik em{display:none}
+.rows.dh .bkpl::after{display:none!important}
+/* hafif ton farkı: ilk adım en açık, son adım en koyu (sırıtmayan) */
+.box.hatl.tekl .rows.dh .bkpl .row:not(.open){background:linear-gradient(rgba(6,60,34,calc(var(--t,0) * .26)),rgba(6,60,34,calc(var(--t,0) * .26))),var(--z-ok,#f3faf6)}
+.dh-u{position:relative;display:flex;align-items:center;gap:var(--s-2);margin-left:-76px;min-height:30px;font-size:var(--fs-2);color:var(--muted)}
+.dh-u b{color:var(--accent);font-weight:700}
+.dh-u.son b{color:var(--ink)}
+.dh-m{width:56px;margin-left:4px;display:flex;justify-content:center;position:relative;z-index:1}
+.dh-m svg.i{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--accent);color:#fff;stroke-width:2.2}
+.dh-u.son .dh-m svg.i{background:var(--kart,#fff);color:var(--ink);box-shadow:inset 0 0 0 2px var(--cizgi,#c7ced3)}
+.dh-u.bas::after{content:"";position:absolute;left:30px;top:50%;bottom:calc(-1 * var(--s-3));width:3px;background:var(--cizgi,#c7ced3)}
+.dh-u.son::before{content:"";position:absolute;left:30px;top:calc(-1 * var(--s-3));bottom:50%;width:3px;background:var(--cizgi,#c7ced3)}
+.dh-u .link{font-weight:700}
+/* üst şerit: numaralar büyük */
+.serit .sg{height:34px;font-size:var(--fs-3);font-weight:800}
 </style>
 
 <div id="app" lang="tr">
@@ -2355,10 +2384,14 @@ function hatSayfa(id){
   const tek=(h,d)=>`<div class="bkp tek s-${DGRUP[d]||d}"><div class="bkpl">${h}</div></div>`;
   const dA=a=>HAT[a.hat].aktif||bitti(a.id)?S.adim[a.id].d:'plan';
   hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:tek(adimSatir(a),dA(a)),done:bitti(a.id)}); }); // onay noktaları ayrı satır değil: tamamlayan adımın satırında mühür (adimSatir)
-  const rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
+  // Durak hattı: numara satırın dışında, dikey hatta durak; hat "Giriş noktası"yla başlar, "Çıkış noktası"yla biter.
+  // Her adım sırasıyla hafif koyulaşan tonda (--t: 0 ilk adım, 1 son adım); durum rengi durakta.
+  const n1=Math.max(items.length-1,1), sonH=SABLON.hatlar[SABLON.hatlar.findIndex(x=>x.id===id)+1];
+  const durak=(x,i)=>`<div class="dh-i s-${DGRUP[x.d]||'kilit'}${ui.acik===x.id||kapiAdim(x.id).some(k=>k.id===ui.acik)?' on':''}" style="--t:${(i/n1).toFixed(3)}"><button class="dh-no" data-act="ac" data-id="${x.id}" data-nono title="${esc(no(x.id)+' · '+x.ad)}">${no(x.id)}</button>${x.html}</div>`;
+  const rows=items.length?`<div class="dh-u bas"><span class="dh-m">${ic('play')}</span><b>Giriş noktası</b><span>${h0.id} aşaması buradan başlar</span></div>${items.map(durak).join('')}<div class="dh-u son"><span class="dh-m">${ic('flag')}</span><b>Çıkış noktası</b>${sonH?`<span>Bitince açılır</span><button class="link" data-act="sayfa" data-id="hat-${sonH.id.toLowerCase()}">${sonH.id} · ${esc(sonH.kisa)}</button>`:'<span>Kurulum tamamlanır</span>'}</div>`:''; // biten adımlar gizlenmez, sırasında durur
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
     <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}${id===islHat()?isletimKutu():''}
-    <section class="box open pad0 hatl tekl"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
+    <section class="box open pad0 hatl tekl"><div class="box-b"><div class="rows dh">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
   return `<div class="page-h"><span class="ico">${ic('gate')}</span><div><h1>Kapılar</h1><p>Makam kararı gelince kaydedilir, ${YONETICI.toLowerCase()} onaylar.</p></div></div>${ray()}${kutu('k-list','list','Tüm kapılar',SABLON.kapilar.length,`<div class="rows">${SABLON.kapilar.map(kapiSatir).join('')}</div>`,true)}`;
