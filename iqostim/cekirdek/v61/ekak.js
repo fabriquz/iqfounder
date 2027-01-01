@@ -34,47 +34,51 @@ function ekIs(a,i,v){ const ad=`«${a.belgeler[i]}»`, c=ekCins(a,i), mu=ekMuhat
   if(v.k===4) return {ne:`${ad} kurulum dosyasına koy.`,kim:'yur'};
   return {ne:'',kim:''}; }
 const ekGun=t=>t?Math.max(0,Math.round((new Date(bugun())-new Date(t))/864e5)):0;
-function ekAlt(a,i,v){ const c=ekCins(a,i), mu=ekMuhatap(a);
-  if(v.k>=5) return `${ic('folder')}<span>Kurulum dosyasında${v.dosya?' · '+esc(v.dosya.no):''}</span>`;
-  if(v.k===4) return `${ic('check')}<span>Onaylandı · dosyaya konacak</span>`;
-  if(v.k===3) return `${ic('stamp')}<span>Onay bekliyor · ${esc(YON.ad)}</span>`;
-  if(v.k===2) return c==='ic'?`${ic('pen')}<span>İmzalı kopya bekleniyor</span>`:v.ver?`${ic('clock')}<span class="ek-w">${esc(mu)}’da · ${ekGun(v.ver)} gün geçti</span>`:`${ic('route')}<span>${esc(mu)}’na götürülecek</span>`;
-  if(v.k===1) return v.imza==='bek'?`${ic('pen')}<span>İmzada · ${esc(YON.ad)}</span>`:`${ic('pen')}<span>${ekEksik(a,i).length} bilgi eksik</span>`;
-  return `${ic('eye')}<span>${EVK.ex&&EVK.ex(ekKey(a.id,i))?'Resmî form':'Platform şablonu'}</span>`; }
 /* Durak noktaları (satır) */
 function ekNokta(k){ return `<span class="ek-p">${EKD.map((d,j)=>`${j?`<u class="${j<=k?'y':''}"></u>`:''}<i class="${ekRenk(k,j)}" title="${d[1]}">${ic(j<k?'check':d[0])}</i>`).join('')}</span>`; }
-/* Sıradaki işin düğmesi (yetki yoksa kimin yapacağı) */
-function ekDugme(a,i,v,aktif,yr,u){
-  if(!aktif||S.adim[a.id].d==='kilitli'||v.k>=5) return '';
-  const D=(act,ik,t,pri)=>`<button class="btn sm ${pri?'pri':''}" data-act="${act}" data-id="${a.id}" data-i="${i}">${ic(ik)}${t}</button>`;
-  const is=ekIs(a,i,v), kimse=is.kim==='onay'?YON:birimKisi(a.birim), izin=is.kim==='onay'?onaylar(u):v.k===4?yr||onaylar(u):yr;
-  if(!izin) return `<span class="ek-kim">${avatar(kimse,20)}${ben().id===kimse.id?'':`<button class="link" data-act="kisi" data-id="${kimse.id}" data-kal="1">${esc(kimse.ad.split(' ')[0])} (${esc(kimse.rol)}) olarak geç</button>`}</span>`;
-  const c=ekCins(a,i);
-  if(v.k===0) return D('ekornek','eye','Örneği aç',1)+D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle');
-  if(v.k===1) return v.imza==='bek'?D('ekimza','pen','İmzala',1)+D('ekduz','eye','Gör'):D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle',1);
-  if(v.k===2) return c==='ic'?D('ekyukle','upload','İmzalı kopyayı yükle',1):v.ver?D('ekyukle','upload',c==='gelen'?'Gelen evrakı yükle':'Cevabı yükle',1):D('ekver','send','Kuruma verildi',1);
-  if(v.k===3) return D('ekonay','check','Onayla',1)+D('ekgeri','undo','Geri gönder');
-  if(v.k===4) return D('ekdosya','folder','Dosyaya koy',1);
-  return ''; }
-/* Adım açılınca ana akış: sıradaki iş + 5 durak + evrak satırları */
+/* Adım açılınca (fabriq 2027-01-01 "her adımda düzenlenecek bir evrak var, nasıl yapılacağını gösterip ilerleyeceğiz"):
+   solda evrakın kendisi, sağda "Nasıl yapılır" 5 sıra; sıradaki iş sarı, tek düğme onun üstünde. Birden çok evrak varsa üstte sekme. */
+const EKN=['Örneğe bak','Düzenle','İmzalat ve takip et','Onay','Kurulum dosyasına koy'];
+// Görünen sıra: imzaya gönderilen evrakta Düzenle bitmiş, sıra İmzalat'tadır
+const ekSira=v=>v.k===1&&v.imza==='bek'?2:v.k;
+function ekSec(a,L,u,yr){ const m=ui.ekSec||(ui.ekSec={}); if(m[a.id]!=null&&a.belgeler[m[a.id]]!=null) return m[a.id];
+  const sen=L.findIndex((v,i)=>v.k<5&&(ekIs(a,i,v).kim==='onay'?onaylar(u):yr)); if(sen>=0) return sen; const ilk=L.findIndex(v=>v.k<5); return ilk>=0?ilk:0; }
+function ekSatirlar(a,i,v,aktif,yr,u){ const c=ekCins(a,i), mu=ekMuhatap(a)||'ilgili kurum', sk=ekSira(v), acik=aktif&&S.adim[a.id].d!=='kilitli';
+  const dol=ekOto(a,i).filter(x=>!x.bek&&!ekBos(x.v)).length, eks=ekEksik(a,i).length;
+  const ne=[`Evrak neye benzer, içinde ne olmalı.`,
+    `${c==='gelen'?`Evrakı ${mu} verir; platform başvuru yazısını hazırlar. `:''}Platform ${dol} bilgiyi doldurdu. ${eks?`Siz ${eks} bilgiyi girin, imzaya gönderin.`:'Bilgiler tamam, imzaya gönderin.'}`,
+    c==='ic'?`${YON.ad} imzalar, imzalı kopyayı yükleyin.`:c==='gelen'?`Başvuru imzalanır, ${mu} kurumuna verilir, gelen evrak yüklenir.`:`${YON.ad} imzalar, ${mu} kurumuna verin, cevabı yükleyin.`,
+    `${YON.ad} evrakı kontrol edip onaylar.`,
+    `Evrak, ${a.id}-${i+1} numarasıyla kurulum dosyasında saklanır.`];
+  const bitne=['Örneğe bakıldı.','Bilgiler girildi, imzaya gönderildi.',c==='ic'?'İmzalandı, imzalı kopya yüklendi.':c==='gelen'?`Başvuru yapıldı, ${mu} evrakı verdi, yüklendi.`:`İmzalandı, ${mu} kurumuna verildi, cevap yüklendi.`,`${YON.ad} onayladı.`,`Kurulum dosyasında, ${a.id}-${i+1} numarasıyla.`];
+  const durum=[ '', v.k===1&&eks?`${eks} bilgi eksik`:'', v.imza==='bek'?`İmzada · ${YON.ad}`:v.k===2?(c==='ic'?'İmzalı kopya bekleniyor':v.ver?`${mu} kurumunda · ${ekGun(v.ver)} gün`:`${mu} kurumuna götürülecek`):'', v.k===3?`Onay bekliyor · ${YON.ad}`:'', ''];
+  const bit=[v.ornek,v.duz,v.gel||v.imza,v.onay,v.dosya&&v.dosya.t];
+  const D=(act,ik,t,pri)=>`<button class="btn ${pri?'pri':''}" data-act="${act}" data-id="${a.id}" data-i="${i}">${ic(ik)}${t}</button>`;
+  const dug=()=>{ if(!acik) return ''; const is=ekIs(a,i,v), kimse=is.kim==='onay'?YON:birimKisi(a.birim), izin=is.kim==='onay'?onaylar(u):v.k===4?yr||onaylar(u):yr;
+    if(!izin) return `<span class="ek-kim">${avatar(kimse,22)}<span>${esc(kimse.ad)} yapar</span></span>`;
+    if(v.k===0) return D('ekornek','eye','Örneği aç',1);
+    if(v.k===1) return v.imza==='bek'?D('ekimza','pen','İmzala',1):D('ekduz','pen',c==='gelen'?'Başvuruyu düzenle':'Düzenle',1);
+    if(v.k===2) return c==='ic'?D('ekyukle','upload','İmzalı kopyayı yükle',1):v.ver?D('ekyukle','upload',c==='gelen'?'Gelen evrakı yükle':'Cevabı yükle',1):D('ekver','send','Kuruma verildi',1);
+    if(v.k===3) return D('ekgeri','undo','Geri gönder')+D('ekonay','check','Onayla',1);
+    if(v.k===4) return D('ekdosya','folder','Dosyaya koy',1);
+    return ''; };
+  return EKD.map((d,j)=>{ const r=j<sk?'y':j===sk&&acik?'s':'k';
+    const sag=r==='y'?`<span class="ek-bit">${ic('check')}${j===4&&v.dosya?esc(v.dosya.no):bit[j]?tarih(bit[j]):'Bitti'}</span>`:r==='s'?dug():'';
+    return `<div class="ek-sr ${r}"><i>${ic(r==='y'?'check':d[0])}</i><div class="ek-st2"><b>${j+1}. ${EKN[j]}${r==='s'&&durum[j]?`<em>${esc(durum[j])}</em>`:''}</b><span>${esc(r==='y'?bitne[j]:ne[j])}</span></div>${sag?`<span class="ek-a">${sag}</span>`:''}</div>`; }).join(''); }
 function ekAkis(a,st,aktif,yr,u){
-  const L=a.belgeler.map((_,i)=>ekDurum(a,i)), n=L.length;
-  const top=EKD.map((d,j)=>{ const gec=L.filter(v=>v.k>j).length, bu=L.filter(v=>v.k===j).length, r=gec===n?'y':bu?'s':'k';
-    const alt=gec===n?`${n}/${n}`:bu?`${bu} evrak burada`:`${gec}/${n}`;
-    return `<div class="ek-d ${r}"><i>${ic(gec===n?'check':d[0])}</i><b>${d[1]}</b><small class="num">${alt}</small></div>`; }).join('');
-  const sen=L.findIndex((v,i)=>v.k<5&&(ekIs(a,i,v).kim==='onay'?onaylar(u):yr)), ilk=sen>=0?sen:L.findIndex(v=>v.k<5), is=ilk>=0&&aktif&&st.d!=='kilitli'?ekIs(a,ilk,L[ilk]):null;
+  const L=a.belgeler.map((_,i)=>ekDurum(a,i)), n=L.length, i=ekSec(a,L,u,yr), v=L[i], c=ekCins(a,i);
   const e=st.d==='devam'||st.d==='onayda'?eksik(a.id).filter(x=>!/belge eksik/.test(x)):[];
-  const gec=L.map((v,i)=>v.k===2&&v.ver&&ekGun(v.ver)>=10?`${ic('clock')}«${esc(a.belgeler[i])}» ${ekGun(v.ver)} gündür kurumda`:'').filter(Boolean);
+  const gec=L.map((x,j)=>x.k===2&&x.ver&&ekGun(x.ver)>=10?`${ic('clock')}«${esc(a.belgeler[j])}» ${ekGun(x.ver)} gündür kurumda`:'').filter(Boolean);
   const uyar=[...e.map(x=>`<span class="ek-u w">${ic('alert')}${esc(x)}</span>`),...gec.map(x=>`<span class="ek-u h">${x}</span>`)].join('');
+  const renk=x=>x.k>=5?'y':x.k>0?'s':'k';
+  const sek=n>1?`<div class="ek-tb" role="tablist">${a.belgeler.map((b,j)=>`<button class="ek-t ${j===i?'on':''}" role="tab" aria-selected="${j===i}" data-act="eksec" data-id="${a.id}" data-i="${j}"><i class="${renk(L[j])}"></i><span><span class="num">${j+1}</span> · ${esc(b)}</span></button>`).join('')}</div>`:'';
   return `<div class="ek">`
-    +(is?`<div class="ek-s">${ic('flag')}<div><b>Sıradaki iş</b><span>${esc(is.ne)}</span></div></div>`:L.every(v=>v.k>=5)?`<div class="ek-s ok">${ic('check')}<div><b>Adımın bütün evrakı kurulum dosyasında</b></div></div>`:'')
-    +(uyar?`<div class="ek-us">${uyar}</div>`:'')
-    +`<div class="ek-st">${top}</div><div class="ek-l">`
-    +a.belgeler.map((b,i)=>{ const v=L[i], c=ekCins(a,i);
-      return `<div class="ek-r" id="ek-${a.id}-${i}"><button class="ek-th" data-act="ekornek" data-id="${a.id}" data-i="${i}" aria-label="Örnek: ${esc(b)}">${kagit(evrakCtx({id:a.id,i}),.14)}</button>
-        <div class="ek-n"><b><span class="num">${i+1}</span> · ${esc(b)}</b><small><span class="ek-c" title="${EKCINS[c][1]}">${ic(EKCINS[c][0])}${EKCINS[c][1]}</span>${dnEv(a.id,i)?'<span class="dn-tg">ÖRNEK</span>':''}${ekAlt(a,i,v)}</small></div>
-        ${ekNokta(v.k)}<span class="ek-a">${ekDugme(a,i,v,aktif,yr,u)}</span></div>`; }).join('')
-    +`</div></div>`; }
+    +(L.every(x=>x.k>=5)?`<div class="ek-s ok">${ic('check')}<div><b>Adımın bütün evrakı kurulum dosyasında</b></div></div>`:'')
+    +(uyar?`<div class="ek-us">${uyar}</div>`:'')+sek
+    +`<div class="ek-m" id="ek-${a.id}-${i}"><div class="ek-ev"><button class="ek-a4" data-act="ekgor" data-id="${a.id}" data-i="${i}" aria-label="Evrakı aç: ${esc(a.belgeler[i])}">${ekA4(a,i,1)}</button>
+      <small><span class="ek-c">${ic(EKCINS[c][0])}${EKCINS[c][1]}</span>${dnEv(a.id,i)?'<span class="dn-tg">ÖRNEK</span>':''}<span>Basınca açılır</span></small></div>
+      <div class="ek-ny"><h4>${n>1?`${esc(a.belgeler[i])} · `:''}Nasıl yapılır</h4>${ekSatirlar(a,i,v,aktif,yr,u)}</div></div>`
+    +`</div>`; }
 
 /* ---------- Düzenle penceresi ---------- */
 const ekBos=v=>v==null||String(v).trim()===''||/^\[.*\]$/.test(String(v).trim());
@@ -97,14 +101,8 @@ function ekEksik(a,i){ const v=S.ev&&S.ev[ekKey(a.id,i)], al=(v&&v.alan)||{}, K=
   const o=ekOto(a,i).filter(x=>(x.kun&&ekBos(x.v))||x.bek).map(x=>x.lab);
   const c=ekIcerik(a,i).filter(l=>ekBos(al[l]!=null?al[l]:(K[ekNorm(l)]||{}).v)).map(l=>l);
   return o.concat(c); }
-function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM[E.id], i=E.i, v=ekDurum(a,i), c=ekCins(a,i), u=ben(), yr=yurutur(u,a)&&S.adim[a.id].d!=='kilitli'&&v.k<=1&&v.imza!=='bek';
-  const al=(S.ev[ekKey(a.id,i)]||{}).alan||{}, K=S.kunye||{}, oto=ekOto(a,i), ice=ekIcerik(a,i), eks=ekEksik(a,i);
-  const dnA=key=>key.startsWith('a:')?dnAlanVar(a.id,i,key.slice(2)):key.startsWith('k:')&&dnKunyeVar(key.slice(2)), dnT='<span class="dn-tg">ÖRNEK</span>'; /* deneme.js: örnek bilgi işareti */
-  const alan=(l,val,kay,key,dis)=>`<div class="ek-f ${ekBos(val)?'w':''} ${!ekBos(val)&&dnA(key)?'dn-f':''}"><i>${ic(ekBos(val)?'pen':'check')}</i><div><b>${esc(l)}${!ekBos(val)&&dnA(key)?dnT:''}</b>${dis?`<span>${esc(val)}</span>`:`<input data-ekf="${esc(key)}" value="${esc(val||'')}" placeholder="Girin" ${yr?'':'disabled'}>`}</div>${kay?`<em>${esc(kay)}</em>`:''}</div>`;
-  const sol=`<h4>${ic('db')}Platform doldurdu</h4>`+oto.filter(x=>!x.kun||!ekBos(x.v)).filter(x=>!x.bek).map(x=>`<div class="ek-f ${x.anah&&dnKunyeVar(x.anah)?'dn-f':''}"><i>${ic('check')}</i><div><b>${esc(x.lab)}${x.anah&&dnKunyeVar(x.anah)?dnT:''}</b><span>${esc(x.v)}</span></div><em>${esc(x.kay)}</em></div>`).join('')
-    +(oto.some(x=>x.bek)?`<h4>${ic('clock')}Onay bekleniyor</h4>`+oto.filter(x=>x.bek).map(x=>`<div class="ek-f w"><i>${ic('clock')}</i><div><b>${esc(x.lab)}</b><span>Onay gelince kendiliğinden yazılır</span></div><em>${esc(x.kay)}</em></div>`).join(''):'')
-    +(oto.some(x=>x.kun&&ekBos(x.v))?`<h4>${ic('db')}Bir kez girin</h4>`+oto.filter(x=>x.kun&&ekBos(x.v)).map(x=>alan(x.lab,'',x.kay,'k:'+x.anah)).join(''):'')
-    +(ice.length?`<h4>${ic('list')}Evrakın içeriği</h4>`+ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return alan(l,val,k&&al[l]==null?'Künye · '+k.kay:'','a:'+l); }).join(''):'');
+/* Evrakın A4 taslağı: platformun doldurduğu yeşil, girilecek sarı. mini: adım ekranındaki küçük görünüm (canlı güncelleme bağı yok) */
+function ekA4(a,i,mini){ const v=ekDurum(a,i), c=ekCins(a,i), al=(S.ev[ekKey(a.id,i)]||{}).alan||{}, K=S.kunye||{}, oto=ekOto(a,i), ice=ekIcerik(a,i);
   const V=x=>ekBos(x)?`<span class="bos">girilecek</span>`:`<mark>${esc(x)}</mark>`, O=l=>{ const x=oto.find(y=>y.lab===l); return x?x.v:''; };
   const konu=c==='gelen'?`${a.belgeler[i]} için başvuru`:a.belgeler[i];
   const VK=(k,l)=>`<span data-ekv="k:${k}" class="${dnKunyeVar(k)?'dnv':''}">${V(O(l))}</span>`;
@@ -114,6 +112,16 @@ function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM
     +(ice.length?`<ol>${ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return `<li><b>${esc(l)}:</b> <span data-ekv="${esc('a:'+l)}" class="${dnAlanVar(a.id,i,l)?'dnv':''}">${V(val)}</span></li>`; }).join('')}</ol>`:'')
     +(oto.filter(x=>x.lab==='İlgi').length?`<div><b>İlgi:</b> ${oto.filter(x=>x.lab==='İlgi').map(x=>x.bek?`<span class="bos">${esc(x.kay)}</span>`:V(x.v)).join(', ')}</div>`:'')
     +`<div class="sg"><div>${V(YON.ad)}<br><small>${v.imza&&v.imza!=='bek'?'İmzalandı · '+tarih(v.imza):'İmza bekleniyor'}</small></div><div class="qr">${ic('qr')}<small>QR</small></div></div><span class="wm">${dnVar(a.id)||dnEv(a.id,i)?'ÖRNEK':'TASLAK'}</span></div>`;
+  return mini?a4.replace(/ data-ekv="[^"]*"/g,''):a4; }
+function ekPencere(){ const E=ui.ed; if(!E||!ADIM[E.id]) return ''; const a=ADIM[E.id], i=E.i, v=ekDurum(a,i), c=ekCins(a,i), u=ben(), yr=yurutur(u,a)&&S.adim[a.id].d!=='kilitli'&&v.k<=1&&v.imza!=='bek';
+  const al=(S.ev[ekKey(a.id,i)]||{}).alan||{}, K=S.kunye||{}, oto=ekOto(a,i), ice=ekIcerik(a,i), eks=ekEksik(a,i);
+  const dnA=key=>key.startsWith('a:')?dnAlanVar(a.id,i,key.slice(2)):key.startsWith('k:')&&dnKunyeVar(key.slice(2)), dnT='<span class="dn-tg">ÖRNEK</span>'; /* deneme.js: örnek bilgi işareti */
+  const alan=(l,val,kay,key,dis)=>`<div class="ek-f ${ekBos(val)?'w':''} ${!ekBos(val)&&dnA(key)?'dn-f':''}"><i>${ic(ekBos(val)?'pen':'check')}</i><div><b>${esc(l)}${!ekBos(val)&&dnA(key)?dnT:''}</b>${dis?`<span>${esc(val)}</span>`:`<input data-ekf="${esc(key)}" value="${esc(val||'')}" placeholder="Girin" ${yr?'':'disabled'}>`}</div>${kay?`<em>${esc(kay)}</em>`:''}</div>`;
+  const sol=`<h4>${ic('db')}Platform doldurdu</h4>`+oto.filter(x=>!x.kun||!ekBos(x.v)).filter(x=>!x.bek).map(x=>`<div class="ek-f ${x.anah&&dnKunyeVar(x.anah)?'dn-f':''}"><i>${ic('check')}</i><div><b>${esc(x.lab)}${x.anah&&dnKunyeVar(x.anah)?dnT:''}</b><span>${esc(x.v)}</span></div><em>${esc(x.kay)}</em></div>`).join('')
+    +(oto.some(x=>x.bek)?`<h4>${ic('clock')}Onay bekleniyor</h4>`+oto.filter(x=>x.bek).map(x=>`<div class="ek-f w"><i>${ic('clock')}</i><div><b>${esc(x.lab)}</b><span>Onay gelince kendiliğinden yazılır</span></div><em>${esc(x.kay)}</em></div>`).join(''):'')
+    +(oto.some(x=>x.kun&&ekBos(x.v))?`<h4>${ic('db')}Bir kez girin</h4>`+oto.filter(x=>x.kun&&ekBos(x.v)).map(x=>alan(x.lab,'',x.kay,'k:'+x.anah)).join(''):'')
+    +(ice.length?`<h4>${ic('list')}Evrakın içeriği</h4>`+ice.map(l=>{ const k=K[ekNorm(l)], val=al[l]!=null?al[l]:(k?k.v:''); return alan(l,val,k&&al[l]==null?'Künye · '+k.kay:'','a:'+l); }).join(''):'');
+  const a4=ekA4(a,i);
   const btn=yr?`<button class="btn" data-act="ekkaydet" data-id="${a.id}" data-i="${i}">Kaydet</button><button class="btn pri" data-act="ekimzagonder" data-id="${a.id}" data-i="${i}" ${eks.length?'disabled':''}>${ic('send')}İmzaya gönder</button>`:v.imza==='bek'&&onaylar(u)?`<button class="btn pri" data-act="ekimza" data-id="${a.id}" data-i="${i}">${ic('pen')}İmzala</button>`:'';
   return `<div class="scrim" data-act="ekkapat"></div><div class="ek-w0"><div class="ek-win" role="dialog" aria-label="Evrakı düzenle">
     <div class="ek-wh"><span class="ek-wi">${ic('pen')}</span><div><b>${c==='gelen'?'Başvuruyu düzenle':'Düzenle'} · ${esc(a.belgeler[i])}</b><small>${a.id} · ${i+1}. evrak · ${EKCINS[c][1]}${c==='gelen'?' · evrakı '+esc(ekMuhatap(a))+' verir, başvuruyu platform düzenler':''}</small></div><span style="flex:1"></span>${ekNokta(v.k)}<button class="btn sm" data-act="ekkapat" aria-label="Kapat">${ic('x')}</button></div>
@@ -136,11 +144,13 @@ function ekYukleSec(a,i){ const f=document.createElement('input'); f.type='file'
       kayit(t,kimAd(ben()),`${a.id}: “${a.belgeler[i]}” ${ekCins(a,i)==='ic'?'imzalı kopyası':'gelen evrak'} yüklendi, onaya geldi`,a.id); sakla(); toast(`Yüklendi: ${x.name}. Onay bekliyor.`); }
     catch(e){ toast('Belge kaydedilemedi: tarayıcı deposu kapalı.'); } };
   document.body.appendChild(f); f.click(); }
-function ekTik(act,id,b){ const a=ADIM[id], t=bugun(); if(act==='ekkapat'){ ui.ed=null; adresYaz(); return ciz(); } if(!a) return; const i=+b.dataset.i, v=()=>ekYaz(a,i); ekDepo();
+function ekTik(act,id,b){ const a=ADIM[id], t=bugun(); if(act==='ekkapat'){ ui.ed=null; adresYaz(); return ciz(); } if(!a) return; const i=+b.dataset.i, v=()=>ekYaz(a,i); ekDepo(); if(a.belgeler[i]!=null) (ui.ekSec||(ui.ekSec={}))[id]=i; // üzerinde çalışılan evrak seçili kalır
+  if(act==='eksec'){ (ui.ekSec||(ui.ekSec={}))[id]=i; return ciz(); }
+  if(act==='ekgor'){ ui.evrak=null; ui.ed={id,i}; adresYaz(); return ciz(); }
   if(act==='ekornek'){ const x=v(); if(x.k===0){ x.k=1; x.ornek=t; ekBaslat(a,t); sakla(); } ui.ed=null; ui.evrak={id,i}; ui.fx.viewer=1; return ciz(); }
   if(act==='ekduz'){ const x=v(); if(x.k===0){ x.k=1; x.ornek=t; } ekBaslat(a,t); sakla(); ui.evrak=null; ui.ed={id,i}; adresYaz(); return ciz(); }
   if(act==='ekkaydet'){ sakla(); ui.ed=null; adresYaz(); return toast('Kaydedildi.'); }
-  if(act==='ekimzagonder'){ if(ekEksik(a,i).length) return toast('Önce eksik bilgileri girin.'); const x=v(); x.k=1; x.imza='bek'; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzenlendi, imzaya gönderildi`,id); sakla(); ui.ed=null; adresYaz(); return toast(`İmzaya gönderildi: ${YON.ad}.`); }
+  if(act==='ekimzagonder'){ if(ekEksik(a,i).length) return toast('Önce eksik bilgileri girin.'); const x=v(); x.k=1; x.imza='bek'; x.duz=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzenlendi, imzaya gönderildi`,id); sakla(); ui.ed=null; adresYaz(); return toast(`İmzaya gönderildi: ${YON.ad}.`); }
   if(act==='ekimza'){ if(!onaylar(ben())) return; const x=v(); x.imza=t; x.k=2; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” imzalandı`,id); sakla(); ui.ed=null; adresYaz(); return toast('İmzalandı. Sırada takip var.'); }
   if(act==='ekver'){ const x=v(); x.ver=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” ${ekMuhatap(a)} kurumuna verildi`,id); sakla(); return toast('Kuruma verildiği kaydedildi. Gün sayılıyor.'); }
   if(act==='ekyukle') return ekYukleSec(a,i);
@@ -165,22 +175,9 @@ function ekAdres(h){ const m=String(h||'').match(/^adim\/([^/]+)\/evrak\/(\d+)$/
 .ek-s.ok{background:rgba(48,164,108,.12);border-color:#30a46c}.ek-s.ok>svg.i,.ek-s.ok b{color:#30a46c}
 .ek-us{display:flex;flex-wrap:wrap;gap:var(--s-2)}.ek-u{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-2);padding:2px var(--s-2);border-radius:var(--r-s)}.ek-u svg.i{width:var(--ic-1);height:var(--ic-1)}
 .ek-u.w{background:rgba(245,180,0,.14);color:#f5b400}.ek-u.h{background:rgba(245,180,0,.14);color:#f5b400}
-.ek-st{display:flex;justify-content:space-between;position:relative;padding:var(--s-1) var(--s-6) var(--s-2)}
-.ek-d{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:128px;text-align:center}.ek-d b{white-space:nowrap}
-.ek-st:before{content:'';position:absolute;left:80px;right:80px;top:28px;height:3px;background:var(--line);border-radius:2px}
-.ek-d>i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:3px solid;margin-bottom:2px}
-.ek-d>i svg.i{width:var(--ic-3);height:var(--ic-3)}
-.ek-d.y>i{background:#30a46c;border-color:#30a46c;color:#fff}.ek-d.s>i{background:#f5b400;border-color:#f5b400;color:#1d1400;box-shadow:0 0 0 6px rgba(245,180,0,.22)}.ek-d.k>i{background:rgba(229,72,77,.12);border-color:#e5484d;color:#e5484d}
-.ek-d b{font-size:var(--fs-3)}.ek-d small{font-size:var(--fs-1);color:var(--muted)}.ek-d.y small{color:#30a46c}.ek-d.s small{color:#f5b400;font-weight:600}.ek-d.k small{color:#e5484d}
-.ek-l{display:flex;flex-direction:column;gap:var(--s-2);border-top:1px solid var(--line);padding-top:var(--s-2)}
-.ek-r{display:grid;grid-template-columns:42px 1fr auto auto;align-items:center;gap:var(--s-3);padding:var(--s-1) var(--s-2);border-radius:var(--r-s);background:var(--surface);border:1px solid var(--line)}
-.ek-th{width:42px;height:60px;overflow:hidden;border:0;padding:0;border-radius:3px;background:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.ek-n{min-width:0}.ek-n b{display:block;font-size:var(--fs-3)}.ek-n small{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3);font-size:var(--fs-1);color:var(--muted);margin-top:2px}
-.ek-n small svg.i{width:var(--ic-1);height:var(--ic-1)}.ek-n small>span{display:inline-flex;align-items:center;gap:var(--s-1)}.ek-c{padding:0 var(--s-2);border-radius:var(--r-s);background:var(--sunk)}.ek-w{color:#f5b400;font-weight:600}
 .ek-p{display:inline-flex;align-items:center}.ek-p i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid}.ek-p i svg.i{width:13px;height:13px}
 .ek-p i.y{background:#30a46c;border-color:#30a46c;color:#fff}.ek-p i.s{background:#f5b400;border-color:#f5b400;color:#1d1400}.ek-p i.k{border-color:#e5484d;color:#e5484d;background:rgba(229,72,77,.1)}
 .ek-p u{width:10px;height:2px;background:var(--line)}.ek-p u.y{background:#30a46c}
-.ek-a{display:inline-flex;gap:var(--s-2);justify-content:flex-end;min-width:150px}.ek-kim{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-1);color:var(--muted)}
 .ek-w0{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
 .ek-win{pointer-events:auto;width:min(1180px,calc(100vw - 48px));height:min(820px,calc(100vh - 48px));background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
 .ek-wh{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line)}.ek-wh b{font-size:var(--fs-4)}.ek-wh small{display:block;font-size:var(--fs-1);color:var(--muted)}
@@ -206,4 +203,24 @@ function ekAdres(h){ const m=String(h||'').match(/^adim\/([^/]+)\/evrak\/(\d+)$/
 .ek-lej{display:flex;gap:var(--s-4);font-size:var(--fs-1);color:var(--muted)}.ek-lej i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:var(--s-1)}.ek-lej i.g{background:#dff3e8;border:1.5px solid #30a46c}.ek-lej i.o{background:#fff6dc;border:1.5px dashed #d99a00}
 .ek-wa{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-top:1px solid var(--line)}
 .ek-why,.ek-ok{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-2);font-weight:600}.ek-why{color:#f5b400}.ek-ok{color:#30a46c}
+
+.ek-tb{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.ek-t{display:inline-flex;align-items:center;gap:var(--s-2);height:38px;padding:0 var(--s-4);border-radius:20px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-3);font-weight:600;cursor:pointer}
+.ek-t.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ek-t>i{width:10px;height:10px;border-radius:50%}.ek-t>i.y{background:#30a46c}.ek-t>i.s{background:#f5b400}.ek-t>i.k{background:#e5484d}
+.ek-m{display:grid;grid-template-columns:272px 1fr;gap:var(--s-5);align-items:start}
+.ek-ev{display:flex;flex-direction:column;align-items:center;gap:var(--s-2)}
+.ek-a4{display:block;width:272px;height:345px;overflow:hidden;padding:0;border:0;background:#fff;border-radius:3px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left}
+.ek-a4 .a4{font-family:var(--body);position:relative;width:480px;min-height:610px;transform:scale(.5667);transform-origin:0 0;background:#fff;color:#0c2a44;padding:30px 34px;font-size:var(--fs-2);line-height:1.6;display:flex;flex-direction:column;gap:var(--s-2)}
+.ek-a4:hover{outline:2px solid var(--accent);outline-offset:3px}
+.ek-ev small{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s-1) var(--s-3);font-size:var(--fs-1);color:var(--muted)}.ek-ev small svg.i{width:var(--ic-1);height:var(--ic-1)}.ek-ev .ek-c{display:inline-flex;align-items:center;gap:var(--s-1)}
+.ek-ny h4{margin:0 0 var(--s-2);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ek-sr{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-3);border-radius:var(--r-s);margin-bottom:var(--s-2);border:1.5px solid transparent;background:var(--surface)}
+.ek-sr>i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:3px solid;flex:none}.ek-sr>i svg.i{width:var(--ic-2);height:var(--ic-2)}
+.ek-sr.y>i{background:#30a46c;border-color:#30a46c;color:#fff}.ek-sr.k>i{background:rgba(229,72,77,.1);border-color:#e5484d;color:#e5484d}
+.ek-sr.s{border-color:#f5b400;background:rgba(245,180,0,.1)}.ek-sr.s>i{background:#f5b400;border-color:#f5b400;color:#1d1400;box-shadow:0 0 0 5px rgba(245,180,0,.2)}
+.ek-st2{flex:1;min-width:0}.ek-st2 b{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-size:var(--fs-4)}.ek-st2 span{display:block;font-size:var(--fs-2);color:var(--muted)}
+.ek-st2 em{font-style:normal;font-size:var(--fs-1);font-weight:700;padding:1px var(--s-2);border-radius:var(--r-s);background:#f5b400;color:#1d1400}
+.ek-sr .ek-a{min-width:0;display:inline-flex;gap:var(--s-2);align-items:center}.ek-sr .ek-kim{display:inline-flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);color:var(--muted)}.ek-bit{display:inline-flex;align-items:center;gap:var(--s-1);color:#30a46c;font-weight:600;font-size:var(--fs-2)}.ek-bit svg.i{width:var(--ic-1);height:var(--ic-1)}
+.ek-sr .btn.pri{height:42px;padding:0 var(--s-5);font-size:var(--fs-3)}
+.ek-ayr .bt small{font-weight:400;color:var(--muted);margin-left:var(--s-2);font-size:var(--fs-1)}
 `; document.head.appendChild(s); })();
