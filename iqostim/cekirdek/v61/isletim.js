@@ -125,9 +125,18 @@ function isletimSayfa(){
     <div class="isl-ust"><span class="lab">İşletime hazırlık adımları</span><span class="refs">${yeni.map(x=>ref(x)).join('')}</span></div>
     ${ISL.map((g,i)=>{ const c=islSay(g); return kutu('isl-'+g.id,g.ik,esc(g.ad),`${c.hazir}/${g.m.length}`,`<div class="isl-t">${g.m.map(islSatir).join('')}</div>`,i===1,'pad0'); }).join('')}`;
 }
+// Devir aşamasının (UZ'de H) sayfasında kapalı kutu: Takip menüsü kalktı, İşletime hazırlık buraya taşındı (fabriq 2027-01-01)
+function isletimKutu(){
+  const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
+  ISL.forEach(g=>g.m.forEach(r=>{ n++; T[islDurum(r)]++; if(r[3]==='M')T.M++; }));
+  const ic_=`<p class="num isl-oz">${n} işletim modülü · ${T.hazir} hazır · ${T.suruyor} hazırlanıyor · ${T.bekliyor} bekliyor · ${T.sonra} devirle başlar · ${T.M} mevzuat dayanaklı</p>
+    ${gvLejant([['gear','Modül','Kurulum bitince bölge bu birimlerle işler',''],['route','Hazırlayan adım','Adım bitince modül hazır başlar',''],['scale','Mevzuat','Madde bu işletim işini öngörüyor','m'],['bulb','Öneri','İşletim için gerekli, sayan madde bulunamadı','o']])}
+    ${ISL.map(g=>{ const c=islSay(g); return kutu('isl-'+g.id,g.ik,esc(g.ad),`${c.hazir}/${g.m.length}`,`<div class="isl-t">${g.m.map(islSatir).join('')}</div>`,false,'pad0'); }).join('')}`;
+  return `<div id="isl-hazir">${kutu('isl-hazir','gear','İşletime hazırlık',`${T.hazir}/${n}`,ic_,false)}</div>`;
+}
 // Adım satırında: bu adım hangi işletim modüllerini hazırlar
 function islAdimSatir(a){ const L=ISL_ADIM[a.id]; if(!L) return '';
-  return `<div class="timer isl-a">${ic('gear')}<span><span>İşletimde:</span> ${[...new Set(L)].map(x=>`<b>${esc(x)}</b>`).join('<i>, </i>')}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="isletim">İşletime hazırlık</button></div>`; }
+  return `<div class="timer isl-a">${ic('gear')}<span><span>İşletimde:</span> ${[...new Set(L)].map(x=>`<b>${esc(x)}</b>`).join('<i>, </i>')}</span><span style="flex:1"></span><button class="link" data-act="islgit" data-id="${a.id}">İşletime hazırlık</button></div>`; }
 // G6: modül bazında devir listesi
 function islDevir(){ const e=islEksik();
-  return `<div class="timer ${e.length?'':'ok'}">${ic(e.length?'alert':'check')}<span>${e.length?`<b>${e.length}</b> <span>işletim modülü hazır değil; devir kapanmaz.</span>`:'<span>Bütün işletim modülleri hazır.</span>'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="isletim">Devir listesi</button></div>`; }
+  return `<div class="timer ${e.length?'':'ok'}">${ic(e.length?'alert':'check')}<span>${e.length?`<b>${e.length}</b> <span>işletim modülü hazır değil; devir kapanmaz.</span>`:'<span>Bütün işletim modülleri hazır.</span>'}</span><span style="flex:1"></span><button class="link" data-act="islgit" data-id="">Devir listesi</button></div>`; }

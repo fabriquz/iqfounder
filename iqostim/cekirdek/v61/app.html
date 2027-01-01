@@ -1870,6 +1870,7 @@ html.bk-acik body{overflow:hidden}
 .bk-et.e1{border:1px solid #ff9a52;color:#ff9a52}.bk-et.e2{border:1px solid #7cc4f0;color:#7cc4f0}.bk-et.e3{border:1px solid #9fb5c8;color:#dfe9f2}
 .bk-bar{width:100%;height:6px;border-radius:6px;background:rgba(140,185,225,.18);overflow:hidden;margin-top:2px}.bk-bar i{display:block;height:100%;background:#ff9a52}.bk-bar.b2 i{background:#7cc4f0}
 .bk-bs{display:flex;gap:10px;font-size:12px;color:#9fb5c8;width:100%}.bk-bs span:first-child{color:#fff;font-weight:700}.bk-on{color:#f5b82e!important;margin-left:auto}
+.bk-uy{display:flex;gap:6px;flex-wrap:wrap;width:100%}.bk-uy span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#f5b400;background:rgba(245,180,0,.14);border:1px solid rgba(245,180,0,.5);border-radius:6px;padding:1px 7px}.bk-uy svg.i{width:13px;height:13px}
 .bk-kr .x{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#dfe9f2;min-height:20px}
 .bk-hc{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hc);color:#fff;font-size:11px;font-weight:800;flex:none}
 .bk-kr .k{display:flex;align-items:center;gap:6px;font-size:12px;color:#9fb5c8}
@@ -2050,7 +2051,7 @@ function yukle(){ dnIlkTemizlik(); try{ const j=localStorage.getItem(ANAHTAR); i
 function sakla(){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(S)); }catch(e){} }
 
 /* ---------- Görünüm yardımcıları ---------- */
-const ui={dil:'tr',sayfa:'genel',acik:null,asistan:false,sohbet:[],kisi:null,sheet:null,evrak:null,ehat:'A',kutu:{},frm:{},yeni:[],fx:{},zon:null,cam:{th:-.65,ph:1,tph:1,r:175,auto:true}};
+const ui={dil:'tr',sayfa:'pano',acik:null,asistan:false,sohbet:[],kisi:null,sheet:null,evrak:null,ehat:'A',kutu:{},frm:{},yeni:[],fx:{},zon:null,cam:{th:-.65,ph:1,tph:1,r:175,auto:true}};
 try{ const dl=localStorage.getItem('iq50-dil'); if(dl&&/^(tr|uz|ru|en)$/.test(dl)) ui.dil=dl; ui.kisi=localStorage.getItem('iq50-kisi'); ui.kutu=kutuMenu(JSON.parse(localStorage.getItem('iq50-kutu')||'{}')||{}); }catch(e){}
 const AD={kilitli:'Kilitli',acik:'Açık',devam:'Sürüyor',onayda:'Onayda',tamam:'Tamam',atlandi:'Gerekmiyor',plan:'Sonraki sürüm',kapali:'Kapalı',hazir:'Hazır',onay_bekliyor:'Onay bekliyor',gecildi:'Geçildi'};
 const PIK={kilitli:'lock',acik:'unlock',devam:'play',onayda:'clock',tamam:'check',atlandi:'skip',plan:'cal',kapali:'lock',hazir:'flag',onay_bekliyor:'clock',gecildi:'check'};
@@ -2211,12 +2212,14 @@ function adimSatir(a){
     const ayr=(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
     const ev=a.belgeler.length>0; // evrak akışı (ekak.js): adımın ana akışı Örnek → Düzenle → Takip → Onay → Kurulum dosyası; adım durumu evraktan
-    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${aktif?dnSerit(a.id):''}${ekAkis(a,st,aktif,yr,u)}`
-      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
-    sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
+    const uy=adimUyari(a,st,aktif); // adımın başında: gecikme, eksik, onay noktası, açık risk (uyari.js)
+    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${aktif?dnSerit(a.id):''}${ekAkis(a,st,aktif,yr,u)}`
+      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
+    sy.filter(x=>x.kalan>=0).forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=`<div class="ilist">${gorsel}`; // kapalı başlıklar: iş tanımı, dayanak, kurum, belgeler, bağlantılar
     if(!ev) h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,gvBelgeler(a,st,aktif,yr),false,'in'); // evrak akışı varken belgeler akışın içinde (tek giriş)
     if(a.ozel==='vaat') h+=gvParsel();
+    h+=adimRisk(a); // risk kaydı adımın içinde
     h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
     h+=(ayr?kutu('a-detay2','route','Bağlantılar','',gvZincir(a),false,'in'):'')+'</div></div>';
@@ -2354,7 +2357,7 @@ function hatSayfa(id){
   hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:tek(adimSatir(a),dA(a)),done:bitti(a.id)}); }); // onay noktaları ayrı satır değil: tamamlayan adımın satırında mühür (adimSatir)
   const rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}
+    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}${id===islHat()?isletimKutu():''}
     <section class="box open pad0 hatl tekl"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
@@ -2533,6 +2536,7 @@ function menuHtml(){
 /*BAKANLIK*/
 /*ISLETIM*/
 /*RISK*/
+/*UYARI*/
 /*DOSYA*/
 /*IQSTATE*/
 /*AKIS*/
@@ -2610,7 +2614,7 @@ let hYaz='',hEski='';
 // Geçmiş: her sayfa ve adım açılışı tarayıcı geçmişine yazılır. Tarayıcının Geri tuşu ve üst çubuktaki "Geri" düğmesi
 // bir önceki yere (sayfa, açık adım, saatte açık kart) döner; önceden Geri tuşu platformdan çıkarıyordu.
 // Adımdan adıma (kartta İleri/Geri) geçiş yeni kayıt açmaz, yerinde güncellenir.
-const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı',deneme:'Deneme ve sıfırlama'};
+const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Sıradaki adım',sirada:'Sıradaki adım',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı',deneme:'Deneme ve sıfırlama'};
 /*KURUCU*/
 /*BKN*/
 let gYol=[], gSon=null, gDon=false;
@@ -2644,8 +2648,8 @@ window.addEventListener('popstate',()=>{ let h=''; try{ h=decodeURIComponent(loc
   if(y&&y.h===h){ gYol.pop(); yereGit(y); } });
 function git(sayfa,acik,kaydir){
   if(IP&&(sayfa==='ana'||sayfa==='akis')) sayfa='pano'; // IQPark kalıbında Dijital ve Saat görünümü yok
-  if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
-  if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
+  const yon=yonlen(sayfa); if(yon) return yon(); // Yapılacaklar ve Takip kalktı: eski adresler yeni yerlerine (uyari.js)
+  if(!izinli(sayfa,ben())) return ben().rol==='Danışman'?git('islerim',null):siradakiGit();
   const yeniSayfa=sayfa!==ui.sayfa;
   if(yeniSayfa||(acik!==undefined&&acik!==ui.acik)) kutuSifirla(); // yeni sayfa / yeni adım: içi kapalı gelir
   if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
@@ -2690,12 +2694,12 @@ document.addEventListener('click',e=>{
   if(act==='kutu'){ const c=ui.kutu[id]!==undefined?ui.kutu[id]:b.dataset.v==='1'; ui.kutu[id]=!c; ui.fx.kutu=id; try{ localStorage.setItem('iq50-kutu',JSON.stringify(kutuMenu(ui.kutu))); }catch(e){} return ciz(),odak(); }
   if(act==='ehat'){ ui.ehat=id; return ciz(); }
   if(act==='evgit'){ ui.ehat=id[0]; ui.bagId=id; git('evrak'); const e=document.querySelector('.evc.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
-  if(act==='islgit'){ ui.bagId=id; git('isletim'); ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(id))) ui.kutu['isl-'+g.id]=true; }); ciz(); const e=document.querySelector('.isl-r.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
+  if(act==='islgit'){ ui.bagId=id; return void islGit(id); } // İşletime hazırlık devir aşamasının sayfasında (uyari.js)
   if(act==='zon'){ ui.zon=ui.zon===id?null:id; return ciz(); }
   if(act==='k3'){ const C=ui.cam; if(id==='ust'){C.tph=.06;C.auto=false;} else if(id==='3b'){C.tph=1;} else C.auto=!C.auto; return; }
   if(act==='kisi'){ ui.kisi=id; ui.sheet=null; try{ localStorage.setItem('iq50-kisi',id); }catch(e){}
     if(b.dataset.kal&&izinli(ui.sayfa,ben())){ ui.fx.row=ui.acik; return toast(`${KISI[id].ad} olarak görüntüleniyor.`); }
-    git(KISI[id].rol==='Danışman'?'islerim':'genel',null); return toast(`${KISI[id].ad} · ${KISI[id].rol} olarak görüntüleniyor.`); }
+    git(KISI[id].rol==='Danışman'?'islerim':'sirada',null); return toast(`${KISI[id].ad} · ${KISI[id].rol} olarak görüntüleniyor.`); }
   if(act==='sor'){ const n=ui.acik&&dugum(ui.acik); ui.sohbet.push({ben:1,m:SORU[id]},{m:yanit(id),k:id==='tutan'||!n?'süreç durumu':`${n.id} şablonu, ${SABLON.surum}`}); return ciz(); }
   if(act==='hareket'){ const F=ui.frm, tutar=parseFloat(String(F.tutar||'').replace(',','.'));
     if(!(tutar>0)||!(F.ad||'').trim()) return toast('Tutar ve açıklama gerekli.');

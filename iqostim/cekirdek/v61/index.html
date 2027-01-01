@@ -1870,6 +1870,7 @@ html.bk-acik body{overflow:hidden}
 .bk-et.e1{border:1px solid #ff9a52;color:#ff9a52}.bk-et.e2{border:1px solid #7cc4f0;color:#7cc4f0}.bk-et.e3{border:1px solid #9fb5c8;color:#dfe9f2}
 .bk-bar{width:100%;height:6px;border-radius:var(--r-s);background:rgba(140,185,225,.18);overflow:hidden;margin-top:2px}.bk-bar i{display:block;height:100%;background:#ff9a52}.bk-bar.b2 i{background:#7cc4f0}
 .bk-bs{display:flex;gap:var(--s-2);font-size:var(--fs-1);color:#9fb5c8;width:100%}.bk-bs span:first-child{color:#fff;font-weight:700}.bk-on{color:#f5b82e!important;margin-left:auto}
+.bk-uy{display:flex;gap:var(--s-2);flex-wrap:wrap;width:100%}.bk-uy span{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-1);font-weight:600;color:#f5b400;background:rgba(245,180,0,.14);border:1px solid rgba(245,180,0,.5);border-radius:var(--r-s);padding:1px var(--s-2)}.bk-uy svg.i{width:var(--ic-1);height:var(--ic-1)}
 .bk-kr .x{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-1);color:#dfe9f2;min-height:20px}
 .bk-hc{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hc);color:#fff;font-size:var(--fs-1);font-weight:800;flex:none}
 .bk-kr .k{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-1);color:#9fb5c8}
@@ -3887,7 +3888,7 @@ function yukle(){ dnIlkTemizlik(); try{ const j=localStorage.getItem(ANAHTAR); i
 function sakla(){ try{ localStorage.setItem(ANAHTAR,JSON.stringify(S)); }catch(e){} }
 
 /* ---------- Görünüm yardımcıları ---------- */
-const ui={dil:'tr',sayfa:'genel',acik:null,asistan:false,sohbet:[],kisi:null,sheet:null,evrak:null,ehat:'A',kutu:{},frm:{},yeni:[],fx:{},zon:null,cam:{th:-.65,ph:1,tph:1,r:175,auto:true}};
+const ui={dil:'tr',sayfa:'pano',acik:null,asistan:false,sohbet:[],kisi:null,sheet:null,evrak:null,ehat:'A',kutu:{},frm:{},yeni:[],fx:{},zon:null,cam:{th:-.65,ph:1,tph:1,r:175,auto:true}};
 try{ const dl=localStorage.getItem('iq50-dil'); if(dl&&/^(tr|uz|ru|en)$/.test(dl)) ui.dil=dl; ui.kisi=localStorage.getItem('iq50-kisi'); ui.kutu=kutuMenu(JSON.parse(localStorage.getItem('iq50-kutu')||'{}')||{}); }catch(e){}
 const AD={kilitli:'Kilitli',acik:'Açık',devam:'Sürüyor',onayda:'Onayda',tamam:'Tamam',atlandi:'Gerekmiyor',plan:'Sonraki sürüm',kapali:'Kapalı',hazir:'Hazır',onay_bekliyor:'Onay bekliyor',gecildi:'Geçildi'};
 const PIK={kilitli:'lock',acik:'unlock',devam:'play',onayda:'clock',tamam:'check',atlandi:'skip',plan:'cal',kapali:'lock',hazir:'flag',onay_bekliyor:'clock',gecildi:'check'};
@@ -4311,12 +4312,14 @@ function adimSatir(a){
     const ayr=(st.d!=='kilitli'&&(a.onkosul.length||a.oneri.length)?`<div><div class="lab">Önkoşul</div><div class="refs">${a.onkosul.map(x=>ref(x)).join('')}${a.oneri.map(x=>ref(x,1)).join('')}</div></div>`:'')
       +(ACAR[a.id]?`<div><div class="lab">Bitince açılır</div><div class="refs">${ACAR[a.id].map(x=>ref(x)).join('')}</div></div>`:'');
     const ev=a.belgeler.length>0; // evrak akışı (ekak.js): adımın ana akışı Örnek → Düzenle → Takip → Onay → Kurulum dosyası; adım durumu evraktan
-    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${aktif?dnSerit(a.id):''}${ekAkis(a,st,aktif,yr,u)}`
-      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
-    sy.forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
+    const uy=adimUyari(a,st,aktif); // adımın başında: gecikme, eksik, onay noktası, açık risk (uyari.js)
+    h+=ev?`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${st.d==='kilitli'||!yr&&st.d==='acik'?kb:''}${!aktif?`<div class="acts">${btn}${n5Sim(a)}</div>`:`<div class="acts ek-sim">${n5Sim(a)}</div>`}${aktif?dnSerit(a.id):''}${ekAkis(a,st,aktif,yr,u)}`
+      :`<div class="row-b ${ui.fx.row===a.id?'fx':''}">${uy}${kb}<div class="acts">${btn||(aktif?akis(st.d,AKIS_A):'')}${n5Sim(a)}</div>${btn&&aktif?akis(st.d,AKIS_A):''}${aktif?dnSerit(a.id):''}`;
+    sy.filter(x=>x.kalan>=0).forEach(x=>{h+=`<div class="timer ${x.kalan<0?'late':''}">${ic('clock')}<span>${esc(x.s.ad)}: ${x.kalan<0?`<b>${-x.kalan} gün geçti</b>`:`<b>${x.kalan} gün kaldı</b>`} (bitiş ${tarih(x.bitis)}) ${teyit(x.s)}</span></div>`;});
     h+=`<div class="ilist">${gorsel}`; // kapalı başlıklar: iş tanımı, dayanak, kurum, belgeler, bağlantılar
     if(!ev) h+=kutu('a-belge','file','Belgeler',`${a.belgeler.filter((_,i)=>st.bel[i]).length}/${a.belgeler.length}`,gvBelgeler(a,st,aktif,yr),false,'in'); // evrak akışı varken belgeler akışın içinde (tek giriş)
     if(a.ozel==='vaat') h+=gvParsel();
+    h+=adimRisk(a); // risk kaydı adımın içinde
     h+=islAdimSatir(a); if(a.ozel==='devir') h+=islDevir()+iqsDevirSatir(a);
     if(a.ozel==='konsept') h+=`<div class="timer">${ic('cube')}<span>Kaba yerleşim 3B olarak incelenebilir.</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="konsept">3B konsept</button></div>`;
     h+=(ayr?kutu('a-detay2','route','Bağlantılar','',gvZincir(a),false,'in'):'')+'</div></div>';
@@ -4454,7 +4457,7 @@ function hatSayfa(id){
   hatAdim(id).forEach(a=>{ items.push({id:a.id,d:dA(a),ad:a.ad,tey:a.teyit,html:tek(adimSatir(a),dA(a)),done:bitti(a.id)}); }); // onay noktaları ayrı satır değil: tamamlayan adımın satırında mühür (adimSatir)
   const rows=items.map(x=>x.html).join(''); // biten adımlar gizlenmez, sırasında durur
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}
+    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${seritAkis(items)}${id===islHat()?isletimKutu():''}
     <section class="box open pad0 hatl tekl"><div class="box-b"><div class="rows">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
@@ -5804,14 +5807,23 @@ function isletimSayfa(){
     <div class="isl-ust"><span class="lab">İşletime hazırlık adımları</span><span class="refs">${yeni.map(x=>ref(x)).join('')}</span></div>
     ${ISL.map((g,i)=>{ const c=islSay(g); return kutu('isl-'+g.id,g.ik,esc(g.ad),`${c.hazir}/${g.m.length}`,`<div class="isl-t">${g.m.map(islSatir).join('')}</div>`,i===1,'pad0'); }).join('')}`;
 }
+// Devir aşamasının (UZ'de H) sayfasında kapalı kutu: Takip menüsü kalktı, İşletime hazırlık buraya taşındı (fabriq 2027-01-01)
+function isletimKutu(){
+  const T={hazir:0,suruyor:0,bekliyor:0,yok:0,sonra:0,M:0}; let n=0;
+  ISL.forEach(g=>g.m.forEach(r=>{ n++; T[islDurum(r)]++; if(r[3]==='M')T.M++; }));
+  const ic_=`<p class="num isl-oz">${n} işletim modülü · ${T.hazir} hazır · ${T.suruyor} hazırlanıyor · ${T.bekliyor} bekliyor · ${T.sonra} devirle başlar · ${T.M} mevzuat dayanaklı</p>
+    ${gvLejant([['gear','Modül','Kurulum bitince bölge bu birimlerle işler',''],['route','Hazırlayan adım','Adım bitince modül hazır başlar',''],['scale','Mevzuat','Madde bu işletim işini öngörüyor','m'],['bulb','Öneri','İşletim için gerekli, sayan madde bulunamadı','o']])}
+    ${ISL.map(g=>{ const c=islSay(g); return kutu('isl-'+g.id,g.ik,esc(g.ad),`${c.hazir}/${g.m.length}`,`<div class="isl-t">${g.m.map(islSatir).join('')}</div>`,false,'pad0'); }).join('')}`;
+  return `<div id="isl-hazir">${kutu('isl-hazir','gear','İşletime hazırlık',`${T.hazir}/${n}`,ic_,false)}</div>`;
+}
 // Adım satırında: bu adım hangi işletim modüllerini hazırlar
 function islAdimSatir(a){ const L=ISL_ADIM[a.id]; if(!L) return '';
-  return `<div class="timer isl-a">${ic('gear')}<span><span>İşletimde:</span> ${[...new Set(L)].map(x=>`<b>${esc(x)}</b>`).join('<i>, </i>')}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="isletim">İşletime hazırlık</button></div>`; }
+  return `<div class="timer isl-a">${ic('gear')}<span><span>İşletimde:</span> ${[...new Set(L)].map(x=>`<b>${esc(x)}</b>`).join('<i>, </i>')}</span><span style="flex:1"></span><button class="link" data-act="islgit" data-id="${a.id}">İşletime hazırlık</button></div>`; }
 // G6: modül bazında devir listesi
 function islDevir(){ const e=islEksik();
-  return `<div class="timer ${e.length?'':'ok'}">${ic(e.length?'alert':'check')}<span>${e.length?`<b>${e.length}</b> <span>işletim modülü hazır değil; devir kapanmaz.</span>`:'<span>Bütün işletim modülleri hazır.</span>'}</span><span style="flex:1"></span><button class="link" data-act="sayfa" data-id="isletim">Devir listesi</button></div>`; }
+  return `<div class="timer ${e.length?'':'ok'}">${ic(e.length?'alert':'check')}<span>${e.length?`<b>${e.length}</b> <span>işletim modülü hazır değil; devir kapanmaz.</span>`:'<span>Bütün işletim modülleri hazır.</span>'}</span><span style="flex:1"></span><button class="link" data-act="islgit" data-id="">Devir listesi</button></div>`; }
 
-/* ---------- Risk kaydı (Takip). Kurulum risklerinin tek tablosu: olasılık ve etki seçilir, düzey hesaplanır.
+/* ---------- Risk kaydı (2027-01-01'den beri adımın içinde, uyari.js adimRisk; #riskler riskli adımı açar). Kurulum risklerinin tek tablosu: olasılık ve etki seçilir, düzey hesaplanır.
    Başlangıç listesi: UNIDO Sanayi Parkları Rehberi (2019) s.103–104'teki risk alanları + Özbekistan mevzuatındaki süre riskleri (ZRU-604 m.22).
    Kayıt tarayıcıda tutulur (iq61-risk); kurulum örneği sıfırlansa da silinmez. ---------- */
 const RISKV=[
@@ -5855,12 +5867,83 @@ function riskSayfa(){
 function rkDegis(kind,id,v){ RK.d[id]=Object.assign(rkDur({id}),{[kind]:v}); rkSakla(); ui.fx.row=null; ciz(); }
 function rkOlay(act,id){
   if(act==='rkekle'){ const F=ui.frm, ad=(F.rkad||'').trim(); if(!ad){ toast('Risk adı gerekli.'); return true; }
-    const adim=(F.rkadim||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+    const adim=(F.rkadim||id||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);
     RK.ek.push({id:'e'+Date.now().toString(36),alan:F.rkalan||'Planlama',ad,adim,birim:ben().birimler[0]||ben().rol,onlem:(F.rkonlem||'').trim()||'Önlem yazılmadı',kay:'Kurucu kaydı',ek:true});
     ['rkad','rkadim','rkonlem'].forEach(k=>delete F[k]); rkSakla(); ciz(); toast('Risk eklendi.'); return true; }
   if(act==='rksil'){ RK.ek=RK.ek.filter(r=>r.id!==id); delete RK.d[id]; rkSakla(); ciz(); toast('Risk silindi.'); return true; }
   return false;
 }
+
+/* ---------- Yapılacaklar ve Takip kalktı (fabriq 2027-01-01) ----------
+   - Yapılacaklar sayfası yok: bölge ya da kişi açılınca doğrudan sıradaki adım açılır (önce kişinin kendi işi).
+   - Eksik, geciken, bekleyen onay noktası ve açık riskler adımın başında uyarı olarak görünür.
+   - Risk kaydı adımın içinde ("Riskler" kutusu); İşletime hazırlık devir aşamasının (H) sayfasında;
+     Kurulum dosyası Kayıtlar'da; Kapılar Yol haritasında (her onay noktası aşamasının içinde).
+   - Eski adresler boşa düşmez: #genel, #sirada → sıradaki adım; #riskler → riski olan adım; #isletim → H; #kapilar → #yol. */
+
+/* Sıradaki adım: kişinin kendi işi (onay, onay noktası, yapılacak), yoksa kurulumun sıradaki adımı */
+function siradakiId(){ const u=ben();
+  if(u.rol!=='Danışman'&&u.rol!=='Salt okur'){ const o=isler(u), l=[...o.onay,...o.kap,...o.yap]; if(l.length) return l[0].id; }
+  const si=ipSimdi(); return si&&!SABLON.adimlar.every(a=>bitti(a.id))?si.z.id:null; }
+function adimAc(id,kaydir){ const n=dugum(id); if(!n) return git('pano',null); ui.evrak=null; ui.ipAc=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,kaydir!==false); }
+function siradakiGit(){ if(ben().rol==='Danışman') return git('islerim',null); const id=siradakiId(); return id?adimAc(id):git('pano',null); }
+/* İşletime hazırlık hangi aşamada: devir adımının aşaması (UZ'de H), yoksa son aşama */
+function islHat(){ const d=SABLON.adimlar.find(a=>a.ozel==='devir'); return d?d.hat:HAT.H?'H':SABLON.hatlar[SABLON.hatlar.length-1].id; }
+function islGit(bag){ const h='hat-'+islHat().toLowerCase(); git(h,ui.sayfa===h?ui.acik:null,false);
+  ui.kutu['isl-hazir']=true; if(bag) ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(bag))) ui.kutu['isl-'+g.id]=true; }); ciz();
+  const e=document.querySelector(bag?'.isl-r.hl':'#isl-hazir')||document.querySelector('#isl-hazir'); if(e) e.scrollIntoView({block:'center'}); }
+/* Riskli adım: sıradaki adımdan sonra açık riski olan ilk adım; yoksa riski olan ilk adım */
+function rkAdim(a){ return rkList().filter(r=>r.adim.includes(a)); }
+function rkGit(){ const sira=SABLON.sira.filter(id=>ADIM[id]&&dugum(id)), s=siradakiId(), i0=Math.max(0,sira.indexOf(s));
+  const acik=id=>rkAdim(id).some(r=>rkDur(r).s!=='kapandi'), id=sira.slice(i0).find(acik)||sira.find(acik)||sira.find(x=>rkAdim(x).length);
+  if(!id) return git('pano',null); adimAc(id); ui.kutu['a-risk']=true; ciz();
+  const e=document.getElementById('a-risk'); if(e) e.scrollIntoView({block:'center'}); }
+/* git() başında: eski sayfa adresleri yeni yerlerine */
+function yonlen(sy){
+  if(sy==='genel'||sy==='sirada') return siradakiGit;
+  if(sy==='islerim'&&ben().rol!=='Danışman') return siradakiGit;
+  if(sy==='riskler') return rkGit;
+  if(sy==='isletim') return ()=>islGit(null);
+  if(sy==='kapilar') return ()=>git('yol',null);
+  return null; }
+
+/* Adımın başında uyarılar: geciken süre, eksik, bekleyen onay noktası, açık risk. Sarı = dikkat. */
+function adimUyari(a,st,aktif){
+  if(!aktif) return '';
+  const L=[], sy=sayaclar(a.id).filter(x=>x.kalan<0);
+  sy.forEach(x=>L.push(`<span class="au-u">${ic('clock')}<b>${-x.kalan} gün gecikme</b><span>${esc(x.s.ad)} · bitiş ${tarih(x.bitis)}</span>${teyit(x.s)}</span>`));
+  if(!a.belgeler.length&&(st.d==='devam'||st.d==='onayda')) eksik(a.id).forEach(e=>L.push(`<span class="au-u">${ic('alert')}<b>Eksik</b><span>${esc(e)}</span></span>`)); // evraklı adımda eksikler evrak akışında
+  kapiAdim(a.id).forEach(k=>{ const d=S.kapi[k.id].d;
+    if(d==='hazir') L.push(`<span class="au-u">${ic('gate')}<b>Onay noktası</b><span>${esc(k.ad)}: kanıt belgesi kaydedilmedi</span></span>`);
+    if(d==='onay_bekliyor') L.push(`<span class="au-u">${ic('gate')}<b>Onay noktası</b><span>${esc(k.ad)}: ${esc(YONETICI.toLowerCase())} onayı bekleniyor</span></span>`); });
+  const R=rkAdim(a.id).filter(r=>rkDur(r).s!=='kapandi');
+  if(R.length) L.push(`<button class="au-u au-r" data-act="kutu" data-id="a-risk" data-v="0" title="Riskleri aç">${ic('alert')}<b>${R.length} açık risk</b><span>${R.map(r=>esc(r.ad.split(':')[0])).join(' · ')}</span>${ic('chev')}</button>`);
+  return L.length?`<div class="au">${L.join('')}</div>`:''; }
+/* Adımın içinde Riskler kutusu: olasılık, etki, durum burada seçilir; yeni risk bu adıma eklenir */
+function adimRisk(a){
+  const R=rkAdim(a.id), F=ui.frm, acik=R.filter(r=>rkDur(r).s!=='kapandi').length;
+  const opt=(l,v)=>l.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('');
+  const ekle=`<div class="frm au-fr"><label>Risk<input data-f="rkad" value="${esc(F.rkad||'')}" placeholder="Ne olabilir?"></label><label>Alan<select data-f="rkalan">${opt(RKA,F.rkalan||'Planlama')}</select></label><label>Önlem<input data-f="rkonlem" value="${esc(F.rkonlem||'')}" placeholder="Ne yapılacak?"></label><label>&nbsp;<button class="btn sm" data-act="rkekle" data-id="${a.id}">${ic('plus')}Bu adıma risk ekle</button></label></div>`;
+  return `<div id="a-risk">${kutu('a-risk','alert','Riskler',R.length?`${acik} açık`:'',`${R.length?`<div class="rk-t">${R.map(rkSatir).join('')}</div>`:`<p class="why au-bos">Bu adıma bağlı risk yok.</p>`}${ekle}`,false,'in')}</div>`; }
+
+Object.assign(DIL,{
+ 'gün gecikme':['kun kechikish','дн. просрочки','days overdue'],'Eksik':['Yetishmaydi','Не хватает','Missing'],
+ 'Onay noktası':['Tasdiq nuqtasi','Точка утверждения','Approval point'],'kanıt belgesi kaydedilmedi':['dalil hujjati kiritilmagan','подтверждающий документ не внесён','proof document not recorded'],
+ 'açık risk':['ochiq xavf','открытых рисков','open risks'],'Riskler':['Xavflar','Риски','Risks'],'Riskleri aç':['Xavflarni ochish','Открыть риски','Open risks'],
+ 'Bu adıma bağlı risk yok.':['Bu qadamga bog‘liq xavf yo‘q.','С этим шагом не связано рисков.','No risks linked to this step.'],
+ 'Bu adıma risk ekle':['Bu qadamga xavf qo‘shish','Добавить риск к шагу','Add risk to this step'],
+ 'İşletime hazırlık':['Foydalanishga tayyorgarlik','Подготовка к эксплуатации','Operations readiness'],
+ 'adımda eksik':['qadamda yetishmaydi','шагах не хватает','steps missing items'],'gecikme':['kechikish','просрочка','overdue']
+});
+
+(function(){ const s=document.createElement('style'); s.textContent=`
+.au{display:flex;flex-direction:column;gap:6px;margin:0 0 var(--s-3)}
+.au-u{display:flex;align-items:center;gap:var(--s-2);padding:6px var(--s-3);border-radius:var(--r-s);background:rgba(245,180,0,.12);border:1.5px solid #f5b400;font-size:var(--fs-2);text-align:left;color:inherit;font:inherit;font-size:var(--fs-2)}
+.au-u>svg.i{width:var(--ic-2);height:var(--ic-2);color:#f5b400;flex:none}.au-u b{color:#f5b400;white-space:nowrap}.au-u span{flex:1;min-width:0}
+button.au-u{cursor:pointer;width:100%}button.au-u:hover{background:rgba(245,180,0,.2)}button.au-u>svg.i:last-child{transform:rotate(90deg);width:var(--ic-1);height:var(--ic-1)}
+.isl-oz{margin:var(--s-2) var(--s-3);font-size:var(--fs-2);color:var(--muted)}
+.au-fr{margin-top:var(--s-2);grid-template-columns:2fr 1fr 2fr auto}.au-bos{margin:var(--s-2) var(--s-3)}
+`; document.head.appendChild(s); })();
 
 /* ---------- Kurulum dosyası: basılabilir dosya (A4) + dijital arşiv (ZIP) + mühür ----------
    Kaynak: SABLON.adimlar / SABLON.kapilar (menüdeki sıra), EVK (Mevzuat / Önerilen tasarım), S (durum ve kayıt zinciri).
@@ -6804,17 +6887,16 @@ function ipSide(){
   const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>`;
   const kc=h=>`<fieldset class="ip-fs ip-fs-k"><legend>Kurucu yönetimi</legend>${h}</fieldset>`; /* sol menünün tamamı kurucu yönetimi */
   if(u.rol==='Danışman') return ust+kc(`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`);
-  const isl=ISL.reduce((t,g)=>t+g.m.length,0), islH=ISL.reduce((t,g)=>t+g.m.filter(r=>islDurum(r)==='hazir').length,0);
   return ust+kc(`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')+nav('genel','cal','Yapılacaklar',say1(n,'s'))
+    +nav('pano','home','Ana sayfa')+nav('yol','route','Yol haritası',`<span class="ip-c">${say.kb}/${say.km}</span>`) /* Yapılacaklar kalktı (fabriq 2027-01-01): bölge açılınca sıradaki adım açılır */
     +'<hr>'
     +grup('kh','users',HEYAD(),'',[['heyet','users','Heyet üyeleri'],['kararlar','stamp','Heyet kararları',`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`]])
     +grup('dr','building',DIRAD(),'',[['firma','building','Firma bilgisi'],['birimler','sitemap','Birimler',`<span class="ip-c">${birimListe().length}</span>`],...(onaylar(u)?[['kullanicilar','users','Kullanıcılar ve roller']]:[])])
     +grup('fn','wallet','Finans ve muhasebe','',[['butce','wallet','Bütçe ve harcamalar'],['kasa','bank','Banka ve hareketler'],['muhasebe','book','Muhasebe',say1(mhEksikSay(),'r')]])
     +grup('ikg','idcard','İnsan kaynakları','',[['ik','idcard','Kadro ve açık pozisyonlar'],['araclar','truck','Araçlar ve demirbaş']])
     +'<hr>'
-    +grup('tk','route','Takip',say1(rkAcik(),'r'),[['yol','route','Yol haritası'],['kapilar','gate','Kapılar',`<span class="ip-c">${say.kb}/${say.km}</span>`],['riskler','alert','Risk kaydı',say1(rkAcik(),'r')],['isletim','gear','İşletime hazırlık',`<span class="ip-c">${islH}/${isl}</span>`],['dosya','file','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`]])
-    +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
+    /* Takip kalktı (fabriq 2027-01-01): riskler adımın içinde, İşletime hazırlık devir aşamasında, Kurulum dosyası Kayıtlar'da, kapılar Yol haritasında */
+    +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak'],['dosya','brief','Kurulum dosyası',dsKesin()?'':`<span class="ip-c">${ic('lock')}</span>`],['kayit','list','Kayıt'],['arazi','map','Parseller'],['konsept','cube','Konsept proje 3B']])
     +(onaylar(u)?grup('ay','gear','Ayarlar','',[['uyarlama','flag','Ülke uyarlaması',`<span class="ip-c">${esc(SABLON.pid==='UZD'?'UZ':SABLON.pid)}</span>`],['iqstate','send','IQIndustry bağlantısı'],['deneme','flask','Sıfırlama']]):'')
     +`</div><div class="ip-alt">${nav('sim','flask','Simülasyon alanı')}<div class="ip-sr">Sürüm V101</div></div>`);
 }
@@ -7244,7 +7326,7 @@ let hYaz='',hEski='';
 // Geçmiş: her sayfa ve adım açılışı tarayıcı geçmişine yazılır. Tarayıcının Geri tuşu ve üst çubuktaki "Geri" düğmesi
 // bir önceki yere (sayfa, açık adım, saatte açık kart) döner; önceden Geri tuşu platformdan çıkarıyordu.
 // Adımdan adıma (kartta İleri/Geri) geçiş yeni kayıt açmaz, yerinde güncellenir.
-const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Yapılacaklar',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı',deneme:'Deneme ve sıfırlama'};
+const SAYAD={pano:'Ana sayfa',ana:'Dijital görünüm',akis:'Saat görünümü',genel:'Sıradaki adım',sirada:'Sıradaki adım',islerim:'İşlerim',kapilar:'Kapılar',yol:'Yol haritası',riskler:'Risk kaydı',anim:'Simülasyon alanı',isletim:'İşletime hazırlık',dosya:'Kurulum dosyası',arazi:'Parseller',evrak:'Evrak',konsept:'Konsept proje 3B',kayit:'Kayıt',sim:'Simülasyon alanı',butce:'Bütçe ve harcamalar',kasa:'Banka ve hareketler',ik:'İnsan kaynakları',araclar:'Araçlar',kullanicilar:'Kullanıcılar ve roller',uyarlama:'Ülke uyarlaması',iqstate:'IQIndustry bağlantısı',deneme:'Deneme ve sıfırlama'};
 /* ---------- Kurucu yönetimi (deneme, 2026-12-31) ----------
    fabriq'in kurucu akışı: kurucu heyet → kurucu firmayı (direksiya) açar → içine birimler koyar →
    firmanın finans, muhasebe ve İK'sı kurucu altında → birimler kurulum evrakları için çalışır.
@@ -7396,7 +7478,7 @@ function bknYaz(L){ try{ localStorage.setItem(BKN_LISTE,JSON.stringify(L)); }cat
 const bknBu=()=>bknListe().find(b=>b.id===BOLGE_AKTIF)||{id:BOLGE_AKTIF,ad:'Bölge',tip:'kurulum'};
 function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, onay bekleyen
   let s=null; if(b.id===BOLGE_AKTIF) s=S; else try{ s=JSON.parse(localStorage.getItem(bolgeAnahtar(b.id))||'null'); }catch(e){}
-  const o={bas:false,yuzde:0,bit:0,top:0,onay:0,asama:null,sira:null,ad:b.ad,ornek:false};
+  const o={bas:false,yuzde:0,bit:0,top:0,onay:0,eksik:0,gecik:0,asama:null,sira:null,ad:b.ad,ornek:false};
   if(!s||!s.adim){ o.top=SABLON.adimlar.length; o.bit=SABLON.adimlar.filter(a=>a.kosul&&!ORNEK.varyant[a.kosul]).length; o.yuzde=Math.round(o.bit*100/o.top); return o; }
   const kb=s.kunye&&s.kunye.bolge&&s.kunye.bolge.v; if(kb) o.ad=kb;
   o.ornek=!!(s.dn&&Object.keys(s.dn).length);
@@ -7405,6 +7487,13 @@ function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, ona
   o.top=T.length; o.bit=T.filter(a=>['tamam','atlandi'].includes(s.adim[a.id].d)).length; o.yuzde=o.top?Math.round(o.bit*100/o.top):0;
   o.onay=A.filter(a=>s.adim[a.id].d==='onayda').length+SABLON.kapilar.filter(k=>s.kapi&&s.kapi[k.id]&&s.kapi[k.id].d==='onay_bekliyor').length;
   o.bas=A.some(a=>['devam','onayda','tamam'].includes(s.adim[a.id].d));
+  /* Yapılacaklar kalktı: eksik ve geciken bölge kartında (adımın başındaki uyarılarla aynı kaynak) */
+  o.eksik=A.filter(a=>['devam','onayda'].includes(s.adim[a.id].d)&&a.belgeler.some((_,i)=>!(s.adim[a.id].bel||[])[i])).length
+    +SABLON.kapilar.filter(k=>s.kapi&&s.kapi[k.id]&&s.kapi[k.id].d==='hazir').length;
+  const bt=id=>s.adim[id]?['tamam','atlandi'].includes(s.adim[id].d):!!(s.kapi&&s.kapi[id]&&s.kapi[id].d==='gecildi');
+  o.gecik=SABLON.sayaclar.filter(x=>{ if(!s.adim[x.bagli]||bt(x.bagli)) return false;
+    const b=s.adim[x.tetik]?(x.olay==='basladi'?s.adim[x.tetik].bas:s.adim[x.tetik].bit):(s.kapi&&s.kapi[x.tetik]||{}).t;
+    return b&&new Date(b).getTime()+x.gun*864e5<Date.now(); }).length;
   const sira=SABLON.sira.map(id=>ADIM[id]).filter(a=>a&&s.adim[a.id]);
   const n=sira.find(a=>s.adim[a.id].d==='devam')||sira.find(a=>s.adim[a.id].d==='onayda')||sira.find(a=>s.adim[a.id].d==='acik');
   if(n){ const h=SABLON.hatlar.find(x=>x.id===n.hat)||{}; o.asama={id:n.hat,kisa:h.kisa||h.ad||n.hat,c:AKH[n.hat]||'#5b6a64'}; o.sira=n; }
@@ -7422,6 +7511,7 @@ function bknKart(b){ const d=bknDurum(b), dj=b.tip==='dijital';
     <div class="m">${esc(alt)}</div>${et}
     <div class="bk-bar ${dj?'b2':''}"><i style="width:${d.yuzde}%"></i></div>
     <div class="bk-bs"><span>%${d.yuzde}</span><span>${d.bit}/${d.top} adım</span>${d.onay?`<span class="bk-on">${d.onay} onay bekliyor</span>`:''}</div>
+    ${d.eksik||d.gecik?`<div class="bk-uy">${d.eksik?`<span>${ic('alert')}${d.eksik} adımda eksik</span>`:''}${d.gecik?`<span>${ic('clock')}${d.gecik} gecikme</span>`:''}</div>`:''}
     <div class="x">${is}</div>
     ${dj&&b.karar?`<div class="k">${ic('file')}Kuruluş: ${esc(b.karar)}</div>`:''}</button>`; }
 function bknSayfa(){
@@ -7459,11 +7549,12 @@ function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.c
 function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
   try{ if(location.hash!=='#bakanlik') history.replaceState(null,'','#bakanlik'); }catch(e){} }
 function bknKapa(){ document.documentElement.classList.remove('bk-acik'); }
-function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.replaceState(null,'','#'+(h||'pano')); }catch(e){} git(IP?'pano':'ana',null); return; }
-  try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'pano'); location.reload(); }
+/* Bölge açılınca doğrudan sıradaki adım (fabriq 2027-01-01: Yapılacaklar kalktı); #sirada adresi uyari.js'de çözülür */
+function bknGir(id,h){ if(id===BOLGE_AKTIF){ bknKapa(); try{ history.replaceState(null,'','#'+(h||'sirada')); }catch(e){} if(h&&h!=='sirada') git(h,null); else siradakiGit(); return; }
+  try{ localStorage.setItem('iqb-aktif-'+SABLON.pid,id); }catch(e){} location.hash='#'+(h||'sirada'); location.reload(); }
 function bknYeni(meta){ const L=bknListe(), id='b'+Date.now().toString(36);
   L.push(Object.assign({id,olus:bugun()},meta)); bknYaz(L);
-  try{ localStorage.setItem(bolgeAnahtar(id)+'|bos1','1'); }catch(e){} bknGir(id,'pano'); }
+  try{ localStorage.setItem(bolgeAnahtar(id)+'|bos1','1'); }catch(e){} bknGir(id); }
 /* Bölge ekranında üst çubuğun başında: ‹ Bakanlık ana sayfası / bölge adı */
 function bknKirinti(){ const b=bknBu(), d=bknDurum(b);
   return `<button class="bk-kir" data-bk="ac" title="Bakanlık ana sayfasına dön">${ic('undo')}Bakanlık ana sayfası</button><span class="bk-kad">/ ${esc(d.ad)}${b.tip==='dijital'?' · Dijitalleştirme':''}</span>`; }
@@ -7515,8 +7606,8 @@ window.addEventListener('popstate',()=>{ let h=''; try{ h=decodeURIComponent(loc
   if(y&&y.h===h){ gYol.pop(); yereGit(y); } });
 function git(sayfa,acik,kaydir){
   if(IP&&(sayfa==='ana'||sayfa==='akis')) sayfa='pano'; // IQPark kalıbında Dijital ve Saat görünümü yok
-  if(sayfa==='islerim'&&ben().rol!=='Danışman') sayfa='genel';
-  if(!izinli(sayfa,ben())) sayfa=ben().rol==='Danışman'?'islerim':'genel';
+  const yon=yonlen(sayfa); if(yon) return yon(); // Yapılacaklar ve Takip kalktı: eski adresler yeni yerlerine (uyari.js)
+  if(!izinli(sayfa,ben())) return ben().rol==='Danışman'?git('islerim',null):siradakiGit();
   const yeniSayfa=sayfa!==ui.sayfa;
   if(yeniSayfa||(acik!==undefined&&acik!==ui.acik)) kutuSifirla(); // yeni sayfa / yeni adım: içi kapalı gelir
   if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
@@ -7561,12 +7652,12 @@ document.addEventListener('click',e=>{
   if(act==='kutu'){ const c=ui.kutu[id]!==undefined?ui.kutu[id]:b.dataset.v==='1'; ui.kutu[id]=!c; ui.fx.kutu=id; try{ localStorage.setItem('iq50-kutu',JSON.stringify(kutuMenu(ui.kutu))); }catch(e){} return ciz(),odak(); }
   if(act==='ehat'){ ui.ehat=id; return ciz(); }
   if(act==='evgit'){ ui.ehat=id[0]; ui.bagId=id; git('evrak'); const e=document.querySelector('.evc.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
-  if(act==='islgit'){ ui.bagId=id; git('isletim'); ISL.forEach(g=>{ if(g.m.some(r=>r[2].includes(id))) ui.kutu['isl-'+g.id]=true; }); ciz(); const e=document.querySelector('.isl-r.hl'); if(e) e.scrollIntoView({block:'center'}); return; }
+  if(act==='islgit'){ ui.bagId=id; return void islGit(id); } // İşletime hazırlık devir aşamasının sayfasında (uyari.js)
   if(act==='zon'){ ui.zon=ui.zon===id?null:id; return ciz(); }
   if(act==='k3'){ const C=ui.cam; if(id==='ust'){C.tph=.06;C.auto=false;} else if(id==='3b'){C.tph=1;} else C.auto=!C.auto; return; }
   if(act==='kisi'){ ui.kisi=id; ui.sheet=null; try{ localStorage.setItem('iq50-kisi',id); }catch(e){}
     if(b.dataset.kal&&izinli(ui.sayfa,ben())){ ui.fx.row=ui.acik; return toast(`${KISI[id].ad} olarak görüntüleniyor.`); }
-    git(KISI[id].rol==='Danışman'?'islerim':'genel',null); return toast(`${KISI[id].ad} · ${KISI[id].rol} olarak görüntüleniyor.`); }
+    git(KISI[id].rol==='Danışman'?'islerim':'sirada',null); return toast(`${KISI[id].ad} · ${KISI[id].rol} olarak görüntüleniyor.`); }
   if(act==='sor'){ const n=ui.acik&&dugum(ui.acik); ui.sohbet.push({ben:1,m:SORU[id]},{m:yanit(id),k:id==='tutan'||!n?'süreç durumu':`${n.id} şablonu, ${SABLON.surum}`}); return ciz(); }
   if(act==='hareket'){ const F=ui.frm, tutar=parseFloat(String(F.tutar||'').replace(',','.'));
     if(!(tutar>0)||!(F.ad||'').trim()) return toast('Tutar ve açıklama gerekli.');

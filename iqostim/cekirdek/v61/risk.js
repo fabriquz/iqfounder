@@ -1,4 +1,4 @@
-/* ---------- Risk kaydı (Takip). Kurulum risklerinin tek tablosu: olasılık ve etki seçilir, düzey hesaplanır.
+/* ---------- Risk kaydı (2027-01-01'den beri adımın içinde, uyari.js adimRisk; #riskler riskli adımı açar). Kurulum risklerinin tek tablosu: olasılık ve etki seçilir, düzey hesaplanır.
    Başlangıç listesi: UNIDO Sanayi Parkları Rehberi (2019) s.103–104'teki risk alanları + Özbekistan mevzuatındaki süre riskleri (ZRU-604 m.22).
    Kayıt tarayıcıda tutulur (iq61-risk); kurulum örneği sıfırlansa da silinmez. ---------- */
 const RISKV=[
@@ -42,7 +42,7 @@ function riskSayfa(){
 function rkDegis(kind,id,v){ RK.d[id]=Object.assign(rkDur({id}),{[kind]:v}); rkSakla(); ui.fx.row=null; ciz(); }
 function rkOlay(act,id){
   if(act==='rkekle'){ const F=ui.frm, ad=(F.rkad||'').trim(); if(!ad){ toast('Risk adı gerekli.'); return true; }
-    const adim=(F.rkadim||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+    const adim=(F.rkadim||id||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);
     RK.ek.push({id:'e'+Date.now().toString(36),alan:F.rkalan||'Planlama',ad,adim,birim:ben().birimler[0]||ben().rol,onlem:(F.rkonlem||'').trim()||'Önlem yazılmadı',kay:'Kurucu kaydı',ek:true});
     ['rkad','rkadim','rkonlem'].forEach(k=>delete F[k]); rkSakla(); ciz(); toast('Risk eklendi.'); return true; }
   if(act==='rksil'){ RK.ek=RK.ek.filter(r=>r.id!==id); delete RK.d[id]; rkSakla(); ciz(); toast('Risk silindi.'); return true; }
