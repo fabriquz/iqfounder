@@ -66,16 +66,51 @@ function bknSayfa(){
         <div class="bk-kg">${F.map(bknKart).join('')||'<p class="bk-bos">Bu grupta bölge yok.</p>'}</div>
       </div></main>
     ${bknUi.form?bknForm():''}`; }
-function bknForm(){ const vil=SABLON.pid==='UZD'?`<select data-bkf="vilayet"><option value="">Seçin</option>${IQS_VIL.map(([,v])=>`<option>${esc(v)}</option>`).join('')}</select>`:`<input data-bkf="vilayet" placeholder="Vilayet / il">`;
-  return `<div class="bk-ort" data-bk="kapat"></div><div class="bk-frm" role="dialog" aria-label="Mevcut bölgeyi ekle">
-    <header><b>Mevcut bölgeyi ekle</b><button data-bk="kapat" aria-label="Kapat">${ic('x')}</button></header>
-    <p class="nt">Eskiden kurulmuş bölge dijitalleştirme kaydıyla girilir. Kaydedince bölgenin kurulum ekranı açılır; kuruluş geçmişi A–H evrakıyla oraya işlenir.</p>
-    <label>Bölge adı<input data-bkf="ad" placeholder="Bölgenin resmî adı"></label>
-    <div class="iki"><label>Vilayet${vil}</label><label>Tür<select data-bkf="tur"><option value="">Seçin</option>${BKN_TUR.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label></div>
-    <div class="iki"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" placeholder="Karar sayısı ve tarihi"></label></div>
-    <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme">İşletmede</label></div>
+/* Mevcut bölgeyi ekle: 1) ülke listesinden seç (resmî kaynaklı hazır liste) 2) bakanlık envanteri (Excel/CSV) 3) elle */
+const bknVeri=()=>(typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE[SABLON.pid])||null;
+const bknTurAd=(v,k)=>((v&&v.turler||[]).find(t=>t.kod===k)||{}).ad||k||'';
+const bknEklendi=()=>new Set(bknListe().map(b=>b.lid).filter(Boolean));
+function bknListeSekme(){ const v=bknVeri(), f=bknUi.lf||{q:'',il:'',tur:''};
+  if(!v||!v.bolgeler.length) return `<div class="bk-bos2">${ic('alert')}<div><b>${esc(ulkeSimdi().ad||'')} için liste henüz hazır değil.</b><p>Resmî kaynaklardan toplanıyor. Bu arada bakanlık envanterini yükleyebilir ya da bölgeyi elle ekleyebilirsiniz.</p></div></div>`;
+  const E=bknEklendi(), q=f.q.toLocaleLowerCase('tr');
+  const R=v.bolgeler.filter(b=>(!f.il||b.il===f.il)&&(!f.tur||b.tur===f.tur)&&(!q||[b.ad,b.ady,b.il,b.kb].join(' ').toLocaleLowerCase('tr').includes(q)));
+  const iller=[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'tr'));
+  const turS=v.turler.filter(t=>v.bolgeler.some(b=>b.tur===t.kod));
+  const say=v.turler.map(t=>{ const n=v.bolgeler.filter(b=>b.tur===t.kod&&b.du!=='kapatildi'&&b.du!=='birlesti').length, sm=(v.sayim||[]).filter(x=>x.tur===t.kod).sort((x,y)=>(y.tarih||'').localeCompare(x.tarih||''))[0];
+    return n||sm?`<span title="${sm?esc('Resmî sayı: '+sm.sayi+' ('+(sm.tarih||'')+')'):''}">${esc(t.ad)} <b>${n}${sm?'/'+sm.sayi:''}</b></span>`:''; }).filter(Boolean).join(' · ');
+  const sat=b=>{ const ek=E.has(b.id), ku=b.ku||b.kn;
+    return `<tr class="${ek?'ek':''}"><td><b>${esc(b.ad||b.ady||'')}</b>${b.ady&&b.ady!==b.ad?`<small>${esc(b.ady)}</small>`:''}</td><td>${esc(bknTurAd(v,b.tur))}</td><td>${esc(b.il||'—')}</td>
+      <td>${esc([b.kb,b.kt].filter(Boolean).join(' · ')||'—')}</td><td>${ku&&/^https:\/\//.test(ku)?`<a href="${esc(ku)}" target="_blank" rel="noopener">Kaynak ↗</a>`:'—'}</td>
+      <td>${b.du&&b.du!=='faal'?`<span class="bk-t tk">${esc({kapatildi:'Kapatıldı',birlesti:'Birleşti',kuruluyor:'Kuruluyor'}[b.du]||b.du)}</span>`:''}${ek?'<span class="bk-t te">Eklendi</span>':b.te?'<span class="bk-t tb">Teyit bekliyor</span>':'<span class="bk-t ty">Kararı okundu</span>'}</td>
+      <td>${ek?'':`<button class="bk-sec" data-bk="lsec" data-id="${esc(b.id)}">Seç</button>`}</td></tr>`; };
+  return `<div class="bk-ara"><input data-bkl="q" value="${esc(f.q)}" placeholder="Bölge adı, il veya karar ile arayın"><select data-bkl="il"><option value="">İl: tümü</option>${iller.map(i=>`<option ${f.il===i?'selected':''}>${esc(i)}</option>`).join('')}</select><select data-bkl="tur"><option value="">Tür: tümü</option>${turS.map(t=>`<option value="${esc(t.kod)}" ${f.tur===t.kod?'selected':''}>${esc(t.ad)}</option>`).join('')}</select></div>
+    <div class="bk-tw"><table class="bk-tb"><thead><tr><th>Bölge</th><th>Tür</th><th>İl</th><th>Kuruluş belgesi</th><th>Kaynak</th><th>Durum</th><th></th></tr></thead><tbody>${R.slice(0,300).map(sat).join('')||'<tr><td colspan="7" class="bk-bos">Aramaya uyan bölge yok.</td></tr>'}</tbody></table></div>
+    ${R.length>300?`<p class="nt">${R.length} bölgeden ilk 300'ü görünüyor; il, tür veya adla daraltın.</p>`:''}<p class="nt">Listede: ${say||'—'}. Güncelleme ${esc(v.guncel||'')}. Resmî sayının altındaki kısım henüz listede yok; bakanlık envanteriyle veya elle tamamlanır.</p>`; }
+function bknExcelSekme(){ const r=bknUi.csv;
+  return `<p class="nt">Bakanlığın bölge envanterini Excel'de “CSV UTF-8” olarak kaydedip yükleyin. Sütunlar: ad; tür; il; alan_ha; kuruluş_belgesi; kuruluş_tarihi; durum (kurulum / işletme).</p>
+    <div class="bk-xl"><button class="bk-btn" data-bk="sablon">${ic('file')}Şablonu indir</button><label class="bk-btn b2">${ic('plus')}CSV dosyası seç<input type="file" accept=".csv,text/csv" data-bkcsv hidden></label></div>
+    ${r?`<p class="nt">${r}</p>`:''}`; }
+function bknElleSekme(){ const p=bknUi.on||{}, vil=SABLON.pid==='UZD'?`<select data-bkf="vilayet"><option value="">Seçin</option>${IQS_VIL.map(([,v])=>`<option ${p.il===v?'selected':''}>${esc(v)}</option>`).join('')}${p.il&&!IQS_VIL.some(([,v])=>v===p.il)?`<option selected>${esc(p.il)}</option>`:''}</select>`:`<input data-bkf="vilayet" value="${esc(p.il||'')}" placeholder="İl / bölge">`;
+  const turler=[...new Set([...(bknVeri()?bknVeri().turler.map(t=>t.ad):[]),...BKN_TUR])], ta=p.tur?bknTurAd(bknVeri(),p.tur):'';
+  return `${p.id?`<div class="bk-kay">${ic('file')}<span>Listeden: <b>${esc(p.ad||p.ady||'')}</b> · kaynak ${p.ku||p.kn?`<a href="${esc(p.ku||p.kn)}" target="_blank" rel="noopener">aç ↗</a>`:'yok'}${p.te?' · teyit bekliyor':''}</span><button data-bk="lbos">Temizle</button></div>`:''}
+    <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
+    <div class="iki"><label>İl / vilayet${vil}</label><label>Tür<select data-bkf="tur"><option value="">Seçin</option>${turler.map(t=>`<option ${t===ta?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
+    <div class="iki"><label>Alan (ha)<input data-bkf="alan" type="number" min="0" value="${esc(p.ha!=null?p.ha:'')}" placeholder="0"></label><label>Kuruluş kararı<input data-bkf="karar" value="${esc([p.kb,p.kt].filter(Boolean).join(', '))}" placeholder="Karar sayısı ve tarihi"></label></div>
+    <div class="bk-rd"><span>Bugünkü durum</span><label><input type="radio" name="bkd" value="kurulum" checked>Kurulumu sürüyor</label><label><input type="radio" name="bkd" value="isletme" ${p.du&&p.du!=='kuruluyor'?'checked':''}>İşletmede</label></div>
     <p class="nt">${ic('shield')}Yeni kanunun isteyip eski kuruluşta olmayanlar eksik sayılmaz, “kazanılmış hak” olarak görünür.</p>
-    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve bölgeyi aç</button></footer></div>`; }
+    <footer><button class="bk-btn" data-bk="kapat">Vazgeç</button><button class="bk-btn b1" data-bk="kaydet">Kaydet ve bölgeyi aç</button></footer>`; }
+function bknForm(){ const sk=bknUi.sek||(bknVeri()?'liste':'elle'), t=(k,a)=>`<button class="bk-ch ${sk===k?'on':''}" data-bk="sek" data-id="${k}">${a}</button>`;
+  return `<div class="bk-ort" data-bk="kapat"></div><div class="bk-frm ${sk==='liste'?'gen':''}" role="dialog" aria-label="Mevcut bölgeyi ekle">
+    <header><b>Mevcut bölgeyi ekle</b><button data-bk="kapat" aria-label="Kapat">${ic('x')}</button></header>
+    <div class="bk-fl">${t('liste','Ülke listesinden seç')}${t('excel','Bakanlık envanterini yükle')}${t('elle',bknUi.on?'Seçilen bölge':'Listede yok: elle ekle')}</div>
+    ${sk==='liste'?bknListeSekme():sk==='excel'?bknExcelSekme():bknElleSekme()}</div>`; }
+function bknCsvOku(txt){ const sat=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()); if(!sat.length) return 0;
+  const ay=(sat[0].match(/;/g)||[]).length>=(sat[0].match(/,/g)||[]).length?';':',';
+  const bol=l=>{ const o=[]; let c='',t=false; for(const ch of l){ if(ch==='"'){ t=!t; continue; } if(ch===ay&&!t){ o.push(c.trim()); c=''; } else c+=ch; } o.push(c.trim()); return o; };
+  const bas=/^\s*"?ad"?\s*[;,]/i.test(sat[0])?1:0, L=bknListe(); let n=0;
+  sat.slice(bas).forEach((l,i)=>{ const [ad,tur,il,alan,kb,kt,du]=bol(l); if(!ad) return;
+    L.push({id:'b'+Date.now().toString(36)+i,olus:bugun(),ad,tur:tur||'',vilayet:il||'',alan:alan||'',karar:[kb,kt].filter(Boolean).join(', '),tip:'dijital',isletme:/işlet|islet/i.test(du||''),kaynak:'Bakanlık envanteri'}); n++; });
+  bknYaz(L); return n; }
 function bknCiz(){ let el=document.getElementById('bkn'); if(!el){ el=document.createElement('div'); el.id='bkn'; document.body.appendChild(el); }
   el.innerHTML=bknSayfa(); }
 function bknAc(){ bknUi.form=false; bknCiz(); document.documentElement.classList.add('bk-acik'); window.scrollTo(0,0);
@@ -96,13 +131,21 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='gir') return bknGir(t.dataset.id);
   if(a==='filtre'){ bknUi.filtre=t.dataset.id; return bknCiz(); }
   if(a==='yeni'){ const n=bknListe().length+1; return bknYeni({ad:'Bölge '+n,tip:'kurulum'}); }
-  if(a==='mevcut'){ bknUi.form=true; bknCiz(); const f=document.querySelector('[data-bkf="ad"]'); if(f) f.focus(); return; }
-  if(a==='kapat'){ bknUi.form=false; return bknCiz(); }
+  if(a==='mevcut'){ bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
+  if(a==='sek'){ bknUi.sek=t.dataset.id; return bknCiz(); }
+  if(a==='lsec'){ const v=bknVeri(); bknUi.on=v&&v.bolgeler.find(b=>b.id===t.dataset.id)||null; bknUi.sek='elle'; return bknCiz(); }
+  if(a==='lbos'){ bknUi.on=null; return bknCiz(); }
+  if(a==='sablon'){ const csv='\uFEFFad;tür;il;alan_ha;kuruluş_belgesi;kuruluş_tarihi;durum\nÖrnek bölge;Küçük sanayi bölgesi;Semerkant;25;Karar no.;2019-05-01;işletme\n', u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})), x=document.createElement('a'); x.href=u; x.download='bolge-envanteri-sablon.csv'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); return; }
+  if(a==='kapat'){ bknUi.form=false; bknUi.on=null; return bknCiz(); }
   if(a==='kaydet'){ const v=k=>((document.querySelector(`[data-bkf="${k}"]`)||{}).value||'').trim(); const ad=v('ad');
     if(!ad){ const f=document.querySelector('[data-bkf="ad"]'); if(f){ f.classList.add('hata'); f.focus(); } return; }
     const isl=(document.querySelector('input[name="bkd"]:checked')||{}).value==='isletme';
-    return bknYeni({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:v('karar'),tip:'dijital',isletme:isl}); }
+    const o=bknUi.on; return bknYeni(Object.assign({ad,vilayet:v('vilayet'),tur:v('tur'),alan:v('alan'),karar:v('karar'),tip:'dijital',isletme:isl},o?{lid:o.id,kaynak:o.ku||o.kn||'',teyit:o.te?0:1}:{})); }
 });
+document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.bkl; if(!k||!e.target.closest('#bkn')) return; bknUi.lf=Object.assign({q:'',il:'',tur:''},bknUi.lf,{[k]:e.target.value});
+  const pos=e.target.selectionStart; bknCiz(); const n=document.querySelector(`[data-bkl="${k}"]`); if(n){ n.focus(); if(k==='q'&&n.setSelectionRange) n.setSelectionRange(pos,pos); } });
+document.addEventListener('change',e=>{ const f=e.target.closest&&e.target.closest('[data-bkcsv]'); if(!f||!f.files||!f.files[0]) return; const r=new FileReader();
+  r.onload=()=>{ const n=bknCsvOku(String(r.result||'')); bknUi.csv=n?`${n} bölge eklendi. Ana sayfada “Eski bölgeler” altında görünür.`:'Dosyada bölge satırı bulunamadı.'; bknCiz(); }; r.readAsText(f.files[0],'utf-8'); });
 /* Bölgenin ilk açılışında bakanlıkta girilen ad künyeye geçer (künye boşsa) */
 function bknKunye(){ const b=bknBu(); if(!b||b.tip!=='dijital'||!b.ad) return; S.kunye=S.kunye||{}; if(!S.kunye.bolge){ S.kunye.bolge={v:b.ad,kay:'Bakanlık kaydı'}; sakla(); } }
 /* Temizlik turu (1, 2): bakanlık ana sayfası yalnız girişte Bakanlık rolüyle açılır; öteki roller ve girişsiz açılış bakanlık sayfasını görmez */
