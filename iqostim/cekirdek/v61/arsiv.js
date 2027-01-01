@@ -75,7 +75,8 @@ function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatl
   if(!arsUi.hat||!H.some(h=>h.id===arsUi.hat)){ const ilk=H.find(h=>L.some(a=>a.hat===h.id&&a.belgeler.some((_,i)=>['n','y','r'].includes(arsDurum(a,i,S,b))))); arsUi.hat=(ilk||H[0]||{}).id; }
   const hs=h=>{ const o={g:0,y:0,r:0,n:0,top:0}; L.filter(a=>a.hat===h.id).forEach(a=>a.belgeler.forEach((_,i)=>{ const d=arsDurum(a,i,S,b); if(d!=='yok'){ o[d]++; o.top++; } })); return o; };
   const bar=o=>`<span class="ar-bar">${['g','y','r'].map(x=>o.top&&o[x]?`<u class="${x}" style="width:${o[x]*100/o.top}%"></u>`:'').join('')}</span>`;
-  const menu=H.map(h=>{ const o=hs(h); return `<button class="ar-as ${arsUi.hat===h.id?'on':''}" data-ar="hat" data-id="${h.id}"><i>${h.id}</i><span>${esc(h.kisa||h.ad)}</span>${bar(o)}<small>${o.g}/${o.top}</small></button>`; }).join('');
+  const bitH=o=>o.top>0&&!o.n&&!o.y;
+  const menu=H.map(h=>{ const o=hs(h); return `<button class="ar-as ${arsUi.hat===h.id?'on':''} ${bitH(o)?'ok':''}" data-ar="hat" data-id="${h.id}"><i>${bitH(o)?ic('check'):h.id}</i><span>${esc(h.kisa||h.ad)}</span>${bar(o)}<small>${o.g}/${o.top}</small></button>`; }).join('');
   const hh=HAT[arsUi.hat]||{}, HL=L.filter(a=>a.hat===arsUi.hat), ho=hs(hh);
   const dur=S.ars.durum, isl=!!b.isletme, u=ulkeSimdi();
   const etk=isl?'İşletmede · kazanılmış hak':'Kurulumu sürüyor';
@@ -102,8 +103,9 @@ function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatl
           <div class="ar-say">${say(c.g,'kayıtlı','g')}${say(c.y,'öneri onayda','y')}${say(c.r,'suret istenecek','r')}${say(c.n,'boş','n')}</div></section>
         ${dur==='kayit'?`<p class="ar-bil">Her evrak için iki yol: <b>evrakı yükle</b> (taranmış / PDF) ya da <b>evrak yoksa dayanağını yaz</b>.${kt?` Bölge ${tarih(kt)} tarihinde kuruldu; dayanağı sonradan çıkan kanunlar için “o dönem istenmiyordu” önerisi hazır.`:' Kuruluş tarihi girilmediği için dönem önerisi yapılamıyor.'}</p>`:''}
         ${arsUi.msg?`<p class="ar-msg">${ic('check')}${esc(arsUi.msg)}</p>`:''}
-        <div class="ar-ah"><h2>${esc(hh.id)} · ${esc(hh.kisa||hh.ad||'')}</h2><span class="ar-k">${ho.top} evrak</span><span class="ar-sp"></span>${ho.y&&dur!=='muhur'?`<button class="ar-s yb" data-ar="toplu">${ic('check')}Bu aşamadaki ${ho.y} öneriyi onayla</button>`:''}</div>
+        <div class="ar-ah"><h2>${esc(hh.id)} · ${esc(hh.kisa||hh.ad||'')}</h2><span class="ar-k">${ho.top} evrak</span>${bitH(ho)?`<span class="ar-tag ok">${ic('check')}Tamamlandı</span>`:''}<span class="ar-sp"></span>${ho.y&&dur!=='muhur'?`<button class="ar-s yb" data-ar="toplu">${ic('check')}Bu aşamadaki ${ho.y} öneriyi onayla</button>`:''}</div>
         ${HL.map(a=>arsAdimKart(a,b)).join('')}
+        ${bitH(ho)&&dur==='kayit'?arsBittiKart(hh,HL,H,hs,b):''}
       </div>
       <div class="ar-sag">
         <section class="ar-kt"><h4>Evrak yoksa dayanak</h4>
@@ -115,6 +117,18 @@ function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatl
       </div></div></main>
     <datalist id="ar-kurum">${[...new Set(L.map(a=>a.muhatap).join(', ').split(/,\s*/).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
     ${arsUi.talep?arsTalepHtml():''}`; }
+/* Aşama bitince: geri bildirim + sıradaki iş */
+function arsBittiKart(hh,HL,H,hs,b){ let bel=0,day=0,kay=0; HL.forEach(a=>a.belgeler.forEach((_,i)=>{ const v=(S.ars.ev||{})[arsK(a,i)]; if(!v) return; if(v.t==='day') (v.tur==='kayip'?kay++:day++); else bel++; }));
+  const ix=H.findIndex(h=>h.id===hh.id), sira=[...H.slice(ix+1),...H.slice(0,ix)], acik=h=>{ const o=hs(h); return o.n+o.y>0; };
+  const nx=sira.find(acik), on=sira.map(h=>[h,hs(h)]).filter(([h,o])=>o.y>0).sort((x,y)=>y[1].y-x[1].y)[0];
+  const ozet=[bel?`${bel} belge yüklendi`:'',day?`${day} dayanakla`:'',kay?`${kay} kayıp, suret istenecek`:''].filter(Boolean).join(' · ');
+  let sr;
+  if(nx){ const o=hs(nx), L=arsAdimlar(b).filter(a=>a.hat===nx.id), ilk=L.flatMap(a=>a.belgeler.map((n,i)=>({n,d:arsDurum(a,i,S,b)}))).filter(x=>x.d==='n'||x.d==='y').slice(0,2).map(x=>x.n);
+    sr=`<div class="ar-bt-sr"><span class="ar-bt-e">SIRADAKİ İŞ</span><div class="ar-bt-nx"><i>${nx.id}</i><span><b>${esc(nx.kisa||nx.ad)}</b><small>${[o.n?`${o.n} evrak boş`:'',o.y?`${o.y} öneri onayda`:''].filter(Boolean).join(' · ')}${ilk.length?' · ilk: '+esc(ilk.join(', ')):''}</small></span>
+      <button class="bk-btn b1" data-ar="hat" data-id="${nx.id}">${esc(nx.id)} · ${esc(nx.kisa||nx.ad)} aşamasına geç ${ic('chev')}</button></div>
+      ${on&&on[0].id!==nx.id?`<p class="ar-bt-h">${ic('check')}Kısa yol: <b>${on[0].id} · ${esc(on[0].kisa||on[0].ad)}</b> aşamasında ${on[1].y} dönem önerisi tek tıkla onaylanır. <button class="ar-s" data-ar="hat" data-id="${on[0].id}">Git</button></p>`:''}</div>`; }
+  else sr=`<div class="ar-bt-sr"><span class="ar-bt-e">SIRADAKİ İŞ</span><div class="ar-bt-nx"><i>${ic('send')}</i><span><b>Bütün aşamalar tamam</b><small>Kayıt bakanlık uzmanının teyidine gönderilebilir.</small></span><button class="bk-btn b1" data-ar="gonder">Kaydı teyide gönder ${ic('chev')}</button></div></div>`;
+  return `<section class="ar-bitti"><div class="ar-bt-ust"><i>${ic('check')}</i><div><b>${esc(hh.id)} · ${esc(hh.kisa||hh.ad)} aşaması tamamlandı</b><small>${HL.reduce((t,a)=>t+a.belgeler.length,0)} evrakın hepsi karara bağlandı: ${ozet}. Teyitte bakanlık uzmanı hepsini görür.</small></div></div>${sr}</section>`; }
 /* Kuruma suret talep yazısı */
 function arsTalepMetin(k){ const [id,j]=k.split('|'), a=ADIM[id], b=arsB(), kt=arsKt(b), u=ben();
   return `Kime: ${a.muhatap||'İlgili kurum'}\nKonu: “${a.belgeler[+j]}” evrakının onaylı suretinin verilmesi hk.\n\n${bknDurum(b).ad} (${[b.tur,b.vilayet].filter(Boolean).join(', ')}) ${[b.kb,kt?tarih(kt):''].filter(Boolean).join(', ')||'kuruluş kararı'} ile kurulmuştur. Bölgenin kuruluş evrakları dijital arşive alınmaktadır. ${a.id} «${a.ad}» adımına ait “${a.belgeler[+j]}” evrakının onaylı suretinin tarafımıza verilmesini rica ederiz.\n\nTarih: ${tarih(bugun())}\n${u.ad}, ${u.gorev||u.rol}`; }
