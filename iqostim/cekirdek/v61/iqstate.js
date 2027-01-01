@@ -2,7 +2,7 @@
    Kurulum kaydı, geçilen kapılar ve devir sunucuya yazılır (api/iqstate.js); olayları IQState'e sunucu gönderir.
    Tarayıcı olay göndermez: örnek senaryo her tarayıcıda baştan oynadığı için sunucu her kapıyı bir kez sayar.
    Kurulumlar devlet kurulumu olarak gider. Şimdilik tek örnek kayıt var, olaylar yalnız IQState deneme adresine gider. */
-const IQS_ID='IQF-ORNEK-1', IQS_API='/api/iqstate';
+const IQS_ID='IQF-ORNEK-1'+(BOLGE_AKTIF==='b0'?'':'-'+BOLGE_AKTIF), IQS_API='/api/iqstate';
 const IQS={d:null,hata:null,ilk:false,mesgul:false};
 const IQS_VIL=[['qq','Karakalpakistan'],['xo','Harezm'],['na','Navoi'],['bu','Buhara'],['sa','Semerkant'],['qa','Kaşkaderya'],['su','Surhanderya'],['ji','Cizzah'],['si','Sirderya'],['tv','Taşkent bölgesi'],['ts','Taşkent şehri'],['nm','Namangan'],['an','Andican'],['fa','Fergana']];
 const IQS_OLAY={'founding.started':'Kuruluş başladı','founding.gate_passed':'Kapı geçildi','founding.handed_over':'Bölge devredildi'};
