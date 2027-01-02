@@ -175,7 +175,7 @@ function ulkeTema(){
   const renk2=css=>css.replace(/#([0-9a-f]{6})\b/gi,(m,x)=>{ const n=don(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4),16)); return n?'#'+hex(n):m; })
     .replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g,(m,a,b2,c)=>{ const n=don(+a,+b2,+c); return n?m.replace(/\d+,\s*\d+,\s*\d+/,n.join(',')):m; });
   document.querySelectorAll('style').forEach(st=>{ const s=st.textContent;
-    const y=s.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,g)=>/html\.(ip|dj)|:root\.dj|\.dj[\s.:,]|\.ip-|\.ul-/.test(sel)&&!/\.paper|\.ip-pl|logo/.test(sel)?sel+'{'+renk(g)+'}':m);
+    const y=s.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,g)=>/html\.(ip|dj)|:root\.dj|\.dj[\s.:,]|\.ip-|\.ul-|\.isl2-|\.sh-/.test(sel)&&!/\.paper|\.ip-pl|logo|\.ul-kb|\.gi-/.test(sel)?sel+'{'+renk(g)+'}':m);
     if(y!==s) st.textContent=y; });
 }
 // Geçişten sonra kısa bildirim: hangi ülkenin profili, kaç adım

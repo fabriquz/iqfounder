@@ -162,7 +162,7 @@ function ekTik(act,id,b){ const a=ADIM[id], t=bugun(); if(act==='ekkapat'){ ui.e
   if(act==='ekver'){ const x=v(); x.ver=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” ${ekMuhatap(a)} kurumuna verildi`,id); sakla(); return toast('Kuruma verildiği kaydedildi. Gün sayılıyor.'); }
   if(act==='ekyukle') return ekYukleSec(a,i);
   if(act==='ekonay'){ if(!onaylar(ben())) return; const x=v(); x.k=4; x.onay=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” onaylandı`,id); sakla(); return toast('Onaylandı. Kurulum dosyasına konabilir.'); }
-  if(act==='ekgeri'){ if(!onaylar(ben())) return; const x=v(); x.k=1; delete x.imza; delete x.ver; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzeltme için geri gönderildi`,id); sakla(); return toast('Düzeltme için geri gönderildi.'); }
+  if(act==='ekgeri'){ if(!onaylar(ben())) return; const x=v(); x.k=1; x.geri=1; delete x.imza; delete x.ver; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzeltme için geri gönderildi`,id); sakla(); return toast('Düzeltme için geri gönderildi.'); }
   if(act==='ekdosya'){ const x=v(); x.k=5; x.dosya={t,no:`${a.id}-${i+1}`}; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” kurulum dosyasına kondu`,id); const m=ekBitir(a,t); const sn=a.belgeler.findIndex((_,j)=>ekDurum(a,j).k<5); if(sn>=0) ui.ekSec[id]=sn; // sıradaki evraka geç
     sakla(); return toast('Kurulum dosyasına kondu.'+(sn>=0?` Sırada: ${a.belgeler[sn]}.`:'')+m); }
 }

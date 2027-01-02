@@ -13,6 +13,25 @@ Object.assign(IC,{
   folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'
 });
 // Yeni kabuğun metinleri: [Özbekçe, Rusça, İngilizce]
+/* İki işli giriş ve İşlerim (2027-01-02) */
+Object.assign(DIL,{
+ 'Kıta':['Qit’a','Континент','Continent'],'Asya':['Osiyo','Азия','Asia'],'Avrupa':['Yevropa','Европа','Europe'],'Orta Doğu':['Yaqin Sharq','Ближний Восток','Middle East'],'Afrika':['Afrika','Африка','Africa'],
+ 'Bakanlık ve hokimlik':['Vazirlik va hokimlik','Министерство и хокимият','Ministry and hokimiyat'],'Hokimlik':['Hokimlik','Хокимият','Hokimiyat'],'Vilayetinizi seçin':['Viloyatingizni tanlang','Выберите вашу область','Select your region'],
+ 'Bütün bölgeleri tek ekrandan izler ve mühürler':['Barcha zonalarni bitta ekrandan kuzatadi va muhrlaydi','Следит за всеми зонами на одном экране и заверяет печатью','Monitors and seals all zones from one screen'],
+ 'Bakanlık girişi':['Vazirlik kirishi','Вход министерства','Ministry sign-in'],
+ 'Kurulmuş bölge':['Tashkil etilgan zona','Созданная зона','Established zone'],'Evrakını dijital arşive alır':['Hujjatlarini raqamli arxivga oladi','Переносит документы в цифровой архив','Moves its documents into the digital archive'],
+ 'Bölgenizi seçin':['Zonangizni tanlang','Выберите вашу зону','Select your zone'],'Biriminizi seçin':['Bo‘limingizni tanlang','Выберите ваш отдел','Select your unit'],
+ 'Dijitalleştirme birimi':['Raqamlashtirish bo‘limi','Отдел оцифровки','Digitalisation unit'],'Kurulum birimi':['Tashkil etish bo‘limi','Отдел создания','Setup unit'],
+ 'Yeni bölge':['Yangi zona','Новая зона','New zone'],'Adım adım kurar':['Bosqichma-bosqich tashkil etadi','Создаёт шаг за шагом','Sets it up step by step'],
+ 'Kararlar ve onaylar':['Qarorlar va tasdiqlar','Решения и утверждения','Decisions and approvals'],'Atanan işler':['Biriktirilgan ishlar','Назначенные задачи','Assigned tasks'],
+ 'Örnek kurulum: parola sormadan girersiniz.':['Namunaviy tashkil etish: parolsiz kirasiz.','Пример: вход без пароля.','Sample setup: you sign in without a password.'],
+ 'Evrak toplama':['Hujjat yig‘ish','Сбор документов','Document collection'],'Tarama ve kayıt':['Skanerlash va qayd','Сканирование и регистрация','Scanning and registration'],'Mevzuat dayanağı':['Huquqiy asos','Правовое основание','Legal basis'],'Teyit':['Tekshirish','Сверка','Verification'],
+ 'Henüz kurulmuş bölge eklenmedi':['Hali tashkil etilgan zona qo‘shilmagan','Созданные зоны ещё не добавлены','No established zone added yet'],'Bakanlık girişinden bölge ekle':['Vazirlik kirishidan zona qo‘shish','Добавить зону через вход министерства','Add a zone from the ministry sign-in'],
+ 'sıra sizde':['navbat sizda','ваша очередь','your turn'],'Sıra sizde':['Navbat sizda','Ваша очередь','Your turn'],'sırada bekleyen':['navbatda turgan','в очереди','in queue'],'Sırada bekleyen':['Navbatda turgan','В очереди','In queue'],'biten':['tugagan','завершено','done'],
+ 'Şu an açık işiniz yok. Önünüzdeki iş bitince burada en üstte çıkar.':['Hozir ochiq ishingiz yo‘q. Oldingizdagi ish tugagach, bu yerda eng yuqorida chiqadi.','Сейчас открытых задач нет. Когда завершится предыдущая работа, ваша появится здесь первой.','You have no open task now. When the work before yours is done, it appears here at the top.'],
+ 'Bitince açılır':['Tugagach ochiladi','Откроется после завершения','Opens when this is done'],'Sürüyor':['Jarayonda','В работе','In progress'],'Geri gönderildi':['Qaytarildi','Возвращено','Sent back'],'Kurucu imzasında':['Ta’sischi imzosida','На подписи у учредителя','With the founder for signature'],'Kurucu yönetiminde':['Ta’sischi boshqaruvida','У управления учредителя','With the founder'],'Kurucu onayında':['Ta’sischi tasdig‘ida','На утверждении учредителя','With the founder for approval'],'Onayınızı bekliyor':['Tasdig‘ingizni kutmoqda','Ждёт вашего утверждения','Awaiting your approval'],
+ 'Size düşen kurulum adımı yok':['Sizga tegishli qadam yo‘q','Для вас нет шагов создания','No setup step assigned to you'],'Daha az göster':['Kamroq ko‘rsatish','Показать меньше','Show less'],
+});
 Object.assign(DIL,{
  'Onayınızda':['Tasdig‘ingizda','У вас на утверждении','Awaiting you'],'Süren':['Jarayonda','В работе','In progress'],'Onay noktası':['Tasdiq nuqtasi','Точка утверждения','Approval point'],
  'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
@@ -71,7 +90,7 @@ function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e
 /* Geri zinciri (fabriq 2027-01-01 "geriye basınca siteyi açıyor"): giriş ekranı tarayıcı geçmişinde kendi yerini alır (#giris).
    Girişte seçilen ekran onun üstüne eklenir; Geri: bölge → Bakanlık ana sayfası → giriş → site. */
 function ipGecmisGiris(){ try{ history.replaceState({iq:'giris'},'','#giris'); history.pushState({iq:1},'','#giris'); }catch(e){} gYol.length=0; gSon=null; }
-function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); }
+function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); if(typeof arsKapa==='function') arsKapa(); ciz(); window.scrollTo(0,0); }
 function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
 try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
@@ -106,6 +125,7 @@ function ipSide(){
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>`;
   const kc=h=>`<fieldset class="ip-fs ip-fs-k"><legend>Kurucu yönetimi</legend>${h}</fieldset>`; /* sol menünün tamamı kurucu yönetimi */
+  if(u.dj) return ust+`<fieldset class="ip-fs ip-fs-k"><legend>Dijital arşiv</legend><div class="ip-nv"><button class="ip-ni" data-ar="ac">${ic('undo')}<span class="t">İşlerime dön</span></button>${nav('dosya','folder','Kurulum dosyası')}</div></fieldset>`;
   if(u.rol==='Danışman') return ust+kc(`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`);
   const orta=[
     G.kh?nav('heyet','users',HEYAD(),`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`):'',
@@ -114,7 +134,7 @@ function ipSide(){
     G.ikg?nav('ik','idcard','İnsan kaynakları'):''].join('');
   const alt=`<fieldset class="ip-fs ip-fs-d"><legend>Deneme</legend>${nav('sim','flask','Simülasyon alanı')}${onaylar(u)?nav('deneme','undo','Sıfırlama'):''}</fieldset>`;
   return ust+kc(`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')
+    +(isliBirim(u)&&SABLON.adimlar.some(a=>yurutur(u,a))?nav('islerim','brief','İşlerim',say1(n)):'')+nav('pano','home','Ana sayfa')
     +(orta?'<hr>'+orta:'')
     +'<hr>'
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak ve kurulum dosyası'],['kayit','list','Kayıt'],['arazi','map','Parseller']])
@@ -128,18 +148,18 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'&&!isliBirim(u)&&!u.dj?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as) as.hidden=true; /* Asistan kalktı (temizlik 14): sorduğu sorular adımın Ayrıntılar kutusunda; düğme DOM'da gizli durur (ciz ona yazıyor) */
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
-  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
+  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.dj?u.ad:u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
 
 /* Üst şerit: bölgeye dönük kurulum işleri, A–G */
 function ipSerit(){
-  if(ben().rol==='Danışman') return '';
+  if(ben().rol==='Danışman'||ben().dj) return '';
   const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
   const dd=h=>{ const [b,m]=ipHs(h);
     return `<div class="ip-dd" role="menu"><header class="ip-ddg" data-act="ipgit" data-id="${h.id}" role="link" title="${esc(h.ad)} sayfasını aç"><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div>${ic('chev')}</header>
@@ -208,7 +228,7 @@ function ipPano(){
   const HS=SABLON.hatlar.map(h=>h.id), K=SABLON.kapilar.slice().sort((a,b)=>(HS.indexOf(a.hat)-HS.indexOf(b.hat))||((a.hno||0)-(b.hno||0))), onk=`<div class="ip-asl ip-onk"><button class="ip-onh" data-act="kutu" data-id="ip-onay" data-v="${oac?1:0}" aria-expanded="${oac}">${ic('gate')}<b>Onay noktaları</b><span>${say.kb}/${say.km}</span><span class="ip-cv ${oac?'ac':''}">${ic('chev')}</span></button>${oac?`<div class="ip-onl">${K.map(k=>`<button class="s-${yhDurum(k.id)}" data-act="git" data-id="${k.id}" style="--hc:${hcol(k.hat)}"><span class="h">${k.hat}</span><span class="n"><b>${noKisa(k.id)}</b>${esc(k.ad)}</span><span class="d">${ic(bitti(k.id)?'check':'gate')}</span></button>`).join('')}</div>`:''}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
-        ${sn?`<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button>`:''}
+        ${sn?`<div class="ip-nxw">${SH.asama(snH.id)}<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button></div>`:''}
         ${hp}
         ${onk}
       </aside></div></section>`;
@@ -221,39 +241,47 @@ function ipPano(){
    fabriq 2027-01-02: "şehirlerin isimleri bile sığmamış; açılır kapanır sıralı kutucuk" → tek sütun, alfabetik, ad tam görünür;
    liste altta tam sığarsa altta, sığmazsa ve üstte sığarsa üstte açılır; ikisine de sığmazsa (81 il gibi) geniş tarafta açılıp görünür kaydırma çubuğuyla kayar. Birim kutusu da aynı biçimde. */
 function hokVil(){ return idariListe(); }
+/* Kurulmuş bölge girişi: bakanlığın eklediği, kuruluma geçmemiş bölgeler; seçim bu bilgisayarda hatırlanır */
+const DJ_BKEY=()=>'iq-dj-bolge-'+SABLON.pid;
+function djBolgeler(){ return bknListe().filter(b=>b.tip==='dijital'&&b.ars!=='kuruluma'); }
+function djBolge(){ const L=djBolgeler(); let id=''; try{ id=localStorage.getItem(DJ_BKEY())||''; }catch(e){} return L.find(b=>b.id===id)||(L.length===1?L[0]:null); }
 function ipSecSheet(){
-  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec', K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const ne=ui.sheet, hok=ne==='hok', act={hok:'iphoksec',birim:'ipbirsec',djb:'ipdjb',djbir:'ipdjbir'}[ne], K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const kisiR=(k,r)=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${avatar(k,22)}<span class="nm">${esc(r)}</span></button>`;
   const L=hok?hokVil().map(v=>`<button class="ul-r ${K&&K.vil===v?'on':''}" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
-    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(r)}</span></button>`);
+    :ne==='djb'?(()=>{ const s=djBolge(), B=djBolgeler().map(b=>({b,ad:bknDurum(b).ad})).sort((x,y)=>x.ad.localeCompare(y.ad,'tr')); return B.length?B.map(({b,ad})=>`<button class="ul-r ${s&&s.id===b.id?'on':''}" data-act="ipdjsec" data-id="${esc(b.id)}" title="${esc([b.tur,b.vilayet].filter(Boolean).join(' · '))}">${ic('building')}<span class="nm">${esc(ad)}</span></button>`)
+      :[`<span class="ul-r gi-yk">Henüz kurulmuş bölge eklenmedi</span>`,`<button class="ul-r" data-act="ipdjekle">${ic('plus')}<span class="nm">Bakanlık girişinden bölge ekle</span></button>`]; })()
+    :ne==='djbir'?ORNEK.dijital.map(k=>kisiR(k,tx(k.ad))) /* iş sırasıyla: topla, tara, dayanak, teyit */
+    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>kisiR(k,r));
   const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*30+10;
   let st=ulkeYer(act);
   if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt?true:y<=ust?false:alt>=ust, /* altta sığarsa altta, yoksa üstte sığarsa üstte, ikisine de sığmazsa geniş tarafta kayar */ h=Math.min(y,asagi?alt:ust);
     st=`left:${Math.round(r.left)}px;min-width:${Math.round(r.width)}px;max-height:${Math.round(h)}px;${asagi?`top:${Math.round(r.bottom+6)}px`:`bottom:${Math.round(innerHeight-r.top+6)}px`}`; }
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):'Birim seç'}" style="${st}">${L.join('')}</div>`; }
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):ne==='djb'?'Bölgenizi seçin':'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
-  /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
-     Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
-     Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
-  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
-  const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
-  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Kendi biriminizin ekranları</small><button class="ul-kb ip-sb" data-act="ipbirsec" aria-label="Birim seç">${ic('users')}<span><small>Birim</small><b>Biriminizi seçin</b></span>${ic('chev')}</button></span></div>`;
-  /* İki sahip (fabriq 2027-01-02, PF-41): devlet kartı iki girişli: bakanlık (UZ'de MIIT: SEZ'ler ve koordinasyon) ve ülkenin yerel yönetimi (UZ hokimlik, KZ akimlik, TR valilik…).
-     Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD';
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>${uzb?'MIIT':'Bakanlık'}</b><small>${uzb?'SEZ\'ler ve bütün bölgelerin koordinasyonu':'Bütün bölgeler ve yeni bölge açma'}</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="${esc(I.sec||'Seçin')}">${ic('building')}<span><small>${esc(yy)}</small><b>${esc(I.sec||'Seçin')}</b></span>${ic('chev')}</button></span></span></div>`:'';
+  /* fabriq 2027-01-02: "iki işi yapıyor platform: kurulmuş olanları dijitalleştiriyor, ikincisi yeni bölgeler için; bakanlık en üstte" ve
+     "kurulmuş olanları dijitalleştiren birimler başkadır". Üstte kıta + ülke; altında devlet kartı (bakanlık ve yerel yönetim), onun altında iki iş yan yana.
+     Seçilen kişi kendi ekranına girer (örnek kurulum, parola yok). */
+  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman');
+  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD', db=djBolge();
+  const kb=(act,id,res,k,t,sec,ek='')=>`<button class="ul-kb ip-sb ${sec?'':'git'}" data-act="${act}" ${id?`data-id="${id}"`:''} ${ek}>${res}<span><small>${k}</small><b>${t}</b></span>${ic('chev')}</button>`;
+  const ust=`<div class="gi-c ust"><div class="gi-h">${SH.dj('bakanlik')}<span class="gi-t"><b>${hok?`Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}`:'Bakanlık'}</b><small>Bütün bölgeleri tek ekrandan izler ve mühürler</small>
+      <div class="gi-2">${bir1?kb('ipgir',bir1.id,ic('building'),'Bakanlık',uzb?'MIIT':'Bakanlık girişi'):''}${hok?kb('iphoksec','',ic('building'),esc(yy),esc(I.sec||'Seçin'),1,`aria-label="${esc(I.sec||'Seçin')}"`):''}</div></span></div></div>`;
+  const kur=`<div class="gi-c"><div class="gi-h">${SH.dj('bolge')}<span><b><i>1</i>Kurulmuş bölge</b><small>Evrakını dijital arşive alır</small></span></div>
+      ${kb('ipdjb','',ic('building'),'Kurulmuş bölge',db?esc(bknDurum(db).ad):'Bölgenizi seçin',1)}
+      ${kb('ipdjbir','',ic('users'),'Dijitalleştirme birimi','Biriminizi seçin',1)}</div>`;
+  const yeni=`<div class="gi-c"><div class="gi-h">${SH.asama('F')}<span><b><i>2</i>Yeni bölge</b><small>Adım adım kurar</small></span></div>
+      ${yon?kb('ipgir',yon.id,avatar(yon,26),'Kararlar ve onaylar','Kurucu yönetimi'):''}
+      ${kb('ipbirsec','',ic('users'),'Kurulum birimi','Biriminizi seçin',1)}
+      ${dan?kb('ipgir',dan.id,avatar(dan,26),'Atanan işler','Danışman'):''}</div>`;
   /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
       <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>
       <div class="kr-lj"><span><i class="s"></i>Seçili ülke</span><span><i class="h"></i>Kuruluma hazır ülkeler</span><b>${ULKE_HAZIR.length}</b><span><i class="d"></i>Diğer ülkeler</span></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="ip-gc">${ulkeGirisTus()}
-      <div class="ip-k4g">
-        ${hok?devK:kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
-        ${kart(yon,'building','Kurucu yönetimi',`${esc(HEYAD())} · ${esc(DIRAD())}: kararlar ve onaylar`)}
-        ${birK}
-        ${kart(dan,'eye','Danışman','Size atanan işler')}
-      </div>
-      <p class="nt">${ic('alert')}Örnek kurulum: karta basınca parola sormadan girersiniz.</p></div></div></div>`;
+      <div class="gi-w">${ust}<div class="gi-bag"><i></i></div><div class="gi-2">${kur}${yeni}</div></div>
+      <p class="nt">${ic('alert')}Örnek kurulum: parola sormadan girersiniz.</p></div></div></div>`;
 }
 
 /* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.
@@ -277,10 +305,16 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
-  if(act==='iphoksec'||act==='ipbirsec'){ const k=act==='iphoksec'?'hok':'birim'; ui.sheet=ui.sheet===k?null:k; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ipdjsec'){ try{ localStorage.setItem(DJ_BKEY(),id); }catch(e){} ui.sheet='djbir'; ui.fx.sheet=1; ciz(); ciz(); return true; } /* bölge seçilince birim listesi açılır; ikinci çizim listeyi düğmenin yeni yerine oturtur */
+  if(act==='ipdjekle'){ ipOlay('ipgir',ORNEK.kisiler.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik').id); bknUi.form=true; bknUi.sek=null; bknCiz(); return true; }
+  if(act==='ipdjbir'&&!djBolge()){ ui.sheet='djb'; ui.fx.sheet=1; ciz(); return true; } /* önce bölge */
+  if(['iphoksec','ipbirsec','ipdjb','ipdjbir'].includes(act)){ const k={iphoksec:'hok',ipbirsec:'birim',ipdjb:'djb',ipdjbir:'djbir'}[act]; ui.sheet=ui.sheet===k?null:k; ui.fx.sheet=1; ciz(); return true; }
   if(act==='iphok'){ hokVilSec(id); return ipOlay('ipgir','hm'); }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
     ipGecmisGiris();
+    /* İki iş ayrı kayıtta: dijitalleştirme birimi seçtiği kurulmuş bölgede, kurulum kişileri kurulan bölgede çalışır. Etkin bölge öteki işe aitse önce o değişir. */
+    if(KISI[id].dj){ const b=djBolge(); if(!b){ ipCikis(); return true; } bknGir(b.id,'arsiv'); ciz(); return true; }
+    if(KISI[id].rol!=='Bakanlık'){ const kurulan=b=>b.tip!=='dijital'||b.ars==='kuruluma', e=bknBu(); if(!kurulan(e)){ const b=bknListe().find(kurulan); if(b){ bknGir(b.id); return true; } } }
     /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */
     if(KISI[id].rol==='Bakanlık'){ ciz(); bknAc(); return true; }
     if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }

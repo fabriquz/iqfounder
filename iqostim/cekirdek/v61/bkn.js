@@ -80,8 +80,9 @@ function bknSayfa(){
   const sy=(k,n,t)=>`<button class="bk-sy ${sec===k?'on':''}" data-bk="sec" data-id="${k}" title="Panoları bu gruba süz"><b>${n}</b><span>${t}</span></button>`;
   const bs=A.find(x=>x.b.id===bknUi.bs);
   const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
+    const sah=b.tip==='dijital'&&b.ars!=='kuruluma'?SH.dj('bolge'):SH.asama(d.asama&&/^[A-H]$/.test(d.asama.id)?d.asama.id:'A');
     const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · dijital arşiv':'Dijital arşiv'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
-    return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
+    return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-sh">${sah}</span><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
   const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>${hk?esc(hokYer(hk.vil)):'Bütün ülke'}</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
   const H=SABLON.hatlar;
   let P;
@@ -198,6 +199,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='ac'){ e.preventDefault(); bknAc(); return; }
   if(!t.closest('#bkn')) return;
   if(a==='gir') return bknGir(t.dataset.id,t.dataset.h);
+  if(a==='sec'&&t.dataset.id==='onay'){ const hk=bknHok(), B=bknListe().filter(b=>b.tip==='dijital'&&b.ars!=='kuruluma'&&(!hk||!b.vilayet||b.vilayet===hk.vil)&&bknDurum(b).onay), N=bknListe().filter(b=>(!hk||!b.vilayet||b.vilayet===hk.vil)&&bknDurum(b).onay); if(B.length===1&&N.length===1) return bknGir(B[0].id); } /* mühür bekleyen tek arşiv: kutudan doğrudan açılır */
   if(a==='sec'){ bknUi.sec=bknUi.sec===t.dataset.id?'ulke':t.dataset.id; bknUi.bs=''; bknUi.kurum=''; return bknCiz(); }
   if(a==='bsec'){ bknUi.bs=t.dataset.id; return bknCiz(); }
   if(a==='lkurum'){ bknUi.kurum=bknUi.kurum===t.dataset.id?'':t.dataset.id; return bknCiz(); }

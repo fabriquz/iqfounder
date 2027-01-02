@@ -291,6 +291,7 @@ const KALIP = [
 [/^([A-H]) aşaması buradan başlar$/,['$1 bosqichi shu yerdan boshlanadi','Этап $1 начинается здесь','Stage $1 starts here']],
 [/^(\S+) tarihinde başladı\.$/,['$1 da boshlandi.','Начато $1.','Started on $1.']],
 [/^Belge kaydedildi: (.+)$/,['Hujjat saqlandi: $1','Документ сохранён: $1','Document saved: $1']],
+[/^Kalan (\d+) işi göster$/,['Qolgan $1 ishni ko‘rsatish','Показать ещё $1','Show $1 more']],
 [/^(\d+) dosya$/,['$1 fayl','$1 файлов','$1 files']],
 [/^(\d+) onaylı evrak$/,['$1 ta tasdiqlangan hujjat','$1 утверждённых документов','$1 approved documents']],
 [/^(\d+) onaylı adım$/,['$1 ta tasdiqlangan qadam','$1 утверждённых шагов','$1 approved steps']],

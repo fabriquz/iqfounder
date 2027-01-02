@@ -1899,7 +1899,7 @@ html.bk-acik body{overflow:hidden}
 button.bk-sy{font:inherit;text-align:left;cursor:pointer;color:inherit}button.bk-sy:hover{border-color:rgba(255,154,82,.5)}.bk-sy.on{border-color:#ff9a52;box-shadow:inset 0 -3px 0 #ff9a52}
 .bk-sr{display:flex;gap:var(--s-2);overflow-x:auto;padding-bottom:var(--s-1);margin-bottom:var(--s-3)}
 .bk-sc{flex:none;width:200px;display:flex;gap:var(--s-2);align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#13304d;border:1px solid #1d3a5a;border-radius:var(--r-s);padding:var(--s-2) var(--s-2)}
-.bk-sc.tum{width:150px}.bk-sc.on{border-color:#ff9a52;box-shadow:inset 0 -3px 0 #ff9a52}.bk-sc:hover{border-color:rgba(255,154,82,.5)}
+.bk-sh{width:58px;flex:none}.bk-sc:not(.tum){width:270px}.bk-sc.tum{width:150px}.bk-sc.on{border-color:#ff9a52;box-shadow:inset 0 -3px 0 #ff9a52}.bk-sc:hover{border-color:rgba(255,154,82,.5)}
 .bk-hk{width:36px;height:36px;border-radius:50%;background:conic-gradient(#ff9a52 var(--p),#24425f 0);display:grid;place-items:center;flex:none}
 .bk-hk i{width:28px;height:28px;border-radius:50%;background:#13304d;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:#fff}.bk-hk i svg{width:14px;height:14px}
 .bk-sct{min-width:0}.bk-sct b{display:flex;align-items:center;gap:var(--s-1);font-size:var(--fs-2);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-sct small{display:block;font-size:var(--fs-1);color:#9fb5c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1953,6 +1953,31 @@ button.bk-li{cursor:pointer}button.bk-li:hover span{color:#ff9a52}.bk-li span{mi
 .bk-frm footer{display:flex;justify-content:flex-end;gap:var(--s-2)}
 .bk-frm .iki.uc{grid-template-columns:110px 1fr 170px}
 
+/* Resimli iç ekranlar (fabriq 2027-01-02: "platform içini bu şekilde biraz daha ikonik yap"; sahne.js) */
+.sh{display:block;width:100%;height:auto}.av svg{width:100%;height:100%;display:block}
+.sh-bas,.isl2-bas{display:flex;align-items:center;gap:var(--s-5);padding:var(--s-3) var(--s-5);border:1px solid var(--ipb,rgba(140,185,225,.22));border-radius:var(--r);background:linear-gradient(110deg,rgba(29,68,112,.7),rgba(9,33,62,.5))}
+.sh-rs{width:180px;flex:none}.sh-h{flex:1;min-width:150px}.sh-h h1,.isl2-h h1{font-size:var(--fs-6);color:#fff;margin:0}.sh-h p{margin:var(--s-1) 0 var(--s-2);color:#a9c4dc;font-size:var(--fs-2)}
+.sh-br{display:block;height:6px;max-width:240px;border-radius:3px;background:#24425f;overflow:hidden}.sh-br i{display:block;height:100%;background:#30a46c}
+.sh-bl{display:flex;gap:var(--s-1);flex:none}.sh-bl span{width:78px;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:var(--r-s);padding:var(--s-1) 2px;border:1px solid transparent}
+.sh-bl .sh{width:44px}.sh-bl b{font-size:var(--fs-1);color:#eaf4fb;font-weight:600;line-height:var(--lh-s)}.sh-bl small{font-size:var(--fs-1);color:#a9c4dc}.sh-bl .siz{border-color:#ff9a52;background:rgba(255,154,82,.12)}
+.isl2-fg{width:72px;flex:none}.isl2-h{flex:1;min-width:0}.isl2-h>small{color:#ffb27d;font-size:var(--fs-2)}.isl2-sh{width:190px;flex:none}
+.isl2-sy{display:flex;gap:var(--s-2);margin-top:var(--s-3)}.isl2-sy span{display:inline-flex;align-items:baseline;gap:var(--s-2);padding:var(--s-1) var(--s-3);border-radius:999px;border:1px solid rgba(140,185,225,.3);color:#c9d9e7;font-size:var(--fs-2)}.isl2-sy b{color:#fff;font-size:var(--fs-4)}.isl2-sy .on{border-color:#ff9a52;background:rgba(255,154,82,.16)}
+.isl2-b{font-size:var(--fs-3);color:#eaf4fb;margin:var(--s-2) 0 0}.isl2-l{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.isl2-k{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3);text-align:left;border:1px solid rgba(140,185,225,.22);border-radius:var(--r);background:#10263d;color:#eaf4fb;min-width:0}.isl2-k:hover{border-color:#ff9a52}
+.isl2-k.i2-sz,.isl2-k.i2-dv,.isl2-k.i2-ok{border-color:#ff9a52;background:linear-gradient(110deg,rgba(255,154,82,.16),#10263d 70%)}.isl2-k.i2-kl .isl2-rs{opacity:.55;filter:saturate(.5)}
+.isl2-rs{width:112px;flex:none}.isl2-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s-1)}.isl2-tx>b{font-size:var(--fs-3);color:#fff;line-height:var(--lh-s)}.isl2-tx small{font-size:var(--fs-1);color:#a9c4dc}
+.isl2-u{display:flex;align-items:center;gap:var(--s-2)}.isl2-u em{font-style:normal;font-weight:700;font-size:var(--fs-1);border:1.5px solid #ff9a52;color:#ffb27d;border-radius:999px;padding:1px var(--s-2)}.isl2-et{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-1);color:#a9c4dc}.isl2-et svg{width:13px;height:13px}.i2-sz .isl2-et,.i2-dv .isl2-et,.i2-ok .isl2-et{color:#ffb27d;font-weight:700}
+.isl2-bl{display:flex;flex-direction:column;gap:var(--s-1)}.isl2-bk{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-1);color:#c9d9e7;min-width:0}.isl2-bk>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.isl2-bk b{color:#fff}
+.isl2-k>svg.i:last-child{width:var(--ic-1);height:var(--ic-1);color:#ff9a52;flex:none}.isl2-bos{display:flex;align-items:center;gap:var(--s-2);margin:0;color:#c9d9e7;font-size:var(--fs-3)}.isl2-bos svg{width:var(--ic-2);height:var(--ic-2);color:#ff9a52}
+/* Giriş: üstte bakanlık, altında iki iş */
+.ip-nxw{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);width:100%;padding:var(--s-3);border-radius:var(--r);border:1px solid rgba(var(--ipa2),.55);background:radial-gradient(circle at 50% 35%,rgba(255,154,82,.16),rgba(16,38,61,.6) 70%)}.ip-nxw .sh{width:190px}.ip-nxw .ip-nx{background:rgba(var(--ipa2),.14)}
+.gi-2>.gi-c:first-child .gi-h{flex-direction:column;justify-content:center;text-align:center;gap:var(--s-1)}.gi-2>.gi-c:first-child>.gi-h .sh{width:104px}.gi-2>.gi-c:first-child>.gi-h b{justify-content:center}
+.gi-w{display:flex;flex-direction:column}.gi-w+.nt,.gi-w+.nt svg{color:#a9c4dc!important}.gi-c{border:1.5px solid var(--ipb);border-radius:var(--r);background:rgba(16,41,74,.72);padding:var(--s-3) var(--s-4) var(--s-4);color:#eaf4fb}.gi-c.ust{border-color:rgba(var(--ipa2),.65);padding-bottom:var(--s-3)}
+.gi-h{display:flex;align-items:center;gap:var(--s-3)}.gi-h .sh{width:118px;flex:none}.gi-h b{display:flex;align-items:center;gap:var(--s-2);white-space:nowrap;font-size:var(--fs-4);color:#fff}.gi-h b i{width:26px;height:26px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--ipa);color:#1d1109;font-style:normal;font-size:var(--fs-3)}.gi-h small{display:block;margin-top:3px;font-size:var(--fs-2);color:#a9c4dc}
+.gi-2>.gi-c{display:flex;flex-direction:column}.gi-2>.gi-c .gi-h{flex:1}.gi-c .ul-kb{min-width:0}.gi-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4);align-items:stretch}.gi-c.ust .gi-h .sh{width:128px}.gi-c.ust .gi-h{gap:var(--s-4)}.gi-c.ust .gi-2{gap:var(--s-3)}.gi-c.ust .gi-t{flex:1;min-width:0}
+.gi-bag{height:24px;position:relative}.gi-bag:before{content:'';position:absolute;left:50%;top:0;height:11px;border-left:1.5px solid var(--ipa)}.gi-bag i{position:absolute;left:25%;right:25%;top:11px;height:13px;border:1.5px solid var(--ipa);border-bottom:0;border-radius:var(--r-s) var(--r-s) 0 0}
+.gi-c .ip-sb small{color:#a9c4dc}.gi-c .ip-sb .av{flex:none}.gi-c .ip-sb b{overflow:hidden;text-overflow:ellipsis}.gi-c .ip-sb span:not(.av){min-width:0}.gi-c .ip-sb.git>svg.i:last-child{transform:none;color:var(--ipa)}.gi-c .ip-sb:disabled{opacity:.5;cursor:not-allowed}
+.ip-dd2 .ul-r .av{width:22px!important;height:22px!important;flex:none}
 /* Dijital arşiv (arsiv.js): kurulmuş bölge için ayrı tam ekran; süreç yok, evrak rafı */
 #ars{display:none}
 html.ar-acik #ars{display:grid;grid-template-columns:248px 1fr;position:fixed;inset:0;z-index:900;background:#0b1b2e;color:#e6eef5;overflow:auto;font-size:var(--fs-3)}
@@ -2012,6 +2037,12 @@ html.ar-acik body{overflow:hidden}
 .ar-yol div{display:flex;gap:var(--s-2);align-items:center;font-size:var(--fs-2);margin-bottom:var(--s-2)}.ar-yol b{width:22px;height:22px;border-radius:50%;background:#1b3654;display:grid;place-items:center;font-size:var(--fs-1);flex:none}
 .ar-not{display:flex;gap:var(--s-2);align-items:flex-start;font-size:var(--fs-1);color:#9fb5c8;margin:var(--s-2) 0;line-height:var(--lh)}.ar-not svg{width:15px;height:15px;flex:none;margin-top:1px}.ar-not.ok{color:#5fd39a}
 .ar-big{width:100%;justify-content:center;margin-top:var(--s-2);padding:var(--s-2)}.ar-big:disabled{opacity:.45;cursor:not-allowed}
+#ars .bk-fs{min-width:0;box-sizing:border-box;width:100%}.gi-yk{color:#a9c4dc!important}
+.ar-srt{display:flex;align-items:center;gap:var(--s-1);padding:var(--s-2) var(--s-2);border:1px solid rgba(140,185,225,.2);border-radius:var(--r);background:#0f2338}.ar-srt>i{flex:none;color:#ff9a52}.ar-srt>i svg{width:16px;height:16px}
+.ar-dr{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;border:1.5px solid transparent;border-radius:var(--r-s);padding:var(--s-1) var(--s-1) var(--s-2)}.ar-dr>span{width:min(112px,100%)}.ar-dr b{font-size:var(--fs-2);color:#eaf4fb}.ar-dr small{font-size:var(--fs-1);color:#9fb5c8}.ar-dr.dolu small{color:#ffb27d;font-weight:700}.ar-dr.ben{border-color:#ff9a52;background:rgba(255,154,82,.1)}
+.ar-ben{display:flex;flex-direction:column;align-items:center;text-align:center;margin:var(--s-1) 0 var(--s-3)}.ar-ben .sh{width:74px}.ar-ben b{font-size:var(--fs-3);color:#fff;margin-top:var(--s-1)}.ar-ben small{font-size:var(--fs-1);color:#9fb5c8}.ar-as small.bn{color:#ffb27d;font-weight:700}
+.ar-kim{display:inline-flex;align-items:center;gap:var(--s-2);flex:none;font-size:var(--fs-1);color:#a9c0d3}.ar-kim.ok{color:#5fd39a}.ar-kim svg.i{width:var(--ic-1);height:var(--ic-1)}.ar-kd{display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-2)}
+.ar-dz{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-1);color:#ffb27d}.ar-dz svg{width:13px;height:13px;flex:none}.ar-dz small{color:#9fb5c8}
 .ar-tl textarea{font:var(--fs-2)/1.55 Inter,system-ui,sans-serif;color:#fff;background:#0b1b2e;border:1px solid rgba(140,185,225,.35);border-radius:var(--r-s);padding:var(--s-2);resize:vertical}
 
 .bk-frm.gen{width:1040px}
@@ -2904,6 +2935,13 @@ const ORNEK_AD={
 (function(){ const L=ORNEK_AD[/^UZ/.test(SABLON.pid)?'UZ':SABLON.pid]; // Türkiye profillerinde (TR, TRD) Türkçe adlar olduğu gibi kalır
   ORNEK.kisiler.forEach(k=>{ k.orn=true; }); if(!L) return;
   ORNEK.kisiler.forEach((k,i)=>{ if(L[i]) k.ad=L[i]; }); ORNEK.ekPersonel.forEach((p,i)=>{ if(L[13+i]) p.ad=L[13+i]; }); })();
+/* Kurulmuş bölgeyi dijitalleştiren birimler (fabriq 2027-01-02: "kurulmuş olanları dijitalleştiren birimler başkadır, yeni kurulacak için birimler başkadır"; dördü onaylandı).
+   Kurulum kadrosuna (ORNEK.kisiler) karışmaz: kurucu firmanın kişisi değildir, kurulum adımı yürütmez; yalnız dijital arşivde çalışır. */
+ORNEK.dijital=[
+  { id:'dt', dj:'topla', ad:'Evrak toplama',    rol:'Dijitalleştirme birimi', gorev:'Evrakı bulur, kayıpsa kurumdan ister', birimler:[] },
+  { id:'ds', dj:'tara',  ad:'Tarama ve kayıt',  rol:'Dijitalleştirme birimi', gorev:'Tarar, yükler, bilgisini yazar', birimler:[] },
+  { id:'dm', dj:'day',   ad:'Mevzuat dayanağı', rol:'Dijitalleştirme birimi', gorev:'Evrak yoksa dayanağını yazar', birimler:[] },
+  { id:'dy', dj:'teyit', ad:'Teyit',            rol:'Dijitalleştirme birimi', gorev:'Asılla karşılaştırır, bakanlığa gönderir', birimler:[] }];
 </script>
 <script>/* IQFounder v53 — çeviri sözlüğü. Anahtar Türkçe metin; değer [Özbekçe, Rusça, İngilizce].
    Arayüz Türkçe üretilir, seçilen dile bu sözlük ve kalıplarla çevrilir. Örnek evrak görüntüleri Türkçe kalır. */
@@ -3198,6 +3236,7 @@ const KALIP = [
 [/^([A-H]) aşaması buradan başlar$/,['$1 bosqichi shu yerdan boshlanadi','Этап $1 начинается здесь','Stage $1 starts here']],
 [/^(\S+) tarihinde başladı\.$/,['$1 da boshlandi.','Начато $1.','Started on $1.']],
 [/^Belge kaydedildi: (.+)$/,['Hujjat saqlandi: $1','Документ сохранён: $1','Document saved: $1']],
+[/^Kalan (\d+) işi göster$/,['Qolgan $1 ishni ko‘rsatish','Показать ещё $1','Show $1 more']],
 [/^(\d+) dosya$/,['$1 fayl','$1 файлов','$1 files']],
 [/^(\d+) onaylı evrak$/,['$1 ta tasdiqlangan hujjat','$1 утверждённых документов','$1 approved documents']],
 [/^(\d+) onaylı adım$/,['$1 ta tasdiqlangan qadam','$1 утверждённых шагов','$1 approved steps']],
@@ -3394,7 +3433,7 @@ const ACAR={}; // ters kenarlar: bir düğüm bitince neler açılır
 [...SABLON.adimlar,...SABLON.kapilar].forEach(n=>n.onkosul.forEach(p=>(ACAR[p]=ACAR[p]||[]).push(n.id)));
 const YONETICI='Kurucu yöneticisi';
 /* ---------- Kullanıcı ve yetki ---------- */
-const KISI={}; ORNEK.kisiler.forEach(k=>KISI[k.id]=k);
+const KISI={}; [...ORNEK.kisiler,...ORNEK.dijital].forEach(k=>KISI[k.id]=k);
 const YON=ORNEK.kisiler.find(k=>k.rol===YONETICI);
 const birimKisi=b=>ORNEK.kisiler.find(k=>k.birimler.includes(b))||YON;
 const ben=()=>KISI[ui.kisi]||YON;
@@ -3402,7 +3441,7 @@ const yurutur=(u,a)=>u.birimler.includes(a.birim)||(u.atanan||[]).includes(a.id)
 const onaylar=u=>u.rol===YONETICI;                                               // onay yetkisi ayrı: yürüten onaylayamaz
 const bas2=u=>u.ad.split(' ').map(x=>x[0]).join('');
 const kimAd=u=>`${u.ad} · ${u.rol}`;
-const izinli=(sy,u)=>u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama'||sy==='iqstate'||sy==='deneme')?onaylar(u):(IP&&sayfaGrup(sy))?!!ipGrupIzin(u)[sayfaGrup(sy)]:true; /* temizlik 41–42: yalnız kendi ekranları (ip.js ipGrupIzin) */
+const izinli=(sy,u)=>u.dj?sy==='dosya':u.rol==='Danışman'?sy==='islerim':(sy==='kullanicilar'||sy==='uyarlama'||sy==='iqstate'||sy==='deneme')?onaylar(u):(IP&&sayfaGrup(sy))?!!ipGrupIzin(u)[sayfaGrup(sy)]:true; /* temizlik 41–42: yalnız kendi ekranları (ip.js ipGrupIzin) */
 const okur=u=>u.rol==='Salt okur'||u.rol==='Bakanlık'; /* yalnız görür, işlem yapmaz */
 
 /* ---------- Süreç motoru ---------- */
@@ -3444,8 +3483,8 @@ const M={
   bas(id,t){ const a=ADIM[id],st=S.adim[id]; if(st.d!=='acik')return; st.d='devam'; st.bas=t; kayit(t,kimAd(birimKisi(a.birim)),`${id} başlatıldı`,id);
     const o=a.oneri.filter(x=>!bitti(x)); if(o.length) kayit(t,kimAd(birimKisi(a.birim)),`${id}: önerilen ${o.join(', ')} bitmeden başlandı (yumuşak önkoşul)`,id); },
   bel(id,t,i){ const a=ADIM[id],st=S.adim[id]; if(st.d!=='devam'||st.bel[i])return; st.bel[i]={t,dosya:`${id}-${i+1}.pdf`}; kayit(t,kimAd(birimKisi(a.birim)),`${id}: “${a.belgeler[i]}” yüklendi`,id); },
-  gonder(id,t){ const a=ADIM[id],st=S.adim[id]; if(st.d!=='devam'||eksik(id).length)return; st.d='onayda'; kayit(t,kimAd(birimKisi(a.birim)),`${id} onaya gönderildi`,id); },
-  geri(id,t){ const st=S.adim[id]; if(st.d!=='onayda')return; st.d='devam'; kayit(t,kimAd(YON),`${id} düzeltme için geri gönderildi`,id); },
+  gonder(id,t){ const a=ADIM[id],st=S.adim[id]; if(st.d!=='devam'||eksik(id).length)return; st.d='onayda'; delete st.geri; kayit(t,kimAd(birimKisi(a.birim)),`${id} onaya gönderildi`,id); },
+  geri(id,t){ const st=S.adim[id]; if(st.d!=='onayda')return; st.d='devam'; st.geri=1; kayit(t,kimAd(YON),`${id} düzeltme için geri gönderildi`,id); },
   onay(id,t){ const a=ADIM[id],st=S.adim[id]; if(st.d!=='onayda')return; st.d='tamam'; st.bit=t; kayit(t,kimAd(YON),`${id} onaylandı ve tamamlandı`,id);
     if(a.ozel==='hazine') S.parsel.forEach(p=>{if(p.d==='hazine')p.d='karar';});
     if(a.ozel==='tapu') S.parsel.forEach(p=>p.d='tapu');
@@ -3811,6 +3850,69 @@ const gvRiskIk=a=>({Planlama:'layout',Geliştirme:'crane',Finansal:'coin',Pazar:
 .gvyp{display:flex!important;align-items:center;gap:var(--s-1);flex-wrap:wrap}.gvyp svg.i{width:var(--ic-1);height:var(--ic-1)}.gvyp>span{opacity:.5;margin:0 var(--s-1)}
 .pill svg.i{flex:none}
 `; document.head.appendChild(s); })();
+/* ---------- Resimli sahneler ve birim figürleri (fabriq 2027-01-02: "görseller güzel olmuş, platform içini bu şekilde biraz daha ikonik yap") ----------
+   Aşama sahneleri A–H (bölgenin o aşamadaki hâli), kurulmuş bölge birimlerinin sahneleri ve her birimin kendi renkli figürü.
+   Hepsi satır içi SVG: dış dosya yok, yazı yok, sayı yok. Aşama harfi bilinmiyorsa planlama sahnesi. */
+const SH=(()=>{
+const N='#0c2a44',O='#ff9a52',OK='#b84a08',L='#8fb4cf',G='#3f9c6a',R='#c8402f';
+const P=(ox,oy,s)=>(x,y,z=0)=>[ox+(x-y)*s*.866,oy+(x+y)*s*.5-z*s];
+const poly=(a,f,e='')=>`<polygon points="${a.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${f}" ${e}/>`;
+const sh=(c,k)=>{const n=parseInt(c.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('')};
+// iso kutu
+const box=(q,x,y,z,w,d,h,c)=>poly([q(x,y+d,z),q(x+w,y+d,z),q(x+w,y+d,z+h),q(x,y+d,z+h)],sh(c,.86))+poly([q(x+w,y,z),q(x+w,y+d,z),q(x+w,y+d,z+h),q(x+w,y,z+h)],sh(c,.7))+poly([q(x,y,z+h),q(x+w,y,z+h),q(x+w,y+d,z+h),q(x,y+d,z+h)],c);
+const flat=(q,x,y,w,d,c,e='',z=0)=>poly([q(x,y,z),q(x+w,y,z),q(x+w,y+d,z),q(x,y+d,z)],c,e);
+const ln=(a,b,c,w=3,e='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const tile=(q,n,c='#d3e6d6')=>box(q,0,0,-.35,n,n,.35,c);
+const fab=(q,x,y,w,d,h,c='#ffffff')=>{let s=box(q,x,y,0,w,d,h,c);for(let i=0;i<Math.floor(w/.5);i++){const a=x+.15+i*.5;s+=poly([q(a,y+d,h*.35),q(a+.25,y+d,h*.35),q(a+.25,y+d,h*.7),q(a,y+d,h*.7)],'#5f93b8')}return s};
+const tree=(q,x,y)=>{const a=q(x,y,0),b=q(x,y,.45);return ln(a,b,'#8a6a4a',3)+`<circle cx="${b[0]}" cy="${b[1]-5}" r="9" fill="${G}"/><circle cx="${b[0]-3}" cy="${b[1]-8}" r="4" fill="#6cc08f"/>`};
+const crane=(q,x,y,h)=>{const a=q(x,y,0),b=q(x,y,h),c=q(x+1.7,y,h),d=q(x-.6,y,h),e=q(x+1.3,y,h),f=q(x+1.3,y,h-.9);return ln(a,b,O,6)+ln(d,c,O,5)+ln(q(x,y,h+.35),c,OK,2)+ln(q(x,y,h+.35),d,OK,2)+ln(e,f,N,2)+box(q,x+1.1,y-.2,h-1.15,.4,.4,.22,'#c5dcec')};
+// kagit
+const doc=(x,y,w=34,o={})=>{const h=w*1.3;return `<g transform="translate(${x},${y}) rotate(${o.r||0})"><rect width="${w}" height="${h}" rx="3" fill="${o.f||'#fff'}" stroke="${o.s||'#8aa9bf'}" stroke-width="2" ${o.y?'stroke-dasharray="5 4"':''}/>${o.y?`<path d="M${w*.3} ${h*.35}L${w*.7} ${h*.65}M${w*.7} ${h*.35}L${w*.3} ${h*.65}" stroke="${R}" stroke-width="4" stroke-linecap="round"/>`:[.25,.42,.59].map(k=>`<line x1="${w*.2}" x2="${w*.8}" y1="${h*k}" y2="${h*k}" stroke="${L}" stroke-width="2.5"/>`).join('')+(o.m?`<circle cx="${w*.7}" cy="${h*.8}" r="${w*.16}" fill="${O}"/>`:'')}</g>`};
+const tick=(x,y,r=15,c=G)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x-r*.42} ${y}l${r*.3} ${r*.34}l${r*.55} ${-r*.66}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const stamp=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><circle cy="-25" r="9" fill="${OK}"/><path d="M-6-20h12l3 15h-18z" fill="${OK}"/><rect x="-18" y="-6" width="36" height="10" rx="3" fill="${O}"/><rect x="-16" y="6" width="32" height="4" rx="2" fill="${N}"/></g>`;
+// insan: ayak noktasi x,y
+const kisi=(x,y,c,o={})=>{const k=o.k||1,ten=o.t||'#f0c19a',sac=o.h||'#3b2a22';return `<g transform="translate(${x},${y}) scale(${o.a?-k:k},${k})"><ellipse cy="1" rx="19" ry="6" fill="${N}" opacity=".16"/><path d="M-8-30h7v28h-9zM1-30h7l2 28h-9z" fill="${N}"/><path d="M-14-60q0-10 10-10h8q10 0 10 10l1 32h-30z" fill="${c}"/><path d="M12-60q8 8 16 15" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="29" cy="-44" r="4.5" fill="${ten}"/><path d="M-12-60q-6 12-2 24" stroke="${sh(c,.8)}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4-71h8v6l-4 5-4-5z" fill="${ten}"/><circle cy="-82" r="12" fill="${ten}"/>${o.b?`<path d="M-13-84a13 13 0 0 1 26 0h5v4h-31z" fill="${O}"/>`:`<path d="M-13-82a13 13 0 0 1 26-2q-8-1-12-6-5 7-14 8z" fill="${sac}"/>`}${o.e||''}</g>`};
+ const yer=(q,v)=>{ // v: asama
+  let t='';const yesil='#d3e6d6',top='#e6d9bd';
+  t+=box(q,0,0,-.35,5,5,.35,v<1?'#f3e7d8':v<3?top:v<5?'#dbe9f5':yesil);return t};
+
+ const RENK={ka:OK,yk:OK,hk:'#8a6cc4',ml:G,mh:'#2f9c92',ik:'#7188a0',ar:'#a9834a',pl:'#3b8fca',hr:'#26a0a0',fn:'#d9901f',st:'#c9508a',dn:'#6f8fae',so:'#5b7fa6',hm:'#5b7fa6',dt:'#d2601a',ds:'#3b8fca',dm:'#8a6cc4',dy:G};
+ const BARET={hr:1,fn:1}, TEN=['#f0c19a','#e2ab82','#d79a70'], SAC2=['#3b2a22','#1d1d1d','#8a5a2b','#6b3f22'];
+ const iz=t=>{ let x=0; for(const c of String(t||'')) x=(x*31+c.charCodeAt(0))%997; return x; };
+ const svg=(vb,ic,cl,ad)=>`<svg class="sh ${cl||''}" viewBox="${vb}" ${ad?`role="img" aria-label="${ad}"`:'aria-hidden="true"'}>${ic}</svg>`;
+ const giy=u=>{ const x=iz(u.ad||u.id); return {c:RENK[u.id]||'#6f8fae',b:BARET[u.id],t:TEN[x%3],h:SAC2[x%4]}; };
+ /* Ayakta figür */
+ const figur=(u,cl)=>{ const g=giy(u); return svg('-24 -99 62 106',kisi(0,0,g.c,g).replace(new RegExp(N,'g'),'#2c4a6b'),'sh-kisi '+(cl||'')); };
+ /* Yuvarlak küçük resim (avatar): aynı figürün büstü, zemini birim renginin koyusu */
+ const bust=(u)=>{ const g=giy(u); return `<svg viewBox="-20 -101 40 40" aria-hidden="true"><rect x="-20" y="-101" width="40" height="40" fill="${sh(g.c,.42)}"/>${kisi(0,0,g.c,g)}</svg>`; };
+ const asama=(H,cl)=>{ const i='ABCDEFGH'.indexOf(H), v=i<0?3:i; let s=''; const x=0,y=112,q=P(0,0,37); ((i)=>{
+  s+=yer(q,i);
+  if(i==0){[[.9,2.9],[.9,.9],[2.9,.9]].forEach((p,j)=>{const a=q(...p);s+=kisi(a[0],a[1]+8,[N,OK,'#46627a'][j],{k:.95,a:j==2})});s+=box(q,1.6,1.6,0,2.2,2.2,.75,'#c79a6a');const c=q(2.7,2.7,.75);s+=doc(c[0]-19,c[1]-27,38,{m:1})}
+  if(i==1){for(let a=0;a<3;a++)for(let b=0;b<3;b++)if((a+b)%2)s+=flat(q,.3+a*1.5,.3+b*1.5,1.4,1.4,'#cfd9a4');const c=[q(.5,.5),q(4.5,.5),q(4.5,4.5),q(.5,4.5)];s+=poly(c,'none',`stroke="${OK}" stroke-width="4" stroke-dasharray="10 7"`);c.forEach(p=>{s+=ln(p,[p[0],p[1]-28],N,4)+`<path d="M${p[0]} ${p[1]-28}l18 6-18 7z" fill="${O}"/>`});s+=tree(q,1.2,3.4)+tree(q,1.7,3.7)+tree(q,3.5,1.1);const a=q(2.5,2.6);s+=`<path d="M${a[0]} ${a[1]}c-26-32-22-58 0-58s26 26 0 58z" fill="${OK}"/><circle cx="${a[0]}" cy="${a[1]-37}" r="9" fill="#fff"/>`}
+  if(i==2){s+=box(q,1,.9,0,3,1.4,1.3,'#fdf6ee');for(let k=0;k<5;k++)s+=ln(q(1.2+k*.64,2.3,.1),q(1.2+k*.64,2.3,1.2),'#b9cfdf',7);s+=box(q,.85,.75,1.3,3.3,1.7,.18,'#ffffff')+poly([q(.85,2.45,1.48),q(4.15,2.45,1.48),q(2.5,2.45,2.2)],'#f3e7d8');const a=q(3.3,3.9,0);s+=doc(a[0]-62,a[1]-58,46,{m:1})+stamp(a[0]+14,a[1]-4,1.2)}
+  if(i==3){for(let k=0;k<=5;k++)s+=ln(q(k,0),q(k,5),'#a9cbe3',1.5)+ln(q(0,k),q(5,k),'#a9cbe3',1.5);[[.5,.5,1.4,1.4],[2.9,.5,1.6,1.4],[.5,2.9,1.4,1.6],[2.9,2.9,1.6,1.6]].forEach(r=>s+=flat(q,...r,'#ffffffaa','stroke="#2f7fb5" stroke-width="3"'));s+=flat(q,2.1,0,.6,5,'#8fb4cf')+flat(q,0,2.1,5,.6,'#8fb4cf');const a=q(4,1.6),b=q(1.2,3.9);s+=`<g transform="translate(${a[0]-10},${a[1]-30}) rotate(28)"><rect x="-6" y="-44" width="12" height="52" fill="${O}"/><path d="M-6 8h12l-6 14z" fill="${N}"/><rect x="-6" y="-52" width="12" height="9" rx="3" fill="${R}"/></g>`}
+  if(i==4){s+=flat(q,0,2.2,5,.5,'#a9c4d6')+flat(q,2.2,0,.5,5,'#a9c4d6');[[.6,.6,5],[1.5,.7,3],[.8,1.5,4]].forEach(([a,b,n])=>{for(let k=0;k<n;k++){const c=q(a,b,.16*k);s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="18" ry="9" fill="#f5c451" stroke="#a9780f" stroke-width="2"/>`}});const e=q(3.8,.9),z=q(3.8,.9,2);s+=ln([e[0]-13,e[1]],z,N,4)+ln([e[0]+13,e[1]],z,N,4)+ln([z[0]-20,z[1]+18],[z[0]+20,z[1]+18],N,4)+ln([z[0]-15,z[1]+34],[z[0]+15,z[1]+34],N,3)+`<path d="M${z[0]+36} ${z[1]+10}l-10 18h9l-6 16 18-22h-9l7-12z" fill="${O}"/>`;s+=box(q,.5,3.4,0,3.6,.35,.35,'#5f93b8');const w=q(4.1,3.9,.4);s+=`<path d="M${w[0]} ${w[1]-26}q-14 18 0 27 14-9 0-27z" fill="#2f9fe0"/>`+box(q,.5,4.2,0,3.6,.3,.3,O)}
+  const yol=()=>flat(q,2.2,0,.5,5,'#a9c4d6')+flat(q,0,2.2,5,.5,'#a9c4d6');
+  if(i==5){s+=yol()+fab(q,.4,.4,1.5,1.4,1.2)+box(q,3,.5,0,1.5,1.3,.45,'#c5dcec');for(const p of [[3.1,.6],[4.3,.6],[3.1,1.7],[4.3,1.7]])s+=ln(q(...p,.45),q(...p,1.4),O,4);s+=box(q,.5,3,0,1.4,1.4,.5,'#c5dcec')+crane(q,2.9,3.1,3.2)+box(q,3.4,3.9,0,.9,.5,.4,O)}
+  if(i==6||i==7){s+=yol()+fab(q,.4,.4,1.5,1.4,1.3)+fab(q,3,.4,1.6,1.4,1)+fab(q,.4,3,1.5,1.5,.9,'#f3e7d8')+(i==7?fab(q,3,3,1.6,1.5,1.1):flat(q,3,3,1.6,1.5,'#fff6ec',`stroke="${OK}" stroke-width="3" stroke-dasharray="7 5"`))+tree(q,2.05,2.95)+tree(q,2.9,1.95)}
+  if(i==6){const a=q(3.9,3.9);s+=ln(a,[a[0],a[1]-52],N,5)+`<rect x="${a[0]-27}" y="${a[1]-78}" width="54" height="36" rx="5" fill="${OK}"/>`+`<path d="M${a[0]-11} ${a[1]-60}l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;const d=q(1.2,3.8,.9);s+=tick(d[0],d[1]-24,13);const e=q(1.1,1.1,1.3);s+=tick(e[0],e[1]-20,13);const f=q(3.8,1.1,1);s+=tick(f[0],f[1]-20,13)}
+  if(i==7){const a=q(2.5,2.5);s+=`<g transform="translate(${a[0]},${a[1]-88})"><circle r="40" fill="#fff" stroke="${O}" stroke-width="5"/><g transform="rotate(-40)"><circle cx="-13" r="11" fill="none" stroke="${OK}" stroke-width="7"/><path d="M-2 0h27M17 0v10M25 0v8" stroke="${OK}" stroke-width="7" stroke-linecap="round"/></g></g>`}
+  })(v); return svg('-166 -62 332 264',s,'sh-as '+(cl||'')); };
+ /* Kurulmuş bölge sahneleri: birimin masası ve işi */
+ const dj=(ne,cl)=>{ let s=''; const T=(c)=>{ const q=P(0,0,38); s+=tile(q,4,c); return q; }; let q;
+  if(ne==='topla'){ q=T('#f3e7d8'); for(const i of [0,1]){ const x=.4+i*1.5; s+=box(q,x,.3,0,1.2,.8,2.3,'#a9805a'); for(let j=0;j<3;j++){ const z=.15+j*.72; s+=poly([q(x+.1,1.1,z),q(x+1.1,1.1,z),q(x+1.1,1.1,z+.55),q(x+.1,1.1,z+.55)],'#d9b88f')+ln(q(x+.45,1.1,z+.3),q(x+.75,1.1,z+.3),N,3); } } s+=kisi(0,130,RENK.dt,{k:1.15})+doc(28,58,34,{r:-8})+doc(40,50,34,{r:6}); }
+  else if(ne==='tara'){ q=T('#dbe9f5'); s+=box(q,.3,.9,0,2.6,1.2,.9,'#ffffff')+box(q,.5,1.05,.9,1.1,.9,.35,'#46627a')+flat(q,.6,1.15,.9,.7,'#7cd4ff','',1.26); const m=q(2.3,1.3,1); s+=`<rect x="${m[0]-32}" y="${m[1]-52}" width="68" height="46" rx="5" fill="${N}"/><rect x="${m[0]-27}" y="${m[1]-47}" width="58" height="36" rx="2" fill="#dff1ff"/>`+doc(m[0]-9,m[1]-45,23)+kisi(-50,134,RENK.ds,{k:1.15,h:'#1d1d1d',t:'#e2ab82'})+doc(-28,60,32,{r:8}); }
+  else if(ne==='day'){ q=T('#e8e1f2'); s+=box(q,.3,.3,0,2.9,.7,2.1,'#a9805a'); for(let j=0;j<2;j++)for(let i=0;i<7;i++){ const x=.45+i*.38,z=.15+j*1; s+=poly([q(x,1,z),q(x+.3,1,z),q(x+.3,1,z+.75),q(x,1,z+.75)],[R,G,'#2f7fb5',O][(i+j)%4]); }
+   const tr=[67,70]; s+=ln([tr[0],tr[1]+45],[tr[0],tr[1]-22],N,5)+ln([tr[0]-30,tr[1]-16],[tr[0]+30,tr[1]-16],N,4)+ln([tr[0]-16,tr[1]+46],[tr[0]+16,tr[1]+46],N,6)+[-30,30].map(d=>`<path d="M${tr[0]+d} ${tr[1]-16}l-13 26h26z" fill="none" stroke="${N}" stroke-width="2"/><path d="M${tr[0]+d-15} ${tr[1]+10}h30q-4 13-15 13t-15-13z" fill="${O}"/>`).join('')+kisi(-40,136,RENK.dm,{k:1.15,h:'#6b3f22'})+doc(-17,62,34,{y:1,r:5}); }
+  else if(ne==='teyit'){ q=T('#d6ecdf'); s+=`<rect x="-65" y="-41" width="130" height="86" rx="7" fill="#1d3f60"/><rect x="-58" y="-34" width="116" height="72" rx="3" fill="#dff1ff"/><path d="M0 45v20M-25 67h50" stroke="${N}" stroke-width="7" stroke-linecap="round"/>`+doc(-44,-25,38)+doc(6,-25,38)+`<path d="M-3 0h6M-3 6h6" stroke="${G}" stroke-width="3"/>`+kisi(-32,133,RENK.dy,{k:1.15,h:'#8a5a2b'})+`<circle cx="22" cy="63" r="21" fill="#ffffffaa" stroke="${OK}" stroke-width="6"/>`+ln([10,80],[1,91],OK,8)+tick(52,33,15); }
+  else if(ne==='bakanlik'){ q=T('#f6dcc6'); s+=box(q,.3,.3,0,3,1.9,.25,'#ffffff')+box(q,.5,.5,.25,2.6,1.5,1.5,'#fdf6ee'); for(let i=0;i<5;i++)s+=ln(q(.65+i*.56,2.05,.3),q(.65+i*.56,2.05,1.7),'#b9cfdf',7); s+=box(q,.35,.35,1.75,2.9,1.9,.22,'#ffffff')+poly([q(.35,2.25,1.97),q(3.25,2.25,1.97),q(1.8,2.25,2.9)],'#f3e7d8')+doc(-35,105,46,{m:1})+stamp(7,143,1.25); }
+  else { q=T('#d3e6d6'); s+=fab(q,.3,.3,1.4,1.2,1.1)+fab(q,2.2,.4,1.4,1,.8,'#f3e7d8')+fab(q,.5,2.2,1.3,1.1,.7)+fab(q,2.3,2.1,1.2,1.3,1)+tree(q,2,1.9)+tree(q,3.7,3.7)+`<path d="M-36 74h28l9 10h38v56h-75z" fill="${O}"/><rect x="-36" y="92" width="75" height="48" rx="4" fill="#ffb47e"/>`+doc(-12,58,26).replace('<g','<g opacity=".0"')+tick(2,116,14); }
+  return svg('-142 -78 284 250',s,'sh-dj '+(cl||'')); };
+ return {figur,bust,asama,dj,renk:u=>RENK[u.id]||'#6f8fae'};
+})();
+/* Aşamada işi olan birimler (şablondaki adımlardan), iş sayısıyla */
+function shBirimler(hat){ const M=new Map(); SABLON.adimlar.forEach(a=>{ if(a.hat!==hat||(S&&S.adim&&S.adim[a.id]&&S.adim[a.id].d==='atlandi')) return; const k=birimKisi(a.birim); M.set(k.id,{k,n:(M.get(k.id)||{n:0}).n+1}); ORNEK.kisiler.filter(x=>(x.atanan||[]).includes(a.id)).forEach(x=>M.set(x.id,{k:x,n:(M.get(x.id)||{n:0}).n+1})); });
+  return [...M.values()].sort((a,b)=>b.n-a.n); }
 
 /* ---------- Evrak akışı (deneme, 2027-01-01) ----------
    fabriq: her evrak için düzenleme; platform onaylara ve verilere göre bilgileri girip evrakı kendisi düzenler.
@@ -3976,7 +4078,7 @@ function ekTik(act,id,b){ const a=ADIM[id], t=bugun(); if(act==='ekkapat'){ ui.e
   if(act==='ekver'){ const x=v(); x.ver=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” ${ekMuhatap(a)} kurumuna verildi`,id); sakla(); return toast('Kuruma verildiği kaydedildi. Gün sayılıyor.'); }
   if(act==='ekyukle') return ekYukleSec(a,i);
   if(act==='ekonay'){ if(!onaylar(ben())) return; const x=v(); x.k=4; x.onay=t; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” onaylandı`,id); sakla(); return toast('Onaylandı. Kurulum dosyasına konabilir.'); }
-  if(act==='ekgeri'){ if(!onaylar(ben())) return; const x=v(); x.k=1; delete x.imza; delete x.ver; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzeltme için geri gönderildi`,id); sakla(); return toast('Düzeltme için geri gönderildi.'); }
+  if(act==='ekgeri'){ if(!onaylar(ben())) return; const x=v(); x.k=1; x.geri=1; delete x.imza; delete x.ver; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” düzeltme için geri gönderildi`,id); sakla(); return toast('Düzeltme için geri gönderildi.'); }
   if(act==='ekdosya'){ const x=v(); x.k=5; x.dosya={t,no:`${a.id}-${i+1}`}; kayit(t,kimAd(ben()),`${id}: “${a.belgeler[i]}” kurulum dosyasına kondu`,id); const m=ekBitir(a,t); const sn=a.belgeler.findIndex((_,j)=>ekDurum(a,j).k<5); if(sn>=0) ui.ekSec[id]=sn; // sıradaki evraka geç
     sakla(); return toast('Kurulum dosyasına kondu.'+(sn>=0?` Sırada: ${a.belgeler[sn]}.`:'')+m); }
 }
@@ -4754,18 +4856,34 @@ function genel(){
     ${ray()}
     <div class="foot"><span>Kurulum boş başlar. Her adımı içindeki Deneme şeridiyle örnek bilgiyle deneyebilirsiniz.</span></div>`;
 }
-function isler(u){ const o={onay:[],kap:[],yap:[],bek:[]};
+/* Adımın bütün belgeleri imza ya da onay için kurucudaysa sıra birimde değildir */
+function kurucuda(a){ if(S.adim[a.id].d!=='devam'||!a.belgeler.length) return ''; const L=a.belgeler.map((_,i)=>ekIs(a,i,(S.ev||{})[ekKey(a.id,i)]||{k:0})).filter(x=>x.kim);
+  return L.length&&L.every(x=>x.kim==='onay')?(/imzalasın/.test(L[0].ne)?'imza':'onay'):''; }
+function isler(u){ const o={onay:[],kap:[],yap:[],bek:[],kur:[]};
   SABLON.adimlar.forEach(a=>{ if(!HAT[a.hat].aktif)return; const d=S.adim[a.id].d;
-    if(yurutur(u,a)){ if(d==='acik'||d==='devam')o.yap.push(a); else if(d==='kilitli')o.bek.push(a); }
+    if(yurutur(u,a)){ if(d==='acik'||d==='devam')(kurucuda(a)&&!onaylar(u)?o.kur:o.yap).push(a); else if(d==='kilitli')o.bek.push(a); }
     if(onaylar(u)&&d==='onayda')o.onay.push(a); });
   SABLON.kapilar.forEach(k=>{ if(!HAT[k.hat].aktif)return; const d=S.kapi[k.id].d;
     if((d==='hazir'&&u.birimler.includes(ADIM[k.sonra].birim))||(d==='onay_bekliyor'&&onaylar(u)))o.kap.push(k); });
   o.n=o.onay.length+o.kap.length+o.yap.length; return o; }
-function islerimSayfa(){ const u=ben(), o=isler(u);
-  const sec=(ik,t,l,f)=>l.length?kutu('i-'+ik,ik,t,l.length,`<div class="rows">${l.map(f).join('')}</div>`,true):'';
-  return `<div class="page-h">${avatar(u,38,true)}<div style="flex:1;min-width:0"><h1>İşlerim</h1><p>${esc(u.ad)} · ${esc(u.rol)}</p></div>${IP?'':`<button class="btn sm" data-act="kisisec">${ic('users')}Kişi değiştir</button>`}</div>`
-    +sec('clock','Onayınızı bekleyen',o.onay,adimSatir)+sec('gate','Kapı işlemi',o.kap,kapiSatir)+sec('play','Yapılacak',o.yap,adimSatir)+sec('lock','Kilitli, sırada',o.bek,adimSatir)
-    +(o.n+o.bek.length?'':`<div class="empty">${ic('check')}<b>Her şey yolunda</b><span>${okur(u)?'Salt okur: tüm ekranları görür, işlem yapmaz.':onaylar(u)?'Onay bekleyen iş yok. Birimler adımı onaya gönderince burada görünür.':'Size düşen iş yok. Hattınız sonraki sürümde açılır.'}</span></div>`);
+/* İşlerim (fabriq 2027-01-02): birim ve danışman girince kendi işleri. Açık iş "Sıra sizde"; kilitli iş neyi ve kimi beklediğini yazar; önündeki iş bitince üste çıkar. */
+function isBekler(a){ const L=a.onkosul.filter(x=>!bitti(x)).slice(0,2);
+  return L.map(x=>{ const k=KAPI[x], n=dugum(x), sr=k?ADIM[k.sonra]:n, kim=sr?birimKisi(sr.birim):YON; return `<span class="isl2-bk" title="${esc(n.ad)}">${avatar(kim,20)}<span><b data-nono>${no(x)}</b> ${esc(n.ad)}</span></span>`; }).join(''); }
+function isKart(a,tur){ const st=S.adim[a.id], EV=a.belgeler.map((_,i)=>(S.ev||{})[ekKey(a.id,i)]||{k:0}), ku=kurucuda(a), gr=!ku&&st.d==='devam'&&(st.geri||EV.some(x=>x.geri&&x.k===1&&!x.imza)), d=ku?'onayda':st.d;
+  const et={onay:['ok','Onayınızı bekliyor'],acik:['sz','Sıra sizde'],devam:['dv',gr?'Geri gönderildi':'Sürüyor'],onayda:['oy',ku==='imza'?'Kurucu imzasında':'Kurucu onayında'],kilitli:['kl','Sırada']}[tur==='onay'?'onay':d]||['kl',AD[d]||''];
+  return `<button class="isl2-k i2-${et[0]}" data-act="ipadim" data-id="${a.id}"><span class="isl2-rs">${SH.asama(a.hat)}</span><span class="isl2-tx"><span class="isl2-u"><em>${a.id}</em><span class="isl2-et">${ic({ok:'clock',sz:'play',dv:'pen',oy:'clock',kl:'lock'}[et[0]])}${et[1]}</span></span><b>${esc(a.ad)}</b>${d==='kilitli'?`<span class="isl2-bl"><small>Bitince açılır</small>${isBekler(a)}</span>`:`<small>${esc(HAT[a.hat].kisa)} · ${a.belgeler.length} belge</small>`}</span>${ic('chev')}</button>`; }
+function islerimSayfa(){ const u=ben(), o=isler(u), oy=[...o.kur,...SABLON.adimlar.filter(a=>yurutur(u,a)&&S.adim[a.id].d==='onayda')], bt=SABLON.adimlar.filter(a=>yurutur(u,a)&&bitti(a.id)&&S.adim[a.id].d!=='atlandi').length, top=SABLON.adimlar.filter(a=>yurutur(u,a)&&S.adim[a.id].d!=='atlandi').length;
+  const SR=id=>{ const i=SABLON.sira.indexOf(id); return i<0?999:i; }, sirala=l=>l.slice().sort((x,y)=>SR(x.id)-SR(y.id));
+  const L=[...o.onay.map(a=>isKart(a,'onay')),...sirala(o.yap).map(a=>isKart(a))], KU=sirala(oy).map(a=>isKart(a)), K=sirala(o.bek), ilk=sirala(o.yap)[0]||o.onay[0]||oy[0]||K[0];
+  const hep=!!ui.kutu['is-hep'], gs=hep?K:K.slice(0,L.length||KU.length?2:4);
+  return `<section class="isl2-bas"><span class="isl2-fg">${SH.figur(u)}</span><div class="isl2-h"><small>${esc(u.ad)}</small><h1>${esc(u.rol)} · İşlerim</h1>
+      <div class="isl2-sy"><span class="${o.n?'on':''}"><b>${o.n}</b>sıra sizde</span><span><b>${K.length}</b>sırada bekleyen</span><span><b>${bt}/${top}</b>biten</span></div></div>
+      ${ilk?`<span class="isl2-sh">${SH.asama(ilk.hat)}</span>`:''}</section>
+    ${o.kap.length?`<div class="rows">${o.kap.map(kapiSatir).join('')}</div>`:''}
+    ${L.length?`<h2 class="isl2-b">Sıra sizde</h2><div class="isl2-l">${L.join('')}</div>`:K.length?`<p class="isl2-bos">${ic('clock')}<span>Şu an açık işiniz yok. Önünüzdeki iş bitince burada en üstte çıkar.</span></p>`:''}
+    ${KU.length?`<h2 class="isl2-b">Kurucu yönetiminde</h2><div class="isl2-l">${KU.join('')}</div>`:''}
+    ${K.length?`<h2 class="isl2-b">Sırada bekleyen</h2><div class="isl2-l">${gs.map(a=>isKart(a)).join('')}</div>${K.length>gs.length||hep&&K.length>4?`<button class="btn sm" data-act="kutu" data-id="is-hep" data-v="${hep?1:0}">${hep?'Daha az göster':`Kalan ${K.length-gs.length} işi göster`}</button>`:''}`:''}
+    ${top?'':`<div class="empty">${ic('check')}<b>Size düşen kurulum adımı yok</b></div>`}`;
 }
 function atananlar(u,o){
   const sec=(ik,t,l,f)=>l.length?kutu('i-'+ik,ik,t,l.length,`<div class="rows">${l.map(f).join('')}</div>`,true):'';
@@ -4827,7 +4945,7 @@ function hatSayfa(id){
   const durak=(x,i)=>`<div class="dh-i s-${DGRUP[x.d]||'kilit'}${ui.acik===x.id||kapiAdim(x.id).some(k=>k.id===ui.acik)?' on':''}" style="--t:${(i/n1).toFixed(3)}"><button class="dh-no" data-act="ac" data-id="${x.id}" data-nono title="${esc(no(x.id)+' · '+x.ad)}">${no(x.id)}</button>${x.html}</div>`;
   const rows=items.length?`<div class="dh-u bas"><span class="dh-m">${ic('play')}</span><b>Giriş noktası</b><span>${h0.id} aşaması buradan başlar</span></div>${items.map(durak).join('')}<div class="dh-u son"><span class="dh-m">${ic('flag')}</span><b>Çıkış noktası</b>${sonH?`<span>Bitince açılır</span><button class="link" data-act="sayfa" data-id="hat-${sonH.id.toLowerCase()}">${sonH.id} · ${esc(sonH.kisa)}</button>`:'<span>Kurulum tamamlanır</span>'}</div>`:''; // biten adımlar gizlenmez, sırasında durur
   return `<div class="chips">${SABLON.hatlar.map(x=>`<button class="chip ${x.id===id?'on':''}" data-act="sayfa" data-id="hat-${x.id.toLowerCase()}">${x.id} · ${esc(x.kisa)}</button>`).join('')}</div>
-    <div class="page-h"><span class="ico">${ic(h0.ikon)}</span><div><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p></div></div>${id===islHat()?isletimKutu():''}
+    <section class="sh-bas"><span class="sh-rs">${SH.asama(id)}</span><div class="sh-h"><h1>${h0.id} · ${esc(h0.ad)}</h1><p class="num">${b}/${n} adım tamam${h0.aktif?'':' · sonraki sürümde yürütülür'}</p><span class="sh-br"><i style="width:${n?Math.round(b*100/n):0}%"></i></span></div><div class="sh-bl" aria-label="Bu aşamada çalışan birimler">${shBirimler(id).map(({k,n:m})=>`<span class="${k.id===ben().id?'siz':''}" title="${esc(k.ad)}">${SH.figur(k)}<b>${esc(k.rol)}</b><small>${m} adım</small></span>`).join('')}</div></section>${id===islHat()?isletimKutu():''}
     <section class="box open pad0 hatl tekl"><div class="box-b"><div class="rows dh">${rows}</div></div></section>`;
 }
 function kapilarSayfa(){
@@ -4879,9 +4997,7 @@ function asistan(){
 }
 
 /* ---------- Avatar ---------- */
-const SAC=['M10.4 12.4c0-3.8 2.5-5.9 5.6-5.9s5.600 2.100 5.600 5.900c-1.600-2-3.500-2.700-5.600-2.700s-4 .7-5.600 2.700z','M9.900 17c-1.200-6.400 1.900-10.600 6.100-10.600s7.300 4.200 6.100 10.600c-.5-3.900-2.700-6.400-6.100-6.400s-5.600 2.500-6.100 6.400z','M11 10.500c1.200-2.400 3-3.600 5-3.600s3.800 1.200 5 3.600c-1.500-.9-3.200-1.300-5-1.300s-3.500.4-5 1.300z'];
-function avatar(u,px,on){ let x=0; for(const c of u.ad) x=(x*31+c.charCodeAt(0))%997; const h=(x*137)%360, g='av'+x;
-  return `<span class="av ${on?'on':''}" style="width:${px}px;height:${px}px" title="${esc(u.ad)}"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 82% 74%)"/><stop offset="1" stop-color="hsl(${(h+55)%360} 70% 52%)"/></linearGradient></defs><rect width="32" height="32" fill="url(#${g})"/><circle cx="16" cy="13.2" r="5.300" fill="#fff" fill-opacity=".94"/><path d="M5 31c.9-7 5.200-10.200 11-10.200S26.100 24 27 31z" fill="#fff" fill-opacity=".94"/><path d="${SAC[x%3]}" fill="rgba(12,42,68,.6)"/></svg></span>`; }
+function avatar(u,px,on){ return `<span class="av ${on?'on':''}" style="width:${px}px;height:${px}px" title="${esc(u.ad)}">${SH.bust(u)}</span>`; } /* birimin kendi renkli figürü (sahne.js) */
 const kimAv=k=>{ const u=ORNEK.kisiler.find(x=>k.startsWith(x.ad)); return (u?avatar(u,15):ic('cube'))+esc(k); };
 
 /* ---------- Bütçe, banka, İK, araçlar ---------- */
@@ -6209,7 +6325,11 @@ function siradakiId(){ const u=ben();
   if(u.rol!=='Danışman'&&!okur(u)){ const o=isler(u), l=[...o.onay,...o.kap,...o.yap]; if(l.length) return l[0].id; }
   const si=ipSimdi(); return si&&!SABLON.adimlar.every(a=>bitti(a.id))?si.z.id:null; }
 function adimAc(id,kaydir){ const n=dugum(id); if(!n) return git('pano',null); ui.evrak=null; ui.ipAc=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,kaydir!==false); }
-function siradakiGit(){ if(ben().rol==='Danışman') return git('islerim',null); const id=siradakiId(); return id?adimAc(id):git('pano',null); }
+/* Girişte nereye: kurulum birimi ve danışman kendi İşlerim sayfasına (fabriq 2027-01-02); kurulum adımı olmayan Muhasebe kendi defterine; dijitalleştirme birimi arşive; kurucu yöneticisi sıradaki adıma */
+const isliBirim=u=>u.rol==='Danışman'||(!!u.birimler.length&&!onaylar(u));
+function siradakiGit(){ const u=ben(); if(u.dj) return arsAc()||ipCikis();
+  if(isliBirim(u)) return u.id==='mh'&&!SABLON.adimlar.some(a=>yurutur(u,a))?git('muhasebe',null):git('islerim',null);
+  const id=siradakiId(); return id?adimAc(id):git('pano',null); }
 /* İşletime hazırlık hangi aşamada: devir adımının aşaması (UZ'de H), yoksa son aşama */
 function islHat(){ const d=SABLON.adimlar.find(a=>a.ozel==='devir'); return d?d.hat:HAT.H?'H':SABLON.hatlar[SABLON.hatlar.length-1].id; }
 function islGit(bag){ const h='hat-'+islHat().toLowerCase(); git(h,ui.sayfa===h?ui.acik:null,false);
@@ -6224,7 +6344,7 @@ function rkGit(){ const sira=SABLON.sira.filter(id=>ADIM[id]&&dugum(id)), s=sira
 /* git() başında: eski sayfa adresleri yeni yerlerine */
 function yonlen(sy){
   if(sy==='genel'||sy==='sirada') return siradakiGit;
-  if(sy==='islerim'&&ben().rol!=='Danışman') return siradakiGit;
+  if(sy==='islerim'&&!isliBirim(ben())) return siradakiGit;
   if(sy==='riskler') return rkGit;
   if(sy==='isletim') return ()=>islGit(null);
   /* Temizlik turu (fabriq 2027-01-01): birleşen sayfaların eski adresleri yeni yerlerine */
@@ -7143,6 +7263,25 @@ Object.assign(IC,{
   folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'
 });
 // Yeni kabuğun metinleri: [Özbekçe, Rusça, İngilizce]
+/* İki işli giriş ve İşlerim (2027-01-02) */
+Object.assign(DIL,{
+ 'Kıta':['Qit’a','Континент','Continent'],'Asya':['Osiyo','Азия','Asia'],'Avrupa':['Yevropa','Европа','Europe'],'Orta Doğu':['Yaqin Sharq','Ближний Восток','Middle East'],'Afrika':['Afrika','Африка','Africa'],
+ 'Bakanlık ve hokimlik':['Vazirlik va hokimlik','Министерство и хокимият','Ministry and hokimiyat'],'Hokimlik':['Hokimlik','Хокимият','Hokimiyat'],'Vilayetinizi seçin':['Viloyatingizni tanlang','Выберите вашу область','Select your region'],
+ 'Bütün bölgeleri tek ekrandan izler ve mühürler':['Barcha zonalarni bitta ekrandan kuzatadi va muhrlaydi','Следит за всеми зонами на одном экране и заверяет печатью','Monitors and seals all zones from one screen'],
+ 'Bakanlık girişi':['Vazirlik kirishi','Вход министерства','Ministry sign-in'],
+ 'Kurulmuş bölge':['Tashkil etilgan zona','Созданная зона','Established zone'],'Evrakını dijital arşive alır':['Hujjatlarini raqamli arxivga oladi','Переносит документы в цифровой архив','Moves its documents into the digital archive'],
+ 'Bölgenizi seçin':['Zonangizni tanlang','Выберите вашу зону','Select your zone'],'Biriminizi seçin':['Bo‘limingizni tanlang','Выберите ваш отдел','Select your unit'],
+ 'Dijitalleştirme birimi':['Raqamlashtirish bo‘limi','Отдел оцифровки','Digitalisation unit'],'Kurulum birimi':['Tashkil etish bo‘limi','Отдел создания','Setup unit'],
+ 'Yeni bölge':['Yangi zona','Новая зона','New zone'],'Adım adım kurar':['Bosqichma-bosqich tashkil etadi','Создаёт шаг за шагом','Sets it up step by step'],
+ 'Kararlar ve onaylar':['Qarorlar va tasdiqlar','Решения и утверждения','Decisions and approvals'],'Atanan işler':['Biriktirilgan ishlar','Назначенные задачи','Assigned tasks'],
+ 'Örnek kurulum: parola sormadan girersiniz.':['Namunaviy tashkil etish: parolsiz kirasiz.','Пример: вход без пароля.','Sample setup: you sign in without a password.'],
+ 'Evrak toplama':['Hujjat yig‘ish','Сбор документов','Document collection'],'Tarama ve kayıt':['Skanerlash va qayd','Сканирование и регистрация','Scanning and registration'],'Mevzuat dayanağı':['Huquqiy asos','Правовое основание','Legal basis'],'Teyit':['Tekshirish','Сверка','Verification'],
+ 'Henüz kurulmuş bölge eklenmedi':['Hali tashkil etilgan zona qo‘shilmagan','Созданные зоны ещё не добавлены','No established zone added yet'],'Bakanlık girişinden bölge ekle':['Vazirlik kirishidan zona qo‘shish','Добавить зону через вход министерства','Add a zone from the ministry sign-in'],
+ 'sıra sizde':['navbat sizda','ваша очередь','your turn'],'Sıra sizde':['Navbat sizda','Ваша очередь','Your turn'],'sırada bekleyen':['navbatda turgan','в очереди','in queue'],'Sırada bekleyen':['Navbatda turgan','В очереди','In queue'],'biten':['tugagan','завершено','done'],
+ 'Şu an açık işiniz yok. Önünüzdeki iş bitince burada en üstte çıkar.':['Hozir ochiq ishingiz yo‘q. Oldingizdagi ish tugagach, bu yerda eng yuqorida chiqadi.','Сейчас открытых задач нет. Когда завершится предыдущая работа, ваша появится здесь первой.','You have no open task now. When the work before yours is done, it appears here at the top.'],
+ 'Bitince açılır':['Tugagach ochiladi','Откроется после завершения','Opens when this is done'],'Sürüyor':['Jarayonda','В работе','In progress'],'Geri gönderildi':['Qaytarildi','Возвращено','Sent back'],'Kurucu imzasında':['Ta’sischi imzosida','На подписи у учредителя','With the founder for signature'],'Kurucu yönetiminde':['Ta’sischi boshqaruvida','У управления учредителя','With the founder'],'Kurucu onayında':['Ta’sischi tasdig‘ida','На утверждении учредителя','With the founder for approval'],'Onayınızı bekliyor':['Tasdig‘ingizni kutmoqda','Ждёт вашего утверждения','Awaiting your approval'],
+ 'Size düşen kurulum adımı yok':['Sizga tegishli qadam yo‘q','Для вас нет шагов создания','No setup step assigned to you'],'Daha az göster':['Kamroq ko‘rsatish','Показать меньше','Show less'],
+});
 Object.assign(DIL,{
  'Onayınızda':['Tasdig‘ingizda','У вас на утверждении','Awaiting you'],'Süren':['Jarayonda','В работе','In progress'],'Onay noktası':['Tasdiq nuqtasi','Точка утверждения','Approval point'],
  'Kurulum yönetim sistemi':['Tashkil etishni boshqarish tizimi','Система управления созданием зоны','Setup management system'],
@@ -7201,7 +7340,7 @@ function ipGirdi(){ try{ return sessionStorage.getItem('ip-gir')==='1'; }catch(e
 /* Geri zinciri (fabriq 2027-01-01 "geriye basınca siteyi açıyor"): giriş ekranı tarayıcı geçmişinde kendi yerini alır (#giris).
    Girişte seçilen ekran onun üstüne eklenir; Geri: bölge → Bakanlık ana sayfası → giriş → site. */
 function ipGecmisGiris(){ try{ history.replaceState({iq:'giris'},'','#giris'); history.pushState({iq:1},'','#giris'); }catch(e){} gYol.length=0; gSon=null; }
-function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); ciz(); window.scrollTo(0,0); }
+function ipCikis(){ try{ sessionStorage.removeItem('ip-gir'); }catch(e){} ui.sheet=null; gYol.length=0; gSon=null; if(typeof bknKapa==='function') bknKapa(); if(typeof arsKapa==='function') arsKapa(); ciz(); window.scrollTo(0,0); }
 function ipIcYenile(){ try{ sessionStorage.setItem('ip-ic','1'); }catch(e){} }
 try{ if(sessionStorage.getItem('ip-ic')!=='1') sessionStorage.removeItem('ip-gir'); sessionStorage.removeItem('ip-ic'); }catch(e){}
 function ipSayi(){
@@ -7236,6 +7375,7 @@ function ipSide(){
       +(ac?`<div class="ip-sub">${ici.map(x=>nav(...x)).join('')}</div>`:''); };
   const ust=`<div class="ip-lg" aria-label="IQFounder"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>`;
   const kc=h=>`<fieldset class="ip-fs ip-fs-k"><legend>Kurucu yönetimi</legend>${h}</fieldset>`; /* sol menünün tamamı kurucu yönetimi */
+  if(u.dj) return ust+`<fieldset class="ip-fs ip-fs-k"><legend>Dijital arşiv</legend><div class="ip-nv"><button class="ip-ni" data-ar="ac">${ic('undo')}<span class="t">İşlerime dön</span></button>${nav('dosya','folder','Kurulum dosyası')}</div></fieldset>`;
   if(u.rol==='Danışman') return ust+kc(`<div class="ip-nv">${nav('islerim','brief','İşlerim',say1(n))}</div>`);
   const orta=[
     G.kh?nav('heyet','users',HEYAD(),`<span class="ip-c">${heyetAdim().filter(a=>bitti(a.id)).length}/${heyetAdim().length}</span>`):'',
@@ -7244,7 +7384,7 @@ function ipSide(){
     G.ikg?nav('ik','idcard','İnsan kaynakları'):''].join('');
   const alt=`<fieldset class="ip-fs ip-fs-d"><legend>Deneme</legend>${nav('sim','flask','Simülasyon alanı')}${onaylar(u)?nav('deneme','undo','Sıfırlama'):''}</fieldset>`;
   return ust+kc(`<div class="ip-nv">`
-    +nav('pano','home','Ana sayfa')
+    +(isliBirim(u)&&SABLON.adimlar.some(a=>yurutur(u,a))?nav('islerim','brief','İşlerim',say1(n)):'')+nav('pano','home','Ana sayfa')
     +(orta?'<hr>'+orta:'')
     +'<hr>'
     +grup('ky','folder','Kayıtlar','',[['evrak','file','Evrak ve kurulum dosyası'],['kayit','list','Kayıt'],['arazi','map','Parseller']])
@@ -7258,18 +7398,18 @@ function ipUst(){
   /* Üst çubukta tek satır: Geri · Kurulum yönetimi A–G · bildirim · dil · kişi (sayfa adı yalnız şerit yoksa) */
   const sr=ipSerit();
   const gb=y?`<button class="ip-geri" data-act="geri" title="Geri: ${esc(yerAd(y))}" aria-label="Geri: ${esc(yerAd(y))}">${ic('undo')}</button>`:'';
-  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
+  if(c) c.innerHTML=(u.rol==='Bakanlık'?bknKirinti():bknBu().tip==='dijital'&&!isliBirim(u)&&!u.dj?`<button class="bk-kir" data-ar="ac" title="Bölgenin dijital arşivi">${ic('folder')}Dijital arşiv</button>`:'')+gb+(sr?'':`<strong>${esc(ad)}</strong>`); /* bakanlık kırıntısı yalnız Bakanlık rolüne (temizlik 9, 43) */ /* A–G şeridi üst çubuğun bir altında (#ipust) */
   const iu=$('#ipust'); if(iu) iu.innerHTML=sr+ipSekme();
   document.documentElement.classList.toggle('ip-srt',!!sr); /* şerit varsa logo hücresi üst bandın tam yüksekliğinde */
   /* Asistan üst çubuktan kalktı: sağ altta küçük yuvarlak düğme */
   const as=$('#btn-asistan'); if(as) as.hidden=true; /* Asistan kalktı (temizlik 14): sorduğu sorular adımın Ayrıntılar kutusunda; düğme DOM'da gizli durur (ciz ona yazıyor) */
   const dl=$('#btn-dil'); if(dl) dl.title='Dil değiştir';
-  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
+  const w=$('#who'); if(w){ w.innerHTML=`${avatar(u,30,true)}<span class="ip-wn"><b>${esc(u.dj?u.ad:u.ad.split(' ')[0])}</b><small>${esc(u.rol)}</small></span>${ic('chev')}`; w.title=`${u.ad} · ${u.rol}`; }
 }
 
 /* Üst şerit: bölgeye dönük kurulum işleri, A–G */
 function ipSerit(){
-  if(ben().rol==='Danışman') return '';
+  if(ben().rol==='Danışman'||ben().dj) return '';
   const H=akHatlar(), sy=ui.sayfa, hon=sy.startsWith('hat-')?sy.slice(4).toUpperCase():null, si=ipSimdi();
   const dd=h=>{ const [b,m]=ipHs(h);
     return `<div class="ip-dd" role="menu"><header class="ip-ddg" data-act="ipgit" data-id="${h.id}" role="link" title="${esc(h.ad)} sayfasını aç"><span class="ip-ddh" style="--hc:${h.c}">${h.id}</span><div><b>${esc(h.ad)}</b><small>${b}/${m} adım tamam</small></div>${ic('chev')}</header>
@@ -7338,7 +7478,7 @@ function ipPano(){
   const HS=SABLON.hatlar.map(h=>h.id), K=SABLON.kapilar.slice().sort((a,b)=>(HS.indexOf(a.hat)-HS.indexOf(b.hat))||((a.hno||0)-(b.hno||0))), onk=`<div class="ip-asl ip-onk"><button class="ip-onh" data-act="kutu" data-id="ip-onay" data-v="${oac?1:0}" aria-expanded="${oac}">${ic('gate')}<b>Onay noktaları</b><span>${say.kb}/${say.km}</span><span class="ip-cv ${oac?'ac':''}">${ic('chev')}</span></button>${oac?`<div class="ip-onl">${K.map(k=>`<button class="s-${yhDurum(k.id)}" data-act="git" data-id="${k.id}" style="--hc:${hcol(k.hat)}"><span class="h">${k.hat}</span><span class="n"><b>${noKisa(k.id)}</b>${esc(k.ad)}</span><span class="d">${ic(bitti(k.id)?'check':'gate')}</span></button>`).join('')}</div>`:''}</div>`;
   return `<section class="ip-pn"><div class="ip-png"><div class="ip-ag"><div class="ip-agw">${ipAg()}</div><div class="ip-lj"><span class="s-t"><i></i>Tamam</span><span class="s-d"><i></i>Sürüyor</span><span class="s-o"><i></i>Onayda</span><span class="s-a"><i></i>Başlanabilir</span><span class="s-k"><i></i>Sırada</span><span class="ip-ljn">${ic('eye')}Noktaya basın: adım bilgisi açılır</span></div></div>
       <aside class="ip-yan">
-        ${sn?`<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button>`:''}
+        ${sn?`<div class="ip-nxw">${SH.asama(snH.id)}<button class="ip-nx" data-act="ipadim" data-id="${si.z.id}"><span class="ip-ddh" style="--hc:${snH.c}">${snH.id}</span><span class="t"><small>Sıradaki iş · ${AD[akD(si.z)]||''}</small><b>${si.z.id} · ${esc(sn.ad)}</b></span>${ic('chev')}</button></div>`:''}
         ${hp}
         ${onk}
       </aside></div></section>`;
@@ -7351,39 +7491,47 @@ function ipPano(){
    fabriq 2027-01-02: "şehirlerin isimleri bile sığmamış; açılır kapanır sıralı kutucuk" → tek sütun, alfabetik, ad tam görünür;
    liste altta tam sığarsa altta, sığmazsa ve üstte sığarsa üstte açılır; ikisine de sığmazsa (81 il gibi) geniş tarafta açılıp görünür kaydırma çubuğuyla kayar. Birim kutusu da aynı biçimde. */
 function hokVil(){ return idariListe(); }
+/* Kurulmuş bölge girişi: bakanlığın eklediği, kuruluma geçmemiş bölgeler; seçim bu bilgisayarda hatırlanır */
+const DJ_BKEY=()=>'iq-dj-bolge-'+SABLON.pid;
+function djBolgeler(){ return bknListe().filter(b=>b.tip==='dijital'&&b.ars!=='kuruluma'); }
+function djBolge(){ const L=djBolgeler(); let id=''; try{ id=localStorage.getItem(DJ_BKEY())||''; }catch(e){} return L.find(b=>b.id===id)||(L.length===1?L[0]:null); }
 function ipSecSheet(){
-  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec', K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const ne=ui.sheet, hok=ne==='hok', act={hok:'iphoksec',birim:'ipbirsec',djb:'ipdjb',djbir:'ipdjbir'}[ne], K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const kisiR=(k,r)=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${avatar(k,22)}<span class="nm">${esc(r)}</span></button>`;
   const L=hok?hokVil().map(v=>`<button class="ul-r ${K&&K.vil===v?'on':''}" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
-    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(r)}</span></button>`);
+    :ne==='djb'?(()=>{ const s=djBolge(), B=djBolgeler().map(b=>({b,ad:bknDurum(b).ad})).sort((x,y)=>x.ad.localeCompare(y.ad,'tr')); return B.length?B.map(({b,ad})=>`<button class="ul-r ${s&&s.id===b.id?'on':''}" data-act="ipdjsec" data-id="${esc(b.id)}" title="${esc([b.tur,b.vilayet].filter(Boolean).join(' · '))}">${ic('building')}<span class="nm">${esc(ad)}</span></button>`)
+      :[`<span class="ul-r gi-yk">Henüz kurulmuş bölge eklenmedi</span>`,`<button class="ul-r" data-act="ipdjekle">${ic('plus')}<span class="nm">Bakanlık girişinden bölge ekle</span></button>`]; })()
+    :ne==='djbir'?ORNEK.dijital.map(k=>kisiR(k,tx(k.ad))) /* iş sırasıyla: topla, tara, dayanak, teyit */
+    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>kisiR(k,r));
   const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*30+10;
   let st=ulkeYer(act);
   if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt?true:y<=ust?false:alt>=ust, /* altta sığarsa altta, yoksa üstte sığarsa üstte, ikisine de sığmazsa geniş tarafta kayar */ h=Math.min(y,asagi?alt:ust);
     st=`left:${Math.round(r.left)}px;min-width:${Math.round(r.width)}px;max-height:${Math.round(h)}px;${asagi?`top:${Math.round(r.bottom+6)}px`:`bottom:${Math.round(innerHeight-r.top+6)}px`}`; }
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):'Birim seç'}" style="${st}">${L.join('')}</div>`; }
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):ne==='djb'?'Bölgenizi seçin':'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
-  /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
-     Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
-     Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
-  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
-  const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
-  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Kendi biriminizin ekranları</small><button class="ul-kb ip-sb" data-act="ipbirsec" aria-label="Birim seç">${ic('users')}<span><small>Birim</small><b>Biriminizi seçin</b></span>${ic('chev')}</button></span></div>`;
-  /* İki sahip (fabriq 2027-01-02, PF-41): devlet kartı iki girişli: bakanlık (UZ'de MIIT: SEZ'ler ve koordinasyon) ve ülkenin yerel yönetimi (UZ hokimlik, KZ akimlik, TR valilik…).
-     Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD';
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>${uzb?'MIIT':'Bakanlık'}</b><small>${uzb?'SEZ\'ler ve bütün bölgelerin koordinasyonu':'Bütün bölgeler ve yeni bölge açma'}</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="${esc(I.sec||'Seçin')}">${ic('building')}<span><small>${esc(yy)}</small><b>${esc(I.sec||'Seçin')}</b></span>${ic('chev')}</button></span></span></div>`:'';
+  /* fabriq 2027-01-02: "iki işi yapıyor platform: kurulmuş olanları dijitalleştiriyor, ikincisi yeni bölgeler için; bakanlık en üstte" ve
+     "kurulmuş olanları dijitalleştiren birimler başkadır". Üstte kıta + ülke; altında devlet kartı (bakanlık ve yerel yönetim), onun altında iki iş yan yana.
+     Seçilen kişi kendi ekranına girer (örnek kurulum, parola yok). */
+  const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman');
+  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD', db=djBolge();
+  const kb=(act,id,res,k,t,sec,ek='')=>`<button class="ul-kb ip-sb ${sec?'':'git'}" data-act="${act}" ${id?`data-id="${id}"`:''} ${ek}>${res}<span><small>${k}</small><b>${t}</b></span>${ic('chev')}</button>`;
+  const ust=`<div class="gi-c ust"><div class="gi-h">${SH.dj('bakanlik')}<span class="gi-t"><b>${hok?`Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}`:'Bakanlık'}</b><small>Bütün bölgeleri tek ekrandan izler ve mühürler</small>
+      <div class="gi-2">${bir1?kb('ipgir',bir1.id,ic('building'),'Bakanlık',uzb?'MIIT':'Bakanlık girişi'):''}${hok?kb('iphoksec','',ic('building'),esc(yy),esc(I.sec||'Seçin'),1,`aria-label="${esc(I.sec||'Seçin')}"`):''}</div></span></div></div>`;
+  const kur=`<div class="gi-c"><div class="gi-h">${SH.dj('bolge')}<span><b><i>1</i>Kurulmuş bölge</b><small>Evrakını dijital arşive alır</small></span></div>
+      ${kb('ipdjb','',ic('building'),'Kurulmuş bölge',db?esc(bknDurum(db).ad):'Bölgenizi seçin',1)}
+      ${kb('ipdjbir','',ic('users'),'Dijitalleştirme birimi','Biriminizi seçin',1)}</div>`;
+  const yeni=`<div class="gi-c"><div class="gi-h">${SH.asama('F')}<span><b><i>2</i>Yeni bölge</b><small>Adım adım kurar</small></span></div>
+      ${yon?kb('ipgir',yon.id,avatar(yon,26),'Kararlar ve onaylar','Kurucu yönetimi'):''}
+      ${kb('ipbirsec','',ic('users'),'Kurulum birimi','Biriminizi seçin',1)}
+      ${dan?kb('ipgir',dan.id,avatar(dan,26),'Atanan işler','Danışman'):''}</div>`;
   /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
       <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>
       <div class="kr-lj"><span><i class="s"></i>Seçili ülke</span><span><i class="h"></i>Kuruluma hazır ülkeler</span><b>${ULKE_HAZIR.length}</b><span><i class="d"></i>Diğer ülkeler</span></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="ip-gc">${ulkeGirisTus()}
-      <div class="ip-k4g">
-        ${hok?devK:kart(bir1,'building','Bakanlık','Bütün bölgeler ve yeni bölge açma','bk')}
-        ${kart(yon,'building','Kurucu yönetimi',`${esc(HEYAD())} · ${esc(DIRAD())}: kararlar ve onaylar`)}
-        ${birK}
-        ${kart(dan,'eye','Danışman','Size atanan işler')}
-      </div>
-      <p class="nt">${ic('alert')}Örnek kurulum: karta basınca parola sormadan girersiniz.</p></div></div></div>`;
+      <div class="gi-w">${ust}<div class="gi-bag"><i></i></div><div class="gi-2">${kur}${yeni}</div></div>
+      <p class="nt">${ic('alert')}Örnek kurulum: parola sormadan girersiniz.</p></div></div></div>`;
 }
 
 /* Ağdaki iğneye (adım noktasına) basınca adım baloncuğu: yerinde açılır, sayfa yeniden çizilmez.
@@ -7407,10 +7555,16 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
-  if(act==='iphoksec'||act==='ipbirsec'){ const k=act==='iphoksec'?'hok':'birim'; ui.sheet=ui.sheet===k?null:k; ui.fx.sheet=1; ciz(); return true; }
+  if(act==='ipdjsec'){ try{ localStorage.setItem(DJ_BKEY(),id); }catch(e){} ui.sheet='djbir'; ui.fx.sheet=1; ciz(); ciz(); return true; } /* bölge seçilince birim listesi açılır; ikinci çizim listeyi düğmenin yeni yerine oturtur */
+  if(act==='ipdjekle'){ ipOlay('ipgir',ORNEK.kisiler.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik').id); bknUi.form=true; bknUi.sek=null; bknCiz(); return true; }
+  if(act==='ipdjbir'&&!djBolge()){ ui.sheet='djb'; ui.fx.sheet=1; ciz(); return true; } /* önce bölge */
+  if(['iphoksec','ipbirsec','ipdjb','ipdjbir'].includes(act)){ const k={iphoksec:'hok',ipbirsec:'birim',ipdjb:'djb',ipdjbir:'djbir'}[act]; ui.sheet=ui.sheet===k?null:k; ui.fx.sheet=1; ciz(); return true; }
   if(act==='iphok'){ hokVilSec(id); return ipOlay('ipgir','hm'); }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
     ipGecmisGiris();
+    /* İki iş ayrı kayıtta: dijitalleştirme birimi seçtiği kurulmuş bölgede, kurulum kişileri kurulan bölgede çalışır. Etkin bölge öteki işe aitse önce o değişir. */
+    if(KISI[id].dj){ const b=djBolge(); if(!b){ ipCikis(); return true; } bknGir(b.id,'arsiv'); ciz(); return true; }
+    if(KISI[id].rol!=='Bakanlık'){ const kurulan=b=>b.tip!=='dijital'||b.ars==='kuruluma', e=bknBu(); if(!kurulan(e)){ const b=bknListe().find(kurulan); if(b){ bknGir(b.id); return true; } } }
     /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */
     if(KISI[id].rol==='Bakanlık'){ ciz(); bknAc(); return true; }
     if(!(ia&&ia!=='pano'&&ia!=='bakanlik'&&adresGit(ia))) siradakiGit(); return true; }
@@ -7736,7 +7890,7 @@ function ulkeTema(){
   const renk2=css=>css.replace(/#([0-9a-f]{6})\b/gi,(m,x)=>{ const n=don(parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4),16)); return n?'#'+hex(n):m; })
     .replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g,(m,a,b2,c)=>{ const n=don(+a,+b2,+c); return n?m.replace(/\d+,\s*\d+,\s*\d+/,n.join(',')):m; });
   document.querySelectorAll('style').forEach(st=>{ const s=st.textContent;
-    const y=s.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,g)=>/html\.(ip|dj)|:root\.dj|\.dj[\s.:,]|\.ip-|\.ul-/.test(sel)&&!/\.paper|\.ip-pl|logo/.test(sel)?sel+'{'+renk(g)+'}':m);
+    const y=s.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,g)=>/html\.(ip|dj)|:root\.dj|\.dj[\s.:,]|\.ip-|\.ul-|\.isl2-|\.sh-/.test(sel)&&!/\.paper|\.ip-pl|logo|\.ul-kb|\.gi-/.test(sel)?sel+'{'+renk(g)+'}':m);
     if(y!==s) st.textContent=y; });
 }
 // Geçişten sonra kısa bildirim: hangi ülkenin profili, kaç adım
@@ -7776,7 +7930,7 @@ function katman(){
   if(IP&&!ipGirdi()) h+=ipGiris();
   if(ui.sheet==='ulke') h+=ulkeSheet();
   if(ui.sheet==='kita') h+=ulkeKitaSheet();
-  if(ui.sheet==='hok'||ui.sheet==='birim') h+=ipSecSheet();
+  if(['hok','birim','djb','djbir'].includes(ui.sheet)) h+=ipSecSheet();
   if(ui.evrak){ const c=evrakCtx(ui.evrak), s=Math.max(.6,Math.min(1.4,(innerWidth-52)/300,(innerHeight-(c.ev?330:150))/425));
     h+=`<div class="scrim" data-act="kapat"></div><div class="vwrap"><div class="viewer ${ui.fx.viewer?'fx':''}" role="dialog" aria-label="Evrak örneği"><div class="vh"><div><b>${esc(c.ad)}</b><small>${c.id} · ${TURAD[evrakTur(c.ad)]} · ${esc(c.durum)}</small></div><button class="btn sm" data-act="kapat" aria-label="Kapat">${ic('x')}</button></div><div class="vb">${dsGercek(ui.evrak)||(c.exk&&EVK.ex(c.exk)&&EVK.ex(c.exk).form?'':kagit(c,s))}</div>${evBilgi(c.ev&&c.exk?Object.assign({},c.ev,{ex:EVK.ex(c.exk)}):c.ev)}</div></div>`; }
   if(ui.ed) h+=ekPencere();
@@ -8063,8 +8217,9 @@ function bknSayfa(){
   const sy=(k,n,t)=>`<button class="bk-sy ${sec===k?'on':''}" data-bk="sec" data-id="${k}" title="Panoları bu gruba süz"><b>${n}</b><span>${t}</span></button>`;
   const bs=A.find(x=>x.b.id===bknUi.bs);
   const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
+    const sah=b.tip==='dijital'&&b.ars!=='kuruluma'?SH.dj('bolge'):SH.asama(d.asama&&/^[A-H]$/.test(d.asama.id)?d.asama.id:'A');
     const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · dijital arşiv':'Dijital arşiv'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
-    return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
+    return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-sh">${sah}</span><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
   const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>${hk?esc(hokYer(hk.vil)):'Bütün ülke'}</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
   const H=SABLON.hatlar;
   let P;
@@ -8181,6 +8336,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='ac'){ e.preventDefault(); bknAc(); return; }
   if(!t.closest('#bkn')) return;
   if(a==='gir') return bknGir(t.dataset.id,t.dataset.h);
+  if(a==='sec'&&t.dataset.id==='onay'){ const hk=bknHok(), B=bknListe().filter(b=>b.tip==='dijital'&&b.ars!=='kuruluma'&&(!hk||!b.vilayet||b.vilayet===hk.vil)&&bknDurum(b).onay), N=bknListe().filter(b=>(!hk||!b.vilayet||b.vilayet===hk.vil)&&bknDurum(b).onay); if(B.length===1&&N.length===1) return bknGir(B[0].id); } /* mühür bekleyen tek arşiv: kutudan doğrudan açılır */
   if(a==='sec'){ bknUi.sec=bknUi.sec===t.dataset.id?'ulke':t.dataset.id; bknUi.bs=''; bknUi.kurum=''; return bknCiz(); }
   if(a==='bsec'){ bknUi.bs=t.dataset.id; return bknCiz(); }
   if(a==='lkurum'){ bknUi.kurum=bknUi.kurum===t.dataset.id?'':t.dataset.id; return bknCiz(); }
@@ -8247,16 +8403,49 @@ function arsHazirla(){ if(S.ars) return; const b=arsB(); S.ars={ev:{},yok:{},dur
 const arsGoster=a=>`${a.id}`;
 function arsDayMetin(v){ if(!v||v.t!=='day') return ''; return ARS_DAY[v.tur]+(v.not?': '+v.not:''); }
 function arsOzet(v){ if(!v) return ''; if(v.t==='dosya') return `${v.dosya} · ${dsBoy(v.boyut||0)}`; if(v.t==='link') return 'Resmî yayın: '+(v.url||''); return 'Evrak yok · dayanak: '+arsDayMetin(v); }
+/* ---- Dört birim (fabriq 2027-01-02, onaylı akış) ----------
+   Evrak toplama: evrak bulundu / yok; kayıpsa kurumdan ister. Tarama ve kayıt: bulunan evrakı yükler. Mevzuat dayanağı: olmayanın dayanağını yazar.
+   Teyit: asılla karşılaştırır, hepsi uyunca bakanlığa gönderir. Bakanlık: mühürler ya da işaretlediği evrakı geri gönderir; kayıt girmez.
+   Evrakın sırası kayıttan çıkar (arsSahip): S.ars.bul = bulundu/yok, .ev = evrak ya da dayanak, .tyt = asılla aynı, .duz = düzeltme istendi. */
+const arsDj=()=>ben().dj||null, arsBak=()=>ben().rol==='Bakanlık';
+const ARS_IS={topla:'Evrak toplama',tara:'Tarama ve kayıt',day:'Mevzuat dayanağı',teyit:'Teyit'}, ARS_KIM={topla:'dt',tara:'ds',day:'dm',teyit:'dy'};
+function arsSahip(a,i,s=S,b=arsB()){ const x=s.ars||{}, k=arsK(a,i); if((x.yok||{})[a.id]) return null;
+  const v=(x.ev||{})[k], bul=(x.bul||{})[k];
+  if(v&&v.t==='day'&&v.tur==='kayip'){ if(v.gel) return 'tara'; if(!v.talep) return 'topla'; }
+  if((x.duz||{})[k]) return v&&v.t==='day'?'day':'tara';
+  if(v) return (x.tyt||{})[k]||x.durum==='muhur'?'bitti':'teyit';
+  if(bul==='var') return 'tara'; if(bul==='yok') return 'day';
+  return arsDonem(a,b)?'day':'topla'; }
+function arsIs(s=S,b=arsB()){ const o={topla:0,tara:0,day:0,teyit:0,bitti:0,top:0}; if(!s||!s.ars) return o;
+  arsAdimlar(b,s).forEach(a=>a.belgeler.forEach((_,i)=>{ const h=arsSahip(a,i,s,b); if(h){ o[h]++; o.top++; } })); return o; }
+/* Bu kişinin bu satırda yapabilecekleri */
+function arsIzin(a,i){ const k=arsK(a,i), me=arsDj(), h=arsSahip(a,i), v=(S.ars.ev||{})[k], dur=S.ars.durum, I=new Set(['evac']);
+  const ekle=(...z)=>z.forEach(q=>I.add(q));
+  if(v&&v.t==='day'&&v.tur==='kayip'&&me==='topla'&&!v.gel) ekle('talep','geldi');
+  if(h==='tara'&&me==='tara'&&v&&v.gel) ekle('yukle');
+  if(arsBak()&&dur==='teyit') ekle('duz','kaydet','vazgec');
+  if(dur!=='kayit'||!me) return I;
+  ekle('kaydet','vazgec');
+  if(h===me){ if(me==='topla'&&!v) ekle('var','yokev'); if(me==='tara') ekle('yukle','link','meta',...(v?[]:['bulgeri'])); if(me==='day') ekle('day','onayla',...(v?[]:['bulvar'])); if(me==='teyit') ekle('ayni','duz'); }
+  else if(h==='teyit'&&((me==='tara'&&v.t!=='day')||(me==='day'&&v.t==='day'))) ekle('sil',me==='tara'?(v.t==='link'?'link':'meta'):'day'); /* teyit edilene kadar kendi kaydını düzeltir */
+  return I; }
+function arsTemiz(k){ ['tyt','duz'].forEach(x=>{ if(S.ars[x]) delete S.ars[x][k]; }); }
+const arsIsaret=(ad,k,v)=>{ (S.ars[ad]=S.ars[ad]||{})[k]=v; };
 /* ---- Satırlar ---- */
 function arsMeta(v){ const m=[v.no?'sayı '+v.no:'',v.tarih?tarih(v.tarih):'',v.kurum||''].filter(Boolean).join(' · '); return m?`<span class="ar-k">${esc(m)}</span>`:''; }
-function arsSatir(a,i,b){ const k=arsK(a,i), ad=a.belgeler[i], d=arsDurum(a,i,S,b), v=(S.ars.ev||{})[k], ed=arsUi.ed===k, kl=S.ars.durum!=='kayit'; /* teyitte ve mühürde kayıt kilitli; yalnız kayıp evrakın sureti yüklenir */
+function arsSatir(a,i,b){ const k=arsK(a,i), ad=a.belgeler[i], d=arsDurum(a,i,S,b), v=(S.ars.ev||{})[k], IZ=arsIzin(a,i), ed=arsUi.ed===k&&IZ.has('kaydet'), h=arsSahip(a,i,S,b), dz=(S.ars.duz||{})[k];
   const sol=`<span class="ar-ad">${esc(ad)}</span>`;
-  const tus=(x,t,ikon,cl='')=>`<button class="ar-s ${cl}" data-ar="${x}" data-k="${esc(k)}">${ikon?ic(ikon):''}${t}</button>`;
-  const uc=()=>tus('yukle','Taranmış / PDF yükle','upload')+tus('link','Resmî yayın bağlantısı','route')+tus('day','Evrak yok: dayanağı yaz','scale');
+  const tus=(x,t,ikon,cl='')=>!IZ.has(x)?'':`<button class="ar-s ${cl}" data-ar="${x}" data-k="${esc(k)}">${ikon?ic(ikon):''}${t}</button>`;
+  const uc=()=>tus('var','Evrak bulundu','check','o')+tus('yokev','Evrak yok','x')+tus('yukle','Taranmış / PDF yükle','upload','o')+tus('link','Resmî yayın bağlantısı','route')+tus('day','Dayanağı yaz','scale','o')+tus('bulvar','Evrak bulundu','check')+tus('bulgeri','Evrak toplamaya geri','undo');
+  /* Sağda evrakın kimde olduğu: figür + birim; düzeltme istendiyse gerekçesi */
+  const kim=h&&h!=='bitti'&&h!==arsDj()?`<span class="ar-kim" title="Sırası: ${ARS_IS[h]}">${avatar(KISI[ARS_KIM[h]],20)}${ARS_IS[h]}</span>`:h==='bitti'&&S.ars.durum!=='muhur'?`<span class="ar-kim ok">${ic('check')}Teyitli</span>`:'';
+  const not=dz?`<span class="ar-dz">${ic('undo')}Düzeltilecek: ${esc(dz.not)} <small>${esc(dz.kim)}</small></span>`:'';
+  const son=()=>not+tus('ayni','Asılla aynı','check','o')+(dz?'':tus('duz','Düzelt','undo'))+kim;
   if(d==='yok') return `<div class="ar-ev n yk">${sol}<span class="ar-ne"><span class="ar-k">Kurulumda yapılacak</span></span></div>`;
   if(ed&&arsUi.mod==='meta'&&v) return `<div class="ar-ev g ed">${sol}<span class="ar-ne ar-frm"><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span><b>${esc(v.dosya)}</b>
       <input data-arf="no" value="${esc(v.no||'')}" placeholder="Sayı"><input data-arf="tarih" type="date" value="${esc(v.tarih||'')}" title="Evrak tarihi"><input data-arf="kurum" value="${esc(v.kurum||'')}" placeholder="Veren kurum" list="ar-kurum">
       ${tus('kaydet','Kaydet','check','o')}${tus('vazgec','Sonra')}</span></div>`;
+  if(ed&&arsUi.mod==='duz') return `<div class="ar-ev r ed">${sol}<span class="ar-ne ar-frm"><input data-arf="not" class="gen" placeholder="Neyi düzeltecek? (ör. son sayfa eksik, tarih yanlış)">${tus('kaydet','Geri gönderilecek olarak işaretle','undo','o')}${tus('vazgec','Vazgeç')}</span></div>`;
   if(ed&&arsUi.mod==='link') return `<div class="ar-ev n ed">${sol}<span class="ar-ne ar-frm"><input data-arf="url" class="gen" value="${esc(v&&v.url||'')}" placeholder="https://lex.uz/..."><input data-arf="no" value="${esc(v&&v.no||'')}" placeholder="Sayı"><input data-arf="tarih" type="date" value="${esc(v&&v.tarih||'')}" title="Yayın tarihi">
       ${tus('kaydet','Kaydet','check','o')}${tus('vazgec','Vazgeç')}</span></div>`;
   if(ed&&arsUi.mod==='day'){ const dn=arsDonem(a,b), dt=arsUi.dt||(v&&v.t==='day'?v.tur:dn?'donem':'');
@@ -8268,75 +8457,76 @@ function arsSatir(a,i,b){ const k=arsK(a,i), ad=a.belgeler[i], d=arsDurum(a,i,S,
       :dt==='uygulanmadi'?`<input data-arf="not" class="gen" value="${esc(eski)}" placeholder="Kısa gerekçe (ör. bu bölgede arazi devletindi, muvafakat gerekmedi)">`
       :dt==='kayip'?`<span class="ar-k">Kaydedince kuruma talep yazısı hazırlanır; suret gelince buradan yüklenir.</span>`:'';
     return `<div class="ar-ev n ed">${sol}<span class="ar-ne ar-frm"><span class="ar-chs">${ch}</span>${det}${dt&&!(dt==='icinde'&&!diger.length)?tus('kaydet','Kaydet','check','o'):''}${tus('vazgec','Vazgeç')}</span></div>`; }
-  if(d==='g'&&v.t==='dosya') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span>${v.dn?'<span class="dn-tg" title="Deneme için üretilmiş örnek belge">ÖRNEK</span> ':''}${esc(v.dosya)} · ${dsBoy(v.boyut||0)} ${arsMeta(v)}</span>${tus('evac','Aç','eye','o')}${kl?'':tus('meta','Bilgi')+tus('sil','','x','x')}</div>`;
-  if(d==='g'&&v.t==='link') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Resmî yayın${v.no?': <b>'+esc(v.no)+(v.tarih?', '+tarih(v.tarih):'')+'</b>':''} · ${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}" target="_blank" rel="noopener">aç ↗</a>`:''} ${v.liste?'<span class="ar-k">bakanlık listesinden geldi</span>':''}</span>${kl?'':tus('link','Değiştir')+tus('sil','','x','x')}</div>`;
+  if(d==='g'&&v.t==='dosya') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span><span class="ar-pdf">${/pdf/.test(v.tur||'')?'PDF':'IMG'}</span>${v.dn?'<span class="dn-tg" title="Deneme için üretilmiş örnek belge">ÖRNEK</span> ':''}${esc(v.dosya)} · ${dsBoy(v.boyut||0)} ${arsMeta(v)}</span>${tus('evac','Aç','eye','o')}${tus('yukle','Yeniden yükle','upload')}${tus('meta','Bilgi')+tus('sil','','x','x')}${son()}</div>`;
+  if(d==='g'&&v.t==='link') return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Resmî yayın${v.no?': <b>'+esc(v.no)+(v.tarih?', '+tarih(v.tarih):'')+'</b>':''} · ${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}" target="_blank" rel="noopener">aç ↗</a>`:''} ${v.liste?'<span class="ar-k">bakanlık listesinden geldi</span>':''}</span>${tus('link','Değiştir')+tus('sil','','x','x')}${son()}</div>`;
   if(d==='g') { const ic2=v.tur==='icinde'&&v.ic?((x)=>{ const [id,j]=x.split('|'); return ADIM[id]?` → ${id} «${ADIM[id].belgeler[+j]||''}»`:''; })(v.ic):'';
-    return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Dayanak: <b>${ARS_DAY[v.tur]}</b>${esc(ic2)}${v.not?' · '+esc(v.not):''}</span>${kl?'':tus('day','Değiştir')+tus('sil','','x','x')}</div>`; }
-  if(d==='r') return `<div class="ar-ev r">${sol}<span class="ar-ne"><span class="ar-d r"></span>Olmalıydı, elde yok → <b>kurumdan suret istenecek</b>${v.talep?` <span class="ar-k">talep yazısı ${tarih(v.talep)}</span>`:''}</span>${tus('talep','Talep yazısı','file','o')}${tus('yukle','Suret geldi: yükle','upload')}${kl?'':tus('sil','','x','x')}</div>`;
-  if(d==='y'){ const dn=arsDonem(a,b); return `<div class="ar-ev y">${sol}<span class="ar-ne"><span class="ar-d y"></span>Öneri: <b>o dönem istenmiyordu</b><small class="ar-k ar-alt">${esc(dn.kisa)}</small></span>${tus('onayla','Onayla','check','o')}${tus('yukle','Yükle','upload')}${tus('day','Başka dayanak')}</div>`; }
-  return `<div class="ar-ev n">${sol}<span class="ar-ne ar-uc">${uc()}</span></div>`; }
-function arsAdimKart(a,b){ const yok=!!(S.ars.yok||{})[a.id], isl=!!b.isletme, mh=S.ars.durum!=='kayit';
-  return `<section class="ar-adim ${yok?'yk':''}"><h3><em>${esc(arsGoster(a))}</em><span>${esc(a.ad)}</span>${!isl&&!mh?`<button class="ar-s ${yok?'on':''}" data-ar="yok" data-id="${a.id}" title="Bu adım geçmişte yapılmadı; kuruluma geçince yapılacak">${yok?ic('check'):''}Henüz yapılmadı</button>`:''}</h3>
-    ${a.belgeler.map((_,i)=>arsSatir(a,i,b)).join('')}</section>`; }
+    return `<div class="ar-ev g">${sol}<span class="ar-ne"><span class="ar-d g"></span>Dayanak: <b>${ARS_DAY[v.tur]}</b>${esc(ic2)}${v.not?' · '+esc(v.not):''}</span>${tus('day','Değiştir')+tus('sil','','x','x')}${son()}</div>`; }
+  if(d==='r') return `<div class="ar-ev r">${sol}<span class="ar-ne"><span class="ar-d r"></span>Olmalıydı, elde yok → <b>kurumdan suret istenecek</b>${v.talep?` <span class="ar-k">talep yazısı ${tarih(v.talep)}</span>`:''}</span>${tus('talep','Talep yazısı','file','o')}${tus('geldi','Suret geldi','check')}${tus('yukle','Suret geldi: yükle','upload','o')}${tus('day','Değiştir')}${tus('sil','','x','x')}${son()}</div>`;
+  if(d==='y'){ const dn=arsDonem(a,b); return `<div class="ar-ev y">${sol}<span class="ar-ne"><span class="ar-d y"></span>Öneri: <b>o dönem istenmiyordu</b><small class="ar-k ar-alt">${esc(dn.kisa)}</small></span>${tus('onayla','Onayla','check','o')}${tus('yukle','Yükle','upload','o')}${tus('link','Resmî yayın')}${tus('day','Başka dayanak')}${tus('bulvar','Evrak bulundu','check')}${tus('bulgeri','Geri','undo')}${son()}</div>`; }
+  return `<div class="ar-ev n">${sol}<span class="ar-ne ar-uc">${uc()}</span>${kim}</div>`; }
+/* Birim yalnız kendi evrakını görür ("Bütün evraklar" açılırsa hepsi, ötekiler salt okunur) */
+const arsGor=(a,i)=>!arsDj()||arsUi.hep||arsSahip(a,i)===arsDj()||arsUi.ed===arsK(a,i)||(arsDj()==='topla'&&arsDurum(a,i)==='r');
+function arsAdimKart(a,b){ const yok=!!(S.ars.yok||{})[a.id], me=arsDj(), R=a.belgeler.map((_,i)=>i).filter(i=>arsGor(a,i)); if(!R.length&&!(yok&&me==='topla')) return '';
+  return `<section class="ar-adim ${yok?'yk':''}"><h3><em>${esc(arsGoster(a))}</em><span>${esc(a.ad)}</span>${!b.isletme&&S.ars.durum==='kayit'&&me==='topla'?`<button class="ar-s ${yok?'on':''}" data-ar="yok" data-id="${a.id}" title="Bu adım geçmişte yapılmadı; kuruluma geçince yapılacak">${yok?ic('check'):''}Henüz yapılmadı</button>`:''}</h3>
+    ${(yok?a.belgeler.map((_,i)=>i):R).map(i=>arsSatir(a,i,b)).join('')}</section>`; }
+/* Dört birim + bakanlık şeridi: evrak şimdi kimde, kaç tane */
+function arsSerit(o,dur){ const me=arsDj(), d=[['topla','dt'],['tara','ds'],['day','dm'],['teyit','dy']];
+  const kt=(r,ad,n,cl)=>`<div class="ar-dr ${cl}"><span>${r}</span><b>${ad}</b><small>${n}</small></div>`;
+  return `<section class="ar-srt" aria-label="Evrak şimdi kimde">${d.map(([x])=>kt(SH.dj(x),ARS_IS[x],dur==='kayit'?(o[x]?o[x]+' evrak':'iş yok'):'bitti',(me===x?'ben ':'')+(dur==='kayit'&&o[x]?'dolu':''))).join(`<i>${ic('chev')}</i>`)}<i>${ic('chev')}</i>${kt(SH.dj('bakanlik'),bknHok()?'Yerel yönetim':'Bakanlık',dur==='teyit'?'mühür bekliyor':dur==='muhur'?'mühürlendi':`${o.bitti}/${o.top} teyitli`,(arsBak()?'ben ':'')+(dur==='teyit'?'dolu':''))}</section>`; }
 /* ---- Sayfa ---- */
 function arsSayfa(){ arsHazirla(); const b=arsB(), L=arsAdimlar(), H=SABLON.hatlar.filter(h=>L.some(a=>a.hat===h.id)), c=arsSay(), kt=arsKt(b);
-  if(!arsUi.hat||!H.some(h=>h.id===arsUi.hat)){ const ilk=H.find(h=>L.some(a=>a.hat===h.id&&a.belgeler.some((_,i)=>['n','y','r'].includes(arsDurum(a,i,S,b))))); arsUi.hat=(ilk||H[0]||{}).id; }
+  const me=arsDj(), IS=arsIs(S,b), benim=h=>L.filter(a=>a.hat===h.id).reduce((t,a)=>t+a.belgeler.filter((_,i)=>arsSahip(a,i,S,b)===me).length,0);
+  if(!arsUi.hat||!H.some(h=>h.id===arsUi.hat)){ const ilk=me?H.find(benim):H.find(h=>L.some(a=>a.hat===h.id&&a.belgeler.some((_,i)=>['n','y','r'].includes(arsDurum(a,i,S,b))))); arsUi.hat=(ilk||H[0]||{}).id; }
   const hs=h=>{ const o={g:0,y:0,r:0,n:0,top:0}; L.filter(a=>a.hat===h.id).forEach(a=>a.belgeler.forEach((_,i)=>{ const d=arsDurum(a,i,S,b); if(d!=='yok'){ o[d]++; o.top++; } })); return o; };
   const bar=o=>`<span class="ar-bar">${['g','y','r'].map(x=>o.top&&o[x]?`<u class="${x}" style="width:${o[x]*100/o.top}%"></u>`:'').join('')}</span>`;
   const bitH=o=>o.top>0&&!o.n&&!o.y;
-  const menu=H.map(h=>{ const o=hs(h); return `<button class="ar-as ${arsUi.hat===h.id?'on':''} ${bitH(o)?'ok':''}" data-ar="hat" data-id="${h.id}"><i>${bitH(o)?ic('check'):h.id}</i><span>${esc(h.kisa||h.ad)}</span>${bar(o)}<small>${o.g}/${o.top}</small></button>`; }).join('');
+  const menu=H.map(h=>{ const o=hs(h), bn=me?benim(h):0, tm=me?!bn:bitH(o); return `<button class="ar-as ${arsUi.hat===h.id?'on':''} ${tm?'ok':''}" data-ar="hat" data-id="${h.id}"><i>${tm?ic('check'):h.id}</i><span>${esc(h.kisa||h.ad)}</span>${me?`<small class="${bn?'bn':''}">${bn||''}</small>`:`${bar(o)}<small>${o.g}/${o.top}</small>`}</button>`; }).join('');
   const hh=HAT[arsUi.hat]||{}, HL=L.filter(a=>a.hat===arsUi.hat), ho=hs(hh);
   const dur=S.ars.durum, isl=!!b.isletme, u=ulkeSimdi();
   const etk=isl?'İşletmede · kazanılmış hak':'Kurulumu sürüyor';
   const alt=[b.tur,b.vilayet,b.kb||b.karar?'Kuruluş: '+[b.kb||'',kt?tarih(kt):''].filter(Boolean).join(', '):'',b.kaynak&&/lex\.uz/.test(b.kaynak)?'kaynak lex.uz':''].filter(Boolean).join(' · ');
+  const oner=HL.reduce((t,a)=>t+a.belgeler.filter((_,i)=>arsDurum(a,i,S,b)==='y'&&arsSahip(a,i,S,b)==='day').length,0), bosH=HL.reduce((t,a)=>t+a.belgeler.filter((_,i)=>arsSahip(a,i,S,b)==='topla'&&!(S.ars.ev||{})[arsK(a,i)]).length,0);
   const say=(n,t,cl)=>`<div class="ar-sy ${cl}"><b>${n}</b><span>${t}</span></div>`;
-  const kalan=c.n+c.y, yetki=ben().rol==='Bakanlık'||ben().rol===YONETICI;
+  const kal=IS.topla+IS.tara+IS.day+IS.teyit, dzn=Object.keys(S.ars.duz||{}).length, bn=me?IS[me]:0, bnH=me?benim(hh):0;
+  /* Sağ kutu: bu kişinin son adımı. Kaydı yalnız Teyit birimi gönderir, yalnız bakanlık (ya da yerel yönetim) mühürler. */
   let bit;
-  if(dur==='kayit') bit=`<div class="ar-yol"><div><b>1</b>Bakanlık uzmanı teyit eder</div><div><b>2</b><span>Mühür: <strong>kurulum dosyası</strong> açılır<small class="ar-k" style="display:block">yazdır (A4) · arşivi indir (ZIP)</small></span></div><div><b>3</b>${isl?'Dosya kapanır, işletime devredilir':'Kalan adımdan kuruluma geçilir; adımlar bittikçe dosyanın yeni sürümü çıkar'}</div></div>
-      ${kalan?`<p class="ar-not">${c.n?`${c.n} evrak boş`:''}${c.n&&c.y?', ':''}${c.y?`${c.y} öneri onay bekliyor`:''}. Hepsi karara bağlanınca teyide gönderilir.</p>`:''}
-      <button class="bk-btn b1 ar-big" data-ar="gonder" ${kalan?'disabled':''}>${ic('send')}Kaydı teyide gönder</button>`;
-  else if(dur==='teyit') bit=`<p class="ar-not">${ic('clock')}Teyit bekliyor · gönderen ${esc(S.ars.gon.kim)}, ${tarih(S.ars.gon.t)}</p>
-      ${yetki?`<button class="bk-btn b1 ar-big" data-ar="muhur">${ic('stamp')}Teyit et ve mühürle</button><button class="bk-btn ar-big" data-ar="geri">${ic('undo')}Düzeltmeye geri gönder</button>`:'<p class="ar-not">Teyidi bakanlık uzmanı yapar.</p>'}`;
+  if(dur==='kayit') bit=me==='teyit'?`<p class="ar-not">${kal?`Önce ${kal} evrakın işi bitecek.`:'Bütün evrak asılla karşılaştırıldı.'}</p><button class="bk-btn b1 ar-big" data-ar="gonder" ${kal?'disabled':''}>${ic('send')}Bakanlığa gönder</button>`
+    :`<p class="ar-not">${ic('clock')}${IS.bitti}/${IS.top} evrak teyitli. Hepsi bitince Teyit birimi bakanlığa gönderir.</p>`;
+  else if(dur==='teyit') bit=`<p class="ar-not">${ic('clock')}Mühür bekliyor · gönderen ${esc(S.ars.gon.kim)}, ${tarih(S.ars.gon.t)}</p>
+      ${arsBak()?`<button class="bk-btn b1 ar-big" data-ar="muhur" ${dzn?'disabled':''}>${ic('stamp')}Teyit et ve mühürle</button><button class="bk-btn ar-big" data-ar="geri" ${dzn?'':'disabled'}>${ic('undo')}Düzeltmeye geri gönder${dzn?` (${dzn})`:''}</button>${dzn?'':`<p class="ar-not">Geri göndermek için evrakın satırında “Düzelt”e basın.</p>`}`:'<p class="ar-not">Mührü bakanlık basar.</p>'}`;
   else bit=`<p class="ar-not ok">${ic('stamp')}Mühürlendi · ${esc(S.ars.tey.kim)}, ${tarih(S.ars.tey.t)}</p>
       <p class="ar-not">${isl?'Dosya kapandı. Günlük işletme IQPark’ta yürür.':'Geçmiş adımlar tamam sayıldı; kurulum kalan adımdan sürer.'}${c.r?` ${c.r} kayıp evrakın sureti gelince buradan yüklenir.`:''}</p>
-      ${isl?'':`<button class="bk-btn b1 ar-big" data-ar="kurulum">${ic('play')}Kuruluma geç</button>`}<button class="bk-btn ar-big" data-ar="dosya">${ic('print')}Kurulum dosyasını aç: yazdır · ZIP</button>`;
+      ${isl||!arsBak()?'':`<button class="bk-btn b1 ar-big" data-ar="kurulum">${ic('play')}Kuruluma geç</button>`}<button class="bk-btn ar-big" data-ar="dosya">${ic('print')}Kurulum dosyasını aç: yazdır · ZIP</button>`;
   const ust=ben().rol==='Bakanlık'?`<button class="bk-kir" data-bk="ac" title="${bknAnaAd()}na dön">${ic('undo')}${bknAnaAd()}</button>`:'';
   return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-      <fieldset class="bk-fs"><legend>Dijital arşiv</legend>${menu}</fieldset>
-      <div class="bk-alt">${ic('folder')}Kurulmuş bölge: süreç yürütülmez. Adımlar yalnız evrak rafıdır.</div></aside>
+      ${me?`<div class="ar-ben">${SH.figur(ben())}<b>${esc(ben().ad)}</b><small>${esc(ben().gorev)}</small></div>`:''}<fieldset class="bk-fs"><legend>${me?'İşlerim':'Dijital arşiv'}</legend>${menu}</fieldset>
+      </aside>
     <main class="bk-mn"><header class="bk-ust">${ust}<h1 class="ar-h1">/ ${esc(bknDurum(b).ad)} · Dijital arşiv</h1>
         ${arsBdTus(c,dur)}<span class="bk-ul ul-gos">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="ar-ic"><div class="ar-orta">
         <section class="ar-bas"><div><h2>${esc(bknDurum(b).ad)} <span class="ar-tag ${isl?'':'k'}">${etk}</span>${dur==='muhur'?'<span class="ar-tag m">Mühürlü</span>':''}</h2><p>${esc(alt)}</p></div>
           <div class="ar-say">${say(c.g,'kayıtlı','g')}${say(c.y,'öneri onayda','y')}${say(c.r,'suret istenecek','r')}${say(c.n,'boş','n')}</div></section>
-        ${dur==='kayit'?`<p class="ar-bil">Her evrak için iki yol: <b>evrakı yükle</b> (taranmış / PDF) ya da <b>evrak yoksa dayanağını yaz</b>.${kt?` Bölge ${tarih(kt)} tarihinde kuruldu; dayanağı sonradan çıkan kanunlar için “o dönem istenmiyordu” önerisi hazır.`:' Kuruluş tarihi girilmediği için dönem önerisi yapılamıyor.'}</p>`:''}
+        ${arsSerit(IS,dur)}
         ${arsUi.msg?`<p class="ar-msg">${ic('check')}${esc(arsUi.msg)}</p>`:''}
-        <div class="ar-ah"><h2>${esc(hh.id)} · ${esc(hh.kisa||hh.ad||'')}</h2><span class="ar-k">${ho.top} evrak</span>${bitH(ho)?`<span class="ar-tag ok">${ic('check')}Tamamlandı</span>`:''}<span class="ar-sp"></span>${ho.y&&dur!=='muhur'?`<button class="ar-s yb" data-ar="toplu">${ic('check')}Bu aşamadaki ${ho.y} öneriyi onayla</button>`:''}</div>
+        <div class="ar-ah"><h2>${esc(hh.id)} · ${esc(hh.kisa||hh.ad||'')}</h2><span class="ar-k">${ho.top} evrak</span>${(me?!bnH:bitH(ho))?`<span class="ar-tag ok">${ic('check')}Tamamlandı</span>`:''}<span class="ar-sp"></span>${me==='day'&&oner&&dur==='kayit'?`<button class="ar-s yb" data-ar="toplu">${ic('check')}Bu aşamadaki ${oner} öneriyi onayla</button>`:''}${me==='topla'&&bosH&&dur==='kayit'?`<button class="ar-s yb" data-ar="toplvar">${ic('check')}Bu aşamadaki ${bosH} evrak elimizde</button>`:''}${me?`<button class="ar-s ${arsUi.hep?'on':''}" data-ar="hep">${ic('eye')}${arsUi.hep?'Yalnız işlerim':'Bütün evraklar'}</button>`:''}</div>
         ${HL.map(a=>arsAdimKart(a,b)).join('')}
-        ${bitH(ho)&&dur==='kayit'?arsBittiKart(hh,HL,H,hs,b):''}
+        ${me&&!bnH?arsBittiKart(hh,H,benim,bn,IS,dur):''}
       </div>
       <div class="ar-sag">
-        <section class="ar-kt"><h4>Evrak yoksa dayanak</h4>
+        ${!me||me==='day'?`<section class="ar-kt"><h4>Evrak yoksa dayanak</h4>
           <div class="ar-lj"><i class="y">${ic('scale')}</i><span><b>O dönem istenmiyordu</b><small>kanun ve yürürlük tarihi otomatik</small></span></div>
           <div class="ar-lj"><i class="g">${ic('layers')}</i><span><b>Başka evrakın içinde</b><small>hangi evrak, hangi ek</small></span></div>
           <div class="ar-lj"><i class="g">${ic('ban')}</i><span><b>Bu bölgede uygulanmadı</b><small>kısa gerekçe</small></span></div>
-          <div class="ar-lj"><i class="r">${ic('alert')}</i><span><b>Olmalıydı, kayıp</b><small>kuruma talep yazısı, gelince yükle</small></span></div></section>
-        ${arsSaklaKart()}<section class="ar-kt"><h4>Kayıt bitince</h4>${bit}</section>${arsDenemeKart()}
+          <div class="ar-lj"><i class="r">${ic('alert')}</i><span><b>Olmalıydı, kayıp</b><small>kuruma talep yazısı, gelince yükle</small></span></div></section>`:''}
+        ${me?'':arsSaklaKart()}<section class="ar-kt"><h4>${me==='teyit'||arsBak()?'Son adım':'Arşivin durumu'}</h4>${bit}</section>${arsDenemeKart()}
       </div></div></main>
     <datalist id="ar-kurum">${[...new Set(L.map(a=>a.muhatap).join(', ').split(/,\s*/).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
     ${arsUi.talep?arsTalepHtml():''}`; }
-/* Aşama bitince: geri bildirim + sıradaki iş */
-function arsBittiKart(hh,HL,H,hs,b){ let bel=0,day=0,kay=0; HL.forEach(a=>a.belgeler.forEach((_,i)=>{ const v=(S.ars.ev||{})[arsK(a,i)]; if(!v) return; if(v.t==='day') (v.tur==='kayip'?kay++:day++); else bel++; }));
-  const ix=H.findIndex(h=>h.id===hh.id), sira=[...H.slice(ix+1),...H.slice(0,ix)], acik=h=>{ const o=hs(h); return o.n+o.y>0; };
-  const nx=sira.find(acik), on=sira.map(h=>[h,hs(h)]).filter(([h,o])=>o.y>0).sort((x,y)=>y[1].y-x[1].y)[0];
-  const ozet=[bel?`${bel} belge yüklendi`:'',day?`${day} dayanakla`:'',kay?`${kay} kayıp, suret istenecek`:''].filter(Boolean).join(' · ');
-  let sr;
-  if(nx){ const o=hs(nx), L=arsAdimlar(b).filter(a=>a.hat===nx.id), ilk=L.flatMap(a=>a.belgeler.map((n,i)=>({n,d:arsDurum(a,i,S,b)}))).filter(x=>x.d==='n'||x.d==='y').slice(0,2).map(x=>x.n);
-    sr=`<div class="ar-bt-sr"><span class="ar-bt-e">SIRADAKİ İŞ</span><div class="ar-bt-nx"><i>${nx.id}</i><span><b>${esc(nx.kisa||nx.ad)}</b><small>${[o.n?`${o.n} evrak boş`:'',o.y?`${o.y} öneri onayda`:''].filter(Boolean).join(' · ')}${ilk.length?' · ilk: '+esc(ilk.join(', ')):''}</small></span>
-      <button class="bk-btn b1" data-ar="hat" data-id="${nx.id}">${esc(nx.id)} · ${esc(nx.kisa||nx.ad)} aşamasına geç ${ic('chev')}</button></div>
-      ${on&&on[0].id!==nx.id?`<p class="ar-bt-h">${ic('check')}Kısa yol: <b>${on[0].id} · ${esc(on[0].kisa||on[0].ad)}</b> aşamasında ${on[1].y} dönem önerisi tek tıkla onaylanır. <button class="ar-s" data-ar="hat" data-id="${on[0].id}">Git</button></p>`:''}</div>`; }
-  else sr=`<div class="ar-bt-sr"><span class="ar-bt-e">SIRADAKİ İŞ</span><div class="ar-bt-nx"><i>${ic('send')}</i><span><b>Bütün aşamalar tamam</b><small>Kayıt bakanlık uzmanının teyidine gönderilebilir.</small></span><button class="bk-btn b1" data-ar="gonder">Kaydı teyide gönder ${ic('chev')}</button></div></div>`;
-  return `<section class="ar-bitti"><div class="ar-bt-ust"><i>${ic('check')}</i><div><b>${esc(hh.id)} · ${esc(hh.kisa||hh.ad)} aşaması tamamlandı</b><small>${HL.reduce((t,a)=>t+a.belgeler.length,0)} evrakın hepsi karara bağlandı: ${ozet}. Teyitte bakanlık uzmanı hepsini görür.</small></div></div>${sr}</section>`; }
+/* Birimin bu aşamada işi kalmayınca: sıradaki işi olan aşama; hiç işi yoksa iş şimdi kimde */
+function arsBittiKart(hh,H,benim,bn,IS,dur){ const ix=H.findIndex(h=>h.id===hh.id), nx=[...H.slice(ix+1),...H.slice(0,ix)].find(benim), me=arsDj();
+  const kimde=Object.keys(ARS_IS).filter(x=>x!==me&&IS[x]).map(x=>`<span class="ar-kim">${avatar(KISI[ARS_KIM[x]],20)}${ARS_IS[x]}: ${IS[x]}</span>`).join('');
+  return `<section class="ar-bitti"><div class="ar-bt-ust"><i>${ic('check')}</i><div><b>${nx?`${esc(hh.id)} · ${esc(hh.kisa||hh.ad)} aşamasında işiniz yok`:dur==='kayit'?'Şu an size düşen evrak yok':dur==='teyit'?'Kayıt bakanlıkta, mühür bekliyor':'Arşiv mühürlendi'}</b>${!nx&&dur==='kayit'&&kimde?`<small>Evrak şimdi öteki birimlerde:</small><div class="ar-kd">${kimde}</div>`:''}</div></div>
+    ${nx?`<div class="ar-bt-sr"><span class="ar-bt-e">SIRADAKİ İŞ</span><div class="ar-bt-nx"><i>${nx.id}</i><span><b>${esc(nx.kisa||nx.ad)}</b><small>${benim(nx)} evrak sizde</small></span><button class="bk-btn b1" data-ar="hat" data-id="${nx.id}">${esc(nx.id)} · ${esc(nx.kisa||nx.ad)} aşamasına geç ${ic('chev')}</button></div></div>`:''}</section>`; }
 /* Kuruma suret talep yazısı */
 function arsTalepMetin(k){ const [id,j]=k.split('|'), a=ADIM[id], b=arsB(), kt=arsKt(b), u=ben();
   return `Kime: ${a.muhatap||'İlgili kurum'}\nKonu: “${a.belgeler[+j]}” evrakının onaylı suretinin verilmesi hk.\n\n${bknDurum(b).ad} (${[b.tur,b.vilayet].filter(Boolean).join(', ')}) ${[b.kb,kt?tarih(kt):''].filter(Boolean).join(', ')||'kuruluş kararı'} ile kurulmuştur. Bölgenin kuruluş evrakları dijital arşive alınmaktadır. ${a.id} «${a.ad}» adımına ait “${a.belgeler[+j]}” evrakının onaylı suretinin tarafımıza verilmesini rica ederiz.\n\nTarih: ${tarih(bugun())}\n${u.ad}, ${u.gorev||u.rol}`; }
@@ -8352,7 +8542,7 @@ function arsAc(){ if(arsB().tip!=='dijital'){ arsKapa(); return false; } if(type
   try{ if(location.hash!=='#arsiv') history.replaceState(null,'','#arsiv'); }catch(e){} return true; }
 function arsKapa(){ document.documentElement.classList.remove('ar-acik'); }
 /* ---- İşlemler ---- */
-function arsEvYaz(k,v){ S.ars.ev[k]=v; if(S.ars.durum==='muhur') arsAdimaIsle(k); sakla(); }
+function arsEvYaz(k,v){ S.ars.ev[k]=v; arsTemiz(k); if(S.ars.durum==='muhur') arsAdimaIsle(k); sakla(); }
 function arsAdimaIsle(k){ const [id,j]=k.split('|'), st=S.adim[id]; if(!st||st.d!=='tamam') return; const v=S.ars.ev[k], kt=arsKt()||bugun();
   if(!v){ delete st.bel[+j]; return; }
   st.bel[+j]=Object.assign({t:v.tarih||kt,ars:1},v.dn?{dn:1}:{},v.t==='dosya'?{dosya:v.dosya,tur:v.tur,boyut:v.boyut,iz:v.iz}:v.t==='link'?{dosya:'',link:v.url}:{dosya:'',day:arsDayMetin(v),kayip:v.tur==='kayip'?1:0}); }
@@ -8366,7 +8556,9 @@ function arsYukle(k){ const f=document.createElement('input'); f.type='file'; f.
   document.body.appendChild(f); f.click(); }
 const arsF=n=>((document.querySelector(`#ars [data-arf="${n}"]`)||{}).value||'').trim();
 function arsKaydet(k){ const [id,j]=k.split('|'), a=ADIM[id], o=S.ars.ev[k];
-  if(arsUi.mod==='meta'&&o){ Object.assign(o,{no:arsF('no'),tarih:arsF('tarih'),kurum:arsF('kurum')}); arsEvYaz(k,o); }
+  if(arsUi.mod==='duz'){ const not=arsF('not'); if(!not){ const e=document.querySelector('#ars [data-arf="not"]'); if(e){ e.classList.add('hata'); e.focus(); } return; }
+    arsIsaret('duz',k,{not,kim:ben().ad,t:bugun()}); if(S.ars.tyt) delete S.ars.tyt[k]; kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${a.belgeler[+j]}” düzeltilecek: ${not}`,id); sakla(); }
+  else if(arsUi.mod==='meta'&&o){ Object.assign(o,{no:arsF('no'),tarih:arsF('tarih'),kurum:arsF('kurum')}); arsEvYaz(k,o); }
   else if(arsUi.mod==='link'){ const url=arsF('url'); if(!/^https:\/\/\S+$/.test(url)){ const e=document.querySelector('#ars [data-arf="url"]'); if(e){ e.classList.add('hata'); e.focus(); } return; }
     arsEvYaz(k,{t:'link',url,no:arsF('no'),tarih:arsF('tarih'),kim:ben().ad,ts:bugun()}); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${a.belgeler[+j]}” resmî yayın bağlantısıyla kaydedildi`,id); }
   else if(arsUi.mod==='day'){ const dn=arsDonem(a), dt=arsUi.dt||(o&&o.t==='day'?o.tur:dn?'donem':''); if(!dt) return;
@@ -8376,7 +8568,7 @@ function arsKaydet(k){ const [id,j]=k.split('|'), a=ADIM[id], o=S.ars.ev[k];
     arsEvYaz(k,{t:'day',tur:dt,not,ic:dt==='icinde'?icv:'',kim:ben().ad,ts:bugun()}); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${a.belgeler[+j]}” evrak yok, dayanak: ${ARS_DAY[dt]}`,id);
     sakla(); if(dt==='kayip'){ arsUi.ed=null; arsUi.talep=k; return arsCiz(); } }
   arsUi.ed=null; arsUi.mod=null; arsUi.dt=null; arsCiz(); }
-function arsOnayla(a,i){ const dn=arsDonem(a); if(!dn) return; S.ars.ev[arsK(a,i)]={t:'day',tur:'donem',not:dn.metin,oneri:1,kim:ben().ad,ts:bugun()}; }
+function arsOnayla(a,i){ const dn=arsDonem(a); if(!dn) return; arsTemiz(arsK(a,i)); S.ars.ev[arsK(a,i)]={t:'day',tur:'donem',not:dn.metin,oneri:1,kim:ben().ad,ts:bugun()}; }
 function arsMuhur(){ const t=bugun(), b=arsB(), kt=arsKt(b)||t, yok=S.ars.yok||{};
   Object.assign(S.varyant,arsVaryant(b));
   SABLON.adimlar.forEach(a=>{ if(a.kosul&&!S.varyant[a.kosul]) S.adim[a.id].d='atlandi'; });
@@ -8390,16 +8582,23 @@ function arsMuhur(){ const t=bugun(), b=arsB(), kt=arsKt(b)||t, yok=S.ars.yok||{
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-ar]'); if(!t) return; const a=t.dataset.ar;
   if(a==='ac'){ e.preventDefault(); try{ history.pushState({iq:1},'','#arsiv'); }catch(x){} return void arsAc(); }
   if(!t.closest('#ars')) return; e.preventDefault(); const k=t.dataset.k; arsUi.msg='';
-  if(a==='hat'){ arsUi.hat=t.dataset.id; arsUi.ed=null; arsCiz(); const el=document.getElementById('ars'); if(el) el.scrollTop=0; return; }
+  if(a==='hat'){ arsUi.hat=t.dataset.id; arsUi.ed=null; arsUi.mod=null; arsCiz(); const el=document.getElementById('ars'); if(el) el.scrollTop=0; return; }
   if(a==='yukle') return arsYukle(k);
   if(typeof arsEkTik==='function'&&arsEkTik(a,k,t)) return;
-  if(a==='link'||a==='day'||a==='meta'){ arsUi.ed=k; arsUi.mod=a; arsUi.dt=null; return arsCiz(); }
+  if(a==='hep'){ arsUi.hep=!arsUi.hep; return arsCiz(); }
+  if(a==='var'||a==='yokev'||a==='bulvar'||a==='bulgeri'){ const [id,j]=k.split('|'); if(a==='bulgeri'){ if(S.ars.bul) delete S.ars.bul[k]; if(arsSahip(ADIM[id],+j)==='day') arsUi.msg='Kuruluş döneminde istenmeyen evrak: dayanak biriminde.'; } else arsIsaret('bul',k,a==='yokev'?'yok':'var');
+    kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${ADIM[id].belgeler[+j]}” ${a==='yokev'?'evrakı yok':a==='bulgeri'?'yeniden aranacak':'bulundu'}`,id); sakla(); return arsCiz(); }
+  if(a==='toplvar'){ let n=0; arsAdimlar().filter(x=>x.hat===arsUi.hat).forEach(x=>x.belgeler.forEach((_,i)=>{ const q=arsK(x,i); if(arsSahip(x,i)==='topla'&&!S.ars.ev[q]){ arsIsaret('bul',q,'var'); n++; } }));
+    kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${arsUi.hat} aşamasında ${n} evrak bulundu`,'ARS'); sakla(); arsUi.msg=`${n} evrak Tarama ve kayıt birimine geçti.`; return arsCiz(); }
+  if(a==='geldi'){ S.ars.ev[k].gel=bugun(); sakla(); arsUi.msg='Suret geldi: Tarama ve kayıt birimi yükleyecek.'; return arsCiz(); }
+  if(a==='ayni'){ arsIsaret('tyt',k,{kim:ben().ad,t:bugun()}); if(S.ars.duz) delete S.ars.duz[k]; sakla(); return arsCiz(); }
+  if(a==='link'||a==='day'||a==='meta'||a==='duz'){ arsUi.ed=k; arsUi.mod=a; arsUi.dt=null; return arsCiz(); }
   if(a==='dt'){ arsUi.dt=t.dataset.id; return arsCiz(); }
   if(a==='vazgec'){ arsUi.ed=null; arsUi.mod=null; arsUi.dt=null; return arsCiz(); }
   if(a==='kaydet') return arsKaydet(k);
-  if(a==='sil'){ const [id,j]=k.split('|'); delete S.ars.ev[k]; if(S.ars.durum==='muhur') arsAdimaIsle(k); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${ADIM[id].belgeler[+j]}” kaydı kaldırıldı`,id); sakla(); return arsCiz(); }
+  if(a==='sil'){ const [id,j]=k.split('|'); delete S.ars.ev[k]; arsTemiz(k); if(S.ars.durum==='muhur') arsAdimaIsle(k); kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${id} “${ADIM[id].belgeler[+j]}” kaydı kaldırıldı`,id); sakla(); return arsCiz(); }
   if(a==='onayla'){ const [id,j]=k.split('|'); arsOnayla(ADIM[id],+j); sakla(); return arsCiz(); }
-  if(a==='toplu'){ const b=arsB(); let n=0; arsAdimlar().filter(x=>x.hat===arsUi.hat).forEach(x=>x.belgeler.forEach((_,i)=>{ if(arsDurum(x,i,S,b)==='y'){ arsOnayla(x,i); n++; } }));
+  if(a==='toplu'){ const b=arsB(); let n=0; arsAdimlar().filter(x=>x.hat===arsUi.hat).forEach(x=>x.belgeler.forEach((_,i)=>{ if(arsDurum(x,i,S,b)==='y'&&arsSahip(x,i,S,b)==='day'){ arsOnayla(x,i); n++; } }));
     kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${arsUi.hat} aşamasında ${n} dönem önerisi onaylandı`,'ARS'); sakla(); arsUi.msg=`${n} öneri onaylandı.`; return arsCiz(); }
   if(a==='yok'){ const id=t.dataset.id; S.ars.yok=S.ars.yok||{}; if(S.ars.yok[id]) delete S.ars.yok[id]; else S.ars.yok[id]=1; sakla(); return arsCiz(); }
   if(a==='talep'){ arsUi.talep=k; return arsCiz(); }
@@ -8407,9 +8606,9 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-ar]'); if
   if(a==='tkopya'||a==='tyaz'){ const k2=arsUi.talep, tx=(document.querySelector('#ars [data-arf="talep"]')||{}).value||arsTalepMetin(k2), v=S.ars.ev[k2]; if(v){ v.talep=bugun(); sakla(); }
     if(a==='tkopya'){ try{ navigator.clipboard.writeText(tx).catch(()=>{}); }catch(x){} arsUi.talep=null; arsUi.msg='Talep yazısı kopyalandı.'; return arsCiz(); }
     const w=window.open('','_blank'); if(w){ w.document.write(`<pre style="font:14px/1.6 Inter,system-ui,sans-serif;white-space:pre-wrap;max-width:700px;margin:40px auto">${esc(tx)}</pre>`); w.document.close(); w.print(); } return; }
-  if(a==='gonder'){ const c=arsSay(); if(c.n||c.y) return; S.ars.durum='teyit'; S.ars.gon={kim:ben().ad,t:bugun()}; kayit(bugun(),kimAd(ben()),'Dijital arşiv teyide gönderildi','ARS'); sakla(); arsUi.msg='Kayıt teyide gönderildi.'; return arsCiz(); }
-  if(a==='geri'){ S.ars.durum='kayit'; kayit(bugun(),kimAd(ben()),'Dijital arşiv düzeltmeye geri gönderildi','ARS'); sakla(); return arsCiz(); }
-  if(a==='muhur'){ arsMuhur(); arsUi.msg='Bölge dosyası mühürlendi.'; return arsCiz(); }
+  if(a==='gonder'){ const o=arsIs(); if(arsDj()!=='teyit'||S.ars.durum!=='kayit'||o.topla+o.tara+o.day+o.teyit) return; S.ars.durum='teyit'; S.ars.gon={kim:ben().ad,t:bugun()}; kayit(bugun(),kimAd(ben()),'Dijital arşiv teyide gönderildi','ARS'); sakla(); arsUi.msg='Kayıt bakanlığa gönderildi.'; return arsCiz(); }
+  if(a==='geri'){ if(!arsBak()||S.ars.durum!=='teyit') return; S.ars.durum='kayit'; kayit(bugun(),kimAd(ben()),'Dijital arşiv düzeltmeye geri gönderildi','ARS'); sakla(); arsUi.msg='İşaretli evrak ilgili birimin işlerine döndü.'; return arsCiz(); }
+  if(a==='muhur'){ if(!arsBak()||S.ars.durum!=='teyit'||Object.keys(S.ars.duz||{}).length) return; arsMuhur(); arsUi.msg='Bölge dosyası mühürlendi.'; return arsCiz(); }
   if(a==='kurulum'){ const L=bknListe(), x=L.find(z=>z.id===BOLGE_AKTIF); if(x){ x.ars='kuruluma'; bknYaz(L); } arsKapa(); try{ history.pushState({iq:1},'','#sirada'); }catch(x){} return void siradakiGit(); }
   if(a==='dosya'){ arsKapa(); try{ history.pushState({iq:1},'','#dosya'); }catch(x){} return void git('dosya',null); }
 });
@@ -8442,7 +8641,19 @@ function arsSaklaKart(){ const x=S.ars||{}, ev=Object.values(x.ev||{}), dos=ev.f
     <p>${ic('check')}<span>Dayanak ve resmî yayın bağlantısı da evrak kaydı olarak dosyada; basılı dosyada yer tutucu sayfa olur</span></p>
     <p>${ic('check')}<span>Mühürden sonra kayıt değişmez; kayıp evrakın sureti gelince yerine konur</span></p>
     <span class="ar-k">${dos.length} belge${dn?` (${dn} örnek)`:''} · ${ev.filter(v=>v.t==='link').length} resmî yayın · ${ev.filter(v=>v.t==='day').length} dayanak · bu sürümde belgeler bu bilgisayarın tarayıcı deposunda</span></section>`; }
-function arsDenemeKart(){ if(!S.ars||S.ars.durum!=='kayit') return ''; const b=arsB(), L=arsAdimlar(b), yok=S.ars.yok||{};
+/* Deneme: birimin kendi işini örnekle bitirir (her birim yalnız kendi işini; sıradaki birime geçer) */
+async function arsOrnekIs(kapsam){ const b=arsB(), me=arsDj(), t=bugun(); let n=0;
+  const L=[]; arsAdimlar(b).forEach(a=>{ if(kapsam==='hat'&&a.hat!==arsUi.hat) return; a.belgeler.forEach((_,i)=>{ if(arsSahip(a,i,S,b)===me) L.push([a,i]); }); });
+  for(const [a,i] of L){ const k=arsK(a,i), v=S.ars.ev[k]; n++;
+    if(me==='topla'){ if(v) v.talep=t; else arsIsaret('bul',k,n%5===0?'yok':'var'); }
+    else if(me==='tara') await arsOrnekBelge(a,i,b);
+    else if(me==='day'){ if(!v&&arsDonem(a,b)){ arsOnayla(a,i); S.ars.ev[k].dn=1; } else arsEvYaz(k,{t:'day',tur:'uygulanmadi',not:'ÖRNEK dayanak (deneme)',kim:'Örnek',ts:t,dn:1}); }
+    else { arsIsaret('tyt',k,{kim:ben().ad,t}); if(S.ars.duz) delete S.ars.duz[k]; } }
+  kayit(t,'Örnek',`Dijital arşiv: ${ARS_IS[me]} ${n} işi örnekle bitirdi`,'ARS'); sakla(); return n; }
+function arsDenemeKart(){ if(!S.ars||S.ars.durum!=='kayit') return '';
+  if(arsDj()){ const me=arsDj(), b=arsB(), say=h=>arsAdimlar(b).filter(a=>!h||a.hat===h).reduce((t,a)=>t+a.belgeler.filter((_,i)=>arsSahip(a,i,S,b)===me).length,0), nh=say(arsUi.hat), nt=say(null); if(!nt) return '';
+    return `<section class="ar-kt ar-dn"><h4><span class="dn-tg">DENEME</span> Örnekle dene</h4><p>İşlerinizi örnek kayıtla bitirir, sıradaki birime geçirir.</p>${nh?`<button class="ar-s dn-p" data-ar="ornis" data-id="hat">${ic('flask')}Bu aşamadaki işlerim (${nh})</button>`:''}${nt!==nh?`<button class="ar-s" data-ar="ornis" data-id="tum">${ic('flask')}Bütün işlerim (${nt})</button>`:''}</section>`; }
+  if(!arsBak()) return ''; const b=arsB(), L=arsAdimlar(b), yok=S.ars.yok||{};
   const bos=h=>L.filter(a=>(!h||a.hat===h)&&!yok[a.id]).reduce((t,a)=>t+a.belgeler.filter((_,i)=>arsDurum(a,i,S,b)==='n').length,0);
   const nh=bos(arsUi.hat), nt=bos(null), dn=Object.values(S.ars.ev||{}).filter(v=>v.dn).length;
   return `<section class="ar-kt ar-dn"><h4><span class="dn-tg">DENEME</span> Örnek evrak</h4>
@@ -8455,16 +8666,18 @@ function arsDenemeKart(){ if(!S.ars||S.ars.durum!=='kayit') return ''; const b=a
 function arsKurum(a,b){ const v=arsVaryant(b), P=String(a.muhatap||'').split(/\s+·\s+/).map(x=>x.trim()).filter(Boolean);
   let x=P.find(q=>/^SEZ\s*:/i.test(q)?v.sez:/^[^:]{2,30}:/.test(q)?!v.sez:true)||P[0]||''; x=x.replace(/^[^:]{2,30}:\s*/,''); return x.split(/,\s*/)[0]; }
 /* Örnek belge: A4 görüntü, adımın gerçek muhatabı ve bölgenin kuruluş tarihiyle; uydurma sayı yok */
-async function arsOrnekDoldur(kapsam){ const b=arsB(), L=arsAdimlar(b), yok=S.ars.yok||{}, kt=arsKt(b), ad=bknDurum(b).ad; let n=0;
-  for(const a of L){ if(yok[a.id]||(kapsam==='hat'&&a.hat!==arsUi.hat)) continue;
-    for(let i=0;i<a.belgeler.length;i++){ if(arsDurum(a,i,S,b)!=='n') continue;
-      const kurum=arsKurum(a,b);
+async function arsOrnekBelge(a,i,b){ const kt=arsKt(b), ad=bknDurum(b).ad;
+  const kurum=arsKurum(a,b);
       const u=dnResim(a.belgeler[i],`${no(a.id)} · ${a.ad}`,[`Bölge: ${ad}`,`Kurum: ${kurum||'—'}`,`Tarih: ${kt?tarih(kt):'—'}`,'Arşiv kopyası (örnek)']);
       const dosya=`${a.id}-${i+1}-ornek.png`, iz=SHA256(u), key=dsKey(a.id,i);
       await DEPO.koy(key,{blob:new Blob([u],{type:'image/png'}),ad:dosya,tur:'image/png',boyut:u.length,iz}); if(typeof DS_IMG!=='undefined') delete DS_IMG[key];
-      S.ars.ev[arsK(a,i)]={t:'dosya',dosya,tur:'image/png',boyut:u.length,iz,no:'',tarih:kt||'',kurum,kim:'Örnek',ts:bugun(),dn:1}; n++; } }
+      S.ars.ev[arsK(a,i)]={t:'dosya',dosya,tur:'image/png',boyut:u.length,iz,no:'',tarih:kt||'',kurum,kim:'Örnek',ts:bugun(),dn:1}; arsTemiz(arsK(a,i)); }
+async function arsOrnekDoldur(kapsam){ const b=arsB(), L=arsAdimlar(b), yok=S.ars.yok||{}; let n=0;
+  for(const a of L){ if(yok[a.id]||(kapsam==='hat'&&a.hat!==arsUi.hat)) continue;
+    for(let i=0;i<a.belgeler.length;i++){ if(arsDurum(a,i,S,b)!=='n') continue;
+      await arsOrnekBelge(a,i,b); n++; } }
   kayit(bugun(),'Örnek',`Dijital arşiv: ${n} örnek belge konuldu${kapsam==='hat'?' ('+arsUi.hat+' aşaması)':''}`,'ARS'); sakla(); return n; }
-function arsOrnekSil(){ let n=0; Object.keys(S.ars.ev||{}).forEach(k=>{ const v=S.ars.ev[k]; if(v&&v.dn){ delete S.ars.ev[k]; if(S.ars.durum==='muhur') arsAdimaIsle(k); n++; } });
+function arsOrnekSil(){ let n=0; Object.keys(S.ars.ev||{}).forEach(k=>{ const v=S.ars.ev[k]; if(v&&v.dn){ delete S.ars.ev[k]; arsTemiz(k); if(S.ars.durum==='muhur') arsAdimaIsle(k); n++; } });
   kayit(bugun(),kimAd(ben()),`Dijital arşiv: ${n} örnek belge kaldırıldı`,'ARS'); sakla(); return n; }
 /* Tek evrakı aç: belgenin kendisi yeni sekmede; oradan yazdırılır */
 function arsEvAc(k){ const [id,j]=k.split('|'), w=window.open('','_blank');
@@ -8474,6 +8687,7 @@ function arsEkTik(a,k,t){
   if(a==='evac'){ arsEvAc(k); return true; }
   if(a==='ornek'){ if(S.ars.durum!=='kayit') return true; arsUi.msg='Örnek belgeler hazırlanıyor…'; arsCiz();
     arsOrnekDoldur(t.dataset.id).then(n=>{ arsUi.msg=`${n} örnek belge konuldu.`; arsCiz(); },()=>{ arsUi.msg='Örnek belge konulamadı: tarayıcı deposu kapalı.'; arsCiz(); }); return true; }
+  if(a==='ornis'){ arsUi.msg='Örnekle bitiriliyor…'; arsCiz(); arsOrnekIs(t.dataset.id).then(n=>{ arsUi.msg=`${n} iş örnekle bitti.`; arsCiz(); },()=>{ arsUi.msg='Örnek belge konulamadı: tarayıcı deposu kapalı.'; arsCiz(); }); return true; }
   if(a==='ornsil'){ const n=arsOrnekSil(); arsUi.msg=`${n} örnek belge kaldırıldı.`; arsCiz(); return true; }
   return false; }
 
@@ -8509,7 +8723,7 @@ window.addEventListener('popstate',()=>{ let h=''; try{ h=decodeURIComponent(loc
 function git(sayfa,acik,kaydir){
   if(IP&&(sayfa==='ana'||sayfa==='akis')) sayfa='pano'; // IQPark kalıbında Dijital ve Saat görünümü yok
   const yon=yonlen(sayfa); if(yon) return yon(); // Yapılacaklar ve Takip kalktı: eski adresler yeni yerlerine (uyari.js)
-  if(!izinli(sayfa,ben())) return ben().rol==='Danışman'?git('islerim',null):siradakiGit();
+  if(!izinli(sayfa,ben())&&!(ben().dj&&!ipGirdi())) return ben().rol==='Danışman'?git('islerim',null):siradakiGit();
   const yeniSayfa=sayfa!==ui.sayfa;
   if(yeniSayfa||(acik!==undefined&&acik!==ui.acik)) kutuSifirla(); // yeni sayfa / yeni adım: içi kapalı gelir
   if(gSon&&!gDon&&gSon.h===ui.sayfa) gSon=yerSimdi(); // ayrılmadan önceki son hâl (saatte açık kart)
@@ -8519,7 +8733,7 @@ function git(sayfa,acik,kaydir){
   adresYaz();
   ciz(); odak();
   if(yeniSayfa){ const m=$('#main'); m.classList.remove('in'); void m.offsetWidth; m.classList.add('in'); }
-  if(kaydir&&ui.acik){ const el=document.getElementById('r-'+ui.acik); if(el) el.scrollIntoView({block:'center'}); } else if(kaydir!==false) window.scrollTo(0,0);
+  if(kaydir&&ui.acik){ const el=document.getElementById('r-'+ui.acik); if(el){ window.scrollTo(0,0); /* adım ilk ekrana sığıyorsa aşama başlığı görünür kalır */ const r=el.getBoundingClientRect(), ust=document.getElementById('ipust'), p=(ust?ust.getBoundingClientRect().bottom:140)+12; if(r.top>innerHeight*.45) window.scrollBy(0,r.top-p); } } else if(kaydir!==false) window.scrollTo(0,0);
 }
 function acilanMetin(l){ ui.yeni=l||[]; return l&&l.length?' Kilidi açılan: '+l.join(', ')+'.':''; }
 document.addEventListener('click',e=>{

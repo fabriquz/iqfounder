@@ -10,7 +10,11 @@ function siradakiId(){ const u=ben();
   if(u.rol!=='Danışman'&&!okur(u)){ const o=isler(u), l=[...o.onay,...o.kap,...o.yap]; if(l.length) return l[0].id; }
   const si=ipSimdi(); return si&&!SABLON.adimlar.every(a=>bitti(a.id))?si.z.id:null; }
 function adimAc(id,kaydir){ const n=dugum(id); if(!n) return git('pano',null); ui.evrak=null; ui.ipAc=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,kaydir!==false); }
-function siradakiGit(){ if(ben().rol==='Danışman') return git('islerim',null); const id=siradakiId(); return id?adimAc(id):git('pano',null); }
+/* Girişte nereye: kurulum birimi ve danışman kendi İşlerim sayfasına (fabriq 2027-01-02); kurulum adımı olmayan Muhasebe kendi defterine; dijitalleştirme birimi arşive; kurucu yöneticisi sıradaki adıma */
+const isliBirim=u=>u.rol==='Danışman'||(!!u.birimler.length&&!onaylar(u));
+function siradakiGit(){ const u=ben(); if(u.dj) return arsAc()||ipCikis();
+  if(isliBirim(u)) return u.id==='mh'&&!SABLON.adimlar.some(a=>yurutur(u,a))?git('muhasebe',null):git('islerim',null);
+  const id=siradakiId(); return id?adimAc(id):git('pano',null); }
 /* İşletime hazırlık hangi aşamada: devir adımının aşaması (UZ'de H), yoksa son aşama */
 function islHat(){ const d=SABLON.adimlar.find(a=>a.ozel==='devir'); return d?d.hat:HAT.H?'H':SABLON.hatlar[SABLON.hatlar.length-1].id; }
 function islGit(bag){ const h='hat-'+islHat().toLowerCase(); git(h,ui.sayfa===h?ui.acik:null,false);
@@ -25,7 +29,7 @@ function rkGit(){ const sira=SABLON.sira.filter(id=>ADIM[id]&&dugum(id)), s=sira
 /* git() başında: eski sayfa adresleri yeni yerlerine */
 function yonlen(sy){
   if(sy==='genel'||sy==='sirada') return siradakiGit;
-  if(sy==='islerim'&&ben().rol!=='Danışman') return siradakiGit;
+  if(sy==='islerim'&&!isliBirim(ben())) return siradakiGit;
   if(sy==='riskler') return rkGit;
   if(sy==='isletim') return ()=>islGit(null);
   /* Temizlik turu (fabriq 2027-01-01): birleşen sayfaların eski adresleri yeni yerlerine */

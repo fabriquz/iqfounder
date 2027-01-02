@@ -1,0 +1,63 @@
+/* ---------- Resimli sahneler ve birim figürleri (fabriq 2027-01-02: "görseller güzel olmuş, platform içini bu şekilde biraz daha ikonik yap") ----------
+   Aşama sahneleri A–H (bölgenin o aşamadaki hâli), kurulmuş bölge birimlerinin sahneleri ve her birimin kendi renkli figürü.
+   Hepsi satır içi SVG: dış dosya yok, yazı yok, sayı yok. Aşama harfi bilinmiyorsa planlama sahnesi. */
+const SH=(()=>{
+const N='#0c2a44',O='#ff9a52',OK='#b84a08',L='#8fb4cf',G='#3f9c6a',R='#c8402f';
+const P=(ox,oy,s)=>(x,y,z=0)=>[ox+(x-y)*s*.866,oy+(x+y)*s*.5-z*s];
+const poly=(a,f,e='')=>`<polygon points="${a.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="${f}" ${e}/>`;
+const sh=(c,k)=>{const n=parseInt(c.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('')};
+// iso kutu
+const box=(q,x,y,z,w,d,h,c)=>poly([q(x,y+d,z),q(x+w,y+d,z),q(x+w,y+d,z+h),q(x,y+d,z+h)],sh(c,.86))+poly([q(x+w,y,z),q(x+w,y+d,z),q(x+w,y+d,z+h),q(x+w,y,z+h)],sh(c,.7))+poly([q(x,y,z+h),q(x+w,y,z+h),q(x+w,y+d,z+h),q(x,y+d,z+h)],c);
+const flat=(q,x,y,w,d,c,e='',z=0)=>poly([q(x,y,z),q(x+w,y,z),q(x+w,y+d,z),q(x,y+d,z)],c,e);
+const ln=(a,b,c,w=3,e='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const tile=(q,n,c='#d3e6d6')=>box(q,0,0,-.35,n,n,.35,c);
+const fab=(q,x,y,w,d,h,c='#ffffff')=>{let s=box(q,x,y,0,w,d,h,c);for(let i=0;i<Math.floor(w/.5);i++){const a=x+.15+i*.5;s+=poly([q(a,y+d,h*.35),q(a+.25,y+d,h*.35),q(a+.25,y+d,h*.7),q(a,y+d,h*.7)],'#5f93b8')}return s};
+const tree=(q,x,y)=>{const a=q(x,y,0),b=q(x,y,.45);return ln(a,b,'#8a6a4a',3)+`<circle cx="${b[0]}" cy="${b[1]-5}" r="9" fill="${G}"/><circle cx="${b[0]-3}" cy="${b[1]-8}" r="4" fill="#6cc08f"/>`};
+const crane=(q,x,y,h)=>{const a=q(x,y,0),b=q(x,y,h),c=q(x+1.7,y,h),d=q(x-.6,y,h),e=q(x+1.3,y,h),f=q(x+1.3,y,h-.9);return ln(a,b,O,6)+ln(d,c,O,5)+ln(q(x,y,h+.35),c,OK,2)+ln(q(x,y,h+.35),d,OK,2)+ln(e,f,N,2)+box(q,x+1.1,y-.2,h-1.15,.4,.4,.22,'#c5dcec')};
+// kagit
+const doc=(x,y,w=34,o={})=>{const h=w*1.3;return `<g transform="translate(${x},${y}) rotate(${o.r||0})"><rect width="${w}" height="${h}" rx="3" fill="${o.f||'#fff'}" stroke="${o.s||'#8aa9bf'}" stroke-width="2" ${o.y?'stroke-dasharray="5 4"':''}/>${o.y?`<path d="M${w*.3} ${h*.35}L${w*.7} ${h*.65}M${w*.7} ${h*.35}L${w*.3} ${h*.65}" stroke="${R}" stroke-width="4" stroke-linecap="round"/>`:[.25,.42,.59].map(k=>`<line x1="${w*.2}" x2="${w*.8}" y1="${h*k}" y2="${h*k}" stroke="${L}" stroke-width="2.5"/>`).join('')+(o.m?`<circle cx="${w*.7}" cy="${h*.8}" r="${w*.16}" fill="${O}"/>`:'')}</g>`};
+const tick=(x,y,r=15,c=G)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x-r*.42} ${y}l${r*.3} ${r*.34}l${r*.55} ${-r*.66}" fill="none" stroke="#fff" stroke-width="${r*.22}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const stamp=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><circle cy="-25" r="9" fill="${OK}"/><path d="M-6-20h12l3 15h-18z" fill="${OK}"/><rect x="-18" y="-6" width="36" height="10" rx="3" fill="${O}"/><rect x="-16" y="6" width="32" height="4" rx="2" fill="${N}"/></g>`;
+// insan: ayak noktasi x,y
+const kisi=(x,y,c,o={})=>{const k=o.k||1,ten=o.t||'#f0c19a',sac=o.h||'#3b2a22';return `<g transform="translate(${x},${y}) scale(${o.a?-k:k},${k})"><ellipse cy="1" rx="19" ry="6" fill="${N}" opacity=".16"/><path d="M-8-30h7v28h-9zM1-30h7l2 28h-9z" fill="${N}"/><path d="M-14-60q0-10 10-10h8q10 0 10 10l1 32h-30z" fill="${c}"/><path d="M12-60q8 8 16 15" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="29" cy="-44" r="4.5" fill="${ten}"/><path d="M-12-60q-6 12-2 24" stroke="${sh(c,.8)}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4-71h8v6l-4 5-4-5z" fill="${ten}"/><circle cy="-82" r="12" fill="${ten}"/>${o.b?`<path d="M-13-84a13 13 0 0 1 26 0h5v4h-31z" fill="${O}"/>`:`<path d="M-13-82a13 13 0 0 1 26-2q-8-1-12-6-5 7-14 8z" fill="${sac}"/>`}${o.e||''}</g>`};
+ const yer=(q,v)=>{ // v: asama
+  let t='';const yesil='#d3e6d6',top='#e6d9bd';
+  t+=box(q,0,0,-.35,5,5,.35,v<1?'#f3e7d8':v<3?top:v<5?'#dbe9f5':yesil);return t};
+
+ const RENK={ka:OK,yk:OK,hk:'#8a6cc4',ml:G,mh:'#2f9c92',ik:'#7188a0',ar:'#a9834a',pl:'#3b8fca',hr:'#26a0a0',fn:'#d9901f',st:'#c9508a',dn:'#6f8fae',so:'#5b7fa6',hm:'#5b7fa6',dt:'#d2601a',ds:'#3b8fca',dm:'#8a6cc4',dy:G};
+ const BARET={hr:1,fn:1}, TEN=['#f0c19a','#e2ab82','#d79a70'], SAC2=['#3b2a22','#1d1d1d','#8a5a2b','#6b3f22'];
+ const iz=t=>{ let x=0; for(const c of String(t||'')) x=(x*31+c.charCodeAt(0))%997; return x; };
+ const svg=(vb,ic,cl,ad)=>`<svg class="sh ${cl||''}" viewBox="${vb}" ${ad?`role="img" aria-label="${ad}"`:'aria-hidden="true"'}>${ic}</svg>`;
+ const giy=u=>{ const x=iz(u.ad||u.id); return {c:RENK[u.id]||'#6f8fae',b:BARET[u.id],t:TEN[x%3],h:SAC2[x%4]}; };
+ /* Ayakta figür */
+ const figur=(u,cl)=>{ const g=giy(u); return svg('-24 -99 62 106',kisi(0,0,g.c,g).replace(new RegExp(N,'g'),'#2c4a6b'),'sh-kisi '+(cl||'')); };
+ /* Yuvarlak küçük resim (avatar): aynı figürün büstü, zemini birim renginin koyusu */
+ const bust=(u)=>{ const g=giy(u); return `<svg viewBox="-20 -101 40 40" aria-hidden="true"><rect x="-20" y="-101" width="40" height="40" fill="${sh(g.c,.42)}"/>${kisi(0,0,g.c,g)}</svg>`; };
+ const asama=(H,cl)=>{ const i='ABCDEFGH'.indexOf(H), v=i<0?3:i; let s=''; const x=0,y=112,q=P(0,0,37); ((i)=>{
+  s+=yer(q,i);
+  if(i==0){[[.9,2.9],[.9,.9],[2.9,.9]].forEach((p,j)=>{const a=q(...p);s+=kisi(a[0],a[1]+8,[N,OK,'#46627a'][j],{k:.95,a:j==2})});s+=box(q,1.6,1.6,0,2.2,2.2,.75,'#c79a6a');const c=q(2.7,2.7,.75);s+=doc(c[0]-19,c[1]-27,38,{m:1})}
+  if(i==1){for(let a=0;a<3;a++)for(let b=0;b<3;b++)if((a+b)%2)s+=flat(q,.3+a*1.5,.3+b*1.5,1.4,1.4,'#cfd9a4');const c=[q(.5,.5),q(4.5,.5),q(4.5,4.5),q(.5,4.5)];s+=poly(c,'none',`stroke="${OK}" stroke-width="4" stroke-dasharray="10 7"`);c.forEach(p=>{s+=ln(p,[p[0],p[1]-28],N,4)+`<path d="M${p[0]} ${p[1]-28}l18 6-18 7z" fill="${O}"/>`});s+=tree(q,1.2,3.4)+tree(q,1.7,3.7)+tree(q,3.5,1.1);const a=q(2.5,2.6);s+=`<path d="M${a[0]} ${a[1]}c-26-32-22-58 0-58s26 26 0 58z" fill="${OK}"/><circle cx="${a[0]}" cy="${a[1]-37}" r="9" fill="#fff"/>`}
+  if(i==2){s+=box(q,1,.9,0,3,1.4,1.3,'#fdf6ee');for(let k=0;k<5;k++)s+=ln(q(1.2+k*.64,2.3,.1),q(1.2+k*.64,2.3,1.2),'#b9cfdf',7);s+=box(q,.85,.75,1.3,3.3,1.7,.18,'#ffffff')+poly([q(.85,2.45,1.48),q(4.15,2.45,1.48),q(2.5,2.45,2.2)],'#f3e7d8');const a=q(3.3,3.9,0);s+=doc(a[0]-62,a[1]-58,46,{m:1})+stamp(a[0]+14,a[1]-4,1.2)}
+  if(i==3){for(let k=0;k<=5;k++)s+=ln(q(k,0),q(k,5),'#a9cbe3',1.5)+ln(q(0,k),q(5,k),'#a9cbe3',1.5);[[.5,.5,1.4,1.4],[2.9,.5,1.6,1.4],[.5,2.9,1.4,1.6],[2.9,2.9,1.6,1.6]].forEach(r=>s+=flat(q,...r,'#ffffffaa','stroke="#2f7fb5" stroke-width="3"'));s+=flat(q,2.1,0,.6,5,'#8fb4cf')+flat(q,0,2.1,5,.6,'#8fb4cf');const a=q(4,1.6),b=q(1.2,3.9);s+=`<g transform="translate(${a[0]-10},${a[1]-30}) rotate(28)"><rect x="-6" y="-44" width="12" height="52" fill="${O}"/><path d="M-6 8h12l-6 14z" fill="${N}"/><rect x="-6" y="-52" width="12" height="9" rx="3" fill="${R}"/></g>`}
+  if(i==4){s+=flat(q,0,2.2,5,.5,'#a9c4d6')+flat(q,2.2,0,.5,5,'#a9c4d6');[[.6,.6,5],[1.5,.7,3],[.8,1.5,4]].forEach(([a,b,n])=>{for(let k=0;k<n;k++){const c=q(a,b,.16*k);s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="18" ry="9" fill="#f5c451" stroke="#a9780f" stroke-width="2"/>`}});const e=q(3.8,.9),z=q(3.8,.9,2);s+=ln([e[0]-13,e[1]],z,N,4)+ln([e[0]+13,e[1]],z,N,4)+ln([z[0]-20,z[1]+18],[z[0]+20,z[1]+18],N,4)+ln([z[0]-15,z[1]+34],[z[0]+15,z[1]+34],N,3)+`<path d="M${z[0]+36} ${z[1]+10}l-10 18h9l-6 16 18-22h-9l7-12z" fill="${O}"/>`;s+=box(q,.5,3.4,0,3.6,.35,.35,'#5f93b8');const w=q(4.1,3.9,.4);s+=`<path d="M${w[0]} ${w[1]-26}q-14 18 0 27 14-9 0-27z" fill="#2f9fe0"/>`+box(q,.5,4.2,0,3.6,.3,.3,O)}
+  const yol=()=>flat(q,2.2,0,.5,5,'#a9c4d6')+flat(q,0,2.2,5,.5,'#a9c4d6');
+  if(i==5){s+=yol()+fab(q,.4,.4,1.5,1.4,1.2)+box(q,3,.5,0,1.5,1.3,.45,'#c5dcec');for(const p of [[3.1,.6],[4.3,.6],[3.1,1.7],[4.3,1.7]])s+=ln(q(...p,.45),q(...p,1.4),O,4);s+=box(q,.5,3,0,1.4,1.4,.5,'#c5dcec')+crane(q,2.9,3.1,3.2)+box(q,3.4,3.9,0,.9,.5,.4,O)}
+  if(i==6||i==7){s+=yol()+fab(q,.4,.4,1.5,1.4,1.3)+fab(q,3,.4,1.6,1.4,1)+fab(q,.4,3,1.5,1.5,.9,'#f3e7d8')+(i==7?fab(q,3,3,1.6,1.5,1.1):flat(q,3,3,1.6,1.5,'#fff6ec',`stroke="${OK}" stroke-width="3" stroke-dasharray="7 5"`))+tree(q,2.05,2.95)+tree(q,2.9,1.95)}
+  if(i==6){const a=q(3.9,3.9);s+=ln(a,[a[0],a[1]-52],N,5)+`<rect x="${a[0]-27}" y="${a[1]-78}" width="54" height="36" rx="5" fill="${OK}"/>`+`<path d="M${a[0]-11} ${a[1]-60}l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;const d=q(1.2,3.8,.9);s+=tick(d[0],d[1]-24,13);const e=q(1.1,1.1,1.3);s+=tick(e[0],e[1]-20,13);const f=q(3.8,1.1,1);s+=tick(f[0],f[1]-20,13)}
+  if(i==7){const a=q(2.5,2.5);s+=`<g transform="translate(${a[0]},${a[1]-88})"><circle r="40" fill="#fff" stroke="${O}" stroke-width="5"/><g transform="rotate(-40)"><circle cx="-13" r="11" fill="none" stroke="${OK}" stroke-width="7"/><path d="M-2 0h27M17 0v10M25 0v8" stroke="${OK}" stroke-width="7" stroke-linecap="round"/></g></g>`}
+  })(v); return svg('-166 -62 332 264',s,'sh-as '+(cl||'')); };
+ /* Kurulmuş bölge sahneleri: birimin masası ve işi */
+ const dj=(ne,cl)=>{ let s=''; const T=(c)=>{ const q=P(0,0,38); s+=tile(q,4,c); return q; }; let q;
+  if(ne==='topla'){ q=T('#f3e7d8'); for(const i of [0,1]){ const x=.4+i*1.5; s+=box(q,x,.3,0,1.2,.8,2.3,'#a9805a'); for(let j=0;j<3;j++){ const z=.15+j*.72; s+=poly([q(x+.1,1.1,z),q(x+1.1,1.1,z),q(x+1.1,1.1,z+.55),q(x+.1,1.1,z+.55)],'#d9b88f')+ln(q(x+.45,1.1,z+.3),q(x+.75,1.1,z+.3),N,3); } } s+=kisi(0,130,RENK.dt,{k:1.15})+doc(28,58,34,{r:-8})+doc(40,50,34,{r:6}); }
+  else if(ne==='tara'){ q=T('#dbe9f5'); s+=box(q,.3,.9,0,2.6,1.2,.9,'#ffffff')+box(q,.5,1.05,.9,1.1,.9,.35,'#46627a')+flat(q,.6,1.15,.9,.7,'#7cd4ff','',1.26); const m=q(2.3,1.3,1); s+=`<rect x="${m[0]-32}" y="${m[1]-52}" width="68" height="46" rx="5" fill="${N}"/><rect x="${m[0]-27}" y="${m[1]-47}" width="58" height="36" rx="2" fill="#dff1ff"/>`+doc(m[0]-9,m[1]-45,23)+kisi(-50,134,RENK.ds,{k:1.15,h:'#1d1d1d',t:'#e2ab82'})+doc(-28,60,32,{r:8}); }
+  else if(ne==='day'){ q=T('#e8e1f2'); s+=box(q,.3,.3,0,2.9,.7,2.1,'#a9805a'); for(let j=0;j<2;j++)for(let i=0;i<7;i++){ const x=.45+i*.38,z=.15+j*1; s+=poly([q(x,1,z),q(x+.3,1,z),q(x+.3,1,z+.75),q(x,1,z+.75)],[R,G,'#2f7fb5',O][(i+j)%4]); }
+   const tr=[67,70]; s+=ln([tr[0],tr[1]+45],[tr[0],tr[1]-22],N,5)+ln([tr[0]-30,tr[1]-16],[tr[0]+30,tr[1]-16],N,4)+ln([tr[0]-16,tr[1]+46],[tr[0]+16,tr[1]+46],N,6)+[-30,30].map(d=>`<path d="M${tr[0]+d} ${tr[1]-16}l-13 26h26z" fill="none" stroke="${N}" stroke-width="2"/><path d="M${tr[0]+d-15} ${tr[1]+10}h30q-4 13-15 13t-15-13z" fill="${O}"/>`).join('')+kisi(-40,136,RENK.dm,{k:1.15,h:'#6b3f22'})+doc(-17,62,34,{y:1,r:5}); }
+  else if(ne==='teyit'){ q=T('#d6ecdf'); s+=`<rect x="-65" y="-41" width="130" height="86" rx="7" fill="#1d3f60"/><rect x="-58" y="-34" width="116" height="72" rx="3" fill="#dff1ff"/><path d="M0 45v20M-25 67h50" stroke="${N}" stroke-width="7" stroke-linecap="round"/>`+doc(-44,-25,38)+doc(6,-25,38)+`<path d="M-3 0h6M-3 6h6" stroke="${G}" stroke-width="3"/>`+kisi(-32,133,RENK.dy,{k:1.15,h:'#8a5a2b'})+`<circle cx="22" cy="63" r="21" fill="#ffffffaa" stroke="${OK}" stroke-width="6"/>`+ln([10,80],[1,91],OK,8)+tick(52,33,15); }
+  else if(ne==='bakanlik'){ q=T('#f6dcc6'); s+=box(q,.3,.3,0,3,1.9,.25,'#ffffff')+box(q,.5,.5,.25,2.6,1.5,1.5,'#fdf6ee'); for(let i=0;i<5;i++)s+=ln(q(.65+i*.56,2.05,.3),q(.65+i*.56,2.05,1.7),'#b9cfdf',7); s+=box(q,.35,.35,1.75,2.9,1.9,.22,'#ffffff')+poly([q(.35,2.25,1.97),q(3.25,2.25,1.97),q(1.8,2.25,2.9)],'#f3e7d8')+doc(-35,105,46,{m:1})+stamp(7,143,1.25); }
+  else { q=T('#d3e6d6'); s+=fab(q,.3,.3,1.4,1.2,1.1)+fab(q,2.2,.4,1.4,1,.8,'#f3e7d8')+fab(q,.5,2.2,1.3,1.1,.7)+fab(q,2.3,2.1,1.2,1.3,1)+tree(q,2,1.9)+tree(q,3.7,3.7)+`<path d="M-36 74h28l9 10h38v56h-75z" fill="${O}"/><rect x="-36" y="92" width="75" height="48" rx="4" fill="#ffb47e"/>`+doc(-12,58,26).replace('<g','<g opacity=".0"')+tick(2,116,14); }
+  return svg('-142 -78 284 250',s,'sh-dj '+(cl||'')); };
+ return {figur,bust,asama,dj,renk:u=>RENK[u.id]||'#6f8fae'};
+})();
+/* Aşamada işi olan birimler (şablondaki adımlardan), iş sayısıyla */
+function shBirimler(hat){ const M=new Map(); SABLON.adimlar.forEach(a=>{ if(a.hat!==hat||(S&&S.adim&&S.adim[a.id]&&S.adim[a.id].d==='atlandi')) return; const k=birimKisi(a.birim); M.set(k.id,{k,n:(M.get(k.id)||{n:0}).n+1}); ORNEK.kisiler.filter(x=>(x.atanan||[]).includes(a.id)).forEach(x=>M.set(x.id,{k:x,n:(M.get(x.id)||{n:0}).n+1})); });
+  return [...M.values()].sort((a,b)=>b.n-a.n); }

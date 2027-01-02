@@ -150,3 +150,10 @@ const ORNEK_AD={
 (function(){ const L=ORNEK_AD[/^UZ/.test(SABLON.pid)?'UZ':SABLON.pid]; // Türkiye profillerinde (TR, TRD) Türkçe adlar olduğu gibi kalır
   ORNEK.kisiler.forEach(k=>{ k.orn=true; }); if(!L) return;
   ORNEK.kisiler.forEach((k,i)=>{ if(L[i]) k.ad=L[i]; }); ORNEK.ekPersonel.forEach((p,i)=>{ if(L[13+i]) p.ad=L[13+i]; }); })();
+/* Kurulmuş bölgeyi dijitalleştiren birimler (fabriq 2027-01-02: "kurulmuş olanları dijitalleştiren birimler başkadır, yeni kurulacak için birimler başkadır"; dördü onaylandı).
+   Kurulum kadrosuna (ORNEK.kisiler) karışmaz: kurucu firmanın kişisi değildir, kurulum adımı yürütmez; yalnız dijital arşivde çalışır. */
+ORNEK.dijital=[
+  { id:'dt', dj:'topla', ad:'Evrak toplama',    rol:'Dijitalleştirme birimi', gorev:'Evrakı bulur, kayıpsa kurumdan ister', birimler:[] },
+  { id:'ds', dj:'tara',  ad:'Tarama ve kayıt',  rol:'Dijitalleştirme birimi', gorev:'Tarar, yükler, bilgisini yazar', birimler:[] },
+  { id:'dm', dj:'day',   ad:'Mevzuat dayanağı', rol:'Dijitalleştirme birimi', gorev:'Evrak yoksa dayanağını yazar', birimler:[] },
+  { id:'dy', dj:'teyit', ad:'Teyit',            rol:'Dijitalleştirme birimi', gorev:'Asılla karşılaştırır, bakanlığa gönderir', birimler:[] }];
