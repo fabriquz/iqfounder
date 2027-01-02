@@ -213,18 +213,27 @@ function ipPano(){
 /* Giriş (temizlik turu 1–8, 42; fabriq 2027-01-01): tek giriş. 1) Ülke, 2) Kim olarak giriyorsunuz?
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
-/* Hokimlik girişinde seçilebilen yönetim birimleri: resmî bölge listesindeki bütün vilayetler, Taşkent şehri ve Karakalpakistan (14); ekranda açık çip, açılır liste yok */
+/* Hokimlik girişinde seçilebilen yönetim birimleri: resmî bölge listesindeki bütün vilayetler, Taşkent şehri ve Karakalpakistan (14).
+   fabriq 2027-01-02: "daha kompakt bir kutu içinden seçtir, birimlerde de öyle" → vilayet ve birim, Kıta/Ülke gibi açılır kutudan seçilir; seçince giriş yapılır. */
 function hokVil(){ const v=typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE.UZD; return v?[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')):[]; }
+function ipSecSheet(){
+  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec';
+  const L=hok?hokVil().map(v=>`<button class="ul-r" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
+    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(k.rol)}</span></button>`);
+  /* İki sütun, düğmenin genişliğinde; altta yer yoksa yukarı açılır */
+  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=Math.ceil(L.length/2)*34+10;
+  const st=r?`left:${Math.round(r.left)}px;width:${Math.round(r.width)}px;top:${Math.round(r.bottom+6+y>innerHeight?Math.max(8,r.top-6-y):r.bottom+6)}px`:ulkeYer(act);
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?'Vilayet seç':'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
   /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
      Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
      Birimler kartında birim adları: hangi birime basılırsa o birimin ekranları açılır. Birimler her ülkede aynıdır. */
   const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
   const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
-  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Biriminizi seçin</small><span class="ip-bs">${bir.map(k=>`<button class="ip-bc" data-act="ipgir" data-id="${k.id}">${esc(k.rol)}</button>`).join('')}</span></span></div>`;
+  const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Kendi biriminizin ekranları</small><button class="ul-kb ip-sb" data-act="ipbirsec" aria-label="Birim seç">${ic('users')}<span><small>Birim</small><b>Biriminizi seçin</b></span>${ic('chev')}</button></span></div>`;
   /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<span class="ip-bc ip-hv"><b>Hokimlik</b><small>Vilayetinizi seçin: vilayetin sanayi bölgeleri</small><span class="ip-hvl">${hokVil().map(v=>`<button class="ip-hvc" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${esc(v)}</button>`).join('')}</span></span></span></span></div>`:'';
+  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="Vilayet seç">${ic('building')}<span><small>Hokimlik</small><b>Vilayetinizi seçin</b></span>${ic('chev')}</button></span></span></div>`:'';
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
@@ -259,6 +268,7 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
+  if(act==='iphoksec'||act==='ipbirsec'){ const k=act==='iphoksec'?'hok':'birim'; ui.sheet=ui.sheet===k?null:k; ui.fx.sheet=1; ciz(); return true; }
   if(act==='iphok'){ hokVilSec(id); return ipOlay('ipgir','hm'); }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
     ipGecmisGiris();
