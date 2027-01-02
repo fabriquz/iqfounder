@@ -2066,6 +2066,25 @@ html.ar-acik body{overflow:hidden}
 .dh-u .link{font-weight:700}
 /* üst şerit: numaralar büyük */
 .serit .sg{height:34px;font-size:var(--fs-3);font-weight:800}
+
+/* Giriş küresi (2027-01-02, kure.js): sol yarı koyu zemin + noktalı küre; logo/tanım kürenin üstünde, açıklama altında. Ölçüler kure.js krOlcu ile aynı: R=min(16vw,25.6vh) */
+.ip-gr2:has(.ip-gl.kr){background:radial-gradient(ellipse at 28% 50%,#0d2c4e 0%,#06172c 62%)}
+.ip-gl.kr{flex:0 0 50%;max-width:none;display:block;padding:0;background:none;position:sticky}
+.ip-gl.kr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.kr-lg{position:absolute;left:50%;top:max(24px,calc(50vh - min(16vw,25.6vh) - 100px));transform:translateX(-50%);display:flex;align-items:center;gap:var(--s-4);white-space:nowrap;z-index:1}
+.kr-lg .ip-pl.g{padding:var(--s-2) var(--s-3)}.kr-lg .ip-pl.g .iql{height:40px}
+.kr-tx b{display:block;color:#fff;font-size:var(--fs-5);font-weight:700}.kr-tx small{display:block;margin-top:3px;color:#a9c4dc;font-size:var(--fs-2)}
+.kr-lb,.kr-hv{position:absolute;z-index:1;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;border-radius:var(--r-s);color:#fff;font-weight:600}
+.kr-lb{background:#0e2b4a;border:1px solid #ff9a52;padding:var(--s-1) var(--s-2);font-size:var(--fs-3);box-shadow:0 0 18px rgba(255,140,60,.35)}
+.kr-hv{background:rgba(6,23,44,.9);border:1px solid #1f4a70;padding:3px var(--s-2);font-size:var(--fs-2)}
+.kr-lb[hidden],.kr-hv[hidden]{display:none}
+.kr-lj{position:absolute;left:50%;top:calc(50vh + min(16vw,25.6vh) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:var(--s-2);white-space:nowrap;font-size:var(--fs-2);color:#a9c4dc}
+.kr-lj span+b{margin-right:var(--s-3);color:#ffb074;font-weight:600}.kr-lj span:first-child{margin-right:var(--s-3)}
+.kr-lj i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:var(--s-2);vertical-align:middle}
+.kr-lj i.s{background:#ffb074;box-shadow:0 0 6px #ff9a52}.kr-lj i.h{background:#ff9a52;opacity:.8}.kr-lj i.d{background:#7dafe1}
+/* Girişte dil penceresi girişin arkasında kalıyordu (eski hata): girişteyken pencere girişin üstünde açılır */
+html.ip-gir .scrim{z-index:61}html.ip-gir .sheet{z-index:62}
+.ip-gr2:has(.ip-gl.kr) .ip-grr{padding-left:0;padding-right:48px}.ip-gr2:has(.ip-gl.kr) .ip-gc{width:min(720px,100%)}
 </style>
 
 <div id="app" lang="tr">
@@ -7033,6 +7052,10 @@ Object.assign(DIL,{
  'Danışman ve okuyucu':['Maslahatchi va kuzatuvchi','Консультант и наблюдатель','Consultant and viewer'],
  'Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi':['Biriktirilgan ishni bajaruvchi maslahatchi va jarayonni kuzatuvchi sherik vakili','Консультант по назначенной работе и представитель партнёра, наблюдающий за созданием','The consultant doing assigned work and the partner representative following the setup'],
  'Öteki kişiler':['Boshqa xodimlar','Другие сотрудники','Other people'],
+ 'Sanayi bölgesi dijital kurulum platformu':['Sanoat zonasini raqamli tashkil etish platformasi','Цифровая платформа создания промышленных зон','Digital industrial zone setup platform'],
+ 'Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır':['Yangi zonani bosqichma-bosqich tashkil etadi, mavjud zonani raqamli arxivga oladi','Шаг за шагом создаёт новую зону, действующую переносит в цифровой архив','Builds a new zone step by step, brings an existing zone into the digital archive'],
+ 'Dünya küresi: ülkeye basınca o ülke seçilir':['Yer shari: mamlakatni bossangiz, u tanlanadi','Глобус: нажмите на страну, чтобы выбрать её','Globe: click a country to select it'],
+ 'Seçili ülke':['Tanlangan mamlakat','Выбранная страна','Selected country'],'Kuruluma hazır ülkeler':['Tashkil etishga tayyor mamlakatlar','Страны, готовые к созданию','Countries ready for setup'],'Diğer ülkeler':['Boshqa mamlakatlar','Другие страны','Other countries'],
  'Sanayi bölgesi kurulum sistemi':['Sanoat zonasini tashkil etish tizimi','Система создания промышленной зоны','Industrial zone setup system'],
  'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, tasdiq nuqtalari va hujjatlar bitta platformada','Шаги создания, точки утверждения и документы на одной платформе','Setup steps, approval points and documents on one platform'],
  'Kurucu ve birimlerin işleri tek ekranda':['Ta’sischi va bo‘limlar ishlari bitta ekranda','Дела учредителя и отделов на одном экране','The founder’s and units’ work on one screen'],
@@ -7226,8 +7249,10 @@ function ipGiris(){
   /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
   const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="Vilayet seç">${ic('building')}<span><small>Hokimlik</small><b>Vilayetinizi seçin</b></span>${ic('chev')}</button></span></span></div>`:'';
-  return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
-      <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
+  /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
+  return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
+      <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>
+      <div class="kr-lj"><span><i class="s"></i>Seçili ülke</span><span><i class="h"></i>Kuruluma hazır ülkeler</span><b>${ULKE_HAZIR.length}</b><span><i class="d"></i>Diğer ülkeler</span></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="ip-gc">${ulkeGirisTus()}
       <div class="ip-k4g">
@@ -7275,6 +7300,117 @@ document.addEventListener('click',e=>{ if(!ui.ipAc||e.target.closest('.ip-akw'))
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('.ip-bal')) ipBalKapat(); if(e.key==='Escape'&&ui.ipAc){ ui.ipAc=null; ciz(); } if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.ip-pin')){ e.preventDefault(); ipBal(e.target.closest('.ip-pin').dataset.id); } });
 // Baloncuk: dışına basınca kapanır
 document.addEventListener('click',e=>{ if(document.querySelector('.ip-bal')&&!e.target.closest('.ip-bal,.ip-pin')) ipBalKapat(); },true);
+/* Giriş küresi nokta verisi (2027-01-02): Natural Earth 50m (world-atlas, kamu malı) üzerinden 1.05° ızgara.
+   Her satır [enlem, hücre sayısı, RLE]; '.' deniz, '#' kara, a–v kuruluma hazır ülke (ul: kod → [boylam, enlem, harf], ağırlık merkezi).
+   Üretici: iqostim/ekran/giris-kure/veri-uret.js */
+const KURE_V={st:1.05,ul:{"uz":[63.3,41.8,"a"],"kz":[67.2,48.4,"b"],"kg":[74.5,41.5,"c"],"az":[47.5,40.3,"d"],"ge":[43.5,42.2,"e"],"mn":[103.1,47,"f"],"id":[117.2,-2.3,"g"],"tr":[35.2,39.1,"h"],"al":[20.1,41.1,"i"],"iq":[43.8,33,"j"],"qa":[51.2,25.3,"k"],"sa":[44.7,24.1,"l"],"ye":[47.6,15.9,"m"],"eg":[29.9,26.5,"n"],"tn":[9.6,34.1,"o"],"gh":[-1.2,7.9,"p"],"ci":[-5.6,7.6,"q"],"ng":[8.1,9.6,"r"],"rw":[29.9,-2,"s"],"ly":[18.1,27,"t"],"sd":[29.9,16,"u"],"so":[45.7,4.7,"v"]},r:[[-58,181,"181."],[-56.95,186,"186."],[-55.9,192,"192."],[-54.85,197,"61.2#134."],[-53.8,202,"60.#.#139."],[-52.75,207,"61.2#144."],[-51.7,212,"62.4#5.#140."],[-50.65,217,"64.3#150."],[-49.6,222,"66.3#153."],[-48.55,226,"67.4#155."],[-47.5,231,"68.6#157."],[-46.45,236,"69.5#155.#6."],[-45.4,240,"72.4#156.3#5."],[-44.35,245,"73.5#159.2#6."],[-43.3,249,"73.7#146.#16.#5."],[-42.25,253,"76.5#148.2#17.#4."],[-41.2,257,"76.6#151.2#17.3#2."],[-40.15,262,"77.9#173.#2."],[-39.1,266,"79.8#175.3#."],[-38.05,269,"80.12#149.2#.2#20.3#"],[-37,273,"81.13#149.8#19.#2."],[-35.95,277,"83.12#149.#.9#22."],[-34.9,281,"84.11#136.2#16.9#23."],[-33.85,284,"86.14#57.6#70.5#.#9.13#22."],[-32.8,288,"87.15#56.9#70.7#7.3#.11#22."],[-31.75,291,"88.16#57.9#69.11#3.17#21."],[-30.7,294,"89.16#57.10#70.31#21."],[-29.65,297,"90.18#55.12#69.32#21."],[-28.6,301,"91.19#54.14#68.33#22."],[-27.55,303,"92.19#54.15#68.33#22."],[-26.5,306,"93.19#54.15#69.34#22."],[-25.45,309,"94.19#55.15#10.#59.34#22."],[-24.4,312,"95.20#54.18#7.3#57.34#24."],[-23.35,314,"96.22#52.18#8.3#58.32#25."],[-22.3,317,"97.25#49.19#7.4#58.31#15.#11."],[-21.25,319,"98.25#49.19#8.4#60.29#14.#12."],[-20.2,321,"98.27#48.19#8.4#8.#54.27#27."],[-19.15,323,"99.27#47.21#8.4#65.23#29."],[-18.1,325,"99.28#47.22#7.5#66.21#28.2#"],[-17.05,327,"98.30#47.24#5.5#66.16#.5#30."],[-16,329,"97.32#30.#16.26#4.4#69.11#4.4#31."],[-14.95,331,"96.34#47.26#6.3#69.3#.5#6.3#32."],[-13.9,332,"7.#88.34#48.26#7.2#73.6#5.2#33."],[-12.85,334,"96.36#47.26#83.6#5.#34."],[-11.8,335,"96.37#48.25#83.#.#8.#34."],[-10.75,336,"96.38#47.25#77.g52."],[-9.7,337,"95.40#46.25#75.g3.g21.3#9.#17."],[-8.65,338,"95.41#46.25#72.g.4g2.2#13.2#3.2#29."],[-7.6,339,"95.42#45.25#65.4g24.3g6#30."],[-6.55,340,"94.43#45.25#63.3g24.g3.3g6#7.#22."],[-5.5,341,"94.43#45.26#61.2g13.g17.2g5#5.#26."],[-4.45,341,"94.41#47.26#61.2g13.g.g13.5g4#6.#25."],[-3.4,342,"95.39#47.28#59.4g5.g2.2g2.3g4.g5.8g2#35."],[-2.35,342,"94.35#51.19#2s9#57.4g5.6g3.2g14.3g38."],[-1.3,342,"94.34#52.20#s10#54.g.4g5.7g2.g.2g7.3g43."],[-0.25,342,"84.#10.30#55.30#2v55.3g5.8g2.g56."],[0.8,342,"95.28#58.29#3v51.g.4g5.9g2.4g3.g48."],[1.85,342,"21.#75.26#58.29#4v51.3g.#5.g.4#3g58."],[2.9,342,"97.26#58.29#5v49.2g2.2#8.3#2g59."],[3.95,342,"98.24#58.31#5v47.2g2.2#10.2#2g59."],[5,341,"97.24#41.2#q3.p7.3r34#4v44.3g2.3#11.4#57."],[6.05,340,"97.19#45.2#5q4p3.4r35#3v29.#18.2#13.2#6.#51."],[7.1,340,"97.18#44.3#5q4p2#8r34#2v29.#17.#20.#.3#50."],[8.15,339,"93.#2.18#43.5#5q3p2#9r34#2v28.#17.#23.2#50."],[9.2,338,"90.2#2.2#2.14#45.5#5q3p2#9r10#u23#2v24.2#19.#5.#16.3#50."],[10.25,337,"88.3#7.3#.5#.2#.#43.6#3q2#3p3#9r10#u#5u2#u14#v24.3#18.#5.2#15.#52."],[11.3,336,"88.2#10.#.2#7.#42.17#10r9#8u#2u8#4.#2v23.4#17.#3.6#12.#.#51."],[12.35,334,"87.3#62.19#10r7#12u8#9.m19.5#17.2#2.6#12.#.#50."],[13.4,333,"84.5#62.20#2r6#r7#13u6#.2m27.5#17.#.8#10.#54."],[14.45,332,"81.8#61.37#13u4#2.5m24.5#16.11#10.#54."],[15.5,330,"80.8#62.36#13u3#2.9m20.6#16.10#10.2#53."],[16.55,328,"74.10#65.37#12u2#3.l9m18.8#11.3#.9#11.2#52."],[17.6,326,"71.12#66.36#13u#3.5l4m3#16.9#10.11#13.#52."],[18.65,324,"69.8#2.4#12.#.4#47.36#13u3.7l2m5#14.11#8.11#3.#62."],[19.7,322,"21.#45.8#5.3#13.2#49.36#12u3.12l3#14.11#7.11#3.2#61."],[20.75,320,"67.7#6.3#8.2#52.34#4t10u2.14l4#10.#.13#5.12#3.#61."],[21.8,318,"17.#48.7#11.#3.3#53.32#5t11u2.14l4#9.16#3.19#59."],[22.85,315,"65.7#13.3#56.26#t2#7t9n3.13l5#10.37#.2#3.#51."],[23.9,313,"60.#3.8#71.24#11t10n2.12l5#9.43#2.2#50."],[24.95,310,"59.#2.9#72.21#13t9n2.11lk3.#9.45#2.#49."],[26,308,"58.#.11#13.#57.20#13t8n2.12l6.53#52."],[27.05,305,"56.2#.11#13.2#56.20#13t7n2.12l3.2#.54#50."],[28.1,302,"55.#2.12#12.#58.19#12t7n2.11l2.59#49."],[29.15,299,"54.17#4.#5.#56.#2.17#12t9n8lj2#2.59#48."],[30.2,296,"53.#.19#4.3#59.16#12t9n2#5l4j.58#49."],[31.25,293,"52.#.26#59.15#o5t3.4t2n2.2n.3#4l4j61#47."],[32.3,289,"51.29#57.15#2o3t4.3t9.4#6j60#7.#38."],[33.35,286,"50.30#57.12#3o19.3#6j59#8.#38."],[34.4,282,"47.33#56.12#2o20.4#3j59#8.2#2.#33."],[35.45,279,"46.35#54.#3.7#2o19.5#3j57#6.2#3.6#30."],[36.5,275,"44.36#53.#5.5#2o9.#4.h.2h.h3#3j58#5.2#5.3#30."],[37.55,271,"43.35#51.6#11.#5.2#2.14h3#4.9#a39#.#4.#8.#29."],[38.6,267,"42.34#.#49.7#16.2#2.13h3#4.8#3a36#6.3#8.#28."],[39.65,263,"41.37#47.7#2.#3.#7.3#2.14h#2d3.7#4a#3c33#2.#2.2#9.#27."],[40.7,259,"40.36#48.7#5.#3.3#.i2#2.h.11h#3d2.7#5a#2a2c32#.5#8.#27."],[41.75,255,"40.38#44.8#4.#2.2#3.5#h3.2h5.3e#4.#b3#4a3b6c18#f17#7.#27."],[42.8,251,"39.37#44.8#5.3#2.7#10.e3#4.2b7a5b4cb11#10f15#6.2#25."],[43.85,247,"38.38#2.#44.6#2.2#.9#8.5#3.3b4a13b10#11f17#4.2#24."],[44.9,242,"38.38#.2#42.9#.10#3.#2.6#3.3b3a13b10#13f16#3.#24."],[45.95,238,"37.40#.2#38.21#2.#2.7#3.20b5#17f14#8.#19."],[47,233,"36.39#7.#33.25#.7#23b4#19f12#2.#23."],[48.05,229,"35.#.35#5.3#32.33#24b2#17f15#26."],[49.1,224,"34.36#.#.#2.3#32.31#24b#18f15#24."],[50.15,219,"32.#.35#37.#4.29#22b3#3f2#5f4#f16#.#21."],[51.2,214,"31.41#34.2#.28#3b4#12b10#2f23#.#21."],[52.25,209,"31.26#2.13#27.2#.4#2.32#11b36#9.#12."],[53.3,204,"28.28#2.13#26.2#.3#4.30#10b37#7.3#10."],[54.35,199,"28.26#2.12#27.2#.2#5.#.#.27#3b3#b33#10.3#10."],[55.4,194,"9.#15.#.24#4.10#30.#6.3#4.62#10.4#9."],[56.45,189,"25.23#6.8#30.#6.#.2#3.61#10.3#9."],[57.5,184,"13.#9.22#8.8#28.2#7.4#.#.59#8.4#8."],[58.55,178,"10.3#8.22#8.7#29.#4.2#.3#3.59#9.#8."],[59.6,173,"9.4#6.22#8.4#2.#33.7#4.61#3.#8."],[60.65,168,"7.8#.24#8.4#11.#19.#2.6#2.63#3.4#4."],[61.7,162,"6.33#7.3#10.3#22.5#2.61#2.6#2."],[62.75,156,"7.31#4.#5.#8.3#21.5#2.68#"],[63.8,151,"8.30#.#.#3.4#5.5#8.#12.4#.66#"],[64.85,145,"2.#3.33#2.5#6.4#7.4#10.4#2.4#2.56#"],[65.9,139,"4#.29#.#5.2#2.#3.7#5.3#11.9#2.53#"],[66.95,134,"2#5.24#.3#.#3.3#4.7#18.11#2.9#.39#"],[68,128,"#4.18#3.#2.4#.#3.3#4.8#17.9#.#.8#.37#"],[69.05,122,"6.8#.6#2.2#.4#2.6#6.9#14.7#8.2#.#.32#.2#"],[70.1,116,"6.5#9.6#.#2.6#5.8#.#14.3#9.#2.30#6."],[71.15,110,"#6.#9.#.4#3.#.5#6.8#.#23.#3.19#.6#8."],[72.2,104,"16.#.4#.#2.#.3#5.9#23.#3.2#.15#3.#.#8."],[73.25,98,"15.2#3.#.2#.3#6.9#21.#6.11#.2#13."],[74.3,92,"14.#17.9#20.#7.7#16."],[75.35,86,"15.3#.5#5.10#18.#7.6#5.2#8."],[76.4,85,"14.2#3.2#.#3.12#20.#7.4#15."],[77.45,85,"16.#10.11#8.#20.#17."],[78.5,85,"16.#.2#.4#.12#7.#21.#17."],[79.55,85,"20.2#.2#2.11#7.#2.#16.2#18."],[80.6,85,"20.#.#.2#.12#18.#7.#19."],[81.65,85,"21.6#.10#.#45."]]};
+/* ---------- Giriş küresi (fabriq 2027-01-02: "böyle bir giriş yakışmaz mı", IQMaster ana ekranı örnek) ----------
+   Girişin solunda noktalı dünya küresi: kara noktaları mavi, kuruluma hazır ülkeler turuncu, seçili ülke parlak, halkalı ve adlı.
+   Küre ülke seçicidir: ülkeye basınca o ülke seçilir (ulkeGec, Ülke kutusuyla aynı yol); küre seçili ülkeye,
+   Kıta kutusunda başka kıta seçilince o kıtaya döner; sürükleyerek çevrilir. Sahte sayı, yay, ilerleme halkası yok.
+   Veri: kure-veri.js (KURE_V). Dış kitaplık yok. */
+const KR_KITA={asya:[78,36],avrupa:[20,46],od:[45,26],afrika:[18,6]};
+const KR={lam:64,phi:30,tl:null,tp:null,drag:null,raf:0,hv:null,cells:null,ust:false,dur:0};
+// Kendi kendine yavaş döner (fabriq "dünya dönüyor değil mi"): fare küredeyken, sürüklerken ve seçilen yere döndükten sonra 4 sn durur.
+const KR_HAREKETSIZ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function krCells(){
+  if(KR.cells) return KR.cells;
+  const harf={}; Object.entries(KURE_V.ul).forEach(([k,v])=>{ if(ULKE_HAZIR.some(u=>u.kod===k)) harf[v[2]]=k; });
+  KR.cells=KURE_V.r.map(([la,n,r])=>{ const dl=360/n, c=new Array(n); let j=0; r.replace(/(\d*)(.)/g,(_,m,ch)=>{ const t=m?+m:1; for(let i=0;i<t;i++) c[j++]=ch==='#'||ch==='.'?ch:(harf[ch]||'#'); return ''; });
+    return {la,dl,c}; });
+  return KR.cells;
+}
+// Seçili kıtada seçili ülke varsa ona, yoksa kıtanın ortasına dön.
+function krHedef(){
+  const u=ulkeSimdi(), k=ulkeKita(), v=KURE_V.ul[u.kod];
+  const t=k.ul.includes(u.kod)&&v?[v[0],Math.max(-20,Math.min(40,v[1]*0.75))]:(KR_KITA[k.id]||[60,25]);
+  return t;
+}
+function krProj(lam,phi,R,cx,cy,l0,p0){
+  const r=Math.PI/180, L=(lam-l0)*r, P=phi*r, P0=p0*r, cc=Math.sin(P0)*Math.sin(P)+Math.cos(P0)*Math.cos(P)*Math.cos(L);
+  return [cx+R*Math.cos(P)*Math.sin(L), cy-R*(Math.cos(P0)*Math.sin(P)-Math.sin(P0)*Math.cos(P)*Math.cos(L)), cc];
+}
+function krTers(x,y,R,l0,p0){
+  const rho=Math.hypot(x,y); if(rho>R) return null; if(rho<1e-6) return [l0,p0];
+  const r=Math.PI/180, c=Math.asin(rho/R), P0=p0*r;
+  const phi=Math.asin(Math.cos(c)*Math.sin(P0)+y*Math.sin(c)*Math.cos(P0)/rho)/r;
+  let lam=l0+Math.atan2(x*Math.sin(c),rho*Math.cos(c)*Math.cos(P0)-y*Math.sin(c)*Math.sin(P0))/r;
+  lam=((lam+540)%360)-180; return [lam,phi];
+}
+function krUlkeAt(lam,phi){
+  const C=krCells(), st=KURE_V.st; let best=null;
+  for(const row of C){ if(Math.abs(row.la-phi)>st*0.75) continue; const j=Math.floor((lam+180)/row.dl); const ch=row.c[Math.max(0,Math.min(row.c.length-1,j))]; if(ch!=='#'&&ch!=='.') best=ch; }
+  return best;
+}
+function krOlcu(cv){
+  const w=cv.clientWidth, h=cv.clientHeight, R=Math.round(Math.min(w*0.32,h*0.256)), cx=Math.round(w/2), cy=Math.round(h*0.5);
+  return {w,h,R,cx,cy};
+}
+function krCiz(){
+  const cv=document.getElementById('ip-kure'); if(!cv){ KR.raf=0; return; }
+  const o=krOlcu(cv), dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==o.w*dpr||cv.height!==o.h*dpr){ cv.width=o.w*dpr; cv.height=o.h*dpr; }
+  const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,o.w,o.h);
+  const {R,cx,cy}=o, l0=KR.lam, p0=KR.phi, sec=ulkeSimdi().kod, t=performance.now();
+  // hale ve gövde
+  let g=c.createRadialGradient(cx,cy,R*0.7,cx,cy,R*1.4); g.addColorStop(0,'rgba(60,140,220,.28)'); g.addColorStop(1,'rgba(6,23,44,0)');
+  c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R*1.4,0,7); c.fill();
+  g=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R); g.addColorStop(0,'#15406a'); g.addColorStop(.6,'#0b2a4b'); g.addColorStop(1,'#071c34');
+  c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R,0,7); c.fill(); c.strokeStyle='rgba(110,180,240,.55)'; c.lineWidth=1.2; c.stroke();
+  // noktalar
+  const C=krCells(), secN=[];
+  for(const row of C){ for(let j=0;j<row.c.length;j++){ const ch=row.c[j]; if(ch==='.') continue;
+    const p=krProj(-180+j*row.dl+row.dl/2,row.la,R,cx,cy,l0,p0); if(p[2]<0.03) continue;
+    const e=1-p[2], s=2.8*(1-e*0.4)*R/230;
+    if(ch===sec){ secN.push(p,s); continue; }
+    c.fillStyle=ch==='#'?`rgba(125,175,225,${(0.85-e*0.35).toFixed(2)})`:ch===KR.hv?'#ffc196':'rgba(255,154,82,.8)';
+    c.fillRect(p[0]-s/2,p[1]-s/2,s,s); } }
+  c.save(); c.shadowColor='rgba(255,150,70,.9)'; c.shadowBlur=8; c.fillStyle='#ffb074';
+  for(let i=0;i<secN.length;i+=2){ const p=secN[i], s=secN[i+1]*1.1; c.fillRect(p[0]-s/2,p[1]-s/2,s,s); } c.restore();
+  // iğneler ve seçili ülke halkası
+  let lb=null;
+  Object.entries(KURE_V.ul).forEach(([k,v])=>{ if(!ULKE_HAZIR.some(u=>u.kod===k)) return; const p=krProj(v[0],v[1],R,cx,cy,l0,p0); if(p[2]<0.2) return;
+    if(k===sec){ lb=p; return; }
+    c.beginPath(); c.arc(p[0],p[1],3,0,7); c.fillStyle='#ff9a52'; c.fill(); c.beginPath(); c.arc(p[0],p[1],6,0,7); c.strokeStyle='rgba(255,154,82,.55)'; c.lineWidth=1; c.stroke(); });
+  const el=document.querySelector('.kr-lb');
+  if(lb){ const ph=(t%2400)/2400;
+    [14,24].forEach((r,i)=>{ c.beginPath(); c.arc(lb[0],lb[1],r,0,7); c.strokeStyle=`rgba(255,160,90,${.7-i*.25})`; c.lineWidth=1.3; c.stroke(); });
+    c.beginPath(); c.arc(lb[0],lb[1],14+ph*26,0,7); c.strokeStyle=`rgba(255,160,90,${(.6*(1-ph)).toFixed(2)})`; c.stroke();
+    c.beginPath(); c.arc(lb[0],lb[1],4.5,0,7); c.fillStyle='#fff'; c.fill();
+    if(el){ el.style.left=lb[0]+'px'; el.style.top=(lb[1]-34)+'px'; el.hidden=false; } }
+  else if(el) el.hidden=true;
+  // hedefe yumuşak dönüş
+  if(!KR.drag&&KR.tl!==null){ let dl=((KR.tl-KR.lam+540)%360)-180, dp=KR.tp-KR.phi;
+    if(Math.abs(dl)<0.05&&Math.abs(dp)<0.05){ KR.lam=KR.tl; KR.phi=KR.tp; KR.tl=KR.tp=null; KR.dur=t+4000; } else { KR.lam+=dl*0.08; KR.phi+=dp*0.08; } }
+  else if(!KR.drag&&!KR.ust&&!KR_HAREKETSIZ&&t>KR.dur){ KR.lam=((KR.lam+0.05+540)%360)-180; }
+  KR.raf=requestAnimationFrame(krCiz);
+}
+// Her çizimden sonra: giriş ekranı açıksa küreyi başlat, hedef değiştiyse oraya dön.
+function kureSonCiz(){
+  const cv=document.getElementById('ip-kure'); if(!cv) return;
+  const h=krHedef(), key=h.join(',');
+  if(KR.key===undefined){ KR.lam=h[0]; KR.phi=h[1]; KR.dur=performance.now()+3000; } else if(KR.key!==key){ KR.tl=h[0]; KR.tp=h[1]; }
+  KR.key=key;
+  if(!KR.raf) KR.raf=requestAnimationFrame(krCiz);
+}
+function krNokta(e){ const cv=document.getElementById('ip-kure'), b=cv.getBoundingClientRect(), o=krOlcu(cv);
+  const mx=e.clientX-b.left, my=e.clientY-b.top, ll=krTers(mx-o.cx,o.cy-my,o.R,KR.lam,KR.phi); if(!ll) return null;
+  const k=krUlkeAt(ll[0],ll[1]); if(k) return k;
+  // küçük ülkeler (Katar, Ruanda…) ızgarada nokta tutmaz: iğnesine 12px yakınsa o ülke
+  let en=null, ed=12; Object.entries(KURE_V.ul).forEach(([u,v])=>{ if(!ULKE_HAZIR.some(x=>x.kod===u)) return; const p=krProj(v[0],v[1],o.R,o.cx,o.cy,KR.lam,KR.phi); if(p[2]<0.2) return; const d=Math.hypot(p[0]-mx,p[1]-my); if(d<ed){ ed=d; en=u; } });
+  return en; }
+document.addEventListener('pointerdown',e=>{ if(e.target.id!=='ip-kure') return; KR.drag={x:e.clientX,y:e.clientY,l:KR.lam,p:KR.phi,m:0}; KR.tl=KR.tp=null; e.target.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove',e=>{
+  if(e.target.id!=='ip-kure') return; const cv=e.target; KR.ust=true;
+  if(KR.drag){ const dx=e.clientX-KR.drag.x, dy=e.clientY-KR.drag.y; KR.drag.m=Math.max(KR.drag.m,Math.abs(dx)+Math.abs(dy));
+    const R=krOlcu(cv).R; KR.lam=KR.drag.l-dx/R*57.3*0.9; KR.phi=Math.max(-60,Math.min(70,KR.drag.p+dy/R*57.3*0.9)); return; }
+  const k=krNokta(e); KR.hv=k; cv.style.cursor=k?'pointer':'grab';
+  const hv=document.querySelector('.kr-hv'), u=k&&k!==ulkeSimdi().kod?ULKE_HAZIR.find(x=>x.kod===k):null;
+  if(hv){ if(u){ const b=cv.getBoundingClientRect(); hv.textContent=tx(u.ad); hv.style.left=(e.clientX-b.left)+'px'; hv.style.top=(e.clientY-b.top-18)+'px'; hv.hidden=false; } else hv.hidden=true; }
+});
+document.addEventListener('pointerup',e=>{ if(e.target.id!=='ip-kure'||!KR.drag) return; const m=KR.drag.m; KR.drag=null; KR.dur=performance.now()+4000;
+  if(m<5){ const k=krNokta(e); if(k&&k!==ulkeSimdi().kod) ulkeGec(k); } });
+document.addEventListener('pointerleave',e=>{ if(e.target.id==='ip-kure'){ KR.hv=null; KR.ust=false; KR.dur=performance.now()+1500; const hv=document.querySelector('.kr-hv'); if(hv) hv.hidden=true; } },true);
 
 /* ---------- Ülke seçimi (fabriq, 2026-12-31) ----------
    Platformun hangi ülke için çalıştığı üst çubukta bayraklı düğmede görünür; oradan ülke seçilir.
@@ -7572,7 +7708,7 @@ function ciz(){
   ui.fx={};
   cevir($('#app'));
   const b=$('#as-b'); if(b) b.scrollTop=b.scrollHeight;
-  init3d(); anSonCiz(); dsSonCiz(); simSonCiz();
+  init3d(); anSonCiz(); dsSonCiz(); simSonCiz(); if(typeof kureSonCiz==='function') kureSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
 // Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,

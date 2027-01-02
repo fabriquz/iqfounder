@@ -41,6 +41,10 @@ Object.assign(DIL,{
  'Danışman ve okuyucu':['Maslahatchi va kuzatuvchi','Консультант и наблюдатель','Consultant and viewer'],
  'Atanan işi yapan danışman ve kurulumu izleyen ortak temsilcisi':['Biriktirilgan ishni bajaruvchi maslahatchi va jarayonni kuzatuvchi sherik vakili','Консультант по назначенной работе и представитель партнёра, наблюдающий за созданием','The consultant doing assigned work and the partner representative following the setup'],
  'Öteki kişiler':['Boshqa xodimlar','Другие сотрудники','Other people'],
+ 'Sanayi bölgesi dijital kurulum platformu':['Sanoat zonasini raqamli tashkil etish platformasi','Цифровая платформа создания промышленных зон','Digital industrial zone setup platform'],
+ 'Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır':['Yangi zonani bosqichma-bosqich tashkil etadi, mavjud zonani raqamli arxivga oladi','Шаг за шагом создаёт новую зону, действующую переносит в цифровой архив','Builds a new zone step by step, brings an existing zone into the digital archive'],
+ 'Dünya küresi: ülkeye basınca o ülke seçilir':['Yer shari: mamlakatni bossangiz, u tanlanadi','Глобус: нажмите на страну, чтобы выбрать её','Globe: click a country to select it'],
+ 'Seçili ülke':['Tanlangan mamlakat','Выбранная страна','Selected country'],'Kuruluma hazır ülkeler':['Tashkil etishga tayyor mamlakatlar','Страны, готовые к созданию','Countries ready for setup'],'Diğer ülkeler':['Boshqa mamlakatlar','Другие страны','Other countries'],
  'Sanayi bölgesi kurulum sistemi':['Sanoat zonasini tashkil etish tizimi','Система создания промышленной зоны','Industrial zone setup system'],
  'Kurulum adımları, kapılar ve evrak tek platformda':['Tashkil etish qadamlari, tasdiq nuqtalari va hujjatlar bitta platformada','Шаги создания, точки утверждения и документы на одной платформе','Setup steps, approval points and documents on one platform'],
  'Kurucu ve birimlerin işleri tek ekranda':['Ta’sischi va bo‘limlar ishlari bitta ekranda','Дела учредителя и отделов на одном экране','The founder’s and units’ work on one screen'],
@@ -234,8 +238,10 @@ function ipGiris(){
   /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
   const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="Vilayet seç">${ic('building')}<span><small>Hokimlik</small><b>Vilayetinizi seçin</b></span>${ic('chev')}</button></span></span></div>`:'';
-  return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
-      <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
+  /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
+  return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
+      <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>
+      <div class="kr-lj"><span><i class="s"></i>Seçili ülke</span><span><i class="h"></i>Kuruluma hazır ülkeler</span><b>${ULKE_HAZIR.length}</b><span><i class="d"></i>Diğer ülkeler</span></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
       <div class="ip-gc">${ulkeGirisTus()}
       <div class="ip-k4g">

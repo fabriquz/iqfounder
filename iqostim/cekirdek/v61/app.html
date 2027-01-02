@@ -2066,6 +2066,25 @@ html.ar-acik body{overflow:hidden}
 .dh-u .link{font-weight:700}
 /* üst şerit: numaralar büyük */
 .serit .sg{height:34px;font-size:var(--fs-3);font-weight:800}
+
+/* Giriş küresi (2027-01-02, kure.js): sol yarı koyu zemin + noktalı küre; logo/tanım kürenin üstünde, açıklama altında. Ölçüler kure.js krOlcu ile aynı: R=min(16vw,25.6vh) */
+.ip-gr2:has(.ip-gl.kr){background:radial-gradient(ellipse at 28% 50%,#0d2c4e 0%,#06172c 62%)}
+.ip-gl.kr{flex:0 0 50%;max-width:none;display:block;padding:0;background:none;position:sticky}
+.ip-gl.kr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.kr-lg{position:absolute;left:50%;top:max(24px,calc(50vh - min(16vw,25.6vh) - 100px));transform:translateX(-50%);display:flex;align-items:center;gap:var(--s-4);white-space:nowrap;z-index:1}
+.kr-lg .ip-pl.g{padding:10px 14px}.kr-lg .ip-pl.g .iql{height:40px}
+.kr-tx b{display:block;color:#fff;font-size:var(--fs-5);font-weight:700}.kr-tx small{display:block;margin-top:3px;color:#a9c4dc;font-size:var(--fs-2)}
+.kr-lb,.kr-hv{position:absolute;z-index:1;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;border-radius:var(--r-s);color:#fff;font-weight:600}
+.kr-lb{background:#0e2b4a;border:1px solid #ff9a52;padding:4px 10px;font-size:var(--fs-3);box-shadow:0 0 18px rgba(255,140,60,.35)}
+.kr-hv{background:rgba(6,23,44,.9);border:1px solid #1f4a70;padding:3px 8px;font-size:var(--fs-2)}
+.kr-lb[hidden],.kr-hv[hidden]{display:none}
+.kr-lj{position:absolute;left:50%;top:calc(50vh + min(16vw,25.6vh) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:var(--s-2);white-space:nowrap;font-size:var(--fs-2);color:#a9c4dc}
+.kr-lj span+b{margin-right:var(--s-3);color:#ffb074;font-weight:600}.kr-lj span:first-child{margin-right:var(--s-3)}
+.kr-lj i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.kr-lj i.s{background:#ffb074;box-shadow:0 0 6px #ff9a52}.kr-lj i.h{background:#ff9a52;opacity:.8}.kr-lj i.d{background:#7dafe1}
+/* Girişte dil penceresi girişin arkasında kalıyordu (eski hata): girişteyken pencere girişin üstünde açılır */
+html.ip-gir .scrim{z-index:61}html.ip-gir .sheet{z-index:62}
+.ip-gr2:has(.ip-gl.kr) .ip-grr{padding-left:0;padding-right:48px}.ip-gr2:has(.ip-gl.kr) .ip-gc{width:min(720px,100%)}
 </style>
 
 <div id="app" lang="tr">
@@ -2793,7 +2812,7 @@ function ciz(){
   ui.fx={};
   cevir($('#app'));
   const b=$('#as-b'); if(b) b.scrollTop=b.scrollHeight;
-  init3d(); anSonCiz(); dsSonCiz(); simSonCiz();
+  init3d(); anSonCiz(); dsSonCiz(); simSonCiz(); if(typeof kureSonCiz==='function') kureSonCiz();
 }
 function odak(){ const r=$('#rail'), o=r&&r.querySelector('[data-odak]'); if(o) r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+38); }
 // Adres çubuğu sayfayı izler. hYaz son yazılan, hEski ondan önceki adres: çerçeve eski adresi geri yollarsa (yankı) yok sayılır,
