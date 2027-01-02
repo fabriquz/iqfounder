@@ -217,17 +217,19 @@ function ipPano(){
 /* Giriş (temizlik turu 1–8, 42; fabriq 2027-01-01): tek giriş. 1) Ülke, 2) Kim olarak giriyorsunuz?
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
-/* Hokimlik girişinde seçilebilen yönetim birimleri: resmî bölge listesindeki bütün vilayetler, Taşkent şehri ve Karakalpakistan (14).
-   fabriq 2027-01-02: "daha kompakt bir kutu içinden seçtir, birimlerde de öyle" → vilayet ve birim, Kıta/Ülke gibi açılır kutudan seçilir; seçince giriş yapılır. */
-function hokVil(){ const v=typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE.UZD; return v?[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')):[]; }
+/* Yerel yönetim girişinde seçilebilen birimler: seçili ülkenin birinci kademe resmî idari birimlerinin hepsi (idari-birim.js; UZ 14, KZ 20, TR 81…).
+   fabriq 2027-01-02: "şehirlerin isimleri bile sığmamış; açılır kapanır sıralı kutucuk" → tek sütun, alfabetik, ad tam görünür;
+   liste düğmenin altında (yer yoksa üstünde) açılır, sığmazsa kendi içinde kayar. Birim kutusu da aynı biçimde. */
+function hokVil(){ return idariListe(); }
 function ipSecSheet(){
-  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec';
-  const L=hok?hokVil().map(v=>`<button class="ul-r" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
-    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(k.rol)}</span></button>`);
-  /* İki sütun, düğmenin genişliğinde; altta yer yoksa yukarı açılır */
-  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=Math.ceil(L.length/2)*34+10;
-  const st=r?`left:${Math.round(r.left)}px;width:${Math.round(r.width)}px;top:${Math.round(r.bottom+6+y>innerHeight?Math.max(8,r.top-6-y):r.bottom+6)}px`:ulkeYer(act);
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?'Vilayet seç':'Birim seç'}" style="${st}">${L.join('')}</div>`; }
+  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec', K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const L=hok?hokVil().map(v=>`<button class="ul-r ${K&&K.vil===v?'on':''}" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
+    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(r)}</span></button>`);
+  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*34+10;
+  let st=ulkeYer(act);
+  if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt||alt>=220||alt>=ust, h=Math.min(y,asagi?alt:ust);
+    st=`left:${Math.round(r.left)}px;min-width:${Math.round(r.width)}px;max-height:${Math.round(h)}px;${asagi?`top:${Math.round(r.bottom+6)}px`:`bottom:${Math.round(innerHeight-r.top+6)}px`}`; }
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
   /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
      Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
@@ -235,9 +237,10 @@ function ipGiris(){
   const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
   const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
   const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Kendi biriminizin ekranları</small><button class="ul-kb ip-sb" data-act="ipbirsec" aria-label="Birim seç">${ic('users')}<span><small>Birim</small><b>Biriminizi seçin</b></span>${ic('chev')}</button></span></div>`;
-  /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
+  /* İki sahip (fabriq 2027-01-02, PF-41): devlet kartı iki girişli: bakanlık (UZ'de MIIT: SEZ'ler ve koordinasyon) ve ülkenin yerel yönetimi (UZ hokimlik, KZ akimlik, TR valilik…).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="Vilayet seç">${ic('building')}<span><small>Hokimlik</small><b>Vilayetinizi seçin</b></span>${ic('chev')}</button></span></span></div>`:'';
+  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD';
+  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>${uzb?'MIIT':'Bakanlık'}</b><small>${uzb?'SEZ\'ler ve bütün bölgelerin koordinasyonu':'Bütün bölgeler ve yeni bölge açma'}</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="${esc(I.sec||'Seçin')}">${ic('building')}<span><small>${esc(yy)}</small><b>${esc(I.sec||'Seçin')}</b></span>${ic('chev')}</button></span></span></div>`:'';
   /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
       <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>

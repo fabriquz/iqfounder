@@ -1,8 +1,11 @@
-/* Hokimlik girişi (fabriq 2027-01-02 "bütün vilayetler seçilebilir olmalı"): 14 yönetim biriminin hepsi seçilir.
-   Ad: Taşkent şehrinde şehir hokimliği; Karakalpakistan'da yürütme Bakanlar Kurulu'ndadır (PF-41: "Qoraqalpog'iston Respublikasi Vazirlar Kengashi va viloyatlar hokimliklari"). */
-const hokYer=v=>v==='Karakalpakistan'?'Karakalpakistan Cumhuriyeti':v==='Taşkent şehri'||/vilayeti$/.test(v)?v:v+' vilayeti';
-const hokAd=v=>v==='Karakalpakistan'?'Karakalpakistan Bakanlar Kurulu':hokYer(v)+' hokimliği';
-function hokVilSec(v){ const k=ORNEK.kisiler.find(x=>x.kap==='hokimlik'); if(!k||!v) return; k.vil=v; k.gorev=hokAd(v)+' · sanayi bölgeleri'; try{ localStorage.setItem('iq-hok-vil',v); }catch(e){} }
+/* Yerel yönetim girişi (fabriq 2027-01-02): her ülkede o ülkenin birinci kademe resmî idari birimleri seçilir (idari-birim.js).
+   Özbekistan: vilayet hokimliği; Taşkent şehri hokimliği; Karakalpakistan'da Bakanlar Kurulu (PF-41). Öteki ülkeler: akimlik, valilik, emirlik, belediye vb.
+   İç kod kap:'hokimlik' bütün ülkelerde aynı kalır (ekran adı ülkeden gelir). */
+const hokYer=v=>SABLON.pid==='UZD'?(v==='Karakalpakistan'?'Karakalpakistan Cumhuriyeti':v==='Taşkent şehri'||/vilayeti$/.test(v)?v:v+' vilayeti'):v;
+const hokAd=v=>idariKurum(v);
+const hokYY=()=>(idari()||{}).yy||'Yerel yönetim';
+const hokKey=()=>'iq-hok-vil-'+SABLON.pid;
+function hokVilSec(v){ const k=ORNEK.kisiler.find(x=>x.kap==='hokimlik'); if(!k||!v||!idariBul(v)) return; k.vil=v; k.gorev=hokAd(v)+(SABLON.pid==='UZD'?' · sanayi bölgeleri':''); try{ localStorage.setItem(hokKey(),v); }catch(e){} }
 /* IQFounder v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
 const ORNEK = {
   kurucu: '[Kurucu adı]', // örnek ad yok (fabriq 2026-11-30): yer tutucu
@@ -87,9 +90,10 @@ if(SABLON.pid!=='TR'){
   Object.assign(K('so'),{rol:'Bakanlık',gorev:UZB?'MIIT program ofisi':'Bakanlık program ofisi'}); /* temizlik 42: bakanlık rolü, girişte en üstte */
   /* İki sahip (fabriq 2027-01-02, PF-41 m.6, m.7, m.13): SEZ'ler MIIT'e, sanayi bölgeleri vilayet hokimliklerine bağlı; MIIT hepsini koordine eder.
      Hokimlik girişi de Bakanlık rolüdür (aynı izinler: izler, şirket kaydını görmez); kap/vil ile ana sayfa kendi vilayetinin sanayi bölgelerine süzülür. */
-  if(UZB){ Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
-    let hv='Semerkant'; try{ hv=localStorage.getItem('iq-hok-vil')||hv; }catch(e){} /* son seçilen vilayet */
-    ORNEK.kisiler.push({ id:'hm', ad:'Dilshod Yusupov', rol:'Bakanlık', kap:'hokimlik', vil:hv, birimler:[], gorev:hokAd(hv)+' · sanayi bölgeleri', bas:'2026-06-15' }); }
+  if(UZB) Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
+  /* Yerel yönetim girişi her ülkede (fabriq 2027-01-02): son seçilen birim ülkeye göre saklanır; listede yoksa ilk birim. */
+  if(idari()){ const L=idariListe(); let hv=UZB&&L.includes('Semerkant')?'Semerkant':L[0]; try{ const s=localStorage.getItem(hokKey())||(UZB?localStorage.getItem('iq-hok-vil'):''); if(s&&L.includes(s)) hv=s; }catch(e){}
+    ORNEK.kisiler.push({ id:'hm', ad:UZB?'Dilshod Yusupov':'Mehmet Yıldız', rol:'Bakanlık', kap:'hokimlik', vil:hv, birimler:[], gorev:hokAd(hv)+(UZB?' · sanayi bölgeleri':''), bas:'2026-06-15' }); }
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
     { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },

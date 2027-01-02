@@ -1722,7 +1722,7 @@ button.ip-k4{cursor:pointer;align-items:center}button.ip-k4:hover{border-color:r
 .ip-k4.bi{grid-column:auto}.ip-bs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .ip-bc{min-height:36px;padding:0 var(--s-3);border-radius:var(--r-s);background:rgba(120,180,230,.14);color:#eaf4fb;font-size:var(--fs-3)}.ip-bc:hover{background:var(--ipa);color:#1d1109}
 .ip-bs2{flex-direction:column;align-items:stretch}.ip-bs2 .ip-bc{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s-2) var(--s-3);text-align:left}.ip-bs2 .ip-bc b{font-size:var(--fs-3);color:inherit}.ip-bs2 .ip-bc small{font-size:var(--fs-2);color:#a9c4dc}.ip-bs2 .ip-bc:hover small{color:#3a2110}
-.ip-dd2{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-height:none}.ip-dd2 .ul-r{min-height:32px}.ip-dd2 .ul-r .nm{overflow:hidden;text-overflow:ellipsis}
+.ip-dd2{display:flex;flex-direction:column;gap:2px;width:max-content;max-width:calc(100vw - 24px);overflow-y:auto;overscroll-behavior:contain}.ip-dd2 .ul-r{min-height:32px;flex:none;padding-right:var(--s-4)}.ip-dd2 .ul-r .nm{white-space:nowrap}
 .ip-sb{width:100%;min-width:0;min-height:44px;margin-top:var(--s-2);padding:0 var(--s-3);border-radius:var(--r-s)}.ip-sb b{font-size:var(--fs-3)}.ip-bs2 .ip-sb small{color:#a9c4dc}.ip-bs2 .ip-sb:hover{background:rgba(16,41,74,.72);color:#eaf4fb}
 .ip-us{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ipa)}
 .ip-un{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ipa);color:#1d1109;font-size:var(--fs-2);letter-spacing:0}
@@ -2637,11 +2637,129 @@ const SIMV = {
   G6:[1.5,1,[['Modül bazında devir','Her birim hazır başlar','Devir süresi uzun',1,1,1],['Toplu tutanakla devir','Hızlı','Eksik görünmez',.6,.9,4],['Üçüncü taraf işletmeci','Yük hafifler','Kontrol azalır',1.2,1,3]]]
 };
 </script>
-<script>/* Hokimlik girişi (fabriq 2027-01-02 "bütün vilayetler seçilebilir olmalı"): 14 yönetim biriminin hepsi seçilir.
-   Ad: Taşkent şehrinde şehir hokimliği; Karakalpakistan'da yürütme Bakanlar Kurulu'ndadır (PF-41: "Qoraqalpog'iston Respublikasi Vazirlar Kengashi va viloyatlar hokimliklari"). */
-const hokYer=v=>v==='Karakalpakistan'?'Karakalpakistan Cumhuriyeti':v==='Taşkent şehri'||/vilayeti$/.test(v)?v:v+' vilayeti';
-const hokAd=v=>v==='Karakalpakistan'?'Karakalpakistan Bakanlar Kurulu':hokYer(v)+' hokimliği';
-function hokVilSec(v){ const k=ORNEK.kisiler.find(x=>x.kap==='hokimlik'); if(!k||!v) return; k.vil=v; k.gorev=hokAd(v)+' · sanayi bölgeleri'; try{ localStorage.setItem('iq-hok-vil',v); }catch(e){} }
+<script>/* İdari birimler ve yerel yönetim (fabriq 2027-01-02: "bölge ve şehirleri sadece Özbekistan için mi girdin?").
+   Her açık ülke profili için birinci kademe resmî idari birimler ve o birimin yerel yönetim kurumu.
+   Alanlar: yer = birim türü (ekranda), gore = pano başlığı eki, sec = seçim çağrısı, yy = yerel yönetimin kısa adı (giriş kartı),
+   k(ad) = kurumun tam adı (Türkçe), b = [Türkçe ad, yerel resmî ad, (ayrık kurum adı)], kay = resmî kaynak.
+   Sıra ekranda alfabetiktir (tr). Uydurma yok: her liste kaynaktaki sayı ve adlarla karşılaştırıldı. */
+const AZ_TR=s=>s.replace(/ə/g,'e').replace(/Ə/g,'E').replace(/q/g,'k').replace(/Q/g,'K').replace(/x/g,'h').replace(/X/g,'H');
+const IDARI={
+UZD:{yer:'Vilayet',gore:'vilayete göre',sec:'Vilayetinizi seçin',yy:'Hokimlik',k:a=>a+(/şehri$/.test(a)?' hokimliği':' vilayeti hokimliği'),
+  kay:[['Özbekistan Cumhuriyeti Anayasası (2023), idari-bölünme; resmî bölge listesi (PF-41 ekleri)','https://lex.uz/docs/6445145']],
+  b:[['Andican','Andijon viloyati'],['Buhara','Buxoro viloyati'],['Cizzah','Jizzax viloyati'],['Fergana','Farg‘ona viloyati'],['Harezm','Xorazm viloyati'],
+   ['Karakalpakistan','Qoraqalpog‘iston Respublikasi','Karakalpakistan Cumhuriyeti Bakanlar Kurulu'],['Kaşkaderya','Qashqadaryo viloyati'],['Namangan','Namangan viloyati'],
+   ['Navoi','Navoiy viloyati'],['Semerkant','Samarqand viloyati'],['Sirderya','Sirdaryo viloyati'],['Surhanderya','Surxondaryo viloyati'],
+   ['Taşkent şehri','Toshkent shahri'],['Taşkent vilayeti','Toshkent viloyati','Taşkent vilayeti hokimliği']]},
+KZ:{yer:'İl',gore:'illere göre',sec:'İlinizi seçin',yy:'Akimlik',k:a=>a+' akimliği',
+  kay:[['Kazakistan Ulusal İstatistik Bürosu, İdari-bölgesel birimler (1 Ocak 2026): 17 il, 3 cumhuriyet önemindeki şehir','https://stat.gov.kz/industries/social-statistics/demography/publications/476647/']],
+  b:[['Abay ili','Абай облысы'],['Akmola ili','Ақмола облысы'],['Aktöbe ili','Ақтөбе облысы'],['Almatı ili','Алматы облысы'],['Atırau ili','Атырау облысы'],
+   ['Batı Kazakistan ili','Батыс Қазақстан облысы'],['Cambıl ili','Жамбыл облысы'],['Doğu Kazakistan ili','Шығыс Қазақстан облысы'],['Jetisu ili','Жетісу облысы'],
+   ['Karağandı ili','Қарағанды облысы'],['Kızılorda ili','Қызылорда облысы'],['Kostanay ili','Қостанай облысы'],['Kuzey Kazakistan ili','Солтүстік Қазақстан облысы'],
+   ['Mangıstav ili','Маңғыстау облысы'],['Pavlodar ili','Павлодар облысы'],['Türkistan ili','Түркістан облысы'],['Ulıtav ili','Ұлытау облысы'],
+   ['Almatı şehri','Алматы қаласы'],['Astana şehri','Астана қаласы'],['Şımkent şehri','Шымкент қаласы']]},
+KG:{yer:'İl',gore:'illere göre',sec:'İlinizi seçin',yy:'Yerel yönetim',k:a=>/şehri$/.test(a)?a+' belediye başkanlığı (meriya)':a+' Cumhurbaşkanı tam yetkili temsilciliği',
+  kay:[['Kırgız Cumhuriyeti Ulusal İstatistik Komitesi, idari-bölgesel birimler sınıflaması (СОАТЕ): 7 il, 2 cumhuriyet önemindeki şehir','https://stat.gov.kg/stat.files/class.files/%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80%20%D0%A1%D0%9E%D0%90%D0%A2%D0%95.pdf'],
+   ['İllerde Cumhurbaşkanı tam yetkili temsilcisi: Kabine Hakkında Anayasal Kanun, 11.10.2021 No.122','']],
+  b:[['Batken ili','Баткен облусу'],['Celalabad ili','Жалал-Абад облусу'],['Çuy ili','Чүй облусу'],['Issık Göl ili','Ысык-Көл облусу'],['Narın ili','Нарын облусу'],
+   ['Oş ili','Ош облусу'],['Talas ili','Талас облусу'],['Bişkek şehri','Бишкек шаары'],['Oş şehri','Ош шаары']]},
+AZ:{yer:'Rayon / şehir',gore:'rayon ve şehre göre',sec:'Rayonunuzu seçin',yy:'İcra hakimiyeti',k:a=>a+' icra hakimiyeti',
+  kay:[['Azerbaycan Devlet İstatistik Komitesi, “Azərbaycanın regionları” (rayon ve şehirler; Nahçıvan Özerk Cumhuriyeti tek birim)','https://www.stat.gov.az/source/regions/']],
+  b:[['Bakü şehri','Bakı şəhəri'],['Nahçıvan Özerk Cumhuriyeti','Naxçıvan Muxtar Respublikası','Nahçıvan Özerk Cumhuriyeti Bakanlar Kabinesi'],
+   ...['Sumqayıt','Gəncə','Naftalan','Xankəndi','Mingəçevir','Şəki','Şirvan'].map(x=>[(x==='Sumqayıt'?'Sumgayıt':x==='Mingəçevir'?'Mingeçevir':AZ_TR(x))+' şehri',x+' şəhəri']),
+   ...['Abşeron','Xızı','Ağsu','İsmayıllı','Qobustan','Şamaxı','Daşkəsən','Goranboy','Göygöl','Samux','Ağcabədi','Ağdam','Ağdərə','Bərdə','Füzuli','Xocalı','Xocavənd','Şuşa','Tərtər',
+     'Ağstafa','Gədəbəy','Qazax','Şəmkir','Tovuz','Xaçmaz','Quba','Qusar','Siyəzən','Şabran','Astara','Cəlilabad','Lerik','Lənkəran','Masallı','Yardımlı',
+     'Ağdaş','Göyçay','Kürdəmir','Ucar','Yevlax','Zərdab','Beyləqan','İmişli','Saatlı','Sabirabad','Balakən','Qax','Qəbələ','Oğuz','Zaqatala',
+     'Cəbrayıl','Kəlbəcər','Qubadlı','Laçın','Zəngilan','Biləsuvar','Hacıqabul','Neftçala','Salyan'].map(x=>[AZ_TR(x)+' rayonu',x+' rayonu'])]},
+GE:{yer:'Bölge',gore:'bölgeye göre',sec:'Bölgenizi seçin',yy:'Valilik',k:a=>a+' valiliği (devlet temsilcisi-vali yönetimi)',
+  kay:[['Gürcistan Hükûmeti Kararı No.308 (29.11.2013): devlet temsilcisi-valilerin 9 bölgesi ve belediyeleri','https://szs.gov.ge/res/docs/2018091719573025033.pdf'],['Gürcistan Anayasası (Abhazya ve Acara özerk cumhuriyetleri)','https://matsne.gov.ge/en/document/view/30346?impose=parallelEn&fullscreen=1']],
+  b:[['Acara Özerk Cumhuriyeti','აჭარის ავტონომიური რესპუბლიკა','Acara Özerk Cumhuriyeti Hükûmeti'],['Abhazya Özerk Cumhuriyeti','აფხაზეთის ავტონომიური რესპუბლიკა','Abhazya Özerk Cumhuriyeti Hükûmeti (Tiflis’te; bölge işgal altında)'],
+   ['Tiflis','თბილისი','Tiflis belediye başkanlığı (meriya)'],['Guria','გურია'],['İmereti','იმერეთი'],['Kaheti','კახეთი'],['Aşağı Kartli','ქვემო ქართლი'],['Mtsheta-Mtianeti','მცხეთა-მთიანეთი'],
+   ['Raça-Leçhumi ve Aşağı Svaneti','რაჭა-ლეჩხუმი და ქვემო სვანეთი'],['Samegrelo-Yukarı Svaneti','სამეგრელო-ზემო სვანეთი'],['Samtshe-Cavaheti','სამცხე-ჯავახეთი'],['İç Kartli','შიდა ქართლი']]},
+MN:{yer:'Aymak',gore:'aymağa göre',sec:'Aymağınızı seçin',yy:'Valilik',k:a=>a+' valilik ofisi',
+  kay:[['Moğolistan Ulusal İstatistik Ofisi: 21 aymak ve başkent (nüfus tablosu, aymaklara göre)','https://www2.1212.mn/tablesdata1212.aspx?tbl_id=dt_nso_0300_004v1&ln=en']],
+  b:[['Arhangay','Архангай'],['Bayan-Ölgiy','Баян-Өлгий'],['Bayanhongor','Баянхонгор'],['Bulgan','Булган'],['Darhan-Uul','Дархан-Уул'],['Dornod','Дорнод'],['Dornogovi','Дорноговь'],
+   ['Dundgovi','Дундговь'],['Govi-Altay','Говь-Алтай'],['Govisümber','Говьсүмбэр'],['Hentiy','Хэнтий'],['Hovd','Ховд'],['Hövsgöl','Хөвсгөл'],['Ömnögovi','Өмнөговь'],['Orhon','Орхон'],
+   ['Övörhangay','Өвөрхангай'],['Selenge','Сэлэнгэ'],['Sühbaatar','Сүхбаатар'],['Töv','Төв'],['Uvs','Увс'],['Zavhan','Завхан']].map(([a,y])=>[a+' aymağı',y+' аймаг'])
+   .concat([['Ulanbator (başkent)','Улаанбаатар хот','Başkent Ulanbator valilik ofisi']])},
+ID:{yer:'Eyalet',gore:'eyalete göre',sec:'Eyaletinizi seçin',yy:'Eyalet yönetimi',k:a=>a+' eyalet yönetimi (valilik)',
+  kay:[['Endonezya İstatistik Kurumu (BPS): 38 eyalet, “Luas Daerah dan Jumlah Pulau Menurut Provinsi”','https://www.bps.go.id/id/statistics-table/3/VUZwV01tSlpPVlpsWlRKbmMxcFhhSGhEVjFoUFFUMDkjMw==/luas-daerah-dan-jumlah-pulau-menurut-provinsi--2023.html?year=2023']],
+  b:[['Aceh','Aceh'],['Kuzey Sumatra','Sumatera Utara'],['Batı Sumatra','Sumatera Barat'],['Riau','Riau'],['Riau Adaları','Kepulauan Riau'],['Jambi','Jambi'],['Bengkulu','Bengkulu'],
+   ['Güney Sumatra','Sumatera Selatan'],['Bangka-Belitung Adaları','Kepulauan Bangka Belitung'],['Lampung','Lampung'],['Banten','Banten'],['Cakarta','DKI Jakarta'],['Batı Cava','Jawa Barat'],
+   ['Orta Cava','Jawa Tengah'],['Yogyakarta','DI Yogyakarta'],['Doğu Cava','Jawa Timur'],['Bali','Bali'],['Batı Nusa Tenggara','Nusa Tenggara Barat'],['Doğu Nusa Tenggara','Nusa Tenggara Timur'],
+   ['Batı Kalimantan','Kalimantan Barat'],['Orta Kalimantan','Kalimantan Tengah'],['Güney Kalimantan','Kalimantan Selatan'],['Doğu Kalimantan','Kalimantan Timur'],['Kuzey Kalimantan','Kalimantan Utara'],
+   ['Kuzey Sulawesi','Sulawesi Utara'],['Gorontalo','Gorontalo'],['Orta Sulawesi','Sulawesi Tengah'],['Batı Sulawesi','Sulawesi Barat'],['Güney Sulawesi','Sulawesi Selatan'],
+   ['Güneydoğu Sulawesi','Sulawesi Tenggara'],['Maluku','Maluku'],['Kuzey Maluku','Maluku Utara'],['Papua','Papua'],['Batı Papua','Papua Barat'],['Güneybatı Papua','Papua Barat Daya'],
+   ['Güney Papua','Papua Selatan'],['Orta Papua','Papua Tengah'],['Dağlık Papua','Papua Pegunungan']]},
+TRD:{yer:'İl',gore:'illere göre',sec:'İlinizi seçin',yy:'Valilik',k:a=>a+' Valiliği',
+  kay:[['T.C. İçişleri Bakanlığı, Valilikler ve Kaymakamlıklar (81 il valiliği)','https://www.icisleri.gov.tr/valilikler']],
+  b:['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa',
+   'Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir',
+   'Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kilis','Kırıkkale','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş',
+   'Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Şanlıurfa','Siirt','Sinop','Şırnak','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'].map(a=>[a,a])},
+AL:{yer:'İl',gore:'illere göre',sec:'İlinizi seçin',yy:'Valilik',k:a=>a+' valiliği (prefektura)',
+  kay:[['Arnavutluk Kanunu 115/2014 “Yerel yönetim birimlerinin idari-bölgesel bölünmesi”: 12 il (qark), 61 belediye; INSTAT sınıflaması','https://www.instat.gov.al/sq/dokumentimi/klasifikimet/version/?verId=3488']],
+  b:[['Avlonya ili','Qarku i Vlorës'],['Berat ili','Qarku i Beratit'],['Debre ili','Qarku i Dibrës'],['Dıraç ili','Qarku i Durrësit'],['Elbasan ili','Qarku i Elbasanit'],['Ergiri ili','Qarku i Gjirokastrës'],
+   ['Fier ili','Qarku i Fierit'],['Görice ili','Qarku i Korçës'],['İşkodra ili','Qarku i Shkodrës'],['Kukës ili','Qarku i Kukësit'],['Leş ili','Qarku i Lezhës'],['Tiran ili','Qarku i Tiranës']]},
+IQ:{yer:'Muhafaza',gore:'muhafazaya göre',sec:'Muhafazanızı seçin',yy:'Valilik',k:a=>a+' valiliği',
+  kay:[['Irak Anayasası m.116-122 (muhafazalar, Kürdistan Bölgesi); Halepçe 19. muhafaza: Kanun No.7/2025, Vekayi-i Irakiye No.4825 (12.05.2025)','https://moj.gov.iq/upload/pdf/4825_compressed_244.pdf'],['Irak İstatistik Kurumu, muhafazalara göre istatistik özeti','https://cosit.gov.iq/StatisticalAbstract-2022/StatisticalAbstract.html']],
+  b:[['Anbar','الأنبار'],['Babil','بابل'],['Bağdat','بغداد'],['Basra','البصرة'],['Diyala','ديالى'],['Duhok','دهوك'],['Erbil','أربيل'],['Halepçe','حلبجة'],['Kadisiye','القادسية'],['Kerbela','كربلاء'],
+   ['Kerkük','كركوك'],['Meysan','ميسان'],['Müsenna','المثنى'],['Necef','النجف'],['Ninova','نينوى'],['Selahaddin','صلاح الدين'],['Süleymaniye','السليمانية'],['Vasıt','واسط'],['Zikar','ذي قار']]},
+QA:{yer:'Belediye',gore:'belediyeye göre',sec:'Belediyenizi seçin',yy:'Belediye',k:a=>a+' belediyesi',
+  kay:[['Katar Planlama ve İstatistik Kurumu: 8 belediye (Sayım 2020)','https://www.psa.gov.qa/ar/statistics1/statisticssite/census/census2020/pages/default.aspx'],['Katar Belediye Bakanlığı, Ulusal Ana Plan: belediyeler','https://www.mm.gov.qa/QatarMasterPlan/Arabic/MSDP-municipalities.aspx?panel=about']],
+  b:[['Doha','الدوحة'],['Er-Reyyan','الريان'],['El-Vekre','الوكرة'],['Ümmü Salal','أم صلال'],['El-Hor ve Ez-Zahira','الخور والذخيرة'],['Eş-Şamal','الشمال'],['Ez-Zayin','الظعاين'],['Eş-Şihaniye','الشيحانية']]},
+SA:{yer:'Bölge',gore:'bölgeye göre',sec:'Bölgenizi seçin',yy:'Emirlik',k:a=>a+' emirliği',
+  kay:[['Suudi Arabistan Bölgeler Nizamı (Kraliyet Emri A/92, 1412H): 13 bölge; İçişleri Bakanlığı bölge emirlikleri','https://www.moi.gov.sa/wps/portal/Home/emirates/']],
+  b:[['Asir bölgesi','منطقة عسير'],['Bahe bölgesi','منطقة الباحة'],['Cevf bölgesi','منطقة الجوف'],['Cizan bölgesi','منطقة جازان'],['Doğu Bölgesi','المنطقة الشرقية'],['Hail bölgesi','منطقة حائل'],
+   ['Kasım bölgesi','منطقة القصيم'],['Kuzey Sınırlar bölgesi','منطقة الحدود الشمالية'],['Medine bölgesi','منطقة المدينة المنورة'],['Mekke bölgesi','منطقة مكة المكرمة'],['Necran bölgesi','منطقة نجران'],
+   ['Riyad bölgesi','منطقة الرياض'],['Tebük bölgesi','منطقة تبوك']]},
+EG:{yer:'Muhafaza',gore:'muhafazaya göre',sec:'Muhafazanızı seçin',yy:'Valilik',k:a=>a+' valiliği',
+  kay:[['Mısır Devlet Enformasyon Servisi, Yerel yönetim: 27 muhafaza','https://sis.gov.eg/ar/%D9%85%D8%B5%D8%B1/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%AD%D9%83%D9%85/%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9/%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9/'],['Yerel Kalkınma Bakanlığı, muhafazalar','https://mld.gov.eg/ar/governorates']],
+  b:[['Kahire','القاهرة'],['İskenderiye','الإسكندرية'],['Port Said','بورسعيد'],['Süveyş','السويس'],['Dimyat','دمياط'],['Dakahliye','الدقهلية'],['Şarkiye','الشرقية'],['Kalyubiye','القليوبية'],
+   ['Kafrüşşeyh','كفر الشيخ'],['Garbiye','الغربية'],['Menufiye','المنوفية'],['Buhayre','البحيرة'],['İsmailiye','الإسماعيلية'],['Giza','الجيزة'],['Beni Süveyf','بني سويف'],['Feyyum','الفيوم'],
+   ['Minya','المنيا'],['Asyut','أسيوط'],['Sohag','سوهاج'],['Kına','قنا'],['Asvan','أسوان'],['Lüksor','الأقصر'],['Kızıldeniz','البحر الأحمر'],['Yeni Vadi','الوادي الجديد'],['Matruh','مطروح'],
+   ['Kuzey Sina','شمال سيناء'],['Güney Sina','جنوب سيناء']]},
+TN:{yer:'Vilayet',gore:'vilayete göre',sec:'Vilayetinizi seçin',yy:'Valilik',k:a=>a+' valiliği',
+  kay:[['Tunus Ulusal İstatistik Enstitüsü (INS), idari birimler ulusal sınıflaması: 24 vilayet (gouvernorat)','https://www.ins.tn/sites/default/files/publication/pdf/code%20geographique%202012_1.pdf'],['İçişleri Bakanlığı açık veri: vilayetlere göre delegasyon sayısı','https://opendata.interieur.gov.tn/fr/catalog/nombre-de-delegations-par-gouvernorat']],
+  b:[['Tunus','Tunis'],['Aryana','Ariana'],['Ben Arous','Ben Arous'],['Manuba','Manouba'],['Nabul','Nabeul'],['Zağvan','Zaghouan'],['Bizerte','Bizerte'],['Bace','Béja'],['Cenduba','Jendouba'],['Kef','Le Kef'],
+   ['Siliana','Siliana'],['Susa','Sousse'],['Monastir','Monastir'],['Mehdiye','Mahdia'],['Sfaks','Sfax'],['Kayravan','Kairouan'],['Kasserin','Kasserine'],['Sidi Bu Zeyd','Sidi Bouzid'],['Gabes','Gabès'],
+   ['Medenin','Médenine'],['Tatavin','Tataouine'],['Kafsa','Gafsa'],['Tozer','Tozeur'],['Kebili','Kébili']]},
+GH:{yer:'Bölge',gore:'bölgeye göre',sec:'Bölgenizi seçin',yy:'Bölge koordinasyon konseyi',k:a=>a+' bölgesi koordinasyon konseyi',
+  kay:[['Gana Yerel Yönetim Servisi, Bölgeler: 16 bölge koordinasyon konseyi','https://lgs.gov.gh/regions/']],
+  b:[['Ahafo','Ahafo Region'],['Aşanti','Ashanti Region'],['Batı','Western Region'],['Batı-Kuzey','Western North Region'],['Bono','Bono Region'],['Doğu','Eastern Region'],['Doğu Bono','Bono East Region'],
+   ['Büyük Accra','Greater Accra Region'],['Kuzey','Northern Region'],['Kuzeydoğu','North East Region'],['Orta','Central Region'],['Oti','Oti Region'],['Savana','Savannah Region'],
+   ['Volta','Volta Region'],['Yukarı Batı','Upper West Region'],['Yukarı Doğu','Upper East Region']]},
+CI:{yer:'Bölge',gore:'bölgeye göre',sec:'Bölgenizi seçin',yy:'Bölge konseyi',k:a=>a+' konseyi (conseil régional)',
+  kay:[['Fildişi Sahili açık veri: idari birimler ve belediyeler listesi (Kanun 2014-451: 31 bölge, 2 özerk bölge)','https://data.gouv.ci/datasets/liste-des-circonscriptions-administratives-et-des-communes'],['Hazine: Yerel yönetimler listesi (31 bölge, 14 özerk bölge, 201 belediye)','https://tresor.gouv.ci/tres/wp-content/uploads/2026/01/LISTE-DES-COLLECTIVITES-TERRITORIALES.pdf']],
+  b:[['Abidjan Özerk Bölgesi','District autonome d’Abidjan','Abidjan Özerk Bölgesi valiliği (gouverneur)'],['Yamoussoukro Özerk Bölgesi','District autonome de Yamoussoukro','Yamoussoukro Özerk Bölgesi valiliği (gouverneur)'],
+   ...['Agnéby-Tiassa','Bafing','Bagoué','Bélier','Béré','Bounkani','Cavally','Folon','Gbêkê','Gbôklé','Gôh','Gontougo','Grands-Ponts','Guémon','Hambol','Haut-Sassandra','Iffou','Indénié-Djuablin',
+     'Kabadougou','La Mé','Lôh-Djiboua','Marahoué','Moronou','Nawa','N’Zi','Poro','San-Pédro','Sud-Comoé','Tchologo','Tonkpi','Worodougou'].map(x=>[x+' bölgesi',x])]},
+NG:{yer:'Eyalet',gore:'eyalete göre',sec:'Eyaletinizi seçin',yy:'Eyalet hükûmeti',k:a=>a+' eyalet hükûmeti',
+  kay:[['Nijerya Federal Cumhuriyeti Anayasası 1999, m.3(1) ve Birinci Çizelge Kısım I: 36 eyalet; Federal Başkent Bölgesi','https://placng.org/i/wp-content/uploads/2023/11/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Updated.pdf']],
+  b:['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi',
+   'Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'].map(a=>[a,a+' State'])
+   .concat([['Federal Başkent Bölgesi (Abuja)','Federal Capital Territory','Federal Başkent Bölgesi İdaresi (FCTA)']])},
+RW:{yer:'İl',gore:'illere göre',sec:'İlinizi seçin',yy:'Valilik',k:a=>a+' valiliği',
+  kay:[['Ruanda Organik Kanunu No.29/2005 m.2: 4 il ve Kigali şehri','https://www.minijust.gov.rw/index.php?eID=dumpFile&f=55421&t=f&token=38e0d7fc4b82782e4e5447aad2aabb7b60dd7438']],
+  b:[['Batı ili','Intara y’Iburengerazuba'],['Doğu ili','Intara y’Iburasirazuba'],['Güney ili','Intara y’Amajyepfo'],['Kuzey ili','Intara y’Amajyaruguru'],['Kigali şehri','Umujyi wa Kigali','Kigali şehri yönetimi']]}
+};
+/* Yardımcılar: seçili ülkenin listesi, kurum adı, resmî bölge listesindeki il yazısının resmî birime eşlenmesi */
+const idari=()=>IDARI[(typeof SABLON!=='undefined'&&SABLON.pid)||'UZD']||null;
+const idariListe=()=>{ const I=idari(); return I?I.b.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'tr')):[]; };
+const idariBul=v=>{ const I=idari(); return I&&I.b.find(x=>x[0]===v)||null; };
+const idariKurum=v=>{ const I=idari(), x=idariBul(v); return x&&x[2]?x[2]:I?I.k(v):v; };
+const idariKok=s=>String(s||'').toLocaleLowerCase('tr').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+(ili|şehri|vilayeti|bölgesi|aymağı|rayonu|özerk cumhuriyeti|özerk bölgesi)$/,'').trim();
+/* il yazısı ("Bakü şehri, Karadağ rayonu", "Samegrelo-Yukarı Svaneti (Poti şehri)", "Lagos; Ogun") → ilk geçen resmî birim; tam ad önce, sonra kök (en uzun eşleşme) */
+function idariEs(il){ const I=idari(); if(!I||!il) return null; const s=String(il).toLocaleLowerCase('tr').trim();
+  const tam=I.b.filter(x=>s.startsWith(x[0].toLocaleLowerCase('tr').replace(/\s*\(.*?\)/,''))).sort((a,b)=>b[0].length-a[0].length)[0]; if(tam) return tam[0];
+  const kok=I.b.map(x=>[x[0],idariKok(x[0])]).filter(([,k])=>k&&s.startsWith(k)).sort((a,b)=>b[1].length-a[1].length)[0]; return kok?kok[0]:null; }
+/* Yerel yönetim girişi (fabriq 2027-01-02): her ülkede o ülkenin birinci kademe resmî idari birimleri seçilir (idari-birim.js).
+   Özbekistan: vilayet hokimliği; Taşkent şehri hokimliği; Karakalpakistan'da Bakanlar Kurulu (PF-41). Öteki ülkeler: akimlik, valilik, emirlik, belediye vb.
+   İç kod kap:'hokimlik' bütün ülkelerde aynı kalır (ekran adı ülkeden gelir). */
+const hokYer=v=>SABLON.pid==='UZD'?(v==='Karakalpakistan'?'Karakalpakistan Cumhuriyeti':v==='Taşkent şehri'||/vilayeti$/.test(v)?v:v+' vilayeti'):v;
+const hokAd=v=>idariKurum(v);
+const hokYY=()=>(idari()||{}).yy||'Yerel yönetim';
+const hokKey=()=>'iq-hok-vil-'+SABLON.pid;
+function hokVilSec(v){ const k=ORNEK.kisiler.find(x=>x.kap==='hokimlik'); if(!k||!v||!idariBul(v)) return; k.vil=v; k.gorev=hokAd(v)+(SABLON.pid==='UZD'?' · sanayi bölgeleri':''); try{ localStorage.setItem(hokKey(),v); }catch(e){} }
 /* IQFounder v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
 const ORNEK = {
   kurucu: '[Kurucu adı]', // örnek ad yok (fabriq 2026-11-30): yer tutucu
@@ -2726,9 +2844,10 @@ if(SABLON.pid!=='TR'){
   Object.assign(K('so'),{rol:'Bakanlık',gorev:UZB?'MIIT program ofisi':'Bakanlık program ofisi'}); /* temizlik 42: bakanlık rolü, girişte en üstte */
   /* İki sahip (fabriq 2027-01-02, PF-41 m.6, m.7, m.13): SEZ'ler MIIT'e, sanayi bölgeleri vilayet hokimliklerine bağlı; MIIT hepsini koordine eder.
      Hokimlik girişi de Bakanlık rolüdür (aynı izinler: izler, şirket kaydını görmez); kap/vil ile ana sayfa kendi vilayetinin sanayi bölgelerine süzülür. */
-  if(UZB){ Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
-    let hv='Semerkant'; try{ hv=localStorage.getItem('iq-hok-vil')||hv; }catch(e){} /* son seçilen vilayet */
-    ORNEK.kisiler.push({ id:'hm', ad:'Dilshod Yusupov', rol:'Bakanlık', kap:'hokimlik', vil:hv, birimler:[], gorev:hokAd(hv)+' · sanayi bölgeleri', bas:'2026-06-15' }); }
+  if(UZB) Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
+  /* Yerel yönetim girişi her ülkede (fabriq 2027-01-02): son seçilen birim ülkeye göre saklanır; listede yoksa ilk birim. */
+  if(idari()){ const L=idariListe(); let hv=UZB&&L.includes('Semerkant')?'Semerkant':L[0]; try{ const s=localStorage.getItem(hokKey())||(UZB?localStorage.getItem('iq-hok-vil'):''); if(s&&L.includes(s)) hv=s; }catch(e){}
+    ORNEK.kisiler.push({ id:'hm', ad:UZB?'Dilshod Yusupov':'Mehmet Yıldız', rol:'Bakanlık', kap:'hokimlik', vil:hv, birimler:[], gorev:hokAd(hv)+(UZB?' · sanayi bölgeleri':''), bas:'2026-06-15' }); }
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
     { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },
@@ -7228,17 +7347,19 @@ function ipPano(){
 /* Giriş (temizlik turu 1–8, 42; fabriq 2027-01-01): tek giriş. 1) Ülke, 2) Kim olarak giriyorsunuz?
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
-/* Hokimlik girişinde seçilebilen yönetim birimleri: resmî bölge listesindeki bütün vilayetler, Taşkent şehri ve Karakalpakistan (14).
-   fabriq 2027-01-02: "daha kompakt bir kutu içinden seçtir, birimlerde de öyle" → vilayet ve birim, Kıta/Ülke gibi açılır kutudan seçilir; seçince giriş yapılır. */
-function hokVil(){ const v=typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE.UZD; return v?[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')):[]; }
+/* Yerel yönetim girişinde seçilebilen birimler: seçili ülkenin birinci kademe resmî idari birimlerinin hepsi (idari-birim.js; UZ 14, KZ 20, TR 81…).
+   fabriq 2027-01-02: "şehirlerin isimleri bile sığmamış; açılır kapanır sıralı kutucuk" → tek sütun, alfabetik, ad tam görünür;
+   liste düğmenin altında (yer yoksa üstünde) açılır, sığmazsa kendi içinde kayar. Birim kutusu da aynı biçimde. */
+function hokVil(){ return idariListe(); }
 function ipSecSheet(){
-  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec';
-  const L=hok?hokVil().map(v=>`<button class="ul-r" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
-    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(k.rol)}</span></button>`);
-  /* İki sütun, düğmenin genişliğinde; altta yer yoksa yukarı açılır */
-  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=Math.ceil(L.length/2)*34+10;
-  const st=r?`left:${Math.round(r.left)}px;width:${Math.round(r.width)}px;top:${Math.round(r.bottom+6+y>innerHeight?Math.max(8,r.top-6-y):r.bottom+6)}px`:ulkeYer(act);
-  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?'Vilayet seç':'Birim seç'}" style="${st}">${L.join('')}</div>`; }
+  const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec', K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
+  const L=hok?hokVil().map(v=>`<button class="ul-r ${K&&K.vil===v?'on':''}" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
+    :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(r)}</span></button>`);
+  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*34+10;
+  let st=ulkeYer(act);
+  if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt||alt>=220||alt>=ust, h=Math.min(y,asagi?alt:ust);
+    st=`left:${Math.round(r.left)}px;min-width:${Math.round(r.width)}px;max-height:${Math.round(h)}px;${asagi?`top:${Math.round(r.bottom+6)}px`:`bottom:${Math.round(innerHeight-r.top+6)}px`}`; }
+  return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
   /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
      Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
@@ -7246,9 +7367,10 @@ function ipGiris(){
   const K=ORNEK.kisiler, bir1=K.find(k=>k.rol==='Bakanlık'&&k.kap!=='hokimlik'), hok=K.find(k=>k.kap==='hokimlik'), yon=K.find(k=>k.id==='ka'), dan=K.find(k=>k.rol==='Danışman'), bir=K.filter(k=>k.birimler.length&&k.id!=='yk');
   const kart=(k,ik,t,p,cl='')=>k?`<button class="ip-k4 ${cl}" data-act="ipgir" data-id="${k.id}"><span class="ip-gki">${ic(ik)}</span><span class="tx"><b>${t}</b><small>${p}</small></span>${ic('chev')}</button>`:'';
   const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Kendi biriminizin ekranları</small><button class="ul-kb ip-sb" data-act="ipbirsec" aria-label="Birim seç">${ic('users')}<span><small>Birim</small><b>Biriminizi seçin</b></span>${ic('chev')}</button></span></div>`;
-  /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
+  /* İki sahip (fabriq 2027-01-02, PF-41): devlet kartı iki girişli: bakanlık (UZ'de MIIT: SEZ'ler ve koordinasyon) ve ülkenin yerel yönetimi (UZ hokimlik, KZ akimlik, TR valilik…).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="Vilayet seç">${ic('building')}<span><small>Hokimlik</small><b>Vilayetinizi seçin</b></span>${ic('chev')}</button></span></span></div>`:'';
+  const I=idari()||{}, yy=hokYY(), uzb=SABLON.pid==='UZD';
+  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve ${esc(yy.toLocaleLowerCase('tr'))}</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>${uzb?'MIIT':'Bakanlık'}</b><small>${uzb?'SEZ\'ler ve bütün bölgelerin koordinasyonu':'Bütün bölgeler ve yeni bölge açma'}</small></button>`:''}<button class="ul-kb ip-sb" data-act="iphoksec" aria-label="${esc(I.sec||'Seçin')}">${ic('building')}<span><small>${esc(yy)}</small><b>${esc(I.sec||'Seçin')}</b></span>${ic('chev')}</button></span></span></div>`:'';
   /* Sol yarı dünya küresi (fabriq 2027-01-02, kure.js): logo ve ürün tanımı kürenin üstünde ortada; küre ülke seçicidir. */
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl kr"><div class="kr-lg"><span class="ip-pl g">${ipLogo()}</span><span class="kr-tx"><b>Sanayi bölgesi dijital kurulum platformu</b><small>Yeni bölgeyi adım adım kurar, mevcut bölgeyi dijital arşive alır</small></span></div>
       <canvas id="ip-kure" aria-label="Dünya küresi: ülkeye basınca o ülke seçilir"></canvas><span class="kr-lb" hidden>${esc(ulkeSimdi().ad)}</span><span class="kr-hv" hidden></span>
@@ -7900,7 +8022,7 @@ function bknDurum(b){ // kaydın kendisinden: yüzde, aşama, sıradaki iş, ona
    Hokimlik girişi (kap:'hokimlik') ana sayfayı kendi vilayetinin sanayi bölgelerine süzer; ekran ve izinler bakanlıkla aynıdır. */
 const BKN_MIIT=['sez','msz','msbtz','mez','fsz'], BKN_HTUR=['sz','ksz','ystz'];
 const bknHok=()=>{ const u=ben(); return u&&u.kap==='hokimlik'?u:null; };
-const bknAnaAd=()=>bknHok()?'Hokimlik ana sayfası':'Bakanlık ana sayfası';
+const bknAnaAd=()=>bknHok()?hokYY()+' ana sayfası':'Bakanlık ana sayfası';
 const BKN_TUR=['Serbest ekonomik bölge','Sanayi bölgesi','Küçük sanayi bölgesi','Teknopark','İhtisas bölgesi','Diğer'];
 let bknUi={sec:'ulke',bs:'',kurum:'',form:false};
 /* Ana sayfa = üstte seçim, ortada ölçüm (fabriq 2027-01-01 "uygula"). Sayı kutuları seçicidir: basılan kutu şeridi ve
@@ -7918,22 +8040,22 @@ function bknEvrak(s){ const o={haz:0,kurum:0,onay:0,dosya:0,K:[],is:[]}; if(!s||
 const bknGunC=g=>g>=14?'k':g>=7?'s':'';
 const bknPn=(t,sag,govde,alt,gen)=>`<section class="bk-pn ${gen||''}"><h3><span>${t}</span>${sag?`<em>${sag}</em>`:''}</h3>${govde}${alt?`<p class="bk-pa">${alt}</p>`:''}</section>`;
 const bknCubuk=(R,mx,renk)=>R.map(r=>`<${r.bk?'button':'div'} class="bk-cb" ${r.bk||''} title="${esc(r.t||r.ad)}"><span>${esc(r.ad)}</span><i><u style="width:${mx?Math.max(r.n?3:0,Math.round(r.n*100/mx)):0}%;${renk?'background:'+renk:''}"></u></i><b>${r.yz?'%':''}${r.n}${r.ek||''}</b></${r.bk?'button':'div'}>`).join('');
-function bknUlkePano(v){ if(!v||!v.bolgeler.length){ const y=`<p class="bk-pb">${esc(ulkeSimdi().ad||'')} için resmî liste henüz hazır değil.</p>`; return [bknPn('Ülkedeki bölgeler · türe göre','',y),bknPn('Ülkedeki bölgeler · vilayete göre','',y)]; }
+function bknUlkePano(v){ if(!v||!v.bolgeler.length){ const y=`<p class="bk-pb">${esc(ulkeSimdi().ad||'')} için resmî liste henüz hazır değil.</p>`; return [bknPn('Ülkedeki bölgeler · türe göre','',y),bknPn('Ülkedeki bölgeler · '+bknGore(),'',y)]; }
   const F=v.bolgeler.filter(b=>b.du!=='kapatildi'&&b.du!=='birlesti');
   const T=v.turler.map(t=>({ad:t.ad,n:F.filter(b=>b.tur===t.kod).length,bk:`data-bk="ltur" data-id="${esc(t.kod)}"`,t:t.ad+': listeyi aç'})).filter(r=>r.n).sort((a,b)=>b.n-a.n);
   const sm=v.turler.map(t=>{ const x=(v.sayim||[]).filter(y=>y.tur===t.kod&&typeof y.sayi==='number').sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''))[0];
     return x?`${esc(t.ad)} ${F.filter(b=>b.tur===t.kod).length}/${x.sayi}`:''; }).filter(Boolean).slice(0,4).join(' · ');
-  const I={}; F.forEach(b=>{ const k=b.il||'İl belirtilmemiş'; I[k]=(I[k]||0)+1; });
+  const I={}; F.forEach(b=>{ const k=idariEs(b.il)||b.il||'İl belirtilmemiş'; I[k]=(I[k]||0)+1; }); /* il yazısı resmî birime eşlenir (idari-birim.js) */
   const IL=Object.entries(I).sort((a,b)=>b[1]-a[1]), mx=IL.length?IL[0][1]:1, ust=IL.slice(0,14);
   const isi=ust.map(([il,n])=>`<button class="bk-il ${n/mx>.45?'ko':''}" data-bk="lil" data-id="${esc(il)}" style="--o:${Math.round(25+75*n/mx)}%" title="${esc(il)}: listeyi aç"><b>${n}</b><span>${esc(il)}</span></button>`).join('')
-    +(IL.length>14?`<button class="bk-il bk-il2" data-bk="mevcut">${IL.length-14} il daha · listeyi aç</button>`:'');
+    +(IL.length>14?`<button class="bk-il bk-il2" data-bk="mevcut">${IL.length-14} ${esc(((idari()||{}).yer||'il').toLocaleLowerCase('tr'))} daha · listeyi aç</button>`:'');
   const hk=bknHok();
-  if(hk) return [bknPn(`${esc(hokYer(hk.vil))} · sanayi bölgeleri · türe göre`,`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,'Küçük ve gençlik sanayi bölgeleri PF-41 ile sanayi bölgesi çatısında; yönetim vilayet hokimliğinde, koordinasyon MIIT’te.')];
+  if(hk) return [bknPn(`${esc(hokYer(hk.vil))} · ${SABLON.pid==='UZD'?'sanayi bölgeleri':'bölgeler'} · türe göre`,`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,SABLON.pid==='UZD'?'Küçük ve gençlik sanayi bölgeleri PF-41 ile sanayi bölgesi çatısında; yönetim vilayet hokimliğinde, koordinasyon MIIT’te.':'Resmî listede bu birimdeki bütün bölgeler; bir türe basınca liste o türe süzülür.')];
   const sah=SABLON.pid==='UZD'?[bknPn('Bölgeler · kime bağlı','PF-41',`<div class="bk-cbl">${bknCubuk([{ad:'MIIT (SEZ türleri)',n:F.filter(b=>BKN_MIIT.includes(b.tur)).length,t:'PF-41 m.6: SEZ yönetiminde yetkili organ MIIT (turizm ve özel yönetimdeki bölgeler hariç)'},{ad:'Hokimlikler (sanayi bölgeleri)',n:F.filter(b=>BKN_HTUR.includes(b.tur)).length,t:'PF-41 m.7, m.13: sanayi bölgelerini vilayet hokimlikleri yönetir, MIIT koordine eder'},{ad:'Diğer (turizm, teknopark)',n:F.filter(b=>!BKN_MIIT.includes(b.tur)&&!BKN_HTUR.includes(b.tur)).length}],F.length,'#5fa8e0')}</div>`,'MIIT bütün bölgeleri koordine eder; hokimlik girişi yalnız kendi vilayetinin sanayi bölgelerini görür.')]:[];
   return [...sah,bknPn('Ülkedeki bölgeler · türe göre',`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,sm?'Resmî sayıyla: '+sm:'Bir türe basınca liste o türe süzülür.'),
-    bknPn('Ülkedeki bölgeler · vilayete göre','koyu = çok',`<div class="bk-isi">${isi}</div>`)]; }
+    bknPn('Ülkedeki bölgeler · '+bknGore(),'koyu = çok',`<div class="bk-isi">${isi}</div>`)]; }
 function bknSayfa(){
-  const hk=bknHok(), L=bknListe().filter(b=>!hk||((!b.vilayet||b.vilayet===hk.vil)&&!/ekonomik|SEZ/i.test(b.tur||''))), v=bknVeri(), A=L.map(b=>{ const s=bknSt(b); return {b,s,d:bknDurum(b),e:bknEvrak(s)}; });
+  const hk=bknHok(), L=bknListe().filter(b=>!hk||((!b.vilayet||b.vilayet===hk.vil)&&(SABLON.pid!=='UZD'||!/ekonomik|SEZ/i.test(b.tur||'')))), v=bknVeri(), A=L.map(b=>{ const s=bknSt(b); return {b,s,d:bknDurum(b),e:bknEvrak(s)}; });
   const G={ulke:()=>true,kurulum:x=>x.b.tip!=='dijital',dijital:x=>x.b.tip==='dijital',onay:x=>x.d.onay>0,kurum:x=>x.e.kurum>0,gecik:x=>x.d.gecik>0};
   const sec=G[bknUi.sec]?bknUi.sec:'ulke', X=A.filter(G[sec]);
   const faal=v?v.bolgeler.filter(b=>b.du!=='kapatildi'&&b.du!=='birlesti').length:0;
@@ -7943,7 +8065,7 @@ function bknSayfa(){
   const kc=x=>{ const {b,d}=x, n=!d.bas?'g':d.gecik?'k':d.onay?'s':'y';
     const alt=[b.vilayet, b.tip==='dijital'?(b.isletme?'İşletmede · dijital arşiv':'Dijital arşiv'):'', d.asama?`${d.asama.id} ${d.asama.kisa}`:'Başlanmadı'].filter(Boolean).join(' · ');
     return `<button class="bk-sc ${bs&&bs.b.id===b.id?'on':''}" data-bk="bsec" data-id="${esc(b.id)}" title="${esc(d.ad)}: panolarda göster"><span class="bk-hk" style="--p:${d.yuzde}%"><i>${d.yuzde}</i></span><span class="bk-sct"><b><span class="bk-d ${n}"></span>${esc(d.ad)}</b><small>${esc(alt)}</small></span></button>`; };
-  const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>${hk?'Bütün vilayet':'Bütün ülke'}</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
+  const serit=`<div class="bk-sr"><button class="bk-sc tum ${bs?'':'on'}" data-bk="bsec" data-id=""><span class="bk-hk" style="--p:100%"><i>${ic('home')}</i></span><span class="bk-sct"><b>${hk?esc(hokYer(hk.vil)):'Bütün ülke'}</b><small>${X.length} kurulum</small></span></button>${X.map(kc).join('')||'<p class="bk-pb">Bu grupta bölge yok.</p>'}</div>`;
   const H=SABLON.hatlar;
   let P;
   if(!bs){
@@ -7974,19 +8096,19 @@ function bknSayfa(){
     const ol=(s&&s.olay||[]).filter(o=>o.kim!=='Motor').slice(-6).reverse();
     const son=ol.length?`<div class="bk-ls">${ol.map(o=>`<div class="bk-li"><span>${esc(o.ne)}</span><small>${esc(String(o.t||'').slice(0,10))}</small></div>`).join('')}</div>`:'<p class="bk-pb">Henüz hareket yok.</p>';
     const alt=[b.vilayet,b.tur,b.tip==='dijital'?(b.isletme?'İşletmede · kazanılmış hak · dijital arşiv':'Dijital arşiv'):'Kuruluyor',b.karar||b.kb?'Kuruluş: '+(b.kb?[b.kb,b.kt?tarih(b.kt):''].filter(Boolean).join(', '):b.karar):''].filter(Boolean).join(' · ');
-    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">${hk?'Bütün vilayet':'Bütün ülke'}</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">${b.tip==='dijital'&&b.ars!=='kuruluma'?'Arşivi aç':'Bölgeye gir'} ${ic('chev')}</button></section>`,
+    P=[`<section class="bk-pn gen bk-bb"><div><h2>${esc(d.ad)}</h2><p>${esc(alt)}</p></div><div class="bk-bbs"><b>%${d.yuzde}</b><span>${d.bit}/${d.top} adım</span></div><button class="bk-btn b2" data-bk="bsec" data-id="">${hk?esc(hokYer(hk.vil)):'Bütün ülke'}</button><button class="bk-btn b1" data-bk="gir" data-id="${esc(b.id)}">${b.tip==='dijital'&&b.ars!=='kuruluma'?'Arşivi aç':'Bölgeye gir'} ${ic('chev')}</button></section>`,
       bknPn('Aşamalar · tamamlanan adım','',`<div class="bk-cbl">${bknCubuk(ah,100)}</div>`),bknPn('Sıradaki iş ve onay bekleyenler','',sira),bknPn('Evrak durumu','',ev),
       bknPn('Kurumda bekleyenler','',kr),bknPn('Son hareketler','',son)];
   }
   const u=ulkeSimdi();
   return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
-      <fieldset class="bk-fs"><legend>${hk?'Hokimlik':'Bakanlık'}</legend><button class="bk-mi on" data-bk="ana">${ic('home')}Ana sayfa</button></fieldset>
+      <fieldset class="bk-fs"><legend>${hk?esc(hokYY()):'Bakanlık'}</legend><button class="bk-mi on" data-bk="ana">${ic('home')}Ana sayfa</button></fieldset>
       <div class="bk-alt">${ic('alert')}Bir bölgeyi seçince panolar o bölgenin olur; "Bölgeye gir" kurulum ekranını açar. Ekran her bölge için aynıdır.</div></aside>
-    <main class="bk-mn"><header class="bk-ust"><h1>${bknAnaAd()}${hk?`<small class="bk-h1s">${esc(hokAd(hk.vil))} · sanayi bölgeleri</small>`:''}</h1>
+    <main class="bk-mn"><header class="bk-ust"><h1>${bknAnaAd()}${hk?`<small class="bk-h1s">${esc(hokAd(hk.vil))}${SABLON.pid==='UZD'?' · sanayi bölgeleri':''}</small>`:''}</h1>
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
         <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
-        <div class="bk-say">${sy('ulke',v?faal:'—',hk?'vilayetteki sanayi bölgeleri (resmî liste)':'ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijital arşivde')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
+        <div class="bk-say">${sy('ulke',v?faal:'—',hk?(SABLON.pid==='UZD'?'vilayetteki sanayi bölgeleri (resmî liste)':esc(hk.vil)+' içindeki bölgeler (resmî liste)'):'ülkedeki bölgeler (resmî liste)')}${sy('kurulum',A.filter(G.kurulum).length,'platformda kuruluyor')}${sy('dijital',A.filter(G.dijital).length,'dijital arşivde')}${sy('onay',top(x=>x.d.onay),'onay bekliyor')}${sy('kurum',top(x=>x.e.kurum),'evrak kurumda bekliyor')}${sy('gecik',top(x=>x.d.gecik),'gecikmiş adım')}</div>
         ${serit}
         <div class="bk-gr">${P.join('')}</div>
         <p class="bk-dip">Kıyaslama, sıralama ve tavsiye IQIndustry'de; bu sayfa yalnız ölçer ve gösterir.</p>
@@ -7994,14 +8116,15 @@ function bknSayfa(){
     ${bknUi.form?bknForm():''}`; }
 /* Mevcut bölgeyi ekle: 1) ülke listesinden seç (resmî kaynaklı hazır liste) 2) bakanlık envanteri (Excel/CSV) 3) elle */
 const bknVeri=()=>{ const v=(typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE[SABLON.pid])||null, h=bknHok();
-  return v&&h?Object.assign({},v,{bolgeler:v.bolgeler.filter(b=>b.il===h.vil&&BKN_HTUR.includes(b.tur)),sayim:[]}):v; };
+  return v&&h?Object.assign({},v,{bolgeler:v.bolgeler.filter(b=>idariEs(b.il)===h.vil&&(SABLON.pid!=='UZD'||BKN_HTUR.includes(b.tur))),sayim:[]}):v; };
+const bknGore=()=>(idari()||{}).gore||'vilayete göre';
 const bknTurAd=(v,k)=>((v&&v.turler||[]).find(t=>t.kod===k)||{}).ad||k||'';
 const bknEklendi=()=>new Set(bknListe().map(b=>b.lid).filter(Boolean));
 function bknListeSekme(){ const v=bknVeri(), f=bknUi.lf||{q:'',il:'',tur:''};
   if(!v||!v.bolgeler.length) return `<div class="bk-bos2">${ic('alert')}<div><b>${esc(ulkeSimdi().ad||'')} için liste henüz hazır değil.</b><p>Resmî kaynaklardan toplanıyor. Bu arada bakanlık envanterini yükleyebilir ya da bölgeyi elle ekleyebilirsiniz.</p></div></div>`;
   const E=bknEklendi(), q=f.q.toLocaleLowerCase('tr');
-  const R=v.bolgeler.filter(b=>(!f.il||b.il===f.il)&&(!f.tur||b.tur===f.tur)&&(!q||[b.ad,b.ady,b.il,b.kb].join(' ').toLocaleLowerCase('tr').includes(q)));
-  const iller=[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'tr'));
+  const R=v.bolgeler.filter(b=>(!f.il||(idariEs(b.il)||b.il)===f.il)&&(!f.tur||b.tur===f.tur)&&(!q||[b.ad,b.ady,b.il,b.kb].join(' ').toLocaleLowerCase('tr').includes(q)));
+  const iller=[...new Set(v.bolgeler.map(b=>idariEs(b.il)||b.il).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'tr')); /* resmî birim adıyla */
   const turS=v.turler.filter(t=>v.bolgeler.some(b=>b.tur===t.kod));
   const say=v.turler.map(t=>{ const n=v.bolgeler.filter(b=>b.tur===t.kod&&b.du!=='kapatildi'&&b.du!=='birlesti').length, sm=(v.sayim||[]).filter(x=>x.tur===t.kod&&typeof x.sayi==='number').sort((x,y)=>(y.tarih||'').localeCompare(x.tarih||''))[0];
     return n||sm?`<span title="${sm?esc('Resmî sayı: '+sm.sayi+' ('+(sm.tarih||'')+')'):''}">${esc(t.ad)} <b>${n}${sm?'/'+sm.sayi:''}</b></span>`:''; }).filter(Boolean).join(' · ');
@@ -8017,7 +8140,7 @@ function bknExcelSekme(){ const r=bknUi.csv;
   return `<p class="nt">Bakanlığın bölge envanterini Excel'de “CSV UTF-8” olarak kaydedip yükleyin. Sütunlar: ad; tür; il; alan_ha; kuruluş_belgesi; kuruluş_tarihi; durum (kurulum / işletme).</p>
     <div class="bk-xl"><button class="bk-btn" data-bk="sablon">${ic('file')}Şablonu indir</button><label class="bk-btn b2">${ic('plus')}CSV dosyası seç<input type="file" accept=".csv,text/csv" data-bkcsv hidden></label></div>
     ${r?`<p class="nt">${r}</p>`:''}`; }
-function bknElleSekme(){ const p=bknUi.on||{}, hk=bknHok(), vil=hk?`<select data-bkf="vilayet"><option selected>${esc(hk.vil)}</option></select>`:SABLON.pid==='UZD'?`<select data-bkf="vilayet"><option value="">Seçin</option>${IQS_VIL.map(([,v])=>`<option ${p.il===v?'selected':''}>${esc(v)}</option>`).join('')}${p.il&&!IQS_VIL.some(([,v])=>v===p.il)?`<option selected>${esc(p.il)}</option>`:''}</select>`:`<input data-bkf="vilayet" value="${esc(p.il||'')}" placeholder="İl / bölge">`;
+function bknElleSekme(){ const p=bknUi.on||{}, hk=bknHok(), IL=idariListe(), pil=p.il?(idariEs(p.il)||p.il):'', vil=hk?`<select data-bkf="vilayet"><option selected>${esc(hk.vil)}</option></select>`:IL.length?`<select data-bkf="vilayet"><option value="">Seçin</option>${IL.map(v=>`<option ${pil===v?'selected':''}>${esc(v)}</option>`).join('')}${pil&&!IL.includes(pil)?`<option selected>${esc(pil)}</option>`:''}</select>`:`<input data-bkf="vilayet" value="${esc(p.il||'')}" placeholder="İl / bölge">`;
   const turler=[...new Set([...(bknVeri()?bknVeri().turler.map(t=>t.ad):[]),...BKN_TUR])], ta=p.tur?bknTurAd(bknVeri(),p.tur):'';
   return `${p.id?`<div class="bk-kay">${ic('file')}<span>Listeden: <b>${esc(p.ad||p.ady||'')}</b> · kaynak ${p.ku||p.kn?`<a href="${esc(p.ku||p.kn)}" target="_blank" rel="noopener">aç ↗</a>`:'yok'}${p.te?' · teyit bekliyor':''}</span><button data-bk="lbos">Temizle</button></div>`:''}
     <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
@@ -8062,7 +8185,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-bk]'); if
   if(a==='bsec'){ bknUi.bs=t.dataset.id; return bknCiz(); }
   if(a==='lkurum'){ bknUi.kurum=bknUi.kurum===t.dataset.id?'':t.dataset.id; return bknCiz(); }
   if(a==='ltur'||a==='lil'){ bknUi.lf={q:'',il:a==='lil'?t.dataset.id:'',tur:a==='ltur'?t.dataset.id:''}; bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
-  if(a==='yeni'){ const n=bknListe().length+1, hk=bknHok(); return bknYeni(Object.assign({ad:'Bölge '+n,tip:'kurulum'},hk?{vilayet:hk.vil,tur:'Sanayi bölgesi'}:{})); }
+  if(a==='yeni'){ const n=bknListe().length+1, hk=bknHok(); return bknYeni(Object.assign({ad:'Bölge '+n,tip:'kurulum'},hk?Object.assign({vilayet:hk.vil},SABLON.pid==='UZD'?{tur:'Sanayi bölgesi'}:{}):{})); }
   if(a==='mevcut'){ if(!t.classList.contains('bk-il2')) bknUi.lf=null; bknUi.form=true; bknUi.sek=null; bknUi.on=null; bknUi.csv=''; return bknCiz(); }
   if(a==='sek'){ bknUi.sek=t.dataset.id; return bknCiz(); }
   if(a==='lsec'){ const v=bknVeri(); bknUi.on=v&&v.bolgeler.find(b=>b.id===t.dataset.id)||null; bknUi.sek='elle'; return bknCiz(); }
