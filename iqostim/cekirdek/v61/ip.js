@@ -219,15 +219,15 @@ function ipPano(){
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
 /* Yerel yönetim girişinde seçilebilen birimler: seçili ülkenin birinci kademe resmî idari birimlerinin hepsi (idari-birim.js; UZ 14, KZ 20, TR 81…).
    fabriq 2027-01-02: "şehirlerin isimleri bile sığmamış; açılır kapanır sıralı kutucuk" → tek sütun, alfabetik, ad tam görünür;
-   liste düğmenin altında (yer yoksa üstünde) açılır, sığmazsa kendi içinde kayar. Birim kutusu da aynı biçimde. */
+   liste altta tam sığarsa altta, sığmazsa ve üstte sığarsa üstte açılır; ikisine de sığmazsa (81 il gibi) geniş tarafta açılıp görünür kaydırma çubuğuyla kayar. Birim kutusu da aynı biçimde. */
 function hokVil(){ return idariListe(); }
 function ipSecSheet(){
   const hok=ui.sheet==='hok', act=hok?'iphoksec':'ipbirsec', K=ORNEK.kisiler.find(x=>x.kap==='hokimlik');
   const L=hok?hokVil().map(v=>`<button class="ul-r ${K&&K.vil===v?'on':''}" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${ic('building')}<span class="nm">${esc(v)}</span></button>`)
     :ORNEK.kisiler.filter(k=>k.birimler.length&&k.id!=='yk').map(k=>({k,r:tx(k.rol)})).sort((x,y)=>x.r.localeCompare(y.r,'tr')).map(({k,r})=>`<button class="ul-r" data-act="ipgir" data-id="${k.id}">${ic('users')}<span class="nm">${esc(r)}</span></button>`);
-  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*34+10;
+  const b=[...document.querySelectorAll(`[data-act="${act}"]`)].find(x=>x.offsetParent), r=b?b.getBoundingClientRect():null, y=L.length*30+10;
   let st=ulkeYer(act);
-  if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt||alt>=220||alt>=ust, h=Math.min(y,asagi?alt:ust);
+  if(r){ const alt=innerHeight-r.bottom-14, ust=r.top-14, asagi=y<=alt?true:y<=ust?false:alt>=ust, /* altta sığarsa altta, yoksa üstte sığarsa üstte, ikisine de sığmazsa geniş tarafta kayar */ h=Math.min(y,asagi?alt:ust);
     st=`left:${Math.round(r.left)}px;min-width:${Math.round(r.width)}px;max-height:${Math.round(h)}px;${asagi?`top:${Math.round(r.bottom+6)}px`:`bottom:${Math.round(innerHeight-r.top+6)}px`}`; }
   return `<div class="ul-scr" data-act="kapat"></div><div class="ul-dd ip-dd2" role="listbox" aria-label="${hok?esc((idari()||{}).sec||'Seçin'):'Birim seç'}" style="${st}">${L.join('')}</div>`; }
 function ipGiris(){
