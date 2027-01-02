@@ -213,6 +213,8 @@ function ipPano(){
 /* Giriş (temizlik turu 1–8, 42; fabriq 2027-01-01): tek giriş. 1) Ülke, 2) Kim olarak giriyorsunuz?
    Bakanlık en üstte → bakanlık ana sayfası; kurucu ve birimler → kendi sıradaki işi; danışman → İşlerim.
    Ülke yalnız burada seçilir; içeride üst çubukta yalnız gösterilir. */
+/* Hokimlik girişinde seçilebilen yönetim birimleri: resmî bölge listesindeki bütün vilayetler, Taşkent şehri ve Karakalpakistan (14); ekranda açık çip, açılır liste yok */
+function hokVil(){ const v=typeof MEVCUT_BOLGE!=='undefined'&&MEVCUT_BOLGE.UZD; return v?[...new Set(v.bolgeler.map(b=>b.il).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr')):[]; }
 function ipGiris(){
   /* fabriq 2027-01-01: "yukarda ülke seçilecek, aşağıda dört çeşit kullanıcı çıkacak; kullanıcıya göre ilgili ekranlar açılacak. bu kadar."
      Üstte kıta + ülke; altta 4 kart. Karta basınca o kullanıcı olarak girilir (örnek kurulum, parola yok).
@@ -222,7 +224,7 @@ function ipGiris(){
   const birK=`<div class="ip-k4 bi"><span class="ip-gki">${ic('users')}</span><span class="tx"><b>Birimler</b><small>Biriminizi seçin</small><span class="ip-bs">${bir.map(k=>`<button class="ip-bc" data-act="ipgir" data-id="${k.id}">${esc(k.rol)}</button>`).join('')}</span></span></div>`;
   /* İki sahip (fabriq 2027-01-02, PF-41): Özbekistan'da devlet kartı iki girişli: MIIT (SEZ'ler ve koordinasyon) ve vilayet hokimliği (sanayi bölgeleri).
      Dört kart kuralı korunur (fabriq 2027-01-01): ikisi aynı kartın içinde, Birimler kartı gibi seçilir. */
-  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<button class="ip-bc" data-act="ipgir" data-id="${hok.id}"><b>${esc(hok.vil)} hokimliği</b><small>Vilayetin sanayi bölgeleri</small></button></span></span></div>`:'';
+  const devK=hok?`<div class="ip-k4 bi bk"><span class="ip-gki">${ic('building')}</span><span class="tx"><b>Bakanlık ve hokimlik</b><small>Girişinizi seçin</small><span class="ip-bs ip-bs2">${bir1?`<button class="ip-bc" data-act="ipgir" data-id="${bir1.id}"><b>MIIT</b><small>SEZ'ler ve bütün bölgelerin koordinasyonu</small></button>`:''}<span class="ip-bc ip-hv"><b>Hokimlik</b><small>Vilayetinizi seçin: vilayetin sanayi bölgeleri</small><span class="ip-hvl">${hokVil().map(v=>`<button class="ip-hvc" data-act="iphok" data-id="${esc(v)}" title="${esc(hokAd(v))}">${esc(v)}</button>`).join('')}</span></span></span></span></div>`:'';
   return `<div class="ip-gr2" role="dialog" aria-label="Giriş"><div class="ip-gl"><div class="in"><span class="ip-pl g">${ipLogo()}</span><p class="sl">Sanayi bölgesi kurulum sistemi</p>
       <ul><li>${ic('route')}Kurulum adımları, onay noktaları ve evrak tek platformda</li><li>${ic('users')}Kurucu ve birimlerin işleri tek ekranda</li><li>${ic('file')}Kurulum dosyası ve mevzuat dayanağı her an hazır</li></ul></div></div>
     <div class="ip-grr"><div class="tr"><button class="btn" data-act="dilsec">${ic('flag')}${ui.dil.toUpperCase()}</button></div>
@@ -257,6 +259,7 @@ function ipOlay(act,id){
   if(act==='ipak'){ ui.ipAc=ui.ipAc===id?null:id; ciz(); return true; }
   if(act==='ipgit'){ ui.ipAc=null; git('hat-'+id.toLowerCase(),null); return true; }
   if(act==='ipadim'){ ui.ipAc=null; const n=dugum(id); if(!n) return true; ui.evrak=null; ui.fx.row=id; git('hat-'+n.hat.toLowerCase(),id,true); return true; }
+  if(act==='iphok'){ hokVilSec(id); return ipOlay('ipgir','hm'); }
   if(act==='ipgir'){ ui.kisi=id; try{ localStorage.setItem('iq50-kisi',id); sessionStorage.setItem('ip-gir','1'); }catch(e){} ui.sheet=null; const ia=ilkAdres; ilkAdres='';
     ipGecmisGiris();
     /* Bakanlık rolü her zaman Bakanlık ana sayfasıyla başlar: tarayıcı adres çubuğunda eski bölge adresini (#adim/A1 gibi) tutsa da. */

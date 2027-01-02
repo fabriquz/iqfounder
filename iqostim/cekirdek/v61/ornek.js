@@ -1,3 +1,8 @@
+/* Hokimlik girişi (fabriq 2027-01-02 "bütün vilayetler seçilebilir olmalı"): 14 yönetim biriminin hepsi seçilir.
+   Ad: Taşkent şehrinde şehir hokimliği; Karakalpakistan'da yürütme Bakanlar Kurulu'ndadır (PF-41: "Qoraqalpog'iston Respublikasi Vazirlar Kengashi va viloyatlar hokimliklari"). */
+const hokYer=v=>v==='Karakalpakistan'?'Karakalpakistan Cumhuriyeti':v==='Taşkent şehri'||/vilayeti$/.test(v)?v:v+' vilayeti';
+const hokAd=v=>v==='Karakalpakistan'?'Karakalpakistan Bakanlar Kurulu':hokYer(v)+' hokimliği';
+function hokVilSec(v){ const k=ORNEK.kisiler.find(x=>x.kap==='hokimlik'); if(!k||!v) return; k.vil=v; k.gorev=hokAd(v)+' · sanayi bölgeleri'; try{ localStorage.setItem('iq-hok-vil',v); }catch(e){} }
 /* IQFounder v50 — örnek kurulum (kurgusal veri). Başlangıç durumu, olaylar motordan geçirilerek üretilir. */
 const ORNEK = {
   kurucu: '[Kurucu adı]', // örnek ad yok (fabriq 2026-11-30): yer tutucu
@@ -83,7 +88,8 @@ if(SABLON.pid!=='TR'){
   /* İki sahip (fabriq 2027-01-02, PF-41 m.6, m.7, m.13): SEZ'ler MIIT'e, sanayi bölgeleri vilayet hokimliklerine bağlı; MIIT hepsini koordine eder.
      Hokimlik girişi de Bakanlık rolüdür (aynı izinler: izler, şirket kaydını görmez); kap/vil ile ana sayfa kendi vilayetinin sanayi bölgelerine süzülür. */
   if(UZB){ Object.assign(K('so'),{kap:'miit',gorev:'MIIT · SEZ’ler ve bütün bölgelerin koordinasyonu'});
-    ORNEK.kisiler.push({ id:'hm', ad:'Dilshod Yusupov', rol:'Bakanlık', kap:'hokimlik', vil:'Semerkant', birimler:[], gorev:'Semerkant vilayeti hokimliği · sanayi bölgeleri', bas:'2026-06-15' }); }
+    let hv='Semerkant'; try{ hv=localStorage.getItem('iq-hok-vil')||hv; }catch(e){} /* son seçilen vilayet */
+    ORNEK.kisiler.push({ id:'hm', ad:'Dilshod Yusupov', rol:'Bakanlık', kap:'hokimlik', vil:hv, birimler:[], gorev:hokAd(hv)+' · sanayi bölgeleri', bas:'2026-06-15' }); }
   K('ar').gorev='Arazi ve kadastro uzmanı';
   ORNEK.hesaplar=[
     { id:'h1', ad:'İşletme hesabı', tur:UZB?'Direksiya bütçesi':'Bölge yönetimi bütçesi', iban:UK+'•• •••• •••• 4821' },

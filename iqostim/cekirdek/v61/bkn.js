@@ -67,7 +67,7 @@ function bknUlkePano(v){ if(!v||!v.bolgeler.length){ const y=`<p class="bk-pb">$
   const isi=ust.map(([il,n])=>`<button class="bk-il ${n/mx>.45?'ko':''}" data-bk="lil" data-id="${esc(il)}" style="--o:${Math.round(25+75*n/mx)}%" title="${esc(il)}: listeyi aç"><b>${n}</b><span>${esc(il)}</span></button>`).join('')
     +(IL.length>14?`<button class="bk-il bk-il2" data-bk="mevcut">${IL.length-14} il daha · listeyi aç</button>`:'');
   const hk=bknHok();
-  if(hk) return [bknPn(`${esc(hk.vil)} vilayetindeki sanayi bölgeleri · türe göre`,`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,'Küçük ve gençlik sanayi bölgeleri PF-41 ile sanayi bölgesi çatısında; yönetim vilayet hokimliğinde, koordinasyon MIIT’te.')];
+  if(hk) return [bknPn(`${esc(hokYer(hk.vil))} · sanayi bölgeleri · türe göre`,`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,'Küçük ve gençlik sanayi bölgeleri PF-41 ile sanayi bölgesi çatısında; yönetim vilayet hokimliğinde, koordinasyon MIIT’te.')];
   const sah=SABLON.pid==='UZD'?[bknPn('Bölgeler · kime bağlı','PF-41',`<div class="bk-cbl">${bknCubuk([{ad:'MIIT (SEZ türleri)',n:F.filter(b=>BKN_MIIT.includes(b.tur)).length,t:'PF-41 m.6: SEZ yönetiminde yetkili organ MIIT (turizm ve özel yönetimdeki bölgeler hariç)'},{ad:'Hokimlikler (sanayi bölgeleri)',n:F.filter(b=>BKN_HTUR.includes(b.tur)).length,t:'PF-41 m.7, m.13: sanayi bölgelerini vilayet hokimlikleri yönetir, MIIT koordine eder'},{ad:'Diğer (turizm, teknopark)',n:F.filter(b=>!BKN_MIIT.includes(b.tur)&&!BKN_HTUR.includes(b.tur)).length}],F.length,'#5fa8e0')}</div>`,'MIIT bütün bölgeleri koordine eder; hokimlik girişi yalnız kendi vilayetinin sanayi bölgelerini görür.')]:[];
   return [...sah,bknPn('Ülkedeki bölgeler · türe göre',`${F.length} faal, kaynaklı`,`<div class="bk-cbl">${bknCubuk(T.slice(0,8),T.length?T[0].n:0)}</div>`,sm?'Resmî sayıyla: '+sm:'Bir türe basınca liste o türe süzülür.'),
     bknPn('Ülkedeki bölgeler · vilayete göre','koyu = çok',`<div class="bk-isi">${isi}</div>`)]; }
@@ -121,7 +121,7 @@ function bknSayfa(){
   return `<aside class="bk-sm"><div class="bk-lg"><span class="ip-pl">${ipLogo()}</span><small>Kurulum yönetim sistemi</small></div>
       <fieldset class="bk-fs"><legend>${hk?'Hokimlik':'Bakanlık'}</legend><button class="bk-mi on" data-bk="ana">${ic('home')}Ana sayfa</button></fieldset>
       <div class="bk-alt">${ic('alert')}Bir bölgeyi seçince panolar o bölgenin olur; "Bölgeye gir" kurulum ekranını açar. Ekran her bölge için aynıdır.</div></aside>
-    <main class="bk-mn"><header class="bk-ust"><h1>${bknAnaAd()}${hk?`<small class="bk-h1s">${esc(hk.vil)} vilayeti · sanayi bölgeleri</small>`:''}</h1>
+    <main class="bk-mn"><header class="bk-ust"><h1>${bknAnaAd()}${hk?`<small class="bk-h1s">${esc(hokAd(hk.vil))} · sanayi bölgeleri</small>`:''}</h1>
         <button class="bk-btn b2" data-bk="mevcut">${ic('plus')}Mevcut bölgeyi ekle</button><button class="bk-btn b1" data-bk="yeni">${ic('plus')}Yeni bölge aç</button>
         <span class="bk-ul ul-gos" title="Ülke giriş ekranında seçilir">${bayrak(u.kod)}${esc(u.ad||'')}</span><button class="bk-ul bk-ki" data-act="ipcik" title="Çıkış: giriş ekranına dön">${ic('user')}<span><b>${esc(ben().ad)}</b><small>${esc(ben().gorev||ben().rol)}</small></span>${ic('logout')}</button></header>
       <div class="bk-ic">
@@ -156,7 +156,7 @@ function bknExcelSekme(){ const r=bknUi.csv;
   return `<p class="nt">Bakanlığın bölge envanterini Excel'de “CSV UTF-8” olarak kaydedip yükleyin. Sütunlar: ad; tür; il; alan_ha; kuruluş_belgesi; kuruluş_tarihi; durum (kurulum / işletme).</p>
     <div class="bk-xl"><button class="bk-btn" data-bk="sablon">${ic('file')}Şablonu indir</button><label class="bk-btn b2">${ic('plus')}CSV dosyası seç<input type="file" accept=".csv,text/csv" data-bkcsv hidden></label></div>
     ${r?`<p class="nt">${r}</p>`:''}`; }
-function bknElleSekme(){ const p=bknUi.on||{}, vil=SABLON.pid==='UZD'?`<select data-bkf="vilayet"><option value="">Seçin</option>${IQS_VIL.map(([,v])=>`<option ${p.il===v?'selected':''}>${esc(v)}</option>`).join('')}${p.il&&!IQS_VIL.some(([,v])=>v===p.il)?`<option selected>${esc(p.il)}</option>`:''}</select>`:`<input data-bkf="vilayet" value="${esc(p.il||'')}" placeholder="İl / bölge">`;
+function bknElleSekme(){ const p=bknUi.on||{}, hk=bknHok(), vil=hk?`<select data-bkf="vilayet"><option selected>${esc(hk.vil)}</option></select>`:SABLON.pid==='UZD'?`<select data-bkf="vilayet"><option value="">Seçin</option>${IQS_VIL.map(([,v])=>`<option ${p.il===v?'selected':''}>${esc(v)}</option>`).join('')}${p.il&&!IQS_VIL.some(([,v])=>v===p.il)?`<option selected>${esc(p.il)}</option>`:''}</select>`:`<input data-bkf="vilayet" value="${esc(p.il||'')}" placeholder="İl / bölge">`;
   const turler=[...new Set([...(bknVeri()?bknVeri().turler.map(t=>t.ad):[]),...BKN_TUR])], ta=p.tur?bknTurAd(bknVeri(),p.tur):'';
   return `${p.id?`<div class="bk-kay">${ic('file')}<span>Listeden: <b>${esc(p.ad||p.ady||'')}</b> · kaynak ${p.ku||p.kn?`<a href="${esc(p.ku||p.kn)}" target="_blank" rel="noopener">aç ↗</a>`:'yok'}${p.te?' · teyit bekliyor':''}</span><button data-bk="lbos">Temizle</button></div>`:''}
     <label>Bölge adı<input data-bkf="ad" value="${esc(p.ad||p.ady||'')}" placeholder="Bölgenin resmî adı"></label>
